@@ -1,0 +1,3 @@
+Loading STEP file: test/brick_thin_round.stp
+
+===== GRAND HISTOGRAM (class | surfA | surfB) =====

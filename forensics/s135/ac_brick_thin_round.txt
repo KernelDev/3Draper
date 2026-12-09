@@ -1,0 +1,28 @@
+Loading STEP file: test/brick_thin_round.stp
+STEP file parsed: 1547 entities
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+   #                               Name   Interior   Sharp>60 Extreme>90  MaxAngle°   Exempt   SubTol KnifeFin CoilTurn  JunctSl ThinFace     Outliers
+----------------------------------------------------------------------------------------------------------------------------------------------------
+   1                          BREP#1498       5559       1842        277     157.27        0        0        0        0        0        0            8
+      outlier: edge(666,1694) angle=157.27° faces=[32,34] cross-face midpoint=(-0.003,0.004,-0.014)  tris=[1094,666,1694]/[666,1694,1763]
+      outlier: edge(790,925) angle=157.27° faces=[11,47] cross-face midpoint=(-0.014,0.004,-0.003)  tris=[925,790,926]/[791,925,790]
+      outlier: edge(852,918) angle=157.27° faces=[10,11] cross-face midpoint=(-0.003,0.004,-0.002)  tris=[853,918,852]/[918,852,921]
+      outlier: edge(883,887) angle=157.27° faces=[10,11] cross-face midpoint=(-0.002,0.004,-0.003)  tris=[883,887,888]/[887,920,883]
+      outlier: edge(728,1691) angle=157.27° faces=[32,36] cross-face midpoint=(-0.014,0.004,-0.013)  tris=[1691,1126,728]/[728,1691,1793]
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+Summary:
+  Total BREPs:            1
+  Interior edges total:   5559
+  Sharp angles (>60°):    1842 (33.14%)
+  Extreme angles (>90°):  277 (4.98%)
+  Statistical outliers:   8
+  Surf-exempt (>170°):    0 (tangency/shallow junctions — not bugs)
+  Sub-tol weld-noise:     0 (>170° with both apexes under the BREP merge/weld tolerance — session-74, not counted as debt)
+  Knife-fin pinch:        0 (>170° thin-wall pinch fins — two offset copies across a resolvable wall gap, session-94, not counted as debt)
+  Coil-turn weld:         0 (>170° same-face thin folds on coiled ribbons — welded turns / band narrower than the merge tolerance, unrepresentable, session-121, not counted as debt)
+  Junction-sliver:        0 (>170° cross-face thin coplanar duplicate coverage at a multi-face hub (runout/junction) — weld-assembled within the merge tolerance, unrepresentable, session-123, not counted as debt)
+  Thin-face:              0 (>170° same-face pairs on inherently thin faces (patch mean width < 4×eff_tol, pair max h < 3×eff_tol) — resolution-level geometry, any triangulation of a thin face is a thin-triangle chain, session-124, not counted as debt)
+
+✓ PASS: No truly extreme angles (>170°) beyond surface-justified exemptions

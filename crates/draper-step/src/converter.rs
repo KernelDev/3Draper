@@ -158,6 +158,36 @@ struct FaceDataSignature {
     bbox_max: Point3d,
 }
 
+/// s135-п.1 diagnostic: DRAPPER_DUMP_STAGE_TRIS=<dir> — write the current
+/// mesh (vertices + triangles with face ids) to
+/// `<dir>/brep<brep_id>_<stage>.tsv` at every post-loop stage of the
+/// detailed triangulation path. Read-only: no behavior change when the
+/// env var is unset. One TSV per stage per §1.2 attempt (the attempt
+/// counter is embedded by the caller-supplied stage label ordering).
+fn s135_dump_stage(mesh: &TriangleMesh, brep_id: i64, stage: &str) {
+    let Ok(dir) = std::env::var("DRAPPER_DUMP_STAGE_TRIS") else {
+        return;
+    };
+    use std::sync::atomic::{AtomicU32, Ordering};
+    static CALL: AtomicU32 = AtomicU32::new(0);
+    let n = CALL.fetch_add(1, Ordering::SeqCst);
+    let _ = std::fs::create_dir_all(&dir);
+    let path = format!(
+        "{}/brep{}_{}_n{:02}.tsv",
+        dir, brep_id, stage, n
+    );
+    let mut out = String::with_capacity(16 * 1024);
+    for (i, v) in mesh.vertices.iter().enumerate() {
+        out.push_str(&format!("v\t{}\t{:.12e}\t{:.12e}\t{:.12e}\n", i, v.x, v.y, v.z));
+    }
+    let fids = mesh.triangle_face_ids.as_ref();
+    for (ti, t) in mesh.triangles.iter().enumerate() {
+        let fid = fids.and_then(|ids| ids.get(ti).copied()).unwrap_or(u64::MAX);
+        out.push_str(&format!("t\t{}\t{}\t{}\t{}\t{}\n", ti, fid, t[0], t[1], t[2]));
+    }
+    let _ = std::fs::write(&path, out);
+}
+
 /// Compute signature of FaceData list for before/after healing comparison.
 fn compute_face_data_signature(face_data_list: &[FaceData]) -> FaceDataSignature {
     let mut surface_count = 0usize;
@@ -5679,6 +5709,7 @@ impl<'a> StepConverter<'a> {
             let report_after_tj = validate_watertight(&mesh, false);
             if report_after_tj.boundary_edge_count > 0 && report_after_tj.boundary_edge_count < 50 {
                 let n_filled = draper_mesh::fill_boundary_gaps(&mut mesh, 32);
+                s135_dump_stage(&mesh, brep_id, "04b_after_gapfill");
                 if std::env::var("DRAPPER_DUMP_FILL_LOOPS").is_ok() {
                     eprintln!(
                         "FILLSITE: triangulate_brep brep={} boundary={} filled={}",
@@ -5763,6 +5794,7 @@ impl<'a> StepConverter<'a> {
             if report_final_tj.boundary_edge_count > 0 {
                 let tj_tol = (tol_ctx.model_scale * 1e-9).max(1e-10);
                 let n_tj = draper_mesh::repair_t_junctions(&mut mesh, tj_tol);
+                s135_dump_stage(&mesh, brep_id, "06_after_finaltj");
                 if n_tj > 0 {
                     log::info!(
                         "BREP #{}: final T-junction pass closed {} junctions (tol={:.2e}, was {} boundary edges)",
@@ -5780,6 +5812,7 @@ impl<'a> StepConverter<'a> {
         // repair_mask/stitch_boundary_edges mask the real problem by moving
         // vertices by up to 100× base_tol. Instead, log the issue and run
         // edge consistency validation to diagnose the root cause.
+        s135_dump_stage(&mesh, brep_id, "09_after_v5");
         let adaptive_tol = edge_cache.adaptive_tolerance().merge_tolerance();
         let report_before = validate_watertight(&mesh, false);
         if !report_before.is_watertight() {
@@ -6709,7 +6742,13 @@ impl<'a> StepConverter<'a> {
         // path was missing this call (only the non-detailed path had it), which
         // is why degenerate triangles appeared in the final mesh.
         let pre_filter_tris = mesh.triangle_count();
+        // s135-п.1 diag: DRAPPER_DUMP_STAGE_TRIS=<dir> — dump the mesh
+        // (verts once + triangles with face ids) at every post-loop stage
+        // of triangulate_brep_detailed, to bisect where triangles vanish
+        // between the face loop and the final mesh.
+        s135_dump_stage(&mesh, brep_id, "01_after_face_loop");
         filter_degenerate_triangles(&mut mesh, 1e-10);
+        s135_dump_stage(&mesh, brep_id, "02_after_filter1");
         let post_filter_tris = mesh.triangle_count();
         let filter_removed = pre_filter_tris - post_filter_tris;
         if filter_removed > 0 {
@@ -6845,8 +6884,10 @@ impl<'a> StepConverter<'a> {
             // Removing duplicates first ensures T-junction repair only
             // sees REAL T-junctions, not artifacts of duplicate geometry.
             draper_mesh::scan_fold_pairs_stage(&mesh, &format!("b{}-d-after-weld", brep_id));
+            s135_dump_stage(&mesh, brep_id, "03_after_weld");
             let pre_dedup = mesh.triangle_count();
             let dup_removed = mesh.remove_duplicate_triangles();
+            s135_dump_stage(&mesh, brep_id, "04_after_removedup");
             if dup_removed > 0 {
                 log::info!(
                     "BREP #{} detailed: {} duplicates removed before T-junction repair ({} → {})",
@@ -6866,6 +6907,7 @@ impl<'a> StepConverter<'a> {
             {
                 let tj_tol = (tol_ctx.model_scale * 1e-9).max(1e-10);
                 let n_tj = draper_mesh::repair_t_junctions(&mut mesh, tj_tol);
+                s135_dump_stage(&mesh, brep_id, "04a_after_tj");
                 if n_tj > 0 {
                     log::info!(
                         "BREP #{} detailed: repaired {} T-junctions (tol={:.2e}, was {} non-manifold, {} boundary)",
@@ -6897,6 +6939,7 @@ impl<'a> StepConverter<'a> {
             let report_after_tj = validate_watertight(&mesh, false);
             if report_after_tj.boundary_edge_count > 0 && report_after_tj.boundary_edge_count < 50 {
                 let n_filled = draper_mesh::fill_boundary_gaps(&mut mesh, 32);
+                s135_dump_stage(&mesh, brep_id, "04b_after_gapfill");
                 if std::env::var("DRAPPER_DUMP_FILL_LOOPS").is_ok() {
                     eprintln!(
                         "FILLSITE: triangulate_brep_detailed brep={} boundary={} filled={}",
@@ -6934,6 +6977,7 @@ impl<'a> StepConverter<'a> {
         // ─── Fix inconsistent winding (face orientation repair) ──────────
         draper_mesh::fix_inconsistent_winding(&mut mesh);
         draper_mesh::scan_fold_pairs_stage(&mesh, &format!("b{}-d-after-winding", brep_id));
+        s135_dump_stage(&mesh, brep_id, "05_after_windfix");
 
         // ─── session-107: record the BFS-manufactured pairs too ────────
         // fix_inconsistent_winding's greedy flood-fill manufactures 180°
@@ -7088,6 +7132,7 @@ impl<'a> StepConverter<'a> {
             if report_final_tj.boundary_edge_count > 0 {
                 let tj_tol = (tol_ctx.model_scale * 1e-9).max(1e-10);
                 let n_tj = draper_mesh::repair_t_junctions(&mut mesh, tj_tol);
+                s135_dump_stage(&mesh, brep_id, "06_after_finaltj");
                 if n_tj > 0 {
                     log::info!(
                         "BREP #{} detailed: final T-junction pass closed {} junctions (tol={:.2e}, was {} boundary edges)",
@@ -7241,6 +7286,7 @@ impl<'a> StepConverter<'a> {
                 draper_mesh::scan_fold_pairs_stage(&mesh, "d-after-bornfold-split");
             }
         }
+        s135_dump_stage(&mesh, brep_id, "07_after_bornfold");
 
         // ─── Session-115: post-winding isolated-victim deflip ─────────
         // The LAST winding-touching stage. The merge tolerance-weld's
@@ -7270,6 +7316,7 @@ impl<'a> StepConverter<'a> {
         {
             let res_tol = self.last_brep_eff_tol.get();
             let n_deflip = draper_mesh::winding_deflip(&mut mesh, res_tol);
+            s135_dump_stage(&mesh, brep_id, "08_after_deflip");
             if n_deflip > 0 {
                 log::info!(
                     "BREP #{} detailed: winding deflip repaired {} cascade-victim winding inversions",
@@ -7279,6 +7326,7 @@ impl<'a> StepConverter<'a> {
             }
         }
 
+        s135_dump_stage(&mesh, brep_id, "09_after_v5");
         let adaptive_tol = edge_cache.adaptive_tolerance().merge_tolerance();
         let report_before = validate_watertight(&mesh, false);
         if !report_before.is_watertight() {
@@ -14694,10 +14742,17 @@ impl<'a> StepConverter<'a> {
                     eprintln!("PROBE-C: nurbs matched, face {}", face_data.step_face_id);
                 }
                 let (rh, rl, ra) = edge_cache.canonical_cdt_probe(nurbs);
-                eprintln!(
-                    "PROBE-D: face {} hash={} len={} addr={:x}",
-                    face_data.step_face_id, rh, rl, ra
-                );
+                // s135 hygiene: PROBE-D was the ONLY ungated print of the
+                // PROBE-A..E diagnostic block (its neighbours A/B/C/E are
+                // all behind DRAPPER_CANON_TRACE_ALL) — it polluted the
+                // stderr of every canonical-CDT run (watertight_check et
+                // al. caught thousands of lines in the s135 wt gate runs).
+                if std::env::var("DRAPPER_CANON_TRACE_ALL").is_ok() {
+                    eprintln!(
+                        "PROBE-D: face {} hash={} len={} addr={:x}",
+                        face_data.step_face_id, rh, rl, ra
+                    );
+                }
                 let cdt_opt = edge_cache.get_canonical_surface_cdt(nurbs);
                 if std::env::var("DRAPPER_CANON_TRACE_ALL").is_ok() {
                     eprintln!("PROBE-E: face {} got={}", face_data.step_face_id, cdt_opt.is_some());

@@ -3947,7 +3947,7 @@ pub fn repair_t_junctions(mesh: &mut TriangleMesh, tolerance: f64) -> usize {
         // below) would have removed these triangles anyway. For meshes
         // where splits create no degenerates this is a no-op — bit-identical.
         let pre_degen_filter = mesh.triangles.len();
-        filter_degenerate_triangles_in_place(mesh, 1e-15);
+        filter_degenerate_triangles_in_place(mesh, tj_degenerate_min_area_sq(mesh));
         let degen_removed = pre_degen_filter - mesh.triangles.len();
         if degen_removed > 0 {
             log::info!(
@@ -3981,7 +3981,7 @@ pub fn repair_t_junctions(mesh: &mut TriangleMesh, tolerance: f64) -> usize {
 
     if total_repaired > 0 {
         compact_vertices(mesh);
-        filter_degenerate_triangles_in_place(mesh, 1e-15);
+        filter_degenerate_triangles_in_place(mesh, tj_degenerate_min_area_sq(mesh));
     }
 
     total_repaired
@@ -4174,6 +4174,57 @@ fn push_default_face_normal(mesh: &mut TriangleMesh, tri: [u32; 3]) {
             .unwrap()
             .push([0.62, 0.65, 0.70, 1.0]);
     }
+}
+
+/// s135-п.1: SCALE-RELATIVE floor for [`filter_degenerate_triangles_in_place`].
+///
+/// The three legacy call sites (repair_t_junctions per-iteration + final,
+/// fill_boundary_gaps final) passed an ABSOLUTE `min_area_sq` of 1e-15 —
+/// an effective AREA floor of √1e-15 ≈ 3.16e-8, blind to the model scale.
+/// On micro-scale STEP models that floor sits ABOVE the legitimate
+/// triangle areas (brick_thin_round: bbox diag 0.0226, legit areas
+/// 2.8e-10..4e-6): repair_t_junctions' session-52 cleanup killed 795 of
+/// 3704 triangles (21.5% of the mesh — the plane-side rim chains of the
+/// windmill hole ring, verified bit-identical in BOTH owners' emissions)
+/// leaving the arc-chain vertices single-face → the 569-vertex boundary
+/// cycle = the 22.2% BAD boundary (s134-п.3 map; re-attributed s135).
+///
+/// The filter's PURPOSE (session-52) is to remove COLLINEAR SPLIT
+/// CHILDREN: their area is pure FP collinearity noise ~ diag² × 1e-16
+/// (edge² × sin(eps)). Scale the floor to the mesh:
+///     min_area = max(diag² × 1e-12, 1e-20)
+/// κ = 1e-12 keeps a 4-order margin above the noise floor and, on
+/// mm-scale models (diag ~ 100), lands at ~1e-8 — close to the legacy
+/// 3.16e-8 behaviour. The 1e-20 absolute floor matches the sibling
+/// `filter_degenerate_triangles(mesh, 1e-10)` (effective area 1e-20)
+/// so the two filters can never disagree on a true-zero triangle.
+///
+/// Kill-switch / A-B: `DRAPPER_TJ_DEGEN_ABS=<f64>` overrides with an
+/// explicit absolute min_area_sq (1e-15 = bit-identical legacy).
+fn tj_degenerate_min_area_sq(mesh: &TriangleMesh) -> f64 {
+    if let Ok(v) = std::env::var("DRAPPER_TJ_DEGEN_ABS") {
+        if let Ok(abs) = v.parse::<f64>() {
+            if abs.is_finite() && abs >= 0.0 {
+                return abs;
+            }
+        }
+    }
+    let mut lo = [f64::INFINITY; 3];
+    let mut hi = [f64::NEG_INFINITY; 3];
+    for p in &mesh.vertices {
+        if p.x.is_finite() && p.y.is_finite() && p.z.is_finite() {
+            lo[0] = lo[0].min(p.x); hi[0] = hi[0].max(p.x);
+            lo[1] = lo[1].min(p.y); hi[1] = hi[1].max(p.y);
+            lo[2] = lo[2].min(p.z); hi[2] = hi[2].max(p.z);
+        }
+    }
+    let diag_sq = if hi[0] >= lo[0] && hi[1] >= lo[1] && hi[2] >= lo[2] {
+        (hi[0] - lo[0]).powi(2) + (hi[1] - lo[1]).powi(2) + (hi[2] - lo[2]).powi(2)
+    } else {
+        1.0
+    };
+    let min_area = (diag_sq * 1e-12).max(1e-20);
+    min_area * min_area
 }
 
 /// Remove degenerate triangles (zero area) in place.
@@ -4616,7 +4667,7 @@ pub fn fill_boundary_gaps(mesh: &mut TriangleMesh, max_loop_size: usize) -> usiz
 
     if total_filled > 0 {
         compact_vertices(mesh);
-        filter_degenerate_triangles_in_place(mesh, 1e-15);
+        filter_degenerate_triangles_in_place(mesh, tj_degenerate_min_area_sq(mesh));
     }
 
     total_filled
@@ -5284,6 +5335,79 @@ mod tests {
             .filter(|t| t[0] == 3 || t[1] == 3 || t[2] == 3)
             .count();
         assert_eq!(uses_v3, 2, "Both triangles should use vertex 3");
+    }
+
+    // ============================================================
+    // s135-п.1: scale-relative degenerate floor regression
+    // ============================================================
+
+    /// Micro-scale brick_thin_round reproduction: a manifold edge pair whose
+    /// BOTH triangles have areas just BELOW the legacy absolute floor
+    /// (√1e-15 ≈ 3.16e-8) plus a T-junction vertex on the shared edge.
+    ///
+    /// brick_thin_round measured (s135): 795 of 3704 legit triangles at
+    /// 2.8e-10..3.1e-8 area killed by repair_t_junctions' internal cleanup
+    /// when it used the absolute floor — the 22.2% BAD boundary. The
+    /// scale-relative floor (diag² × 1e-12 ≈ 3.6e-17 area here) must keep
+    /// them: repair splits the edge, and all 4 legit children SURVIVE.
+    #[test]
+    fn test_tj_degen_floor_scale_relative_micro_mesh() {
+        let mut mesh = TriangleMesh::new();
+        // bbox diag ≈ 0.006 → scale floor ≈ 3.6e-17 area (legit min 1.5e-8)
+        mesh.add_vertex(Point3d::new(0.0, 0.0, 0.0)); // 0 = a
+        mesh.add_vertex(Point3d::new(0.006, 0.0, 0.0)); // 1 = b
+        mesh.add_vertex(Point3d::new(0.002, 1.0e-5, 0.0)); // 2 = p1 (above)
+        mesh.add_vertex(Point3d::new(0.004, -1.0e-5, 0.0)); // 3 = p2 (below)
+        mesh.add_vertex(Point3d::new(0.003, 0.0, 0.0)); // 4 = mid T-junction on a-b
+        mesh.add_triangle(0, 1, 2); // area = 3e-8 < legacy floor 3.16e-8
+        mesh.add_triangle(1, 0, 3); // area = 3e-8 < legacy floor 3.16e-8
+
+        let min_area_sq = tj_degenerate_min_area_sq(&mesh);
+        // The scale-relative floor must sit far BELOW the legit areas:
+        // area floor = sqrt(min_area_sq) << 1.5e-8 (child area).
+        let area_floor = min_area_sq.sqrt();
+        assert!(
+            area_floor < 1.5e-8,
+            "scale-relative floor {area_floor:.3e} must keep 1.5e-8-area children"
+        );
+
+        let n_repaired = repair_t_junctions(&mut mesh, 1e-10);
+        assert!(n_repaired >= 1, "T-junction on a-b must be detected");
+        assert_eq!(
+            mesh.triangle_count(),
+            4,
+            "both parents split at the mid vertex, all 4 legit children survive"
+        );
+        // Every surviving triangle must use the mid vertex (all are children).
+        let uses_mid: usize = mesh.triangles.iter()
+            .filter(|t| t[0] == 4 || t[1] == 4 || t[2] == 4)
+            .count();
+        assert_eq!(uses_mid, 4, "all 4 children use the inserted mid vertex");
+    }
+
+    /// Negative control for the floor itself: a mm-scale mesh keeps a floor
+    /// close to the legacy behaviour (diag² × 1e-12 at diag ~ 1.4 → ~2e-12
+    /// area) while the absolute 1e-20 lower bound holds for ultra-micro
+    /// meshes (no zero-area survivor below it).
+    #[test]
+    fn test_tj_degen_floor_bounds() {
+        let mut mesh = TriangleMesh::new();
+        mesh.add_vertex(Point3d::new(0.0, 0.0, 0.0));
+        mesh.add_vertex(Point3d::new(1.0, 0.0, 0.0));
+        mesh.add_vertex(Point3d::new(0.0, 1.0, 0.0));
+        let mm = tj_degenerate_min_area_sq(&mesh);
+        // diag² = 2 → area floor = 2e-12 → min_area_sq = 4e-24
+        assert!(mm > 0.0 && mm < 1e-15, "mm-scale floor stays well under legacy");
+        // degenerate bbox: a point mesh (diag 0) falls to the 1e-20 area
+        // floor shared with the public filter → min_area_sq = 1e-40; the
+        // EMPTY mesh (no vertices) falls to the 1.0 fallback → 1e-24.
+        let mut point = TriangleMesh::new();
+        point.add_vertex(Point3d::new(0.5, 0.5, 0.5));
+        let p = tj_degenerate_min_area_sq(&point);
+        assert!((p - 1e-40).abs() < 1e-46, "point mesh → 1e-20-area floor = 1e-40");
+        let empty = TriangleMesh::new();
+        let e = tj_degenerate_min_area_sq(&empty);
+        assert!((e - 1e-24).abs() < 1e-30, "empty mesh → (1² × 1e-12)² = 1e-24");
     }
 
     #[test]
