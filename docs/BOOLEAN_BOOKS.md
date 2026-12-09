@@ -124,3 +124,7 @@
 4. **Deep dive**: Piegl Ch 10 — NURBS intersection
 5. **Practice**: Study OCCT source (BOPAlgo_PaveFiller)
 6. **Fallback**: Manifold wiki — mesh boolean theory
+
+## See also
+
+- **[EXTERNAL_SOURCES.md](EXTERNAL_SOURCES.md)** — аннотированный реестр открытых CAD-кернов и геометрических солверов (источники для просмотра): next.BREP.io, vcad, SynapsCAD, SolidCraft/solidcore, NVIDIA usd-brep, geomsolver, cadrs, CADCraft.
