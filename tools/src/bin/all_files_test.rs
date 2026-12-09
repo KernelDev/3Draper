@@ -15,19 +15,34 @@
 //! spawns `--single <file>` per file so each number is measured with a
 //! fresh process state. DRAPPER_ALLFILES_INPROC=1 restores the legacy
 //! in-process loop (comparison/forensics only).
+//!
+//! s136-п.1: optional `--lod <f64>` — triangulate the corpus at a
+//! non-default LOD via `OwnedStepConversionContext::new_with_lod`
+//! (scale-relative degenerate floor × detail_level sweep; the s135 fix
+//! made the repair_t_junctions floor model-scale-aware, so LOD mixes
+//! can resurrect previously-killed classes on micro/macro models).
+//! The parent forwards the flag to every `--single` child; NO flag =
+//! the default new() (LOD 1.0) path, byte-identical to the s135 gate.
 
-use std::io::Read;
 use std::process::Command;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
 
-    // Child mode: `all_files_test --single <path>` — one file, one
-    // machine-readable result line, fresh process state.
+    // s136-п.1: optional --lod <f64> (0.0..=1.0). Absent = default LOD
+    // path. Parsed before the --single branch so children read it too.
+    let lod: Option<f64> = args
+        .iter()
+        .position(|a| a == "--lod")
+        .and_then(|pos| args.get(pos + 1))
+        .and_then(|v| v.parse::<f64>().ok());
+
+    // Child mode: `all_files_test --single <path> [--lod <f>]` — one
+    // file, one machine-readable result line, fresh process state.
     if let Some(pos) = args.iter().position(|a| a == "--single") {
         if let Some(path) = args.get(pos + 1) {
             env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("error")).init();
-            match test_file(path) {
+            match test_file(path, lod) {
                 Ok((breps, tris, bnd, total)) => {
                     let pct = if total > 0 { 100.0 * bnd as f64 / total as f64 } else { 0.0 };
                     let status = if bnd == 0 { "WATERTIGHT" } else if pct < 5.0 { "ok" } else if pct < 20.0 { "leaky" } else { "BAD" };
@@ -73,13 +88,13 @@ fn main() {
         // (breps, tris, bnd, total, status) — status computed by the
         // same rule in both modes.
         let outcome: Result<(usize, usize, usize, usize, String), String> = if inproc {
-            test_file(f).map(|(breps, tris, bnd, total)| {
+            test_file(f, lod).map(|(breps, tris, bnd, total)| {
                 let pct = if total > 0 { 100.0 * bnd as f64 / total as f64 } else { 0.0 };
                 let status = if bnd == 0 { "WATERTIGHT".to_string() } else if pct < 5.0 { "ok".to_string() } else if pct < 20.0 { "leaky".to_string() } else { "BAD".to_string() };
                 (breps, tris, bnd, total, status)
             })
         } else {
-            run_single(f)
+            run_single(f, lod)
         };
         match outcome {
             Ok((breps, tris, bnd, total, status)) => {
@@ -99,22 +114,26 @@ fn main() {
         }
     }
 
+    let lod_note = lod.map(|l| format!(" [LOD {:.2}]", l)).unwrap_or_default();
     println!("{}", "-".repeat(95));
-    println!("Summary: {} ok, {} leaky, {} BAD, {} errors ({} total){}",
+    println!("Summary: {} ok, {} leaky, {} BAD, {} errors ({} total){}{}",
              n_ok, n_leaky, n_bad, n_err, files.len(),
-             if inproc { " [in-process legacy mode]" } else { " [per-file isolated]" });
+             if inproc { " [in-process legacy mode]" } else { " [per-file isolated]" }, lod_note);
 }
 
 /// Spawn `current_exe --single <path>` and parse the RESULT/ERROR line.
 /// stdout is piped (we parse it); stderr is INHERITED so debug-log
 /// lines (RUST_LOG) and the `=== FILE:` markers still reach the
 /// parent's stderr in order.
-fn run_single(path: &str) -> Result<(usize, usize, usize, usize, String), String> {
+fn run_single(path: &str, lod: Option<f64>) -> Result<(usize, usize, usize, usize, String), String> {
     use std::process::Stdio;
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let mut child = Command::new(exe)
-        .arg("--single")
-        .arg(path)
+    let mut cmd = Command::new(exe);
+    cmd.arg("--single").arg(path);
+    if let Some(l) = lod {
+        cmd.arg("--lod").arg(format!("{:.6}", l));
+    }
+    let mut child = cmd
         .stdout(Stdio::piped())
         .stderr(Stdio::inherit())
         .spawn()
@@ -144,7 +163,7 @@ fn run_single(path: &str) -> Result<(usize, usize, usize, usize, String), String
     Err(format!("no RESULT line from child (exit={:?})", status.code()))
 }
 
-fn test_file(path: &str) -> Result<(usize, usize, usize, usize), String> {
+fn test_file(path: &str, lod: Option<f64>) -> Result<(usize, usize, usize, usize), String> {
     // stderr file marker: attributes debug-log lines to files in both
     // modes (children inherit the parent's stderr).
     eprintln!("=== FILE: {}", path);
@@ -155,7 +174,13 @@ fn test_file(path: &str) -> Result<(usize, usize, usize, usize), String> {
     if breps == 0 {
         return Ok((0, 0, 0, 0));
     }
-    let mut ctx = draper_step::OwnedStepConversionContext::new(step_file);
+    // s136-п.1: --lod switches to new_with_lod (for_lod params +
+    // adaptive_lod_enabled, same as the default new() path — the ONLY
+    // variable changed vs baseline is the lod value itself).
+    let mut ctx = match lod {
+        Some(l) => draper_step::OwnedStepConversionContext::new_with_lod(step_file, l),
+        None => draper_step::OwnedStepConversionContext::new(step_file),
+    };
     let mut total_tris = 0;
     let mut merged = draper_mesh::TriangleMesh::new();
     for p in &pending {
