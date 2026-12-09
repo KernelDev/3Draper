@@ -3982,6 +3982,38 @@ fn has_intermediate_v_ring(
     false
 }
 
+/// s137-п.1: PARTIAL tube-grid gate — the two rings must carry the SAME
+/// number of cached boundary vertices. The tube emitter's `use_cached_top`
+/// path only reuses the cached top-ring chain when `top_ring.len() == n_u`
+/// (n_u = bottom_ring.len()); with mismatched ring sizes it re-emits the
+/// top row ANALYTICALLY at the bottom ring's angles, diverging from the
+/// edge-cache chain the neighbouring face emits for the shared edge
+/// (measured: Zentralstaender BREP#1086/#1088 cone "petal" faces at coarse
+/// LOD — 5 bottom (the sagging B_SPLINE's v-min band) + 17 top (CIRCLE) —
+/// 12 of 17 cached seam vertices dropped → 264 boundary edges; onset at
+/// LOD 0.15 where the coarser contour no longer forms a detectable
+/// intermediate v-ring). Routing mismatched-ring faces to the earcut path
+/// (the same path they take at finer LOD, where has_intermediate_v_ring
+/// already rejects them) keeps ALL cached boundary vertices — watertight
+/// by construction, never-worse by the analytic row's guaranteed seam
+/// divergence. Kill-switch DRAPPER_TUBE_RING_EQ=0 restores the legacy
+/// behaviour.
+fn tube_ring_sizes_compatible(bottom_len: usize, top_len: usize) -> bool {
+    if bottom_len == top_len {
+        return true;
+    }
+    let legacy = std::env::var("DRAPPER_TUBE_RING_EQ").as_deref() == Ok("0");
+    if legacy {
+        return true;
+    }
+    log::debug!(
+        "tube ring size mismatch ({} bottom vs {} top) — routing to consistent earcut path",
+        bottom_len,
+        top_len
+    );
+    false
+}
+
 /// Detect a WAVY (scalloped) full-u-wrap rim: the boundary oscillates in
 /// v around the whole period instead of forming two constant-v rings.
 ///
@@ -8282,6 +8314,7 @@ pub fn triangulate_face_with_boundary_and_holes_uv(
                     );
                     if bottom_ring.len() >= 3 && top_ring.len() >= 3
                         && !has_intermediate_v_ring(boundary_points, &cyl.origin, &cyl.axis, v_min_pw, v_max_pw)
+                        && tube_ring_sizes_compatible(bottom_ring.len(), top_ring.len())
                     {
                         log::info!(
                             "Cylinder face: PARTIAL tube face detected ({} bottom + {} top ring points, {} bnd pts) — using tube grid triangulation",
@@ -8356,6 +8389,7 @@ pub fn triangulate_face_with_boundary_and_holes_uv(
                     );
                     if bottom_ring.len() >= 3 && top_ring.len() >= 3
                         && !has_intermediate_v_ring(boundary_points, &cone.origin, &cone.axis, v_min_pw, v_max_pw)
+                        && tube_ring_sizes_compatible(bottom_ring.len(), top_ring.len())
                     {
                         log::info!(
                             "Cone face: PARTIAL tube face detected ({} bottom + {} top ring points, {} bnd pts) — using tube grid triangulation",
