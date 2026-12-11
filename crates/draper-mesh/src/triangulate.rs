@@ -3457,7 +3457,7 @@ fn triangulate_cylinder_face(face: &StagedFace, cyl: &CylinderSurface, params: &
     if hole_polylines.is_empty() && boundary_3d.len() >= 6 {
         let (v_min_pw, v_max_pw) = compute_axis_v_range_pts(&boundary_3d, &cyl.origin, &cyl.axis);
         if v_max_pw > v_min_pw {
-            let dedup_tol = (v_max_pw - v_min_pw).abs() * 0.01 + 1e-12;
+            let dedup_tol = tube_ring_dedup_tol((v_max_pw - v_min_pw).abs() * 0.01 + 1e-12);
             let (bottom_ring, top_ring, _) = split_boundary_into_rings_with_u(
                 &boundary_3d, &cyl.origin, &cyl.axis, &cyl.x_dir,
                 v_min_pw, v_max_pw, dedup_tol,
@@ -3595,12 +3595,11 @@ fn triangulate_cylinder_tube_from_boundary(
     // Split boundary into bottom/top rings, each as a sorted Vec<(u, Point3d)>
     // with u in [0, 2π) (full-wrap) or unwrapped to a continuous range
     // [u_start, u_end] (partial-wrap). `is_full_wrap` indicates which.
-    // Use v_range-based dedup_tol — scale-independent, always proportional
-    // to the face's actual height. params.max_deviation can be much larger
-    // than the feature size for tiny models (e.g., brick_thin.stp with
-    // 0.06mm model_scale), collapsing distinct ring points into 1-2 points
-    // and producing fan triangulation instead of quad strips.
-    let dedup_tol = (v_max - v_min).abs() * 0.01 + 1e-12;
+    // Dedup tolerance: s138 dedup-quantum (see tube_ring_dedup_tol) — the
+    // legacy 1%-of-v-range tolerance ate fine rim chains (gear tip/root
+    // arcs: chords 0.013..0.017 vs tol 0.04), breaking watertightness with
+    // the neighbouring Plane faces.
+    let dedup_tol = tube_ring_dedup_tol((v_max - v_min).abs() * 0.01 + 1e-12);
     let (bottom_ring, top_ring, is_full_wrap) = split_boundary_into_rings_with_u(
         boundary_3d, &cyl.origin, &cyl.axis, &cyl.x_dir, v_min, v_max, dedup_tol,
     );
@@ -4014,6 +4013,46 @@ fn tube_ring_sizes_compatible(bottom_len: usize, top_len: usize) -> bool {
     false
 }
 
+/// s138 (dedup-quantum): tolerance for the consecutive-point dedup in
+/// tube ring construction (`split_boundary_into_rings_with_u` callers
+/// and the cone wavy-rim apex fan).
+///
+/// The legacy tolerance — 1% of the face's v-range — was a COARSENESS
+/// knob, not a duplicate detector: on faces whose cached rim chains are
+/// finer than 1% of the face height it silently deleted real boundary
+/// points. Measured (transmission_top REV_GEAR_C #26907, the GEAR
+/// leaky-industrial band): the gear tip/root Cylinder faces share their
+/// rim CIRCLE arcs with the Plane side faces; the cache chains hold 32
+/// points per arc (chords 0.0127..0.0174) while the cylinder v-range
+/// is 4.0 → legacy dedup_tol 0.04 deleted every 2nd..4th point (tube
+/// rings emitted with 11/8 points instead of 32) → 21+ unmatched
+/// Plane rim vertices per arc per rim — the 5-8k boundary-edge band per
+/// gear BREP (26-28% of all edges), the largest remaining leaky class
+/// (allfiles 24 ok / 3 leaky → s138: trans 12.47% → 3.78%, Vulcan
+/// 6.08% → 4.16%, both flip ok).
+///
+/// The quantum default aligns the tube dedup with the contour collector
+/// (`collect_face_boundary_with_uv_from_cache`): both remove exactly the
+/// same true-duplicate class (closed-curve seam endpoints, cache
+/// junction vertices — coincident within `ToleranceContext::default()
+/// .coincidence_tolerance()`), so the tube rings keep every boundary
+/// point the collector kept → bit-identical rims with the neighbouring
+/// faces → watertight by construction. Never-worse by the same
+/// argument: a ring can only gain real points relative to legacy, never
+/// lose them.
+///
+/// Kill-switch: `DRAPPER_TUBE_RING_DEDUP_LEGACY=1` restores the legacy
+/// v-range-proportional tolerance bit-exactly (each call site passes
+/// its original formula verbatim).
+fn tube_ring_dedup_tol(legacy_tol: f64) -> f64 {
+    let legacy = std::env::var("DRAPPER_TUBE_RING_DEDUP_LEGACY").as_deref() == Ok("1");
+    if legacy {
+        legacy_tol
+    } else {
+        draper_geometry::ToleranceContext::default().coincidence_tolerance()
+    }
+}
+
 /// Detect a WAVY (scalloped) full-u-wrap rim: the boundary oscillates in
 /// v around the whole period instead of forming two constant-v rings.
 ///
@@ -4200,7 +4239,7 @@ fn triangulate_cone_wavy_rim_to_apex(
     // Sort by u ascending, then dedup by 3D position (adjacent B-spline
     // edges share their corner vertices → duplicates in the cache).
     ring.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
-    let dedup_tol = (v_max_b - v_min_b).abs() * 0.01 + 1e-12;
+    let dedup_tol = tube_ring_dedup_tol((v_max_b - v_min_b).abs() * 0.01 + 1e-12);
     let mut rim: Vec<(f64, f64, draper_geometry::Point3d)> = Vec::with_capacity(ring.len());
     for r in ring {
         if let Some(last) = rim.last() {
@@ -4392,12 +4431,11 @@ fn triangulate_cone_tube_from_boundary(
     // Split boundary into bottom/top rings, each as a sorted Vec<(u, Point3d)>
     // with u in [0, 2π) (full-wrap) or unwrapped to a continuous range
     // [u_start, u_end] (partial-wrap). `is_full_wrap` indicates which.
-    // Use v_range-based dedup_tol — scale-independent, always proportional
-    // to the face's actual height. params.max_deviation can be much larger
-    // than the feature size for tiny models (e.g., brick_thin.stp with
-    // 0.06mm model_scale), collapsing distinct ring points into 1-2 points
-    // and producing fan triangulation instead of quad strips.
-    let dedup_tol = (v_max - v_min).abs() * 0.01 + 1e-12;
+    // Dedup tolerance: s138 dedup-quantum (see tube_ring_dedup_tol) — the
+    // legacy 1%-of-v-range tolerance ate fine rim chains (gear tip/root
+    // arcs: chords 0.013..0.017 vs tol 0.04), breaking watertightness with
+    // the neighbouring Plane faces.
+    let dedup_tol = tube_ring_dedup_tol((v_max - v_min).abs() * 0.01 + 1e-12);
     let (bottom_ring, top_ring, is_full_wrap) = split_boundary_into_rings_with_u(
         boundary_3d, &cone.origin, &cone.axis, &cone.x_dir, v_min, v_max, dedup_tol,
     );
@@ -4966,7 +5004,7 @@ fn triangulate_cone_face(face: &StagedFace, cone: &ConeSurface, params: &Triangu
         let (v_min_pw, v_max_pw) = compute_axis_v_range_pts(&boundary_3d, &cone.origin, &cone.axis);
         if v_max_pw > v_min_pw {
             // Use v_range-based dedup_tol — scale-independent, always proportional
-            let dedup_tol = (v_max_pw - v_min_pw).abs() * 0.01 + 1e-12;
+            let dedup_tol = tube_ring_dedup_tol((v_max_pw - v_min_pw).abs() * 0.01 + 1e-12);
             let (bottom_ring, top_ring, _) = split_boundary_into_rings_with_u(
                 &boundary_3d, &cone.origin, &cone.axis, &cone.x_dir,
                 v_min_pw, v_max_pw, dedup_tol,
@@ -8303,11 +8341,11 @@ pub fn triangulate_face_with_boundary_and_holes_uv(
                 // at two distinct v-levels, plus seam lines connecting them).
                 let (v_min_pw, v_max_pw) = compute_axis_v_range_pts(boundary_points, &cyl.origin, &cyl.axis);
                 if v_max_pw > v_min_pw {
-                    // Use model-scale-aware dedup_tol. For tiny models (brick_thin.stp
-                    // with 0.06mm model_scale), params.max_deviation can be too large,
-                    // collapsing distinct ring points. Use a fraction of v_range instead.
+                    // Dedup tolerance: s138 dedup-quantum (see tube_ring_dedup_tol).
+                    // The legacy 1%-of-v-range tolerance ate fine rim chains
+                    // (brick_thin-era rationale; see the gear-band measurement).
                     let v_range_pw = v_max_pw - v_min_pw;
-                    let dedup_tol = v_range_pw * 0.01; // 1% of v-range
+                    let dedup_tol = tube_ring_dedup_tol(v_range_pw * 0.01); // legacy: 1% of v-range
                     let (bottom_ring, top_ring, _) = split_boundary_into_rings_with_u(
                         boundary_points, &cyl.origin, &cyl.axis, &cyl.x_dir,
                         v_min_pw, v_max_pw, dedup_tol,
@@ -8381,8 +8419,8 @@ pub fn triangulate_face_with_boundary_and_holes_uv(
                 // Check for PARTIAL-wrap tube face.
                 let (v_min_pw, v_max_pw) = compute_axis_v_range_pts(boundary_points, &cone.origin, &cone.axis);
                 if v_max_pw > v_min_pw {
-                    // Use v_range-based dedup_tol — scale-independent, always proportional
-                    let dedup_tol = (v_max_pw - v_min_pw).abs() * 0.01 + 1e-12;
+                    // Dedup tolerance: s138 dedup-quantum (see tube_ring_dedup_tol).
+                    let dedup_tol = tube_ring_dedup_tol((v_max_pw - v_min_pw).abs() * 0.01 + 1e-12);
                     let (bottom_ring, top_ring, _) = split_boundary_into_rings_with_u(
                         boundary_points, &cone.origin, &cone.axis, &cone.x_dir,
                         v_min_pw, v_max_pw, dedup_tol,
