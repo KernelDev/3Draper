@@ -13640,6 +13640,22 @@ pub fn triangulate_surface_consistent(
                             && legacy_extra_bnd > 0
                             && std::env::var("DRAPPER_TORUS_CDT_RESCUE").as_deref()
                                 != Ok("0"))
+                        // s139: debt-laden EXTRUSION faces — the
+                        // gear-flank spike-chain seam class (transmission
+                        // REV_GEAR_C BREP#26907: every flank face carries
+                        // a one-sided zigzag seam through the interior
+                        // Steiner lattice — earcutr absorbs the appended
+                        // lattice as a rim spike chain and clips it, 76
+                        // non-rim boundary edges / 13.5% area hole per
+                        // face; n_unused == 0 so the s64 gate cannot
+                        // fire and the s65 crescent rejects the 4-sided
+                        // rectangle). Routed to the per-face CDT under
+                        // the s139 equal-rim clean-interior arm below.
+                        // Kill-switch: DRAPPER_EXTRUSION_CDT=0.
+                        || (matches!(surface, Surface::Extrusion(_))
+                            && legacy_extra_bnd > 0
+                            && std::env::var("DRAPPER_EXTRUSION_CDT").as_deref()
+                                != Ok("0"))
                         // s127: debt-laden CYLINDER faces — the
                         // BREP#10212 f2 class (holes present: excluded from
                         // every structural strip — crescent / CAST /
@@ -14709,8 +14725,38 @@ pub fn triangulate_surface_consistent(
                                     != Ok("0")
                                 && cdt_ring_edges == legacy_ring_edges
                                 && cdt_extra_bnd == 0;
+                            // s139: EXTRUSION EQUAL-RIM CLEAN-INTERIOR arm —
+                            // the gear-flank seam class (BREP#26907 f19 bit-
+                            // exact replay: ring 112 + interior 75 appended
+                            // → earcutr's 187-vertex polygon → 185 tris with
+                            // a 76-edge one-sided zigzag seam through the
+                            // lattice, 86.5% area coverage). Every rim edge
+                            // is already present (equal rims — the s64
+                            // strictly-greater gate cannot fire) and the
+                            // interior carries the slit-seam debt. Accept
+                            // the CDT when FULLY clean (extra_bnd == 0) at
+                            // equal rim coverage and fold-gated (the s65
+                            // drill_top lesson: fold-gate every structural
+                            // change). Interior lattice points the CDT
+                            // sliver-guard skips (256:1 needle ladder
+                            // parents on the tall thin flank strips) are NOT
+                            // required here — unlike the s77 sail arm:
+                            // interior Steiners are not a cross-face
+                            // contract (s64 doctrine — a skipped degenerate
+                            // insertion is always watertight-safe), the ring
+                            // ladder rows ARE the cached edge tessellation
+                            // (chord-tolerance-compliant by construction),
+                            // and Step-6 chord refinement splits interior
+                            // edges as needed afterwards.
+                            let extrusion_equal_rim = matches!(surface, Surface::Extrusion(_))
+                                && legacy_extra_bnd > 0
+                                && std::env::var("DRAPPER_EXTRUSION_CDT")
+                                    .as_deref()
+                                    != Ok("0")
+                                && cdt_ring_edges == legacy_ring_edges
+                                && cdt_extra_bnd == 0;
                             let count_emission_folds_needed =
-                                torus_windmill || cyl_holed_equal_rim;
+                                torus_windmill || cyl_holed_equal_rim || extrusion_equal_rim;
                             // s131: ARM-1 FAT-FOLD instrumentation +
                             // opt-in gate. The strictly-greater-rim arm
                             // (s64) was the last structural acceptance
@@ -14997,7 +15043,13 @@ pub fn triangulate_surface_consistent(
                                     // interior carries slit-seam debt; the
                                     // CDT is fully clean (extra_bnd == 0)
                                     // and fold-gated (cf <= lf).
+                                    // s139: the Extrusion gear-flank arm —
+                                    // same equal-rim clean-interior shape,
+                                    // surface-disjoint from the s127 cylinder
+                                    // class.
                                     || (cyl_holed_equal_rim
+                                        && torus_fold_ok)
+                                    || (extrusion_equal_rim
                                         && torus_fold_ok));
                             if cdt_improves {
                                 log::warn!(
@@ -15011,7 +15063,7 @@ pub fn triangulate_surface_consistent(
                                 cdt_extra_bnd,
                                 tris.len() / 3,
                                 cdt2.len(),
-                                if torus_windmill { " [TORUS WINDMILL]" } else if cyl_holed_equal_rim { " [CYL EQUAL-RIM]" } else { "" },
+                                if torus_windmill { " [TORUS WINDMILL]" } else if cyl_holed_equal_rim { " [CYL EQUAL-RIM]" } else if extrusion_equal_rim { " [EXT EQUAL-RIM]" } else { "" },
                                 legacy_emission_folds,
                                 cdt_emission_folds,
                                 // s131: arm-1 gate visibility — the 0→0
