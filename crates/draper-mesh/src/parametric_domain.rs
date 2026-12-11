@@ -18149,6 +18149,57 @@ fn refine_mesh_chord_error(
     }
 }
 
+/// s141: subdivision products for the NON-INDEX-ADJACENT two-split
+/// rebuild of Step-6 (`refine_mesh_chord_error_uv`).
+///
+/// Setup: triangle (v0, v1, v2) whose TWO marked edges are (v0,v1)
+/// (split at vm0) and (v2,v0) (split at vm1) — they share the corner
+/// v0, i.e. the split-edge k-list is {k0, (k0+2)%3} and the rebuild
+/// lands in the else-branch of the n_splits==2 case.
+///
+/// The pentagon (v0, vm0, v1, v2, vm1) must be tiled by three
+/// triangles such that:
+/// 1. NO product contains the FULL split edge (v0,v1) or (v2,v0) —
+///    both were replaced by their halves;
+/// 2. every new interior edge is shared by exactly two products;
+/// 3. the unsplit edge (v1,v2) appears exactly once (the neighbor
+///    across it supplies the second use).
+///
+/// The legacy products here (forward `[v0,vm0,v1]` / backward
+/// `[v0,v1,vm0]`) re-emitted the FULL split edge (v0,v1) inside a
+/// collinear fold triangle (v0—vm0—v1 with vm0 the surface point at
+/// the edge's UV-midpoint) and left the pentagon region (vm0,v1,v2)
+/// uncovered: per occurrence that manufactured 1 needle fold, 2
+/// old-old tears (the kept split edge + the hole side) and 1
+/// old-mid tear (the hole diagonal) — on transmission BOOT#7617 f39
+/// exactly 176 occurrences × 3 = 528 once-edges (the s140 census
+/// number). Kill-switch: DRAPPER_STEP6_NONADJ_LEGACY=1 keeps the
+/// legacy products (bit-exact to the committed base).
+pub fn step6_nonadj_two_split_products(
+    v0: u32,
+    v1: u32,
+    v2: u32,
+    vm0: u32,
+    vm1: u32,
+    forward: bool,
+) -> [[u32; 3]; 3] {
+    if forward {
+        [
+            [v0, vm0, vm1],  // corner at v0: halves (v0,vm0) + (vm1,v0)
+            [vm0, v1, vm1],  // halves (vm0,v1); interior (vm0,vm1),(v1,vm1)
+            [v1, v2, vm1],   // unsplit edge (v1,v2); half (v2,vm1)
+        ]
+    } else {
+        // exact cycle-reversal of each forward product (matches the
+        // mirror convention of the n_splits==1 branch)
+        [
+            [v0, vm1, vm0],
+            [vm0, vm1, v1],
+            [v1, vm1, v2],
+        ]
+    }
+}
+
 /// UV-aware chord-error refinement — O(1) per edge instead of O(1000).
 ///
 /// This is the fast variant of `refine_mesh_chord_error` that uses pre-computed
@@ -18244,6 +18295,12 @@ fn refine_mesh_chord_error_uv(
     let refine_dedup_on = std::env::var("DRAPPER_CHORD_REFINE_DEDUP")
         .map(|v| v != "0")
         .unwrap_or(true);
+    // s141: kill-switch for the non-index-adjacent two-split rebuild fix
+    // (DRAPPER_STEP6_NONADJ_LEGACY=1 → legacy fold products, bit-exact
+    // to the committed base).
+    let step6_nonadj_legacy = std::env::var("DRAPPER_STEP6_NONADJ_LEGACY")
+        .map(|v| v == "1")
+        .unwrap_or(false);
     // s129 diag: DRAPPER_TRACE_REFINE=<substr> — per-iteration Step-6
     // trace for faces whose current_face_label() contains <substr>.
     let trace_fl = std::env::var("DRAPPER_TRACE_REFINE").unwrap_or_default();
@@ -18576,6 +18633,12 @@ fn refine_mesh_chord_error_uv(
                 [rp.x.to_bits(), rp.y.to_bits(), rp.z.to_bits()]
             })
             .collect();
+        // s141 diag: per-old-triangle rebuild decision log. Env-gated by
+        // DRAPPER_DUMP_REBUILD=<path> (requires DRAPPER_TRACE_REFINE to
+        // select the face). Zero behavior impact: diagnostics only.
+        let rebuild_log = do_trace
+            && std::env::var("DRAPPER_DUMP_REBUILD").map(|v| !v.is_empty()).unwrap_or(false);
+        let mut rebuild_lines: Vec<String> = Vec::new();
         macro_rules! push_nondeg {
             ([$a:expr, $b:expr, $c:expr]) => {{
                 let t = [$a, $b, $c];
@@ -18585,6 +18648,11 @@ fn refine_mesh_chord_error_uv(
                         || vkeys[t[0] as usize] == vkeys[t[2] as usize]);
                 if !bad {
                     mesh.triangles.push(t);
+                } else if rebuild_log {
+                    rebuild_lines.push(format!(
+                        "DROPPED product ({},{},{})\n",
+                        t[0], t[1], t[2]
+                    ));
                 }
             }};
         }
@@ -18600,6 +18668,18 @@ fn refine_mesh_chord_error_uv(
                     split_verts[k] = Some(new_v);
                     n_splits += 1;
                 }
+            }
+            // s141 diag: header line — old triangle + its marked edges
+            if rebuild_log && n_splits > 0 {
+                let marks: Vec<String> = (0..3)
+                    .filter_map(|k| split_verts[k].map(|vm| {
+                        format!("edge({},{})@{}", tri[k], tri[(k + 1) % 3], vm)
+                    }))
+                    .collect();
+                rebuild_lines.push(format!(
+                    "OLD ({},{},{}) nsplits={} [{}] ->\n",
+                    tri[0], tri[1], tri[2], n_splits, marks.join(", ")
+                ));
             }
 
             if n_splits == 0 {
@@ -18644,14 +18724,29 @@ fn refine_mesh_chord_error_uv(
                         push_nondeg!([v0, v2, vm1]);
                     }
                 } else {
-                    if forward {
-                        push_nondeg!([v0, vm0, v1]);
-                        push_nondeg!([v2, vm1, vm0]);
-                        push_nondeg!([vm0, v0, vm1]);
+                    // s141: NON-INDEX-ADJACENT two-split (edges (v0,v1)@vm0
+                    // and (v2,v0)@vm1 share the corner v0). The legacy
+                    // products re-emitted the full split edge (v0,v1) in a
+                    // collinear fold and left region (vm0,v1,v2) uncovered
+                    // (BOOT#7617 528-tear class, see
+                    // step6_nonadj_two_split_products). Kill-switch
+                    // DRAPPER_STEP6_NONADJ_LEGACY=1 → bit-exact legacy leg.
+                    if step6_nonadj_legacy {
+                        if forward {
+                            push_nondeg!([v0, vm0, v1]);
+                            push_nondeg!([v2, vm1, vm0]);
+                            push_nondeg!([vm0, v0, vm1]);
+                        } else {
+                            push_nondeg!([v0, v1, vm0]);
+                            push_nondeg!([v2, vm0, vm1]);
+                            push_nondeg!([vm0, vm1, v0]);
+                        }
                     } else {
-                        push_nondeg!([v0, v1, vm0]);
-                        push_nondeg!([v2, vm0, vm1]);
-                        push_nondeg!([vm0, vm1, v0]);
+                        for t in step6_nonadj_two_split_products(
+                            v0, v1, v2, vm0, vm1, forward,
+                        ) {
+                            push_nondeg!([t[0], t[1], t[2]]);
+                        }
                     }
                 }
             } else {
@@ -18740,6 +18835,16 @@ fn refine_mesh_chord_error_uv(
                     }
                 }
                 let _ = std::fs::write(format!("{}.txt", base), lines);
+            }
+            // s141 diag: write the per-old-triangle rebuild log.
+            if rebuild_log {
+                let path = std::env::var("DRAPPER_DUMP_REBUILD").unwrap_or_default();
+                let _ = std::fs::create_dir_all(&path);
+                let lbl = current_face_label();
+                let _ = std::fs::write(
+                    format!("{}/{}_v{}_iter{}.log", path, lbl, mesh.vertices.len(), _iter),
+                    rebuild_lines.join(""),
+                );
             }
         }
         // Update face_normals if present
