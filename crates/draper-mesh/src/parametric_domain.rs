@@ -6775,21 +6775,83 @@ pub fn torus_fillet_band_strip(
         }
     };
     let mut tris: Vec<usize> = Vec::with_capacity(8 * n);
+    // s142: CONE FAN — on non-pinch bands the wall fan is anchored at
+    // the connector's first/last INTERIOR point (the face's own
+    // analytic grid point, inside its region) instead of the
+    // connector's end (a WALL point). The legacy flat fan has ALL
+    // vertices on the wall chain, so the two faces SHARING the wall
+    // (e.g. BOOT #7617 f8/f9 — the half-sweep "open book" pairs)
+    // emit BIT-IDENTICAL fans (same cached wall chain, same wall
+    // anchors) → the merge's cross-face duplicate skip drops the
+    // second copy → the shared wall ring edges lose their second
+    // user → 62 bnd per face (248 on BOOT). The cone fan apexes at
+    // the face's OWN connector point: the two faces' fans differ,
+    // both carry their wall ring edges, the wall closes as a real
+    // surface cone (no more off-surface flat caps). The ring-edge
+    // partition is EXACTLY the legacy one (lead covers (anchor,w0),
+    // body covers (w_{k-1},w_k), corner hands over to the zipper) —
+    // the audit below validates every emission. Kill-switch
+    // DRAPPER_TFB_CONE_FAN=0 = bit-exact legacy flat fan.
+    let cone_fan = std::env::var("DRAPPER_TFB_CONE_FAN").as_deref() != Ok("0");
+    if std::env::var("DRAPPER_TFB_DEBUG").is_ok() {
+        eprintln!(
+            "[TFB cone] walls: w_l={} w_r={} k_bands={}",
+            w_l.len(),
+            w_r.len(),
+            k_bands
+        );
+    }
     for j in 0..k_bands {
         let cbtm = &connectors[j];
         let ctop = &connectors[j + 1];
+        let cone_this = cone_fan && cbtm.len() >= 3 && ctop.len() >= 3;
         // left fan: anchor = the bottom connector's left end; the
         // slice = wall points strictly AFTER the anchor, plus the
         // next anchor (the top connector's left end). CCW winding =
         // DESCENDING wall order (the left sliver lies left of the
         // chord, traversed up).
         let anchor_l = cbtm[0];
+        let mut cone_left = false;
         if anchors_l[j] < anchors_l[j + 1] {
             let lw = &w_l[(anchors_l[j] + 1)..=anchors_l[j + 1]];
-            for k in 1..lw.len() {
-                let tri = [anchor_l, lw[k], lw[k - 1]];
-                if tri[0] != tri[1] && tri[1] != tri[2] && tri[0] != tri[2] {
-                    tris.extend_from_slice(&tri);
+            if cone_this {
+                // Build the cone into a scratch buffer: every NEW
+                // edge must satisfy the u-chord bound (du_ok, the
+                // same inversion the post-emission chord guard uses)
+                // or the side falls back to the legacy flat fan (its
+                // spokes are wall-parallel, du≈0, always compliant).
+                let ax = cbtm[1];
+                let mut cand: Vec<[usize; 3]> = Vec::with_capacity(lw.len() + 2);
+                cand.push([anchor_l, ax, lw[0]]);
+                for k in 1..lw.len() {
+                    cand.push([ax, lw[k], lw[k - 1]]);
+                }
+                cand.push([ax, ctop[1], lw[lw.len() - 1]]);
+                let mut ok = true;
+                'edge: for t in &cand {
+                    for k in 0..3 {
+                        let (x, y) = (t[k], t[(k + 1) % 3]);
+                        if (u_of(x) - u_of(y)).abs() > du_ok {
+                            ok = false;
+                            break 'edge;
+                        }
+                    }
+                }
+                if ok {
+                    for t in cand {
+                        if t[0] != t[1] && t[1] != t[2] && t[0] != t[2] {
+                            tris.extend_from_slice(&t);
+                        }
+                    }
+                    cone_left = true;
+                }
+            }
+            if !cone_left {
+                for k in 1..lw.len() {
+                    let tri = [anchor_l, lw[k], lw[k - 1]];
+                    if tri[0] != tri[1] && tri[1] != tri[2] && tri[0] != tri[2] {
+                        tris.extend_from_slice(&tri);
+                    }
                 }
             }
         }
@@ -6797,26 +6859,66 @@ pub fn torus_fillet_band_strip(
         // winding = ASCENDING wall order (the right sliver lies
         // right of the chord).
         let anchor_r = cbtm[cbtm.len() - 1];
+        let mut cone_right = false;
         if anchors_r[j] < anchors_r[j + 1] {
             let rw = &w_r[(anchors_r[j] + 1)..=anchors_r[j + 1]];
-            for k in 1..rw.len() {
-                let tri = [anchor_r, rw[k - 1], rw[k]];
-                if tri[0] != tri[1] && tri[1] != tri[2] && tri[0] != tri[2] {
-                    tris.extend_from_slice(&tri);
+            if cone_this {
+                let ax = cbtm[cbtm.len() - 2];
+                let mut cand: Vec<[usize; 3]> = Vec::with_capacity(rw.len() + 2);
+                cand.push([anchor_r, rw[0], ax]);
+                for k in 1..rw.len() {
+                    cand.push([ax, rw[k - 1], rw[k]]);
+                }
+                cand.push([ax, rw[rw.len() - 1], ctop[ctop.len() - 2]]);
+                let mut ok = true;
+                'edge: for t in &cand {
+                    for k in 0..3 {
+                        let (x, y) = (t[k], t[(k + 1) % 3]);
+                        if (u_of(x) - u_of(y)).abs() > du_ok {
+                            ok = false;
+                            break 'edge;
+                        }
+                    }
+                }
+                if ok {
+                    for t in cand {
+                        if t[0] != t[1] && t[1] != t[2] && t[0] != t[2] {
+                            tris.extend_from_slice(&t);
+                        }
+                    }
+                    cone_right = true;
+                }
+            }
+            if !cone_right {
+                for k in 1..rw.len() {
+                    let tri = [anchor_r, rw[k - 1], rw[k]];
+                    if tri[0] != tri[1] && tri[1] != tri[2] && tri[0] != tri[2] {
+                        tris.extend_from_slice(&tri);
+                    }
                 }
             }
         }
-        // two-pointer zipper between the connectors (s65/s68 form)
+        // two-pointer zipper between the connectors (s65/s68 form).
+        // Cone mode: the first/last connector edges and the end
+        // corner triangles belong to the cone lead/corner — the
+        // zipper runs over the INTERIOR points only. A side whose
+        // slice is EMPTY (no leftover wall points: anchors equal)
+        // emits no cone — that side keeps the legacy corner triangle
+        // and the zipper starts/ends at the original indices.
         let na = cbtm.len();
         let nb = ctop.len();
-        let mut ia = 0usize;
-        let mut ib = 0usize;
-        while ia < na - 1 || ib < nb - 1 {
-            let tri: [usize; 3] = if ia >= na - 1 {
+        let (mut ia, mut ib, ia_end, ib_end) = match (cone_left, cone_right) {
+            (true, true) => (1usize, 1usize, na - 2, nb - 2),
+            (true, false) => (1usize, 1usize, na - 1, nb - 1),
+            (false, true) => (0usize, 0usize, na - 2, nb - 2),
+            (false, false) => (0usize, 0usize, na - 1, nb - 1),
+        };
+        while ia < ia_end || ib < ib_end {
+            let tri: [usize; 3] = if ia >= ia_end {
                 let t = [cbtm[ia], ctop[ib + 1], ctop[ib]];
                 ib += 1;
                 t
-            } else if ib >= nb - 1 {
+            } else if ib >= ib_end {
                 let t = [cbtm[ia], cbtm[ia + 1], ctop[ib]];
                 ia += 1;
                 t
@@ -24454,6 +24556,227 @@ mod tests {
         }
         let (tris, _new) = torus_fillet_band_strip(&torus, &ring, 0.01);
         assert!(tris.is_empty(), "notched bottom arc must be rejected");
+    }
+
+    // ═══ s142: CONE FAN unit tests ════════════════════════════════
+    // The cone fan re-anchors the TFB wall fan at the connector's
+    // first interior point so that two faces SHARING a wall emit
+    // different (non-duplicated) wall fans — the BOOT #7617 f8/f9
+    // root cause (bit-identical flat fans → the merge's cross-face
+    // duplicate skip dropped the second copy → the shared wall ring
+    // edges lost their second user → 62 bnd per face).
+
+    /// s142 fixture: a QUAD band ring whose LEFT wall (u = u0) is a
+    /// fine 32-point chain (the cached shared STEP arc) and whose
+    /// rim arcs are coarse. `u_span` parameterizes the face's own
+    /// u-grid — two faces sharing the left wall differ in their
+    /// right rims and interior grids (f8 vs f9 of BOOT).
+    fn s142_quad_ring(u_span: f64, rim_pts: usize) -> Vec<[f64; 2]> {
+        let torus = TorusSurface::new_z(Point3d::new(0.0, 0.0, 0.0), 4.0, 0.15);
+        let (v0, v1) = (3.14159265f64, 4.71238898f64);
+        let (u0, u1) = (1.57079633f64, 1.57079633f64 + u_span);
+        let mut ring: Vec<[f64; 2]> = Vec::new();
+        for k in 0..rim_pts {
+            ring.push([u0 + (u1 - u0) * k as f64 / (rim_pts - 1) as f64, v0]);
+        }
+        // right wall (coarse, 6 pts)
+        for k in 1..=6 {
+            ring.push([u1, v0 + (v1 - v0) * k as f64 / 6.0]);
+        }
+        for k in (0..rim_pts - 1).rev() {
+            ring.push([u0 + (u1 - u0) * k as f64 / (rim_pts - 1) as f64, v1]);
+        }
+        // LEFT wall: the fine 32-point shared cached chain
+        for k in (1..31).rev() {
+            ring.push([u0, v0 + (v1 - v0) * k as f64 / 31.0]);
+        }
+        let _ = torus; // fixture builds the ring only
+        ring
+    }
+
+    /// s142 tests touch the process-global DRAPPER_TFB_CONE_FAN env
+    /// var (the kill-switch phases) while other tests call the strip
+    /// concurrently — one lock serializes every s142 strip call.
+    static S142_ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+    /// The two faces sharing the left wall emit DIFFERENT cone fans:
+    /// the apex (the connector's own analytic point) differs with the
+    /// face's rim grid, so no triangle triple is shared — the merge
+    /// cross-face duplicate skip cannot drop either wall carrier.
+    #[test]
+    fn s142_cone_shared_wall_fans_differ() {
+        let _g = S142_ENV_LOCK.lock().unwrap();
+        let torus = TorusSurface::new_z(Point3d::new(0.0, 0.0, 0.0), 4.0, 0.15);
+        let ring_a = s142_quad_ring(0.30, 24);
+        let ring_b = s142_quad_ring(0.45, 33);
+        let (tris_a, new_a) = torus_fillet_band_strip(&torus, &ring_a, 0.01);
+        let (tris_b, new_b) = torus_fillet_band_strip(&torus, &ring_b, 0.01);
+        assert!(!tris_a.is_empty() && !tris_b.is_empty(), "both must qualify");
+        assert_torus_band_invariants(&torus, &ring_a, &tris_a, &new_a);
+        assert_torus_band_invariants(&torus, &ring_b, &tris_b, &new_b);
+        // Map both strips' triangles to UV triples: no triangle of A
+        // may equal a triangle of B (the shared-wall duplicate test).
+        let uv_of = |ring: &[[f64; 2]], new: &[[f64; 2]], idx: usize| -> [f64; 2] {
+            if idx < ring.len() {
+                ring[idx]
+            } else {
+                new[idx - ring.len()]
+            }
+        };
+        let mut set_a: Vec<[[f64; 2]; 3]> = Vec::new();
+        for c in tris_a.chunks_exact(3) {
+            let mut t = [
+                uv_of(&ring_a, &new_a, c[0]),
+                uv_of(&ring_a, &new_a, c[1]),
+                uv_of(&ring_a, &new_a, c[2]),
+            ];
+            t.sort_by(|x, y| {
+                x[0].partial_cmp(&y[0])
+                    .unwrap_or(std::cmp::Ordering::Equal)
+                    .then(x[1].partial_cmp(&y[1]).unwrap_or(std::cmp::Ordering::Equal))
+            });
+            set_a.push(t);
+        }
+        let mut dup = 0usize;
+        for c in tris_b.chunks_exact(3) {
+            let mut t = [
+                uv_of(&ring_b, &new_b, c[0]),
+                uv_of(&ring_b, &new_b, c[1]),
+                uv_of(&ring_b, &new_b, c[2]),
+            ];
+            t.sort_by(|x, y| {
+                x[0].partial_cmp(&y[0])
+                    .unwrap_or(std::cmp::Ordering::Equal)
+                    .then(x[1].partial_cmp(&y[1]).unwrap_or(std::cmp::Ordering::Equal))
+            });
+            if set_a.iter().any(|u| {
+                u.iter()
+                    .zip(t.iter())
+                    .all(|(p, q)| (p[0] - q[0]).abs() < 1e-12 && (p[1] - q[1]).abs() < 1e-12)
+            }) {
+                dup += 1;
+            }
+        }
+        assert_eq!(dup, 0, "cone fans of two shared-wall faces must not share any triangle (found {} duplicated)", dup);
+    }
+
+    /// The cone's ring-edge partition EXACTLY matches the legacy
+    /// flat fan's: the same ring edges used exactly once (only the
+    /// interior structure differs) — the cross-face contract is
+    /// unchanged.
+    #[test]
+    fn s142_cone_ring_edge_partition_matches_legacy() {
+        let _g = S142_ENV_LOCK.lock().unwrap();
+        let torus = TorusSurface::new_z(Point3d::new(0.0, 0.0, 0.0), 4.0, 0.15);
+        let ring = s142_quad_ring(0.30, 24);
+        let (tris_cone, new_cone) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        std::env::set_var("DRAPPER_TFB_CONE_FAN", "0");
+        let (tris_flat, new_flat) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        std::env::remove_var("DRAPPER_TFB_CONE_FAN");
+        assert!(!tris_cone.is_empty() && !tris_flat.is_empty());
+        let ring_edges = |tris: &[usize]| -> std::collections::HashSet<(usize, usize)> {
+            let n = ring.len();
+            let mut out = std::collections::HashSet::new();
+            for c in tris.chunks_exact(3) {
+                for k in 0..3 {
+                    let (a, b) = (c[k], c[(k + 1) % 3]);
+                    if a != b {
+                        out.insert((a.min(b), a.max(b)));
+                    }
+                }
+            }
+            out.retain(|&(a, b)| (a + 1) % n == b || (b + 1) % n == a);
+            out
+        };
+        let re_cone = ring_edges(&tris_cone);
+        let re_flat = ring_edges(&tris_flat);
+        assert_eq!(
+            re_cone, re_flat,
+            "cone and legacy must use the identical ring-edge set"
+        );
+        // the emissions must STRUCTURALLY differ: the flat fan's wall
+        // triangles are all-on-wall (u = const), the cone's are not
+        let u_wall = ring[0][0];
+        let all_on_wall = |tris: &[usize], new: &[[f64; 2]]| -> usize {
+            let uv_of = |idx: usize| -> [f64; 2] {
+                if idx < ring.len() {
+                    ring[idx]
+                } else {
+                    new[idx - ring.len()]
+                }
+            };
+            tris.chunks_exact(3)
+                .filter(|c| {
+                    c.iter()
+                        .all(|&i| (uv_of(i)[0] - u_wall).abs() < 1e-9)
+                })
+                .count()
+        };
+        let flats = all_on_wall(&tris_flat, &new_flat);
+        assert!(flats > 0, "legacy emission must contain flat wall fans");
+        assert_eq!(
+            all_on_wall(&tris_cone, &new_cone),
+            0,
+            "cone emission must not contain all-on-wall fan triangles"
+        );
+    }
+
+    /// Kill-switch DRAPPER_TFB_CONE_FAN=0 restores the legacy flat
+    /// fan: every fan triangle has ALL THREE vertices on the wall
+    /// chain (u = const), while the cone's lead/corner triangles
+    /// have exactly one off-wall apex.
+    #[test]
+    fn s142_cone_kill_switch_flat_wall_fans() {
+        let _g = S142_ENV_LOCK.lock().unwrap();
+        let torus = TorusSurface::new_z(Point3d::new(0.0, 0.0, 0.0), 4.0, 0.15);
+        let ring = s142_quad_ring(0.30, 24);
+        let u_wall = ring[0][0];
+        std::env::set_var("DRAPPER_TFB_CONE_FAN", "0");
+        let (tris_flat, new_flat) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        std::env::remove_var("DRAPPER_TFB_CONE_FAN");
+        assert!(!tris_flat.is_empty());
+        let uv_of = |idx: usize| -> [f64; 2] {
+            if idx < ring.len() {
+                ring[idx]
+            } else {
+                new_flat[idx - ring.len()]
+            }
+        };
+        let flat_fan_tris = tris_flat
+            .chunks_exact(3)
+            .filter(|c| {
+                c.iter()
+                    .all(|&i| (uv_of(i)[0] - u_wall).abs() < 1e-9)
+            })
+            .count();
+        assert!(
+            flat_fan_tris > 0,
+            "legacy emission must contain flat wall fans (found {})",
+            flat_fan_tris
+        );
+        // cone: the same ring emits NO all-on-wall fan triangles
+        // (each wall fan triangle now carries the off-wall apex)
+        let (tris_cone, new_cone) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        assert!(!tris_cone.is_empty());
+        let uv_of_c = |idx: usize| -> [f64; 2] {
+            if idx < ring.len() {
+                ring[idx]
+            } else {
+                new_cone[idx - ring.len()]
+            }
+        };
+        let pure_wall_tris = tris_cone
+            .chunks_exact(3)
+            .filter(|c| {
+                c.iter()
+                    .all(|&i| (uv_of_c(i)[0] - u_wall).abs() < 1e-9)
+            })
+            .count();
+        assert_eq!(
+            pure_wall_tris, 0,
+            "cone emission must not contain all-on-wall fan triangles (found {})",
+            pure_wall_tris
+        );
     }
 
     // ═══ session-70: NURBS_FILLET_BAND unit tests ═════════════════

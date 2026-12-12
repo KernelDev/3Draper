@@ -1529,6 +1529,26 @@ impl TriangleMesh {
                 let c = index_map[tri[2] as usize];
                 if a == b || b == c || a == c {
                     became_degenerate += 1;
+                    if std::env::var("DRAPPER_DUMP_MERGE_DROPS").is_ok() {
+                        let pp = |k: u32| {
+                            let v = self.vertices[k as usize];
+                            format!("v{}({:.5},{:.5},{:.5})", k, v.x, v.y, v.z)
+                        };
+                        eprintln!(
+                            "[MERGE DROP degenerate] fid={} src={} mapped ({},{},{}) local ({},{},{}) A={} B={} C={}",
+                            other_face_id,
+                            src_idx,
+                            a,
+                            b,
+                            c,
+                            tri[0],
+                            tri[1],
+                            tri[2],
+                            pp(a),
+                            pp(b),
+                            pp(c)
+                        );
+                    }
                     continue;
                 }
                 // Face-aware duplicate check
@@ -1553,6 +1573,27 @@ impl TriangleMesh {
                         // (from the old comment) was caused by a different
                         // bug that has since been fixed.
                         cross_face_kept += 1;
+                        if std::env::var("DRAPPER_DUMP_MERGE_DROPS").is_ok() {
+                            let pp = |k: u32| {
+                                let v = self.vertices[k as usize];
+                                format!("v{}({:.5},{:.5},{:.5})", k, v.x, v.y, v.z)
+                            };
+                            eprintln!(
+                                "[MERGE DROP cross-dup] fid={} src={} mapped ({},{},{}) local ({},{},{}) existing_fid={} A={} B={} C={}",
+                                other_face_id,
+                                src_idx,
+                                a,
+                                b,
+                                c,
+                                tri[0],
+                                tri[1],
+                                tri[2],
+                                existing_fid,
+                                pp(a),
+                                pp(b),
+                                pp(c)
+                            );
+                        }
                         continue;
                     }
                 } else {

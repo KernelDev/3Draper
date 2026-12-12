@@ -12962,6 +12962,31 @@ pub fn filter_degenerate_triangles(mesh: &mut TriangleMesh, tolerance: f64) {
 
         // Check for collapsed triangles (duplicate vertex indices)
         if a_idx == b_idx || b_idx == c_idx || a_idx == c_idx {
+            if std::env::var("DRAPPER_DUMP_DEGEN").is_ok()
+                && a_idx < mesh.vertices.len()
+                && b_idx < mesh.vertices.len()
+                && c_idx < mesh.vertices.len()
+            {
+                let fid = old_face_ids
+                    .as_ref()
+                    .and_then(|ids| ids.get(i).copied())
+                    .unwrap_or(u64::MAX);
+                let p = |k: usize| {
+                    let v = &mesh.vertices[k];
+                    format!("({:.4},{:.4},{:.4})", v.x, v.y, v.z)
+                };
+                eprintln!(
+                    "[DEGEN drop i={} face={} dup-idx a={} b={} c={} A={} B={} C={}]",
+                    i,
+                    fid,
+                    a_idx,
+                    b_idx,
+                    c_idx,
+                    p(a_idx),
+                    p(b_idx),
+                    p(c_idx)
+                );
+            }
             continue;
         }
 
@@ -12997,6 +13022,27 @@ pub fn filter_degenerate_triangles(mesh: &mut TriangleMesh, tolerance: f64) {
 
         // Skip degenerate triangles (area < tolerance²)
         if cross_mag_sq < 4.0 * min_area_sq * min_area_sq {
+            if std::env::var("DRAPPER_DUMP_DEGEN").is_ok() {
+                let fid = old_face_ids
+                    .as_ref()
+                    .and_then(|ids| ids.get(i).copied())
+                    .unwrap_or(u64::MAX);
+                let p = |k: usize| {
+                    let v = &mesh.vertices[k];
+                    format!("({:.4},{:.4},{:.4})", v.x, v.y, v.z)
+                };
+                eprintln!(
+                    "[DEGEN drop i={} face={} zero-area a={} b={} c={} A={} B={} C={}]",
+                    i,
+                    fid,
+                    a_idx,
+                    b_idx,
+                    c_idx,
+                    p(a_idx),
+                    p(b_idx),
+                    p(c_idx)
+                );
+            }
             continue;
         }
 
