@@ -122,6 +122,11 @@ pub struct FaceData {
     is_void: bool,
 }
 
+impl FaceData {
+    /// Read access to the face surface (s143 diagnostics).
+    pub fn surface(&self) -> &Surface { &self.surface }
+}
+
 /// Boundary loops (3D + UV polylines) for one face, collected from the
 /// shared edge cache. Produced by
 /// `StepConverter::collect_face_boundary_loops_cached`; shared between
@@ -9124,6 +9129,94 @@ impl<'a> StepConverter<'a> {
         if face_data_list.is_empty() { None } else { Some(face_data_list) }
     }
 
+    /// s143-п.1b: FAR-NAPPE cone repair.
+    ///
+    /// Some CAD exporters (transmission_top HEX_NUT ×23, SHIFT_ROD_R_L,
+    /// COUNTERSHAFT, REV_SHAFT — 50 cone faces) attach a face's boundary
+    /// to the nappe OPPOSITE to the CONICAL_SURFACE placement circle:
+    /// every contour point projects to a NEGATIVE parametric radius
+    /// (`radius + v·tan(ha) < 0`, i.e. `v < apex_v`). `point_at()` clamps
+    /// the radius to ≥ 0, so the whole emission collapses into the apex
+    /// → the face emits zero real triangles and every shared edge of its
+    /// neighbours becomes a boundary edge (measured: 127 bnd per HEX_NUT;
+    /// f1 Plane 62 + f4/f5 Cyl 33+31 + f6 Cone 1).
+    ///
+    /// Fix: re-parameterize onto the MIRRORED cone — same apex, flipped
+    /// axis: `{origin'' = 2·apex − origin, axis'' = −axis, x_dir'' =
+    /// −x_dir, radius'' = radius, ha'' = ha}`. The far nappe becomes the
+    /// mirrored cone's POSITIVE-radius sheet (`v'' = −v + 2·apex_v`), so
+    /// the standard emission path (ring projection + grid + point_at)
+    /// produces the real flank surface — measured congruent to the
+    /// bottom-chamfer ring of the same nut (u: π→0 descending, v-band
+    /// ±0.1, 62 tris).
+    ///
+    /// Guards (any failure → the ORIGINAL surface, bit-exact legacy):
+    /// - non-Cone surfaces, expanding cones, half_angle ≥ 90°;
+    /// - faces carrying analytical pcurves (they are parameterized in the
+    ///   ORIGINAL cone frame and cannot be cheaply re-mapped);
+    /// - faces where ANY sampled boundary point is on/over the apex plane
+    ///   (radius ≥ −eps): only fully-far faces are re-parameterized;
+    /// - edges without evaluable points.
+    ///
+    /// Kill-switch: `DRAPPER_CONE_FAR_NAPPE_MIRROR=0` (checked by the
+    /// caller) — bit-exact legacy.
+    fn repair_far_nappe_cone(
+        surface: Surface,
+        edges: &[TopoEdge],
+        pcurves: &[Option<Curve2d>],
+    ) -> Surface {
+        let Surface::Cone(cone) = &surface else { return surface };
+        if cone.expanding { return surface; }
+        let tan_ha = cone.half_angle.tan();
+        if !(tan_ha.is_finite() && tan_ha > 1e-12) { return surface; }
+        // Pcurves live in the original parameterization — cannot re-map.
+        if pcurves.iter().any(|c| c.is_some()) { return surface; }
+
+        // The face is far-nappe only if EVERY sampled boundary point
+        // projects strictly beyond the apex (negative parametric radius).
+        let far_eps = 1e-9 * (1.0 + cone.radius.abs());
+        let mut sampled = false;
+        for e in edges {
+            for k in 0..=4usize {
+                let t = k as f64 / 4.0;
+                let Some(p) = e.point_at(t) else { return surface };
+                let (_u, v) = cone.project_point(&p);
+                if cone.radius + v * tan_ha > -far_eps {
+                    return surface; // on/near/over the apex plane → not far-nappe
+                }
+            }
+            sampled = true;
+        }
+        if !sampled { return surface; }
+
+        // Mirror through the apex: the far nappe flips onto the
+        // positive-radius sheet. x_dir'' = −x_dir keeps the radial frame
+        // aligned (d''(u'') = d(u) under u'' = π − u).
+        let apex = Point3d::new(
+            cone.origin.x + cone.apex_v() * cone.axis.x,
+            cone.origin.y + cone.apex_v() * cone.axis.y,
+            cone.origin.z + cone.apex_v() * cone.axis.z,
+        );
+        let mirrored = ConeSurface::new_with_frame(
+            Point3d::new(
+                2.0 * apex.x - cone.origin.x,
+                2.0 * apex.y - cone.origin.y,
+                2.0 * apex.z - cone.origin.z,
+            ),
+            Direction3d::new(-cone.axis.x, -cone.axis.y, -cone.axis.z)
+                .unwrap_or(cone.axis),
+            cone.radius,
+            cone.half_angle,
+            Direction3d::new(-cone.x_dir.x, -cone.x_dir.y, -cone.x_dir.z)
+                .unwrap_or(cone.x_dir),
+        );
+        log::debug!(
+            "s143 far-nappe cone mirror: face re-parameterized onto the mirrored cone (apex {:?})",
+            apex
+        );
+        Surface::Cone(mirrored)
+    }
+
     /// Extract both surface geometry and boundary edges from an ADVANCED_FACE or FACE_SURFACE entity.
     pub fn extract_face_data(&self, face_id: i64) -> Option<FaceData> {
         let face_entity = self.step.find_entity(face_id)?;
@@ -9160,6 +9253,25 @@ impl<'a> StepConverter<'a> {
                 let edge_curves_2d = self.extract_edge_curves_2d(
                     face_entity, &all_edges, surface_step_id,
                 );
+
+                // s143-п.1b: FAR-NAPPE cone repair. Some exporters attach a
+                // face's boundary to the cone nappe OPPOSITE the
+                // CONICAL_SURFACE placement circle (every contour point
+                // projects to a negative parametric radius, v < apex_v).
+                // `point_at` clamps radius to ≥ 0, so the whole emission
+                // collapses into the apex → zero real triangles → all
+                // neighbour faces' shared edges become boundary (measured:
+                // trans HEX_NUT ×23 = 127 bnd each, SHIFT_ROD/COUNTERSHAFT/
+                // REV_SHAFT flanks — the 50-face far-nappe class).
+                // Kill-switch: DRAPPER_CONE_FAR_NAPPE_MIRROR=0 (bit-exact
+                // legacy).
+                let surface = if std::env::var("DRAPPER_CONE_FAR_NAPPE_MIRROR")
+                    .as_deref() != Ok("0")
+                {
+                    Self::repair_far_nappe_cone(surface, &all_edges, &edge_curves_2d)
+                } else {
+                    surface
+                };
 
                 Some(FaceData {
                     surface,
