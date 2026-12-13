@@ -10612,6 +10612,24 @@ impl<'a> StepConverter<'a> {
     }
 
     /// Get the 3D coordinates of an EDGE_CURVE's two VERTEX_POINT endpoints.
+    /// s144-п.1b: the VERTEX_POINT entity ids of an EDGE_CURVE's two
+    /// endpoints (same walk order as [`get_edge_curve_vertex_pair_3d`]).
+    fn get_edge_curve_vertex_pair_ids(&self, edge_curve_id: i64) -> Option<(i64, i64)> {
+        let ec_entity = self.step.find_entity(edge_curve_id)?;
+        let mut vids: Vec<i64> = Vec::new();
+        for param in &ec_entity.params {
+            if let Some(ref_id) = self.get_ref(param) {
+                if let Some(entity) = self.step.find_entity(ref_id) {
+                    if entity.type_name == "VERTEX_POINT" {
+                        vids.push(ref_id);
+                        if vids.len() == 2 { break; }
+                    }
+                }
+            }
+        }
+        if vids.len() >= 2 { Some((vids[0], vids[1])) } else { None }
+    }
+
     fn get_edge_curve_vertex_pair_3d(&self, edge_curve_id: i64) -> Option<(Point3d, Point3d)> {
         let ec_entity = self.step.find_entity(edge_curve_id)?;
         let mut points: Vec<Point3d> = Vec::new();
@@ -10797,6 +10815,15 @@ impl<'a> StepConverter<'a> {
 
         // ── Step 1: Collect all unique VERTEX_POINT 3D coordinates ──────
         let mut vertex_points: Vec<Point3d> = Vec::new();
+        // s144-п.1b: VERTEX_POINT identity per entry + the set of
+        // per-edge endpoint id-pairs. A near-pair whose two vertices are
+        // the endpoints of ONE EDGE_CURVE is that edge's own LENGTH, not
+        // a sewing candidate (collapsing it would delete the edge) —
+        // classified by VERTEX_POINT IDENTITY (the same topological
+        // vertex is pushed once per referencing edge, so comparing
+        // collection entries is not enough).
+        let mut vid_of: Vec<i64> = Vec::new();
+        let mut edge_endpoint_pairs: HashSet<(i64, i64)> = HashSet::new();
         let mut seen_step_ids: HashSet<i64> = HashSet::new();
 
         for face_data in face_data_list {
@@ -10806,6 +10833,17 @@ impl<'a> StepConverter<'a> {
                 if let Some((p1, p2)) = self.get_edge_curve_vertex_pair_3d(step_id) {
                     vertex_points.push(p1);
                     vertex_points.push(p2);
+                    if let Some((v1, v2)) = self.get_edge_curve_vertex_pair_ids(step_id) {
+                        edge_endpoint_pairs.insert((v1.min(v2), v1.max(v2)));
+                        vid_of.push(v1);
+                        vid_of.push(v2);
+                    } else {
+                        // No VERTEX_POINT ids resolvable — unique sentinels
+                        // so these entries never classify as same-edge.
+                        let s = -step_id;
+                        vid_of.push(s);
+                        vid_of.push(s);
+                    }
                 }
             }
         }
@@ -10845,6 +10883,46 @@ impl<'a> StepConverter<'a> {
         }
 
         // ── Step 3: Scan each vertex's 3x3x3 neighborhood for near-pairs ──
+        //
+        // s144-п.1b: EDGE-LENGTH EXCLUSION. The MHCS screws (transmission
+        // HEX_CAP_SCREW#57938 / 10_MHCS#58984 / 4_5_MHCS#60858, 32
+        // instances, 17 bnd each = 544 = 41.7% of the trans residue) carry
+        // 18 near-pairs at EXACTLY 0.1 — the THREAD PITCH — where each
+        // pair is the two endpoints of ONE short meridian EDGE_CURVE (the
+        // thread root cylinder band x∈[0,−0.1]). The legacy max_gap×2 rule
+        // let those feature pairs set sewing_tol = 0.153 (model_scale
+        // 1e-3 cap at assembly scale), so the merge welded every thread
+        // band's two v-rows together: f7 root cylinder emitted 30 tris
+        // and kept 0 (all degenerate — 0 new verts, 32 reused), flank
+        // cones 31→5, hex flats 15→4/11, and every coincident-edge rim
+        // became a hole (all 17 bnd edges have rim_pair partners at
+        // distance exactly 0.0). A near-pair formed by the endpoints of
+        // one edge is NOT export sloppiness: beyond 100× the file's
+        // declared uncertainty it is a real feature (the pitch is 231×
+        // the declared 4.33e-4). Pairs within 100× the uncertainty (drill
+        // HOUSING 9.5×, compressor COLLECTOR 9.9×) and cross-face pairs
+        // keep driving the tolerance EXACTLY as legacy. Files without a
+        // declared uncertainty keep the fully-legacy path (no precision
+        // anchor to scale from).
+        // Kill-switch/opt-in: DRAPPER_SEWING_EDGE_EXCLUSION=1 — default OFF
+        // (the committed corpus baselines are FROZEN on the legacy tolerance:
+        // measured corpus-wide, the same edge-length pairs drive the sewing
+        // tol of Spit #31359/#27977 (45/60 pairs, coil lattices, incl. a face
+        // losing 110/110 tris to the collapse), Vulcan #10216/#10218 (232
+        // pairs on sub-millimetre parts), drill HOUSING (9), compressor
+        // COLLECTOR (12) — the exclusion improves transmission (−544 bnd,
+        // 35→3 dirty BREP, allfiles 27/0/0) but re-baselines every other
+        // tuned file (Spit +1154 bnd, Vulcan +190). Default = legacy
+        // bit-exact; the corpus baseline refresh under the corrected
+        // tolerance is the s145 candidate).
+        let edge_exclusion = std::env::var("DRAPPER_SEWING_EDGE_EXCLUSION")
+            .as_deref() == Ok("1");
+        let feature_cutoff = tol_ctx
+            .step_uncertainty
+            .filter(|u| *u > 0.0 && u.is_finite())
+            .map(|u| 100.0 * u);
+        let mut excluded_edge_pairs = 0usize;
+
         let mut max_gap: f64 = 0.0;
         let mut pair_count = 0usize;
         let mut max_pair: (usize, usize) = (0, 0);
@@ -10869,6 +10947,19 @@ impl<'a> StepConverter<'a> {
                                 // Exclude exact 0 (same point) and pairs beyond seed_tol
                                 if dist_sq > 1e-30 && dist_sq < seed_tol_sq {
                                     let dist = dist_sq.sqrt();
+                                    // s144: exclude the edge's own length from the
+                                    // sewing driver when it is feature-scale.
+                                    let vi = vid_of[i];
+                                    let vj = vid_of[j];
+                                    let same_edge = edge_endpoint_pairs
+                                        .contains(&(vi.min(vj), vj.max(vi)));
+                                    if same_edge
+                                        && edge_exclusion
+                                        && feature_cutoff.map_or(false, |c| dist > c)
+                                    {
+                                        excluded_edge_pairs += 1;
+                                        continue;
+                                    }
                                     pair_count += 1;
                                     if dist > max_gap {
                                         max_gap = dist;
@@ -10914,16 +11005,26 @@ impl<'a> StepConverter<'a> {
             let p1 = &vertex_points[max_pair.0];
             let p2 = &vertex_points[max_pair.1];
             log::info!(
-                "BREP #{} sew-tol: model_scale={:.4}, vertices={}, near-pairs={}, max_gap={:.2e} (between ({:.4},{:.4},{:.4}) and ({:.4},{:.4},{:.4})), sewing_tol={:.2e} (capped to [{:.2e}, {:.2e}])",
+                "BREP #{} sew-tol: model_scale={:.4}, vertices={}, near-pairs={}, max_gap={:.2e} (between ({:.4},{:.4},{:.4}) and ({:.4},{:.4},{:.4})), sewing_tol={:.2e} (capped to [{:.2e}, {:.2e}]){}",
                 brep_id, tol_ctx.model_scale, n, pair_count, max_gap,
                 p1.x, p1.y, p1.z, p2.x, p2.y, p2.z,
                 final_tol, min_tol, max_tol,
+                if excluded_edge_pairs > 0 {
+                    format!(", excluded {} feature-scale edge-length pairs (s144)", excluded_edge_pairs)
+                } else { String::new() },
             );
         } else {
-            log::info!(
-                "BREP #{} sew-tol: model_scale={:.4}, vertices={}, no near-pairs (model is clean) — using default {:.2e}",
-                brep_id, tol_ctx.model_scale, n, final_tol,
-            );
+            if excluded_edge_pairs > 0 {
+                log::info!(
+                    "BREP #{} sew-tol: all {} near-pairs were feature-scale edge lengths (s144 exclusion) — using default {:.2e}",
+                    brep_id, excluded_edge_pairs, final_tol,
+                );
+            } else {
+                log::info!(
+                    "BREP #{} sew-tol: model_scale={:.4}, vertices={}, no near-pairs (model is clean) — using default {:.2e}",
+                    brep_id, tol_ctx.model_scale, n, final_tol,
+                );
+            }
         }
 
         final_tol

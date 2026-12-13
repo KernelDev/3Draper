@@ -1,0 +1,15 @@
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' — 22 faces, 372 tris, bnd total = 6
+  f10 STEP#57771 Plane      bnd=3 tris=11
+  f17 STEP#57874 Cone       bnd=1 tris=7
+  f19 STEP#57903 Plane      bnd=1 tris=38
+  f21 STEP#57925 Cone       bnd=1 tris=9
+  f10 STEP#57771 Plane: nearest-partner dist over 3 bnd: min=0.000e0 p50=0.000e0 max=1.120e-2
+    bnd edge: (-4.799,+20.500,+13.410)-(-4.696,+20.492,+13.231) len=0.2066
+    bnd edge: (-4.960,+20.480,+13.688)-(-4.879,+20.495,+13.549) len=0.1615
+    bnd edge: (-4.879,+20.495,+13.549)-(-4.799,+20.500,+13.410) len=0.1606
+  f17 STEP#57874 Cone: nearest-partner dist over 1 bnd: min=0.000e0 p50=0.000e0 max=0.000e0
+    bnd edge: (-5.232,+20.366,+14.160)-(-4.998,+20.500,+14.231) len=0.2787
+  f19 STEP#57903 Plane: nearest-partner dist over 1 bnd: min=0.000e0 p50=0.000e0 max=0.000e0
+    bnd edge: (-4.960,+20.480,+13.688)-(-4.696,+20.492,+13.231) len=0.5279
+  f21 STEP#57925 Cone: nearest-partner dist over 1 bnd: min=0.000e0 p50=0.000e0 max=0.000e0
+    bnd edge: (-1.768,+20.366,+14.160)-(-2.002,+20.500,+14.089) len=0.2787
