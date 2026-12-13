@@ -1,0 +1,44 @@
+file bbox diag (model_scale≈) = 15.3189, uncertainty = Some(0.0003992562632213)
+seed_tol = 1.5319e-2, max_tol cap = 1.5319e-2
+
+BREP #1576 'DRILL_SHAFT (BREP#1576)' (114 'edges'):
+  vertex_points = 228, brep_scale = 3.6000, near-pairs = 92 (EDGE-COFACE=56 EDGE-X=0 FACE=36 CROSS=0), max_gap = 1.4142e-2, legacy sewing_tol = 1.5319e-2
+  s144 max_gap (edge-feature pairs excluded: 0) = 1.4142e-2 -> fixed sewing_tol = 1.5319e-2
+  scope2 (cap at brep_scale 0.1% = 3.6000e-3): final = 3.6000e-3 *** CHANGES
+    1e-3 FACE: 18 pairs
+    1e-2 EDGE: 56 pairs
+    1e-2 FACE: 18 pairs
+  largest 12 gaps: 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE 1.414e-2/EDGE
+
+BREP #16033 'GEAR (BREP#16033)' (1202 'edges'):
+  vertex_points = 2404, brep_scale = 2.0916, near-pairs = 5704 (EDGE-COFACE=4408 EDGE-X=0 FACE=648 CROSS=648), max_gap = 1.3497e-2, legacy sewing_tol = 1.5319e-2
+  s144 max_gap (edge-feature pairs excluded: 0) = 1.3497e-2 -> fixed sewing_tol = 1.5319e-2
+  scope2 (cap at brep_scale 0.1% = 2.0916e-3): final = 2.0916e-3 *** CHANGES
+    1e-3 EDGE: 840 pairs
+    1e-3 FACE: 648 pairs
+    1e-2 EDGE: 3568 pairs
+    1e-2 CROSS: 648 pairs
+  largest 12 gaps: 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE 1.350e-2/EDGE
+
+BREP #32629 'SHAFT_SLEEVE (BREP#32629)' (1162 'edges'):
+  vertex_points = 2324, brep_scale = 2.2122, near-pairs = 3666 (EDGE-COFACE=3648 EDGE-X=0 FACE=18 CROSS=0), max_gap = 1.5000e-2, legacy sewing_tol = 1.5319e-2
+  s144 max_gap (edge-feature pairs excluded: 0) = 1.5000e-2 -> fixed sewing_tol = 1.5319e-2
+  scope2 (cap at brep_scale 0.1% = 2.2122e-3): final = 2.2122e-3 *** CHANGES
+    1e-3 EDGE: 36 pairs
+    1e-2 EDGE: 3612 pairs
+    1e-2 FACE: 18 pairs
+  largest 12 gaps: 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE 1.500e-2/EDGE
+
+BREP #47598 'HOUSING (BREP#47598)' (686 'edges'):
+  vertex_points = 1372, brep_scale = 9.6087, near-pairs = 9 (EDGE-COFACE=9 EDGE-X=0 FACE=0 CROSS=0), max_gap = 3.7846e-3, legacy sewing_tol = 7.5692e-3
+  s144 max_gap (edge-feature pairs excluded: 0) = 3.7846e-3 -> fixed sewing_tol = 7.5692e-3
+  scope2 (cap at brep_scale 0.1% = 9.6087e-3): final = 7.5692e-3
+    1e-3 EDGE: 9 pairs
+  largest 9 gaps: 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE
+
+BREP #62542 'HOUSING_MIRROR (BREP#62542)' (686 'edges'):
+  vertex_points = 1372, brep_scale = 9.6087, near-pairs = 9 (EDGE-COFACE=9 EDGE-X=0 FACE=0 CROSS=0), max_gap = 3.7846e-3, legacy sewing_tol = 7.5692e-3
+  s144 max_gap (edge-feature pairs excluded: 0) = 3.7846e-3 -> fixed sewing_tol = 7.5692e-3
+  scope2 (cap at brep_scale 0.1% = 9.6087e-3): final = 7.5692e-3
+    1e-3 EDGE: 9 pairs
+  largest 9 gaps: 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE 3.785e-3/EDGE

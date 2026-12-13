@@ -1,0 +1,258 @@
+file bbox diag (model_scale≈) = 153.1467, uncertainty = Some(0.0004329953813841)
+seed_tol = 1.5315e-1, max_tol cap = 1.5315e-1
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #57938 'HEX_CAP_SCREW (BREP#57938)' (46 'edges'):
+  vertex_points = 92, brep_scale = 8.3666, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 8.3666e-3): final = 8.3666e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #58984 '10_MHCS (BREP#58984)' (46 'edges'):
+  vertex_points = 92, brep_scale = 11.9164, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 1.1916e-2): final = 1.1916e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #60858 '4_5_MHCS (BREP#60858)' (46 'edges'):
+  vertex_points = 92, brep_scale = 7.1589, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 7.1589e-3): final = 7.1589e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #60858 '4_5_MHCS (BREP#60858)' (46 'edges'):
+  vertex_points = 92, brep_scale = 7.1589, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 7.1589e-3): final = 7.1589e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #60858 '4_5_MHCS (BREP#60858)' (46 'edges'):
+  vertex_points = 92, brep_scale = 7.1589, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 7.1589e-3): final = 7.1589e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #60858 '4_5_MHCS (BREP#60858)' (46 'edges'):
+  vertex_points = 92, brep_scale = 7.1589, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 7.1589e-3): final = 7.1589e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #60858 '4_5_MHCS (BREP#60858)' (46 'edges'):
+  vertex_points = 92, brep_scale = 7.1589, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 7.1589e-3): final = 7.1589e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE
+
+BREP #60858 '4_5_MHCS (BREP#60858)' (46 'edges'):
+  vertex_points = 92, brep_scale = 7.1589, near-pairs = 18 (EDGE-COFACE=18 EDGE-X=0 FACE=0 CROSS=0), max_gap = 1.0000e-1, legacy sewing_tol = 1.5315e-1
+  s144 max_gap (edge-feature pairs excluded: 18) = 0.0000e0 -> fixed sewing_tol = 4.3300e-3
+  scope2 (cap at brep_scale 0.1% = 7.1589e-3): final = 7.1589e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-1 EDGE: 18 pairs
+  largest 12 gaps: 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE 1.000e-1/EDGE

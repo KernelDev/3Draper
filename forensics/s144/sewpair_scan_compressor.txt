@@ -1,0 +1,14 @@
+file bbox diag (model_scale≈) = 38.1197, uncertainty = Some(0.003357221583535)
+seed_tol = 3.8120e-2, max_tol cap = 3.8120e-2
+
+BREP #1889 'COMP-13920 (BREP#1889)' (120 'edges'):
+  vertex_points = 240, brep_scale = 15.6010, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 3.3572e-2
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 3.3572e-2
+  scope2 (cap at brep_scale 0.1% = 1.5601e-2): final = 1.5601e-2 *** CHANGES
+
+BREP #2860 'COLLECTOR-13920 (BREP#2860)' (52 'edges'):
+  vertex_points = 104, brep_scale = 11.8291, near-pairs = 12 (EDGE-COFACE=12 EDGE-X=0 FACE=0 CROSS=0), max_gap = 3.3292e-2, legacy sewing_tol = 3.8120e-2
+  s144 max_gap (edge-feature pairs excluded: 0) = 3.3292e-2 -> fixed sewing_tol = 3.8120e-2
+  scope2 (cap at brep_scale 0.1% = 1.1829e-2): final = 1.1829e-2 *** CHANGES
+    1e-2 EDGE: 12 pairs
+  largest 12 gaps: 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE 3.329e-2/EDGE

@@ -1,0 +1,84 @@
+file bbox diag (model_scale≈) = 39.2314, uncertainty = Some(1e-5)
+seed_tol = 1.0000e-2, max_tol cap = 3.9231e-2
+
+BREP #31356 'NAUO_3874 (BREP#31356)' (71 'edges'):
+  vertex_points = 142, brep_scale = 3.5544, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 1.0000e-4
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 3.5544e-3): final = 1.0000e-4
+
+BREP #31358 'NAUO_15968 (BREP#31358)' (12 'edges'):
+  vertex_points = 24, brep_scale = 4.5835, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 1.0000e-4
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 4.5835e-3): final = 1.0000e-4
+
+BREP #31359 'NAUO_15973 (BREP#31359)' (105 'edges'):
+  vertex_points = 210, brep_scale = 1.5296, near-pairs = 45 (EDGE-COFACE=45 EDGE-X=0 FACE=0 CROSS=0), max_gap = 7.8108e-3, legacy sewing_tol = 1.5622e-2
+  s144 max_gap (edge-feature pairs excluded: 45) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 1.5296e-3): final = 1.5296e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-3 EDGE: 45 pairs
+  largest 12 gaps: 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE
+
+BREP #31355 'NAUO_15978 (BREP#31355)' (22 'edges'):
+  vertex_points = 44, brep_scale = 5.2275, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 1.0000e-4
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 5.2275e-3): final = 1.0000e-4
+
+BREP #31359 'NAUO_15981 (BREP#31359)' (105 'edges'):
+  vertex_points = 210, brep_scale = 1.5296, near-pairs = 45 (EDGE-COFACE=45 EDGE-X=0 FACE=0 CROSS=0), max_gap = 7.8108e-3, legacy sewing_tol = 1.5622e-2
+  s144 max_gap (edge-feature pairs excluded: 45) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 1.5296e-3): final = 1.5296e-3 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-3 EDGE: 45 pairs
+  largest 12 gaps: 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE 7.811e-3/EDGE
+
+BREP #31356 'NAUO_15987 (BREP#31356)' (71 'edges'):
+  vertex_points = 142, brep_scale = 3.5544, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 1.0000e-4
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 3.5544e-3): final = 1.0000e-4
+
+BREP #31361 'NAUO_15991 (BREP#31361)' (146 'edges'):
+  vertex_points = 292, brep_scale = 13.1549, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 1.0000e-4
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 1.3155e-2): final = 1.0000e-4
+
+BREP #27977 'NAUO_28747 (BREP#27977)' (184 'edges'):
+  vertex_points = 368, brep_scale = 15.1626, near-pairs = 60 (EDGE-COFACE=60 EDGE-X=0 FACE=0 CROSS=0), max_gap = 8.3437e-3, legacy sewing_tol = 1.6687e-2
+  s144 max_gap (edge-feature pairs excluded: 60) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 1.5163e-2): final = 1.5163e-2 *** CHANGES
+  *** SEWING TOL CHANGES under s144 rule
+    1e-3 EDGE: 60 pairs
+  largest 12 gaps: 7.401e-3/EDGE 7.401e-3/EDGE 7.401e-3/EDGE 8.344e-3/EDGE 8.344e-3/EDGE 8.344e-3/EDGE 8.344e-3/EDGE 8.344e-3/EDGE 8.344e-3/EDGE 8.344e-3/EDGE 8.344e-3/EDGE 8.344e-3/EDGE
+
+BREP #31357 'NAUO_15998 (BREP#31357)' (61 'edges'):
+  vertex_points = 122, brep_scale = 8.0256, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 1.0000e-4
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 8.0256e-3): final = 1.0000e-4
+
+BREP #31360 'NAUO_28750 (BREP#31360)' (85 'edges'):
+  vertex_points = 170, brep_scale = 20.0524, near-pairs = 171 (EDGE-COFACE=171 EDGE-X=0 FACE=0 CROSS=0), max_gap = 8.9293e-3, legacy sewing_tol = 1.7859e-2
+  s144 max_gap (edge-feature pairs excluded: 162) = 7.5227e-4 -> fixed sewing_tol = 1.5045e-3
+  scope2 (cap at brep_scale 0.1% = 2.0052e-2): final = 1.7859e-2
+  *** SEWING TOL CHANGES under s144 rule
+    1e-4 EDGE: 9 pairs
+    1e-3 EDGE: 162 pairs
+  largest 12 gaps: 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE
+
+BREP #31357 'NAUO_16007 (BREP#31357)' (61 'edges'):
+  vertex_points = 122, brep_scale = 8.0256, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 1.0000e-4
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 8.0256e-3): final = 1.0000e-4
+
+BREP #31355 'NAUO_28741 (BREP#31355)' (22 'edges'):
+  vertex_points = 44, brep_scale = 5.2275, near-pairs = 0 (EDGE-COFACE=0 EDGE-X=0 FACE=0 CROSS=0), max_gap = 0.0000e0, legacy sewing_tol = 1.0000e-4
+  s144 max_gap (edge-feature pairs excluded: 0) = 0.0000e0 -> fixed sewing_tol = 1.0000e-4
+  scope2 (cap at brep_scale 0.1% = 5.2275e-3): final = 1.0000e-4
+
+BREP #31360 'NAUO_28744 (BREP#31360)' (85 'edges'):
+  vertex_points = 170, brep_scale = 20.0524, near-pairs = 171 (EDGE-COFACE=171 EDGE-X=0 FACE=0 CROSS=0), max_gap = 8.9293e-3, legacy sewing_tol = 1.7859e-2
+  s144 max_gap (edge-feature pairs excluded: 162) = 7.5227e-4 -> fixed sewing_tol = 1.5045e-3
+  scope2 (cap at brep_scale 0.1% = 2.0052e-2): final = 1.7859e-2
+  *** SEWING TOL CHANGES under s144 rule
+    1e-4 EDGE: 9 pairs
+    1e-3 EDGE: 162 pairs
+  largest 12 gaps: 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE 8.929e-3/EDGE
