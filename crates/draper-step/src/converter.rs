@@ -10904,19 +10904,18 @@ impl<'a> StepConverter<'a> {
         // keep driving the tolerance EXACTLY as legacy. Files without a
         // declared uncertainty keep the fully-legacy path (no precision
         // anchor to scale from).
-        // Kill-switch/opt-in: DRAPPER_SEWING_EDGE_EXCLUSION=1 — default OFF
-        // (the committed corpus baselines are FROZEN on the legacy tolerance:
-        // measured corpus-wide, the same edge-length pairs drive the sewing
-        // tol of Spit #31359/#27977 (45/60 pairs, coil lattices, incl. a face
-        // losing 110/110 tris to the collapse), Vulcan #10216/#10218 (232
-        // pairs on sub-millimetre parts), drill HOUSING (9), compressor
-        // COLLECTOR (12) — the exclusion improves transmission (−544 bnd,
-        // 35→3 dirty BREP, allfiles 27/0/0) but re-baselines every other
-        // tuned file (Spit +1154 bnd, Vulcan +190). Default = legacy
-        // bit-exact; the corpus baseline refresh under the corrected
-        // tolerance is the s145 candidate).
+        // Kill-switch/opt-out: DRAPPER_SEWING_EDGE_EXCLUSION=0 — DEFAULT
+        // ON since s145 (the corpus baseline refresh under the corrected
+        // tolerance). The corpus-wide re-measurement committed in s145
+        // re-freezes every tuned file's numbers under the exclusion:
+        // trans 401413/762/0.13% (−544, 35→3 dirty BREP), Spit
+        // 108301/6245, Vulcan 309062/10196, drill 122310/3679,
+        // compressor 10899/229, allfiles 27/0/0 held in BOTH legs. The
+        // legacy tolerance is still reachable bit-exact for A/B
+        // forensics: export DRAPPER_SEWING_EDGE_EXCLUSION=0 (the
+        // committed s143/s144 baselines reproduce under it).
         let edge_exclusion = std::env::var("DRAPPER_SEWING_EDGE_EXCLUSION")
-            .as_deref() == Ok("1");
+            .as_deref() != Ok("0");
         let feature_cutoff = tol_ctx
             .step_uncertainty
             .filter(|u| *u > 0.0 && u.is_finite())

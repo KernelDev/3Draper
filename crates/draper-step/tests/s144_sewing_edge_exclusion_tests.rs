@@ -1,7 +1,13 @@
 // Copyright (c) 2026 KernelDev
-//! s144 regression tests — the SEWING-PAIR EDGE-LENGTH EXCLUSION
-//! (`StepConverter::compute_sewing_tolerance`, opt-in
-//! `DRAPPER_SEWING_EDGE_EXCLUSION=1`; default OFF = bit-exact legacy).
+//! s144/s145 regression tests — the SEWING-PAIR EDGE-LENGTH EXCLUSION
+//! (`StepConverter::compute_sewing_tolerance`).
+//!
+//! s145 CORPUS BASELINE REFRESH: the exclusion is now DEFAULT ON —
+//! `DRAPPER_SEWING_EDGE_EXCLUSION=0` is the opt-OUT (bit-exact legacy
+//! sewing tolerance, the committed s143/s144 baselines reproduce
+//! under it). The tests below were re-oriented in s145 to the new
+//! default semantics: default (unset) = the screw closes; env=0 =
+//! the legacy 17-bnd hole state returns bit-exact.
 //!
 //! Root cause (fully attributed in the s144 worklog): the sewing-pair
 //! scan classifies near-coincident VERTEX_POINT pairs by max gap and
@@ -16,25 +22,28 @@
 //! the root cylinder band emitted 30 tris and kept 0 (all
 //! degenerate), flank cones 31→5, hex flats 15→4/11.
 //!
-//! Fix (opt-in): exclude a same-edge endpoint pair from the max_gap
-//! driver when its gap exceeds 100× the file's declared uncertainty
-//! (beyond 100× the CAD's stated precision a coincident-looking pair
-//! is a real feature — a pitch, not sloppiness). Corpus-measured blast
-//! radius: the same edge-length pairs also drive the FROZEN sewing
-//! tolerances of Spit #31359/#27977, Vulcan #10216/#10218, drill
-//! HOUSING, compressor COLLECTOR — so the exclusion ships DEFAULT OFF
-//! (the committed baselines stay bit-exact) and the corpus baseline
-//! refresh under the corrected tolerance is the s145 candidate.
+//! Fix: exclude a same-edge endpoint pair from the max_gap driver when
+//! its gap exceeds 100× the file's declared uncertainty (beyond 100×
+//! the CAD's stated precision a coincident-looking pair is a real
+//! feature — a pitch, not sloppiness). Corpus-measured blast radius:
+//! the same edge-length pairs also drive the sewing tolerances of
+//! Spit #31359/#27977, Vulcan #10216/#10218, drill HOUSING,
+//! compressor COLLECTOR — s144 shipped the exclusion opt-in
+//! (`=1`, bit-exact-legacy default) under the s132 "measured and
+//! defaulted off" pattern; s145 re-froze the whole corpus under the
+//! corrected tolerance (trans 401413/762/0.13%, Spit 108301/6245,
+//! Vulcan 309062/10196, drill 122310/3679, compr 10899/229,
+//! allfiles 27/0/0) and made it the DEFAULT.
 //!
-//! Tests:
-//! 1. Default (unset): the screw keeps the legacy 17-bnd hole state
-//!    and the collapsed 423-tris emission — bit-exact legacy default.
-//! 2. Opt-in (env=1): the screw closes to ZERO boundary edges and
+//! Tests (s145 semantics):
+//! 1. Default (unset): the screw closes to ZERO boundary edges and
 //!    emits its full resolution (2416 tris).
-//! 3. Opt-in: the root-cylinder band (STEP#57717, was 0 kept tris)
-//!    emits its real half-band (≥ 55 tris) and a thread-flank cone
-//!    (STEP#57874, was 5) emits ≥ 150.
-//! 4. Negative control (env=1): a BREP without feature-scale
+//! 2. Kill-switch (env=0): bit-exact legacy — the collapsed
+//!    423-tris emission and the 17-bnd hole state return.
+//! 3. Default: the root-cylinder band (STEP#57717, was 0 kept tris
+//!    under the legacy tol) emits its real half-band (≥ 55 tris) and
+//!    a thread-flank cone (STEP#57874, was 5) emits ≥ 150.
+//! 4. Negative control (unset): a BREP without feature-scale
 //!    edge-length pairs (GEAR_LEVER#3556, ball-joint class) keeps its
 //!    exact legacy boundary count — the exclusion only re-scopes
 //!    BREPs whose sewing pairs are edge lengths.
@@ -102,65 +111,67 @@ fn face_tris(inst: &draper_step::DetailedMeshInstance, step_face_id: i64) -> usi
     f.triangle_range.1 - f.triangle_range.0
 }
 
-/// 1. Default (env unset): bit-exact legacy — the collapsed emission
-///    and the 17-bnd hole state stay.
+/// 1. Default (env unset — the s145 flip): the screw closes — the
+///    thread bands weld only along their real rims and the emission
+///    survives the merge.
 #[test]
-fn s144_default_keeps_legacy_hole_state() {
+fn s144_default_closes_the_screw() {
     let _g = S144_ENV_LOCK.lock().unwrap();
     std::env::remove_var("DRAPPER_SEWING_EDGE_EXCLUSION");
 
     let inst = brep_instance("transmission_top.stp", 57938)
         .expect("HEX_CAP_SCREW BREP#57938 triangulates");
-
-    // Legacy collapsed emission: 423 tris for the whole screw (the
-    // thread bands welded flat into their neighbours' rims).
-    let tris = inst.mesh.triangle_count();
-    assert_eq!(tris, 423, "legacy default must keep the committed emission");
-
-    // The 17-bnd hole state: Plane 9 + Cone 8 (the coincident-edge
-    // rims of the collapsed bands).
-    let (bnd, total) = count_edges(&inst.mesh);
-    assert_eq!(bnd, 17, "legacy default must keep the 17-bnd class (of {} edges)", total);
-}
-
-/// 2. Opt-in: the screw closes — the thread bands weld only along
-///    their real rims and the emission survives the merge.
-#[test]
-fn s144_optin_closes_the_screw() {
-    let _g = S144_ENV_LOCK.lock().unwrap();
-    std::env::set_var("DRAPPER_SEWING_EDGE_EXCLUSION", "1");
-
-    let inst = brep_instance("transmission_top.stp", 57938)
-        .expect("HEX_CAP_SCREW BREP#57938 triangulates");
-    std::env::remove_var("DRAPPER_SEWING_EDGE_EXCLUSION");
 
     // Full-resolution emission: 2416 tris (measured; the collapsed
     // legacy state was 423).
     let tris = inst.mesh.triangle_count();
     assert!(
         tris >= 2400,
-        "opt-in emission must be full-resolution, got {} tris",
+        "default (s145 flip) emission must be full-resolution, got {} tris",
         tris
     );
 
     // ZERO boundary edges — the whole screw is welded shut.
     let (bnd, total) = count_edges(&inst.mesh);
-    assert_eq!(bnd, 0, "opt-in boundary edges (of {} total)", total);
+    assert_eq!(bnd, 0, "default boundary edges (of {} total)", total);
 }
 
-/// 3. Opt-in: the previously-collapsed faces emit their real bands.
+/// 2. Kill-switch (env=0): bit-exact legacy — the collapsed emission
+///    and the 17-bnd hole state return (the committed s143/s144
+///    baselines live under this leg).
 #[test]
-fn s144_optin_bands_and_flanks_emit() {
+fn s144_killswitch_keeps_legacy_hole_state() {
     let _g = S144_ENV_LOCK.lock().unwrap();
-    std::env::set_var("DRAPPER_SEWING_EDGE_EXCLUSION", "1");
+    std::env::set_var("DRAPPER_SEWING_EDGE_EXCLUSION", "0");
+
+    let inst = brep_instance("transmission_top.stp", 57938);
+    std::env::remove_var("DRAPPER_SEWING_EDGE_EXCLUSION");
+    let inst = inst.expect("HEX_CAP_SCREW BREP#57938 triangulates");
+
+    // Legacy collapsed emission: 423 tris for the whole screw (the
+    // thread bands welded flat into their neighbours' rims).
+    let tris = inst.mesh.triangle_count();
+    assert_eq!(tris, 423, "kill-switch leg must keep the committed legacy emission");
+
+    // The 17-bnd hole state: Plane 9 + Cone 8 (the coincident-edge
+    // rims of the collapsed bands).
+    let (bnd, total) = count_edges(&inst.mesh);
+    assert_eq!(bnd, 17, "kill-switch leg must keep the 17-bnd class (of {} edges)", total);
+}
+
+/// 3. Default: the previously-collapsed faces emit their real bands.
+#[test]
+fn s144_default_bands_and_flanks_emit() {
+    let _g = S144_ENV_LOCK.lock().unwrap();
+    std::env::remove_var("DRAPPER_SEWING_EDGE_EXCLUSION");
 
     let inst = brep_instance("transmission_top.stp", 57938)
         .expect("HEX_CAP_SCREW BREP#57938 triangulates");
-    std::env::remove_var("DRAPPER_SEWING_EDGE_EXCLUSION");
 
     // Root-cylinder band #57717 (the [0,π] half of the thread root,
-    // v∈[0.005,0.105]): legacy kept 0 of its 30 emitted triangles
-    // (welded flat); opt-in keeps the full half-band (measured 62).
+    // v∈[0.005,0.105]): the legacy tol kept 0 of its 30 emitted
+    // triangles (welded flat); the exclusion keeps the full
+    // half-band (measured 62).
     let band = face_tris(&inst, 57717);
     assert!(
         band >= 55,
@@ -168,8 +179,9 @@ fn s144_optin_bands_and_flanks_emit() {
         band
     );
 
-    // Thread-flank cone #57874 (60° flank, u∈[π/3,2π/3]): legacy kept
-    // 5 of 31; opt-in emits the full spiral band (measured 157).
+    // Thread-flank cone #57874 (60° flank, u∈[π/3,2π/3]): the legacy
+    // tol kept 5 of 31; the exclusion emits the full spiral band
+    // (measured 157).
     let flank = face_tris(&inst, 57874);
     assert!(
         flank >= 150,
@@ -180,24 +192,24 @@ fn s144_optin_bands_and_flanks_emit() {
 
 /// 4. Negative control: a BREP whose sewing pairs are NOT
 ///    feature-scale edge lengths keeps its exact legacy boundary
-///    count under the opt-in — the exclusion is scoped by the pair
+///    count under the exclusion — the exclusion is scoped by the pair
 ///    structure, not by the file.
 #[test]
-fn s144_optin_negative_control_gear_lever() {
+fn s144_negative_control_gear_lever() {
     let _g = S144_ENV_LOCK.lock().unwrap();
-    std::env::set_var("DRAPPER_SEWING_EDGE_EXCLUSION", "1");
+    std::env::remove_var("DRAPPER_SEWING_EDGE_EXCLUSION");
 
     let inst = brep_instance("transmission_top.stp", 3556)
         .expect("GEAR_LEVER BREP#3556 triangulates");
-    std::env::remove_var("DRAPPER_SEWING_EDGE_EXCLUSION");
 
     // GEAR_LEVER (ball-joint class: Sphere 120 + Cone 62 + Cyl 43)
     // has NO near-pairs in its sewing scan (its tolerance comes from
-    // the default path) — the opt-in must not move its state.
+    // the default path) — the exclusion must not move its state
+    // (measured bit-identical in both legs, s144/s145).
     let (bnd, total) = count_edges(&inst.mesh);
     assert_eq!(
         bnd, 225,
-        "GEAR_LEVER must keep its legacy boundary (of {} edges) under opt-in",
+        "GEAR_LEVER must keep its legacy boundary (of {} edges) under the exclusion",
         total
     );
 }

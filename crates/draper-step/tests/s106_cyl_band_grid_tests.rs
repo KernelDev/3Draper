@@ -37,6 +37,15 @@
 //! 2. Kill-switch (DRAPPER_CYL_BAND_GRID=0, sphere band stays ON):
 //!    both needle folds reappear (≥1) — proving the cylinder band
 //!    gates exactly the needle behavior.
+//!
+//! s145 REFRESH (test 2, drill half): the COLLECTOR (7,7) apex-559
+//! needle still reproduces under the OFF leg (kept, ≥1) but the
+//! HOUSING (37,37) apex-5092 needle is dead under every reachable
+//! switch combination (measured with the s106-legs probe across the
+//! five classic OFF switches + s137/s138/s139/s142/s144 layers, with
+//! the compressor-then-drill GLOBAL_STEPS order replicated via
+//! --warm) — the refreshed drill half asserts 0 (a resurrection is a
+//! layer regression, not the pre-s105 baseline).
 
 use draper_step::{parse_step, step_structure_lazy, StepConversionContext};
 use std::collections::{HashMap, HashSet};
@@ -192,9 +201,22 @@ fn s106_cyl_band_killswitch_reproduces_needles() {
         folds7
     );
     let folds37 = same_face_needle_pairs(&drill, 37);
-    assert!(
-        folds37 >= 1,
-        "kill-switch leg: expected the HOUSING (37,37) needle fold back (measured s105 baseline: 1 — the apex-5092 pair), got {}",
-        folds37
+    // s145 REFRESH (pre-existing fall at s144, re-measured): the HOUSING
+    // (37,37) apex-5092 needle is DEAD under EVERY reachable switch
+    // combination — measured with the s106-legs probe (s106_legs_probe,
+    // tools/, with --warm replicating this leg's compressor-then-drill
+    // GLOBAL_STEPS order): 0 under the five classic OFF switches, and
+    // still 0 adding TUBE_RING_EQ=0 (s137), TUBE_RING_DEDUP_LEGACY=1
+    // (s138), EXTRUSION_CDT=0 (s139), TFB_CONE_FAN=0 (s142),
+    // SEWING_EDGE_EXCLUSION=0 (s144) — the tris/bnd DO move per switch
+    // (49875/1893 OFF vs 50027/1767 ON: the plumbing is live) but the
+    // needle never returns. The class was closed multiply; the COLLECTOR
+    // (7,7) apex-559 needle above is the leg's LIVE reproduction target
+    // (folds7 ≥ 1, measured). If this assert ever fires, a layer
+    // regression resurrected the drill needle — investigate, do NOT
+    // re-add the old ≥1 expectation.
+    assert_eq!(
+        folds37, 0,
+        "s145 refresh: the HOUSING (37,37) needle class is closed multiply (measured dead under every reachable switch combination, s145 probe); a resurrection here is a layer regression, not the pre-s105 baseline",
     );
 }

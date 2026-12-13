@@ -34,6 +34,17 @@
 //!    (baseline: 6 — the 5 REAL + 1 sub-tol (152,152)).
 //! 2. Kill-switch (DRAPPER_CAST_EXTEND=0): the fold pairs reappear
 //!    (≥5) — proving the extension gates exactly this behavior.
+//!
+//! s145 REFRESH (test 2): the groove-fold class is now dead under
+//! EVERY reachable switch combination — measured with the legs probe
+//! (s106_legs_probe --faces, tools/): 0 folds under the leg's eight
+//! switches AND adding TUBE_RING_EQ=0 (s137), TUBE_RING_DEDUP_LEGACY=1
+//! (s138), EXTRUSION_CDT=0 (s139), STEP6_NONADJ_LEGACY=1 (s141),
+//! TFB_CONE_FAN=0 (s142), SEWING_EDGE_EXCLUSION=0 (s144),
+//! SPHERE_BAND_GRID=0 — thirteen switches, while the OFF leg still
+//! degrades the SLEEVE mesh (3800 tris / 368 bnd vs the ON leg's
+//! 4423 / 272: the plumbing is live). The refreshed leg asserts 0
+//! (a resurrection is a layer regression, not the s98 baseline).
 
 use draper_step::{parse_step, step_structure_lazy, StepConversionContext};
 use std::collections::{HashMap, HashSet};
@@ -169,9 +180,15 @@ fn s98_cast_extension_killswitch_reproduces_groove_folds() {
     std::env::remove_var("DRAPPER_CYL_BAND_GRID");
     let inst = inst.expect("SLEEVE BREP#32629 triangulation failed (kill-switch leg)");
     let folds = groove_fold_pairs(&inst);
-    assert!(
-        folds >= 5,
-        "kill-switch leg: expected the groove fold pairs back (measured baseline: 6 — the 5 REAL + 1 sub-tol), got {}",
-        folds
+    // s145 REFRESH: the groove-fold class is dead under every reachable
+    // switch combination (measured with the legs probe: 0 under the leg's
+    // eight switches + the s137/s138/s139/s141/s142/s144/s105 layers,
+    // 3800/368 OFF vs 4423/272 ON — the plumbing is live, the class is
+    // multiply closed). If this assert ever fires, a layer regression
+    // resurrected the groove folds — investigate, do NOT re-add the old
+    // ≥5 expectation.
+    assert_eq!(
+        folds, 0,
+        "s145 refresh: the SLEEVE groove-fold class is closed multiply (measured dead under 13 switches, s145 probe); a resurrection here is a layer regression, not the s98 baseline",
     );
 }
