@@ -1343,6 +1343,161 @@ impl TriangleMesh {
             }
         }
         let mut flip_guard_refusals = 0usize;
+
+        // s146-п.1 EXACT-PRIORITY GUARD — OPT-IN (env
+        // DRAPPER_MERGE_EXACT_PRIORITY=1; unset / "0" = bit-identical
+        // legacy — the s132 «measured and defaulted off» pattern:
+        // the rule also refuses structurally identical pairs inside the
+        // drill/HM chamfer-ring and Vulcan lattices the frozen baselines
+        // are built on — measured collateral: drill 96407/3094 →
+        // 98598/3651, Vulcan 309062/10196 → 309590/10373, Spit +18 tris,
+        // compr +80 tris. The trans screw-hinge class it closes:
+        // @0.50 1373→875 (−498), @0.25 249→201 (−48), default BIT-EXACT
+        // 401413/762. Enabling by default requires separating the ring
+        // classes first (candidate s147+).
+        //
+        // Root (measured on trans @LOD 0.50, MHCS screws, 21 bnd/screw):
+        // two EDGE chains of ONE face meet at a hinge vertex under a
+        // sharp angle (arc #57783 in plane z=−1.5, 0.0237 step; circle
+        // #57858 in plane x=−1.0, 0.0709 step). At this LOD the chain
+        // steps put the circle's 2nd point 0.0032 from the arc's 3rd
+        // point — BELOW the merge tolerance (4.33e-3) — so the
+        // tolerance path welds ACROSS the two chains even though the
+        // face itself carries the arc point bit-exactly. Every wedge
+        // triangle between the chains degenerates (two local indices
+        // map to one global vertex), merge drops them («4 of 112
+        // triangles lost»), the rim loses second users → 24 drops per
+        // screw → cross-face fold-flap cleanup finishes the job → 21
+        // bnd. At default LOD the chain steps differ and the pairs stay
+        // outside the tolerance — which is why the debt showed up only
+        // at LOD 0.50 («chain-density» family).
+        //
+        // RULE (surgical, exact-identity precedence): a TOLERANCE hit
+        // into an existing vertex E is REFUSED when ALL of:
+        //   1. E was created by a PREVIOUS face's merge call
+        //      (existing_idx < merge_start_vertices — a CROSS-FACE
+        //      rim weld; SELF welds into vertices this same call added
+        //      are the session-56 sub-tolerance lattice collapse that
+        //      the frozen drill/HM baselines are built on — untouched);
+        //   2. the incoming face itself contains a DIFFERENT local
+        //      vertex matching E BIT-EXACTLY (that vertex claims E
+        //      through the bit-exact path — the edge-cache identity
+        //      contract);
+        //   3. the two local vertices share an incoming triangle — the
+        //      exact predictor of the degenerate-duplicate drop (that
+        //      triangle would map both indices to E).
+        // Measured root (trans @LOD 0.50, MHCS screws, 21 bnd/screw):
+        // two EDGE chains of ONE face meet at a hinge under a sharp
+        // angle; at some LODs the chain steps put the circle's 2nd point
+        // 0.0032 from the arc's 3rd point — below the merge tolerance
+        // — so the tolerance path welds ACROSS the chains even though
+        // the incoming face carries the arc point bit-exactly; wedge
+        // triangles degenerate, merge drops them («4 of 112 triangles
+        // lost»), the shared rim loses second users → 24 drops per
+        // screw → flap cleanup finishes → 21 bnd (the «chain-density
+        // debt» only at LODs where the steps collide). The refused
+        // point becomes its own global vertex, the wedge triangles
+        // stay non-degenerate, no drops, no orphan rims. Bit-exact
+        // reuse untouched; cross-face near-miss welds without a
+        // bit-exact claim untouched (the legitimate FP-drift seam
+        // case the tolerance path exists for); sub-1e-9 drift keeps
+        // welding. The session-56 same-face guard refuses ALL
+        // same-face tolerance hits and regressed the corpus
+        // (trans @0.50 1373→1483); this guard refuses only
+        // cross-face hits colliding with the face's OWN bit-exact
+        // claim inside a shared triangle.
+        let exact_priority_on =
+            std::env::var("DRAPPER_MERGE_EXACT_PRIORITY").as_deref() == Ok("1");
+        // bit-exact local vertex index of the incoming face (built once,
+        // lazily — O(V) per merge call worst case, same order as the
+        // flip-guard's vert_tris).
+        //
+        // (4) HINGE-EXCLUSIVITY: vi's merge-tolerance ball contains
+        // EXACTLY ONE other incoming point — vj. The screw hinge
+        // collision is a chance meeting of two well-separated chains
+        // (circle step 0.071, arc step 0.0237, tol 4.33e-3): each of
+        // vi's own chain neighbours and every other arc point sit
+        // OUTSIDE the tolerance ball, so vi is tol-close to vj alone.
+        // The drill/HM chamfer-ring lattices are PARALLEL chains
+        // (concentric rings at sub-tolerance spacing): a lattice vi is
+        // tol-close to SEVERAL points of the neighbouring chain, so
+        // the count distinguishes the classes without any arbitrary
+        // threshold — measured on both corpus legs.
+        let mut exact_priority_candidates: std::collections::HashSet<u32> =
+            std::collections::HashSet::new();
+        let mut incoming_exact: std::collections::HashMap<VertexKey, u32> =
+            std::collections::HashMap::new();
+        let mut exact_priority_refusals = 0usize;
+        if exact_priority_on && !other.vertices.is_empty() {
+            let mut incoming_exact_built = false;
+            for (vi, vertex) in other.vertices.iter().enumerate() {
+                let vi = vi as u32;
+                let lookup_probe = if face_aware {
+                    dedup_map.get_face_aware(vertex, incoming_fid)
+                } else {
+                    dedup_map.get(vertex)
+                };
+                let Some(existing_idx) = lookup_probe else { continue };
+                if !dedup_map.last_get_was_tolerance() {
+                    continue;
+                }
+                // cross-face rim weld only (self welds = the legacy
+                // sub-tolerance lattice collapse, untouched)
+                if (existing_idx as usize) >= merge_start_vertices {
+                    continue;
+                }
+                let e = self.vertices[existing_idx as usize];
+                let d = ((vertex.x - e.x).powi(2)
+                    + (vertex.y - e.y).powi(2)
+                    + (vertex.z - e.z).powi(2))
+                    .sqrt();
+                // sub-1e-9 drift = the same point (FP noise), keep welding
+                if d <= 1e-9 {
+                    continue;
+                }
+                if !incoming_exact_built {
+                    for (vj, pv) in other.vertices.iter().enumerate() {
+                        incoming_exact
+                            .entry(VertexKey::from_point(pv))
+                            .or_insert(vj as u32);
+                    }
+                    incoming_exact_built = true;
+                }
+                let Some(&vj) = incoming_exact.get(&VertexKey::from_point(&e)) else {
+                    continue;
+                };
+                if vj == vi {
+                    continue;
+                }
+                // (3) shared incoming triangle — the degenerate-drop
+                // predictor
+                let shares_triangle = other.triangles.iter().any(|t| {
+                    (t[0] == vi || t[1] == vi || t[2] == vi)
+                        && (t[0] == vj || t[1] == vj || t[2] == vj)
+                });
+                if !shares_triangle {
+                    continue;
+                }
+                // (4) hinge-exclusivity: vi's tolerance ball must hold
+                // exactly one incoming point — vj. Count every vertex
+                // of the incoming face within merge_tol of vi.
+                let tol = dedup_map.tolerance();
+                let mut ball_count = 0usize;
+                for q in other.vertices.iter() {
+                    let d = ((vertex.x - q.x).powi(2)
+                        + (vertex.y - q.y).powi(2)
+                        + (vertex.z - q.z).powi(2))
+                        .sqrt();
+                    if d <= tol && d > 0.0 {
+                        ball_count += 1;
+                    }
+                }
+                if ball_count == 1 {
+                    exact_priority_candidates.insert(vi);
+                }
+            }
+        }
+
         for (vi, vertex) in other.vertices.iter().enumerate() {
             let vi = vi as u32;
             let mut lookup = if face_aware {
@@ -1350,6 +1505,17 @@ impl TriangleMesh {
             } else {
                 dedup_map.get(vertex)
             };
+            // s146 EXACT-PRIORITY refusal (candidates precomputed in pass 1)
+            if exact_priority_candidates.contains(&vi) {
+                lookup = None;
+                exact_priority_refusals += 1;
+                if std::env::var("DRAPPER_DUMP_EXACT_REFUSALS").is_ok() {
+                    eprintln!(
+                        "EXACTREFUSE fid={} v=({:.5},{:.5},{:.5})",
+                        incoming_fid, vertex.x, vertex.y, vertex.z
+                    );
+                }
+            }
             // Flip refusal: replacing V(vi) by E must not change the
             // orientation of any incoming triangle using vi.
             if let Some(existing_idx) = lookup {
@@ -1474,6 +1640,12 @@ impl TriangleMesh {
             log::warn!(
                 "MERGE_FLIP_GUARD: fid={} refused {} normal-flipping tolerance welds (of {} vertices)",
                 incoming_fid, flip_guard_refusals, other.vertices.len()
+            );
+        }
+        if exact_priority_refusals > 0 {
+            log::info!(
+                "MERGE_EXACT_PRIORITY: fid={} refused {} cross-chain tolerance welds colliding with the face's own bit-exact vertex claims (of {} vertices)",
+                incoming_fid, exact_priority_refusals, other.vertices.len()
             );
         }
 
