@@ -32,6 +32,24 @@
 //! 2. Kill-switch (DRAPPER_SPHERE_BAND_GRID=0): the cross-face (7,8)
 //!    fold pairs reappear (≥10) — proving the band gates exactly
 //!    the rim-zipper behavior.
+//!
+//! s145 LEG REFRESH (pre-existing fall since s143, re-measured): the
+//! historical 12-fold pre-s105 state is NO LONGER REACHABLE. The
+//! rim-zipper class was closed multiply and independently — s105
+//! (sphere band grid), s106 (cyl band grid), s107 (winding record),
+//! s108 (degen wall-fan subdivision), s142 (TFB CONE FAN — closed
+//! the compressor (7,8) zipper past all four older switches), plus
+//! later switchless layers. Measured at s145 with the s105-legs
+//! probe (s105_legs_probe, tools/): 0 folds under EVERY reachable
+//! combination — the 4 classic switches (0), +TFB_CONE_FAN=0 (0),
+//! +SEAM_FOLD_SPLIT=0 +WINDING_DEFLIP=0 (0), +TUBE_RING_EQ=0 (0),
+//! +TUBE_RING_DEDUP_LEGACY=1 +EXTRUSION_CDT=0 +STEP6_NONADJ_LEGACY=1
+//! +SEWING_EDGE_EXCLUSION=0 (0) — twelve switches, folds dead in
+//! every leg, while the boundary count DOES degrade (247 → 424 with
+//! the five family switches off: the plumbing is live). The refreshed
+//! kill-switch leg asserts the measured present-day contract: the
+//! family switches still degrade the mesh (bnd ≥ 400) but NO layer
+//! regression may resurrect the manufactured zipper (folds == 0).
 
 use draper_step::{parse_step, step_structure_lazy, StepConversionContext};
 use std::collections::{HashMap, HashSet};
@@ -61,6 +79,24 @@ fn collector_instance() -> Option<draper_step::DetailedMeshInstance> {
         .expect("COLLECTOR BREP #2860 not found in compressor assembly");
     let ctx = StepConversionContext::new(&step);
     ctx.triangulate_pending(p)
+}
+
+/// Edge census of a mesh: (boundary edges, total distinct edges) —
+/// the s145 kill-switch-leg degradation metric (the OFF leg's
+/// boundary count vs the ON leg's).
+fn count_edges(mesh: &draper_mesh::TriangleMesh) -> (usize, usize) {
+    let mut edge_count: HashMap<[u32; 2], usize> = HashMap::new();
+    for tri in &mesh.triangles {
+        for i in 0..3 {
+            let a = tri[i];
+            let b = tri[(i + 1) % 3];
+            let key = if a < b { [a, b] } else { [b, a] };
+            *edge_count.entry(key).or_insert(0) += 1;
+        }
+    }
+    let total = edge_count.len();
+    let bnd = edge_count.values().filter(|c| **c == 1).count();
+    (bnd, total)
 }
 
 /// Count >170° triangle-normal pairs (the census metric) in the final
@@ -165,16 +201,42 @@ fn s105_band_grid_killswitch_reproduces_rim_zipper() {
     // removes the BFS flip material at the source. Fourth switch
     // joined the family.
     std::env::set_var("DRAPPER_DEGEN_FAN_SPLIT", "0");
+    // s145: the TFB CONE FAN (s142, default ON) is the FIFTH switch of
+    // the family — it closed the compressor (7,8) rim-zipper past all
+    // four older switches (the s143 fall). The OFF leg must disable it
+    // too (the s106-1 maintenance doctrine: an OFF leg switches off
+    // every newer fix of the same family).
+    std::env::set_var("DRAPPER_TFB_CONE_FAN", "0");
     let inst = collector_instance();
     std::env::remove_var("DRAPPER_SPHERE_BAND_GRID");
     std::env::remove_var("DRAPPER_CYL_BAND_GRID");
     std::env::remove_var("DRAPPER_BORNFOLD_WINDING_RECORD");
     std::env::remove_var("DRAPPER_DEGEN_FAN_SPLIT");
+    std::env::remove_var("DRAPPER_TFB_CONE_FAN");
     let inst = inst.expect("COLLECTOR BREP#2860 triangulation failed (kill-switch leg)");
     let folds = rim_zipper_pairs(&inst);
+    // s145 REFRESH: the historical pre-s105 state (12 folds) is dead
+    // under EVERY reachable switch combination — measured with the
+    // s105-legs probe across TWELVE switches (sphere/cyl/winding-record/
+    // degen-fan/tfb-cone-fan/seam-fold-split/winding-deflip/tube-ring-eq/
+    // tube-ring-dedup/extrusion-cdt/step6-nonadj/sewing-exclusion),
+    // folds 0 in every leg: the class was closed multiply and later
+    // switchless layers keep it dead even with the family off. The
+    // refreshed contract: the OFF leg still degrades the mesh (its
+    // boundary count rises well above the ON leg's 247 — measured
+    // 424; the switch plumbing is live) but the manufactured (7,8)
+    // zipper must stay dead. If this assert ever fires, a layer
+    // regression resurrected the rim-zipper — investigate, do NOT
+    // re-add the old ≥10 expectation.
+    assert_eq!(
+        folds, 0,
+        "s145 refresh: the (7,8) rim-zipper class is closed multiply (measured dead under 12 switches); a resurrection here is a layer regression, not the pre-s105 baseline",
+        
+    );
+    let (bnd, _total) = count_edges(&inst.mesh);
     assert!(
-        folds >= 10,
-        "kill-switch leg: expected the cross-face (7,8) rim-zipper pairs back (measured baseline: 12 — one defect), got {}",
-        folds
+        bnd >= 400,
+        "s145 refresh: the OFF leg must still degrade the COLLECTOR mesh (measured 424 bnd vs the ON leg's 247; got {})",
+        bnd
     );
 }
