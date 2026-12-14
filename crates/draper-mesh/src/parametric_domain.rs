@@ -7166,6 +7166,29 @@ pub fn torus_fillet_band_strip(
     (tris, new_pts)
 }
 
+/// s148: the near-iso pass flag — set by the rescue dispatcher around
+/// the 4th-candidate call (NFB → sail → lune → NEAR-ISO), so the
+/// wiggle retry and its weld-cluster filter only ever run for faces
+/// that every earlier band rejected (bit-stability for all
+/// currently-rescued faces). Tests force the same modes via
+/// DRAPPER_NFB_NEAR_ISO=1 / DRAPPER_NFB_CLUSTER_FILTER=1.
+thread_local! {
+    static NEAR_ISO_PASS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Set the near-iso pass flag (call before the 4th-candidate
+/// `nurbs_fillet_band_strip` call).
+pub fn set_near_iso_pass() {
+    NEAR_ISO_PASS.with(|p| p.set(true));
+}
+
+/// Clear the near-iso pass flag (call after the 4th-candidate call —
+/// pair with `set_near_iso_pass` in a drop-guard pattern or straight
+/// line; the pipeline is single-threaded per face).
+pub fn clear_near_iso_pass() {
+    NEAR_ISO_PASS.with(|p| p.set(false));
+}
+
 /// session-70: NURBS_FILLET_BAND — few-level band grid for Nurbs
 /// fillet faces (the drill HOUSING Nurbs debt class: 97 faces,
 /// 9943 boundary edges post-s69; families f240/f235/f254/f68/f131 …).
@@ -7328,7 +7351,10 @@ pub fn nurbs_fillet_band_strip(
     // contract). pre/mid share the boundary point, mid/suf share
     // theirs, so the ring-edge partition is exact (s69 form).
     let flat_eps = 1e-7 * vspan.max(1e-6);
-    let decompose = |chain: &[usize]| -> Option<(Vec<usize>, Vec<usize>, Vec<usize>)> {
+    // s148: the strict split indices (e1, e2), extracted so the
+    // near-iso wiggle retry below can re-derive the strict baseline
+    // per side without re-walking the chains twice.
+    let split_strict = |chain: &[usize]| -> Option<(usize, usize)> {
         let m = chain.len();
         let mut e1 = 0usize;
         while e1 + 1 < m && vs[chain[e1 + 1]] <= vmin + flat_eps {
@@ -7341,17 +7367,21 @@ pub fn nurbs_fillet_band_strip(
         if e2 <= e1 {
             return None; // no rising section at all
         }
+        Some((e1, e2))
+    };
+    let decompose = |chain: &[usize]| -> Option<(Vec<usize>, Vec<usize>, Vec<usize>)> {
+        let (e1, e2) = split_strict(chain)?;
         Some((
             chain[0..=e1].to_vec(),
             chain[e1..=e2].to_vec(),
             chain[e2..].to_vec(),
         ))
     };
-    let (a_pre, a_mid, a_suf) = match decompose(&a) {
+    let (mut a_pre, mut a_mid, mut a_suf) = match decompose(&a) {
         Some(x) => x,
         None => nfb_fail!("chain A has no rising section"),
     };
-    let (b_pre, b_mid, b_suf) = match decompose(&b) {
+    let (mut b_pre, mut b_mid, mut b_suf) = match decompose(&b) {
         Some(x) => x,
         None => nfb_fail!("chain B has no rising section"),
     };
@@ -7418,14 +7448,162 @@ pub fn nurbs_fillet_band_strip(
         }
         Some(all)
     };
-    let bottom = match merge_edges(b_pre.clone(), a_pre.clone()) {
+    let mut bottom = match merge_edges(b_pre.clone(), a_pre.clone()) {
         Some(x) if x.len() >= 1 => x,
         _ => nfb_fail!("bottom edge merge failed"),
     };
-    let top = match merge_edges(a_suf.clone(), b_suf.clone()) {
+    let mut top = match merge_edges(a_suf.clone(), b_suf.clone()) {
         Some(x) if x.len() >= 1 => x,
         _ => nfb_fail!("top edge merge failed"),
     };
+    // ── s148: NEAR-ISO WIGGLE RETRY (the SPEEDOMETER spiral-blend ──
+    // class) ────────────────────────────────────────────────────
+    // A rim run that wiggles within ~±2% of vspan around v_min/v_max
+    // (a general space-curve trim, NOT an iso-line: the SPEEDOMETER
+    // blend rims on the cylinder side wiggle ±0.16% of vspan) defeats
+    // the strict flat gate (1e-7·vspan): the whole run is swallowed
+    // into a "wall" (measured f2: 114/328 wall split), the flat side
+    // degenerates to a 1-point pinch, the strip build rejects and the
+    // face falls to the legacy spike-chain soup — the trans
+    // SPEEDOMETER 528-bnd root (plates carry 85 more on the shared
+    // rims). Retry when a side pinched AND the absorbed material
+    // carries a LONG near-flat foot (≥8 points, u-span ≥10% of
+    // uspan): re-walk that side on BOTH chains with a 2%-of-vspan
+    // band under a u-monotone guard (the guard keeps the flat run
+    // from biting into the walls past the v-band). Lunes rise
+    // immediately off the pinch and never qualify → the strict
+    // classification (and every currently-accepted band) stays
+    // bit-identical. Adopt only if the retry leaves NO pinch.
+    //
+    // s148-п.1c SCOPE (measured drill collateral: the broad first cut
+    // newly accepted drill lune/sail pinch faces — +4174/+79): the
+    // retry is NOT a default of this function. It runs only in the
+    // dedicated near-iso pass (the 4th rescue candidate at the call
+    // site, after the strict NFB / sail / lune bands all rejected —
+    // i.e. ONLY for faces that today fall to the legacy soup), or
+    // when explicitly forced for tests/forensics:
+    //   DRAPPER_NFB_NEAR_ISO=1  → force on (tests, probes)
+    //   DRAPPER_NFB_NEAR_ISO=0 → hard kill-switch
+    //   unset                  → on ONLY in the near-iso pass.
+    let near_iso_active = std::env::var("DRAPPER_NFB_NEAR_ISO").as_deref() == Ok("1")
+        || (std::env::var("DRAPPER_NFB_NEAR_ISO").as_deref() != Ok("0")
+            && NEAR_ISO_PASS.with(|p| p.get()));
+    // s148-п.1c: the cluster filter is scoped to the retry's own bands —
+    // a pass that never adopts (non-pinch faces, K-guard rejects) must
+    // stay byte-identical to the strict strip.
+    let mut near_iso_adopted = false;
+    if (bottom.len() < 2 || top.len() < 2) && near_iso_active {
+        let band = 2e-2 * vspan;
+        let u_guard = (uspan * 1e-7).max(1e-12);
+        // one relaxed side walk; returns (e, added_vs_strict, added_uspan)
+        let walk = |chain: &[usize], prefix: bool| -> (usize, usize, f64) {
+            let m = chain.len();
+            let base = match split_strict(chain) {
+                Some((e1, e2)) => {
+                    if prefix {
+                        e1
+                    } else {
+                        e2
+                    }
+                }
+                None => return (if prefix { 0 } else { m - 1 }, 0, 0.0),
+            };
+            let mut dir = 0i32;
+            let mut ei = if prefix { 0usize } else { m - 1usize };
+            while let Some(nx) = if prefix {
+                if ei + 1 < m { Some(ei + 1) } else { None }
+            } else if ei > 0 {
+                Some(ei - 1)
+            } else {
+                None
+            } {
+                let pt = chain[nx];
+                let inside = if prefix {
+                    vs[pt] <= vmin + band
+                } else {
+                    vs[pt] >= vmax - band
+                };
+                if !inside {
+                    break;
+                }
+                let du = us[pt] - us[chain[ei]];
+                if dir == 0 {
+                    if du > u_guard {
+                        dir = 1;
+                    } else if du < -u_guard {
+                        dir = -1;
+                    }
+                } else if (dir == 1 && du < -u_guard) || (dir == -1 && du > u_guard) {
+                    break;
+                }
+                ei = nx;
+            }
+            let (added, span) = if prefix {
+                if ei > base {
+                    (ei - base, (us[chain[base]] - us[chain[ei]]).abs())
+                } else {
+                    (0, 0.0)
+                }
+            } else if ei < base {
+                (base - ei, (us[chain[base]] - us[chain[ei]]).abs())
+            } else {
+                (0, 0.0)
+            };
+            (ei, added, span)
+        };
+        let (ea1, na1, sa1) = walk(&a, true);
+        let (eb1, nb1, sb1) = walk(&b, true);
+        let (ea2, na2, sa2) = walk(&a, false);
+        let (eb2, nb2, sb2) = walk(&b, false);
+        let prefix_pinch = bottom.len() < 2;
+        let suffix_pinch = top.len() < 2;
+        let prefix_qual = prefix_pinch && na1 + nb1 >= 8 && sa1.max(sb1) >= 0.1 * uspan;
+        let suffix_qual = suffix_pinch && na2 + nb2 >= 8 && sa2.max(sb2) >= 0.1 * uspan;
+        if prefix_qual || suffix_qual {
+            let (str_a1, str_a2) = split_strict(&a).unwrap_or((0, a.len() - 1));
+            let (str_b1, str_b2) = split_strict(&b).unwrap_or((0, b.len() - 1));
+            let e1a = if prefix_qual { ea1 } else { str_a1 };
+            let e2a = if suffix_qual { ea2 } else { str_a2 };
+            let e1b = if prefix_qual { eb1 } else { str_b1 };
+            let e2b = if suffix_qual { eb2 } else { str_b2 };
+            if e2a > e1a && e2b > e1b {
+                let a_mid2 = &a[e1a..=e2a];
+                let b_mid2 = &b[e1b..=e2b];
+                if a_mid2.len() >= 2 && b_mid2.len() >= 2 {
+                    if let (Some(b2), Some(t2)) = (
+                        merge_edges(b[0..=e1b].to_vec(), a[0..=e1a].to_vec()),
+                        merge_edges(a[e2a..].to_vec(), b[e2b..].to_vec()),
+                    ) {
+                        if b2.len() >= 2 && t2.len() >= 2 {
+                            let (old_bl, old_tl) = (bottom.len(), top.len());
+                            near_iso_adopted = true;
+                            a_pre = a[0..=e1a].to_vec();
+                            a_mid = a_mid2.to_vec();
+                            a_suf = a[e2a..].to_vec();
+                            b_pre = b[0..=e1b].to_vec();
+                            b_mid = b_mid2.to_vec();
+                            b_suf = b[e2b..].to_vec();
+                            bottom = b2;
+                            top = t2;
+                            if std::env::var("DRAPPER_NFB_DEBUG").is_ok() {
+                                eprintln!(
+                                    "[NFB] near-iso retry adopted: prefix_qual={} suffix_qual={} bottom {}->{} top {}->{} walls {}/{}",
+                                    prefix_qual,
+                                    suffix_qual,
+                                    old_bl,
+                                    bottom.len(),
+                                    old_tl,
+                                    top.len(),
+                                    a_mid2.len(),
+                                    b_mid2.len()
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     // ── walls: left = smaller mean u, right = larger ──────────────
     let mean_u =
         |pts: &[usize]| -> f64 { pts.iter().map(|&k| us[k]).sum::<f64>() / pts.len() as f64 };
@@ -7824,6 +8002,75 @@ pub fn nurbs_fillet_band_strip(
                         guard += 1;
                     }
                 }
+                // ── s148: WELD-CLUSTER FILTER ─────────────────────────────
+                // Two slice u's can sit closer than the face-merge weld
+                // tolerance maps in 3D (measured on the SPEEDOMETER
+                // strips: a 2.3e-5 u-cluster → 2.3e-3 in 3D, under the
+                // 4.33e-3 sewing tol): the connector emits both, the
+                // merge welds them into one vertex, every zipper
+                // triangle touching both degenerates and drops, and the
+                // band opens (the trans residue after the near-iso
+                // retry). Skip a slice sample that lands within 5% of
+                // the connector's MEDIAN 3D step of the previously kept
+                // one (well-conditioned connectors have uniform steps —
+                // the filter never fires on them; only sub-weld
+                // duplicates are removed).
+                //
+                // s148-п.1c SCOPE: tied to the near-iso pass (the weld
+                // clusters were measured on the SPEEDOMETER connectors;
+                // drill's accepted-band sub-median pairs are functional —
+                // dropping them measured +380 bnd).
+                //   DRAPPER_NFB_CLUSTER_FILTER=0 → hard kill-switch
+                //   DRAPPER_NFB_CLUSTER_FILTER=1 → force on (tests)
+                //   unset                       → on in the near-iso pass
+                let cluster_filter_active = std::env::var("DRAPPER_NFB_CLUSTER_FILTER").as_deref()
+                    == Ok("1")
+                    || (std::env::var("DRAPPER_NFB_CLUSTER_FILTER").as_deref() != Ok("0")
+                        && near_iso_active
+                        && near_iso_adopted);
+                let slice = if slice.len() >= 2 && cluster_filter_active {
+                    let vprof_c = |g: f64| -> f64 {
+                        let t = (g - u_l) / (u_r - u_l);
+                        v_l + (v_r - v_l) * t
+                    };
+                    let step3d = |a: [f64; 2], b: [f64; 2]| -> f64 {
+                        let pa = nurbs.point_at(a[0], a[1]);
+                        let pb = nurbs.point_at(b[0], b[1]);
+                        ((pa.x - pb.x).powi(2)
+                            + (pa.y - pb.y).powi(2)
+                            + (pa.z - pb.z).powi(2))
+                            .sqrt()
+                    };
+                    let mut steps: Vec<f64> = Vec::with_capacity(slice.len() + 1);
+                    let mut prev_uv = [u_l, v_l];
+                    for &g in slice.iter().chain(std::iter::once(&u_r)) {
+                        steps.push(step3d(prev_uv, [g, vprof_c(g)]));
+                        prev_uv = [g, vprof_c(g)];
+                    }
+                    steps.sort_by(|x, y| x.partial_cmp(y).unwrap_or(std::cmp::Ordering::Equal));
+                    let median = steps[steps.len() / 2];
+                    let min_step = median * 0.05;
+                    if min_step > 0.0 {
+                        let mut kept: Vec<f64> = Vec::with_capacity(slice.len());
+                        let mut last_uv = [u_l, v_l];
+                        for &g in &slice {
+                            let uv_g = [g, vprof_c(g)];
+                            if step3d(last_uv, uv_g) < min_step {
+                                continue; // sub-median cluster member — skip
+                            }
+                            kept.push(g);
+                            last_uv = uv_g;
+                        }
+                        if !kept.is_empty() && step3d(last_uv, [u_r, v_r]) < min_step {
+                            kept.pop();
+                        }
+                        kept
+                    } else {
+                        slice
+                    }
+                } else {
+                    slice
+                };
                 let mut conn = vec![li];
                 for g in slice {
                     let t = (g - u_l) / (u_r - u_l);
@@ -13650,6 +13897,49 @@ pub fn triangulate_surface_consistent(
                     } else {
                         (Vec::new(), Vec::new())
                     };
+                    // s148: NEAR-ISO WIGGLE RETRY — the 4th rescue
+                    // candidate (the SPEEDOMETER spiral-blend strips).
+                    // The strict NFB gate swallows a near-iso wiggle rim
+                    // run into a wall and pinches the flat side to a
+                    // single point; the sail/lune bands reject the
+                    // spiral shape too, and the face falls to the legacy
+                    // spike-chain soup. This candidate re-runs the NFB
+                    // strip with the near-iso pass flag set (the
+                    // wiggle-tolerant flat-run reclassification + the
+                    // weld-cluster filter). Computed for every
+                    // strict-NFB-rejecting hole-free Nurbs face (the
+                    // pass is inert without a pinch — the retry never
+                    // adopts and the filter stays off, so non-pinch
+                    // rejects return the identical empty strip); its
+                    // ACCEPTANCE runs last, so any face rescued by
+                    // NFB/sail/lune today is bit-identical.
+                    // Kill-switch: DRAPPER_NFB_NEAR_ISO=0.
+                    let near_iso_band_strip: (Vec<usize>, Vec<[f64; 2]>) = if holes_2d.is_empty()
+                        && nurbs_band_strip.0.is_empty()
+                        && (n_unused > 0 || legacy_extra_bnd > 0)
+                        && std::env::var("DRAPPER_NFB_NEAR_ISO").as_deref() != Ok("0")
+                    {
+                        match surface {
+                            Surface::Nurbs(nr) => {
+                                set_near_iso_pass();
+                                let r =
+                                    nurbs_fillet_band_strip(nr, &boundary_2d, params.max_deviation);
+                                clear_near_iso_pass();
+                                if std::env::var("DRAPPER_NFB_DEBUG").is_ok() {
+                                    eprintln!(
+                                        "[NFB near-iso candidate] label={} tris={} new_pts={}",
+                                        current_face_label(),
+                                        r.0.len() / 3,
+                                        r.1.len()
+                                    );
+                                }
+                                r
+                            }
+                            _ => (Vec::new(), Vec::new()),
+                        }
+                    } else {
+                        (Vec::new(), Vec::new())
+                    };
                     // session-84: LEGACY LATTICE RESCUE — the residual
                     // interior-drop class that NO existing arm covers:
                     // legacy earcut used every ring vertex (n_unused==0),
@@ -13730,6 +14020,7 @@ pub fn triangulate_surface_consistent(
                         || !nurbs_band_strip.0.is_empty()
                         || !sail_band_strip.0.is_empty()
                         || !lune_band_strip.0.is_empty()
+                        || !near_iso_band_strip.0.is_empty()
                         || sail_cdt_candidate
                         // s88: debt-laden torus faces with NO unused ring
                         // verts and NO accepted strip candidate still need
@@ -14524,6 +14815,94 @@ pub fn triangulate_surface_consistent(
                             } else {
                                 log::debug!(
                                     "[f{}] LUNE_FILLET_BAND candidate rejected by never-worsen gate (rim {} vs {}, extra {} vs {})",
+                                    current_face_label(),
+                                    strip_rim,
+                                    legacy_rim_count,
+                                    strip_extra,
+                                    legacy_extra_bnd
+                                );
+                            }
+                        }
+                        // s148: NEAR-ISO WIGGLE RETRY acceptance — the
+                        // 4th candidate, same never-worsen shape as the
+                        // s70 strip (rim ≥ legacy, extra ≤ legacy,
+                        // strictly better on one axis). Runs last: any
+                        // face rescued by NFB/sail/lune never reaches
+                        // it; the ones that do are today's legacy
+                        // spike-chain soup faces.
+                        if !strip_accepted && !near_iso_band_strip.0.is_empty() {
+                            let mut strip = near_iso_band_strip.0.clone();
+                            let strip_new = &near_iso_band_strip.1;
+                            let strip_rim = {
+                                let mut edges: std::collections::HashSet<(usize, usize)> =
+                                    std::collections::HashSet::new();
+                                for c in strip.chunks_exact(3) {
+                                    for k in 0..3 {
+                                        let a = c[k];
+                                        let b = c[(k + 1) % 3];
+                                        edges.insert((a.min(b), a.max(b)));
+                                    }
+                                }
+                                let mut cnt = 0usize;
+                                for i in 0..n_boundary {
+                                    let j = (i + 1) % n_boundary;
+                                    if edges.contains(&(i.min(j), i.max(j))) {
+                                        cnt += 1;
+                                    }
+                                }
+                                cnt
+                            };
+                            let strip_extra = extra_boundary_edges(&strip);
+                            let legacy_rim_count = {
+                                let mut edges: std::collections::HashSet<(usize, usize)> =
+                                    std::collections::HashSet::new();
+                                for c in tris.chunks_exact(3) {
+                                    for k in 0..3 {
+                                        let a = c[k];
+                                        let b = c[(k + 1) % 3];
+                                        edges.insert((a.min(b), a.max(b)));
+                                    }
+                                }
+                                let mut cnt = 0usize;
+                                for i in 0..n_boundary {
+                                    let j = (i + 1) % n_boundary;
+                                    if edges.contains(&(i.min(j), i.max(j))) {
+                                        cnt += 1;
+                                    }
+                                }
+                                cnt
+                            };
+                            let never_worse = strip_rim >= legacy_rim_count
+                                && strip_extra <= legacy_extra_bnd
+                                && (strip_rim > legacy_rim_count
+                                    || strip_extra < legacy_extra_bnd);
+                            if never_worse {
+                                let base = all_uv.len();
+                                for p in strip_new.iter() {
+                                    all_uv.push(Point2d::new(p[0], p[1]));
+                                }
+                                for idx in strip.iter_mut() {
+                                    if *idx >= n_boundary {
+                                        *idx = base + (*idx - n_boundary);
+                                    }
+                                }
+                                log::warn!(
+                                    "[f{}] NEAR_ISO_BAND rescue: wiggle-tolerant band grid accepted (non-rim bnd edges {} → {}, rim edges {} → {}, {} → {} tris, {} analytic level pts, interior Steiners dropped)",
+                                    current_face_label(),
+                                    legacy_extra_bnd,
+                                    strip_extra,
+                                    legacy_rim_count,
+                                    strip_rim,
+                                    tris.len() / 3,
+                                    strip.len() / 3,
+                                    strip_new.len(),
+                                );
+                                tris = strip;
+                                rescued_by_cdt = true;
+                                strip_accepted = true;
+                            } else {
+                                log::debug!(
+                                    "[f{}] NEAR_ISO_BAND candidate rejected by never-worsen gate (rim {} vs {}, extra {} vs {})",
                                     current_face_label(),
                                     strip_rim,
                                     legacy_rim_count,
