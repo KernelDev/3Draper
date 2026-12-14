@@ -1406,8 +1406,72 @@ impl TriangleMesh {
         // (trans @0.50 1373→1483); this guard refuses only
         // cross-face hits colliding with the face's OWN bit-exact
         // claim inside a shared triangle.
-        let exact_priority_on =
-            std::env::var("DRAPPER_MERGE_EXACT_PRIORITY").as_deref() == Ok("1");
+        // s146/s147 EXACT-PRIORITY GUARD — mode selection:
+        //   DRAPPER_MERGE_EXACT_PRIORITY=0  → fully OFF (bit-identical
+        //     legacy, the s145 frozen baseline path);
+        //   DRAPPER_MERGE_EXACT_PRIORITY=1  → the s146 rule verbatim
+        //     (forensics/legacy opt-in);
+        //   unset (DEFAULT)                → the s147 RING-SEPARATED rule
+        //     — the s146 hinge refusal narrowed by two measured class
+        //     separators so it can run by default (the s147 promotion).
+        //
+        // s147 ROOT (measured on the full opt-in collateral census:
+        // drill 2040 pairs / Vulcan 371 / compr 59 / Spit 9 vs the
+        // KEEP class trans 60+2 — see s147-п.1a):
+        // the s146 conditions fire on TWO structurally different
+        // families and only one of them is debt.
+        //
+        // (A) LATTICE/RING family (drill annuli r=0.630 tol-hitting
+        //     the parallel rim r=0.645; Vulcan bands with
+        //     step_i/tol≈1.06; compr tracking curves; Spit micro-drift
+        //     duplicates): the conflict REPEATS along vi's own chain —
+        //     vi's chain neighbours tolerance-weld into the same
+        //     partner structure (the «rings are welded in a cascade
+        //     along the whole length» of the s146 worklog), or the
+        //     chain density sits far from the hinge band. These welds
+        //     ARE the frozen lattice baselines (the session-56
+        //     cooperative collapse) — refusing them is pure collateral
+        //     (s146: drill +2191/+557, Vulcan +528/+177, Spit +18/+2,
+        //     compr +80/+0). SUPPRESS.
+        // (B) HINGE family (trans screws @LOD 0.50/0.25: the circle
+        //     chain meets the shared arc chain transversally at the
+        //     rim hinge; vi's chain neighbours weld EXACTLY (the
+        //     circle points 336/337) — vi is the isolated
+        //     missing-identity point; chain density step_i/tol
+        //     ∈ [4.73, 6.31] on every measured pair): the weld
+        //     collapses the wedge fan into the partner chain, the
+        //     surviving fan folds double-cover the partner face,
+        //     flap-cleanup removes them, the shared rim loses its
+        //     second users → 24 merge drops → 21 bnd per screw.
+        //     REFUSE. Measured: @0.50 1373→875 (−498), @0.25
+        //     249→201 (−48), default bit-exact.
+        //
+        // The three s147 separators (measured gaps, no value inside
+        // them on the whole 2.5k-pair census):
+        //   (5) CHAIN-CASCADE: among the 6 nearest incoming points
+        //       beyond vi's tolerance ball, at least one cross-face
+        //       TOLERANCE weld → the conflict is chain-wide →
+        //       suppress. (drill rings/compr f2/f21/Spit f23 measured
+        //       cascade-positive; ALL trans pairs cascade-negative.)
+        //   (6) CHAIN-DENSITY BAND: 3.5 < step_i/tol < 6.8 → refuse.
+        //       trans measured [4.73, 6.31]; every non-cascade
+        //       collateral pair measured ≤1.5 or ≥7.43 (compr 1.10,
+        //       Spit f51 1.51, Spit f24 7.43, f14 8.03, f57 165,
+        //       f70 90; Vulcan max in-band count ZERO, p90 1.84).
+        //   (7) WEDGE-GAP: d/step_i < 0.20 → refuse. trans measured
+        //       [0.090, 0.172]; the one in-band cascade-negative drill
+        //       stray (f48: benign wedge, refusing it = +2 tris,
+        //       bnd unchanged) measured 0.243; compr f11 0.65,
+        //       f13 0.26, Spit f51 0.62. Physical reading: the hinge
+        //       gap must be a small fraction of the chain step (two
+        //       chains nearly TOUCHING — the T-junction family), not
+        //       a parallel-chain offset of a quarter of the step.
+        let exact_priority_env =
+            std::env::var("DRAPPER_MERGE_EXACT_PRIORITY").unwrap_or_default();
+        let exact_priority_s146 = exact_priority_env == "1";
+        let exact_priority_off = exact_priority_env == "0";
+        let exact_priority_s147 = !exact_priority_s146 && !exact_priority_off;
+        let exact_priority_on = exact_priority_s146 || exact_priority_s147;
         // bit-exact local vertex index of the incoming face (built once,
         // lazily — O(V) per merge call worst case, same order as the
         // flip-guard's vert_tris).
@@ -1428,6 +1492,15 @@ impl TriangleMesh {
         let mut incoming_exact: std::collections::HashMap<VertexKey, u32> =
             std::collections::HashMap::new();
         let mut exact_priority_refusals = 0usize;
+        // s147-п.1a: extended per-pair diagnostics (env-gated, zero cost
+        // when unset) — the exact geometry of every refusal candidate:
+        // d(vi,E) vs merge tolerance, the chain steps on both sides of
+        // the pair (nearest incoming point beyond the tolerance ball),
+        // and both point coordinates at full FP precision. Built to
+        // attribute the drill/Vulcan/Spit/compr collateral classes of
+        // the s146 guard and design the ring/hinge discriminator.
+        let dump_exact_pairs =
+            std::env::var("DRAPPER_DUMP_EXACT_PAIRS").is_ok();
         if exact_priority_on && !other.vertices.is_empty() {
             let mut incoming_exact_built = false;
             for (vi, vertex) in other.vertices.iter().enumerate() {
@@ -1482,18 +1555,120 @@ impl TriangleMesh {
                 // exactly one incoming point — vj. Count every vertex
                 // of the incoming face within merge_tol of vi.
                 let tol = dedup_map.tolerance();
+                let vj_pos = other.vertices[vj as usize];
                 let mut ball_count = 0usize;
-                for q in other.vertices.iter() {
-                    let d = ((vertex.x - q.x).powi(2)
+                // s147-п.1a: the same sweep also tracks both chain
+                // steps — the nearest incoming point BEYOND the ball
+                // for vi (own chain) and for vj (partner chain), the
+                // local geometry the ring/hinge discriminator needs.
+                let mut vi_step = f64::INFINITY;
+                let mut vj_step = f64::INFINITY;
+                let mut six_d = [f64::INFINITY; 6];
+                let mut six_idx = [u32::MAX; 6];
+                for (qi, q) in other.vertices.iter().enumerate() {
+                    let dq = ((vertex.x - q.x).powi(2)
                         + (vertex.y - q.y).powi(2)
                         + (vertex.z - q.z).powi(2))
                         .sqrt();
-                    if d <= tol && d > 0.0 {
+                    if dq <= tol && dq > 0.0 {
                         ball_count += 1;
+                    } else if dq > tol && dq < vi_step {
+                        vi_step = dq;
+                    }
+                    // top-6 nearest beyond the ball (insertion sort into
+                    // fixed slots; vi itself never enters: d(vi,vi)=0)
+                    if dq > tol && dq < six_d[5] {
+                        let mut k = 5usize;
+                        while k > 0 && six_d[k - 1] > dq {
+                            k -= 1;
+                        }
+                        let mut j = 5usize;
+                        while j > k {
+                            six_d[j] = six_d[j - 1];
+                            six_idx[j] = six_idx[j - 1];
+                            j -= 1;
+                        }
+                        six_d[k] = dq;
+                        six_idx[k] = qi as u32;
+                    }
+                    let dqj = ((vj_pos.x - q.x).powi(2)
+                        + (vj_pos.y - q.y).powi(2)
+                        + (vj_pos.z - q.z).powi(2))
+                        .sqrt();
+                    if dqj > tol && dqj < vj_step {
+                        vj_step = dqj;
                     }
                 }
                 if ball_count == 1 {
-                    exact_priority_candidates.insert(vi);
+                    // s147 separators (5)+(6)+(7) — applied only in the
+                    // DEFAULT (s147) mode; the =1 opt-in keeps the raw
+                    // s146 rule verbatim (forensics).
+                    let density = if tol > 0.0 {
+                        vi_step / tol
+                    } else {
+                        f64::INFINITY
+                    };
+                    let gap_ratio = if vi_step > 0.0 {
+                        d / vi_step
+                    } else {
+                        f64::INFINITY
+                    };
+                    let in_band = density > 3.5 && density < 6.8 && gap_ratio < 0.20;
+                    let mut cascade_hits = 0usize;
+                    if exact_priority_s147 && in_band {
+                        for &qi in six_idx.iter() {
+                            if qi == u32::MAX {
+                                break;
+                            }
+                            let q = &other.vertices[qi as usize];
+                            let probe = if face_aware {
+                                dedup_map.get_face_aware(q, incoming_fid)
+                            } else {
+                                dedup_map.get(q)
+                            };
+                            if let Some(idx) = probe {
+                                if dedup_map.last_get_was_tolerance()
+                                    && (idx as usize) < merge_start_vertices
+                                {
+                                    cascade_hits += 1;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    let refused = if exact_priority_s147 {
+                        in_band && cascade_hits == 0
+                    } else {
+                        true
+                    };
+                    if refused {
+                        exact_priority_candidates.insert(vi);
+                    }
+                    if dump_exact_pairs {
+                        eprintln!(
+                            "EXACTPAIR fid={} vi={} vj={} E={} d={:.9e} tol={:.9e} ratio={:.4} step_i={:.9e} step_j={:.9e} density={:.4} gap={:.4} in_band={} cascade={} refused={} vi_p=({:.12},{:.12},{:.12}) vj_p=({:.12},{:.12},{:.12})",
+                            incoming_fid,
+                            vi,
+                            vj,
+                            existing_idx,
+                            d,
+                            tol,
+                            d / tol,
+                            vi_step,
+                            vj_step,
+                            density,
+                            gap_ratio,
+                            in_band as u8,
+                            cascade_hits,
+                            refused as u8,
+                            vertex.x,
+                            vertex.y,
+                            vertex.z,
+                            vj_pos.x,
+                            vj_pos.y,
+                            vj_pos.z
+                        );
+                    }
                 }
             }
         }
@@ -1720,6 +1895,36 @@ impl TriangleMesh {
                             pp(b),
                             pp(c)
                         );
+                    }
+                    // s147-п.1a: the full local fan around a degenerate
+                    // drop — every incoming triangle sharing a local
+                    // vertex, with its mapped projection (env-gated).
+                    // Built to measure which fan triangles survive the
+                    // weld and which remnant edges lose their second
+                    // user (the rim-tear mechanism of the s146 class).
+                    if std::env::var("DRAPPER_DUMP_MERGE_FAN").is_ok() {
+                        eprintln!(
+                            "[MERGE FAN fid={} around src={} local ({},{},{})]",
+                            other_face_id, src_idx, tri[0], tri[1], tri[2]
+                        );
+                        for (f_idx, f_tri) in other.triangles.iter().enumerate() {
+                            if f_tri.iter().any(|lv| {
+                                lv == &tri[0] || lv == &tri[1] || lv == &tri[2]
+                            }) {
+                                let fa = index_map[f_tri[0] as usize];
+                                let fb = index_map[f_tri[1] as usize];
+                                let fc = index_map[f_tri[2] as usize];
+                                let degen = if fa == fb || fb == fc || fa == fc {
+                                    " DEGEN"
+                                } else {
+                                    ""
+                                };
+                                eprintln!(
+                                    "  FANTRI src={} local ({},{},{}) mapped ({},{},{}){}",
+                                    f_idx, f_tri[0], f_tri[1], f_tri[2], fa, fb, fc, degen
+                                );
+                            }
+                        }
                     }
                     continue;
                 }
