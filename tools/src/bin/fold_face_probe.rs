@@ -285,6 +285,7 @@ fn main() {
         let mut brep_junction = 0usize;
         let mut brep_thinface = 0usize;
         let mut brep_seamrim = 0usize;
+        let mut brep_phantom = 0usize;
         // session-121: per-(instance, face) cache of the rim polyline
         // far-loop min distance — the RIM-GAP witness input.
         let mut rim_far_cache: HashMap<u64, Option<f64>> = HashMap::new();
@@ -1228,6 +1229,39 @@ fn main() {
                 brep_seamrim += 1;
             }
             let seamrim_str = if seamrim { " SEAM-RIM" } else { "" };
+            // s149: PHANTOM-FOLD (region containment) exemption — the
+            // FOLD-OVER "same-side apexes" test is LINE-side: for
+            // tangential-blend seams (the s148 near-iso band blades vs
+            // the s149-CDT planar rim fans on SPEEDOMETER — measured 34
+            // pairs) the wedges share the line side but cover disjoint
+            // regions (the blade extends radially OUTSIDE the planar
+            // face). Explicit containment: neither triangle's interior
+            // representative (25% from the shared edge toward its apex)
+            // falls inside the partner → phantom, not debt. Mirrors the
+            // production bornfold guard (DRAPPER_BORNFOLD_CONTAINMENT).
+            // Kill-switch: DRAPPER_PHANTOM_FOLD=0.
+            let phantom_candidate = !tangent_exempt
+                && !subtol
+                && !knife
+                && !coil
+                && !junction
+                && !thinface
+                && !seamrim
+                && class == "FOLD-OVER"
+                && std::env::var("DRAPPER_PHANTOM_FOLD").as_deref() != Ok("0");
+            let (phantom, phantom_why) = if phantom_candidate {
+                surf_exempt::phantom_fold(
+                    &mesh.vertices,
+                    &mesh.triangles[t0],
+                    &mesh.triangles[t1],
+                )
+            } else {
+                (false, String::new())
+            };
+            if phantom {
+                brep_phantom += 1;
+            }
+            let phantom_str = if phantom { " PHANTOM-FOLD" } else { "" };
             // session-121 recon (read-only, env-gated): for each REAL
             // (non-exempt / non-subtol / non-knife / non-coil /
             // non-junction) pair, dump the triad's edges + the coil
@@ -1321,14 +1355,14 @@ fn main() {
                 );
             }
             println!(
-                "[{}{}{}{}{}{}{}]{} brep_idx={} {} BREP#{} ang={:.2} faces=({},{}) types=({},{}) step=({},{}) tris=({:?},{:?}) areas=({:.4},{:.4}) h=({:.4},{:.4}) {} {}{}{}{}{}{}{}{} mid=({:.2},{:.2},{:.2})",
+                "[{}{}{}{}{}{}{}]{} brep_idx={} {} BREP#{} ang={:.2} faces=({},{}) types=({},{}) step=({},{}) tris=({:?},{:?}) areas=({:.4},{:.4}) h=({:.4},{:.4}) {} {}{}{}{}{}{}{}{}{} mid=({:.2},{:.2},{:.2})",
                 class,
                 sliver_class,
                 subtol_str,
                 knife_str,
                 coil_str,
                 junction_str,
-                format!("{}{}", thinface_str, seamrim_str),
+                format!("{}{}{}", thinface_str, seamrim_str, phantom_str),
                 exempt_str,
                 i,
                 inst.name,
@@ -1354,6 +1388,7 @@ fn main() {
                 if junction { &junction_why } else { "" },
                 if thinface { &thinface_why } else { "" },
                 if seamrim { &seamrim_why } else { "" },
+                if phantom { &phantom_why } else { "" },
                 params_note,
                 (a.x + b.x) / 2.0,
                 (a.y + b.y) / 2.0,
@@ -1433,7 +1468,7 @@ fn main() {
                 }
             }
             println!(
-                "--- brep_idx={} {} BREP#{}: {} pairs >170° ({} tangent-exempt, {} sub-tol weld-noise, {} knife-fin pinch, {} coil-turn weld, {} junction-sliver, {} thin-face, {} seam-rim microfold, {} real){}",
+                "--- brep_idx={} {} BREP#{}: {} pairs >170° ({} tangent-exempt, {} sub-tol weld-noise, {} knife-fin pinch, {} coil-turn weld, {} junction-sliver, {} thin-face, {} seam-rim microfold, {} phantom-fold, {} real){}",
                 i,
                 inst.name,
                 inst.brep_id,
@@ -1445,6 +1480,7 @@ fn main() {
                 brep_junction,
                 brep_thinface,
                 brep_seamrim,
+                brep_phantom,
                 brep_pairs
                     - brep_exempt
                     - brep_subtol
@@ -1452,7 +1488,8 @@ fn main() {
                     - brep_coil
                     - brep_junction
                     - brep_thinface
-                    - brep_seamrim,
+                    - brep_seamrim
+                    - brep_phantom,
                 eff_tol
                     .map(|t| format!(" eff_tol={:.4}", t))
                     .unwrap_or_default()
