@@ -1,5 +1,11 @@
 //! s146: EXACT-PRIORITY merge guard (opt-in DRAPPER_MERGE_EXACT_PRIORITY=1).
 //!
+//! s147 SEMANTICS UPDATE: after the s147 ring/hinge separation the
+//! guard modes are: =0 fully OFF (bit-identical legacy), =1 the raw
+//! s146 rule verbatim (these tests), unset the s147 RING-SEPARATED
+//! rule (default — see s147_ring_separation_test.rs). Scenario 1
+//! (legacy) pins =0 explicitly since "unset" no longer means legacy.
+//!
 //! MEASURED ROOT CAUSE (s146 forensics, trans @LOD 0.50, MHCS screws,
 //! 21 bnd/screw): two EDGE chains of ONE face meet at a hinge vertex
 //! under a sharp angle (arc STEP#57783 in plane z=−1.5, 0.0237 step;
@@ -111,8 +117,9 @@ fn has_vertex_at(mesh: &TriangleMesh, p: [f64; 3]) -> bool {
 fn s146_exact_priority_scenarios() {
     let _guard = S146_ENV_LOCK.lock().unwrap();
 
-    // ── 1. LEGACY (env unset): weld happens, wedge drops ──────────
-    std::env::remove_var("DRAPPER_MERGE_EXACT_PRIORITY");
+    // ── 1. LEGACY (=0 — the explicit off-switch, s147 semantics): the
+    // weld happens, the wedge drops ─────────────────────────────────
+    std::env::set_var("DRAPPER_MERGE_EXACT_PRIORITY", "0");
     {
         let mut target = TriangleMesh::new();
         let mut dedup = VertexDedupMap::with_tolerance(merge_tol());
