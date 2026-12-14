@@ -1656,3 +1656,120 @@ mod thin_face_tests {
         assert_eq!(why, "no-witness");
     }
 }
+
+// ============================================================
+// s149: PHANTOM-FOLD (region containment) exemption
+// ============================================================
+
+/// s149: is a >170° same-side-apexes pair a REGION-COMPLETE phantom?
+///
+/// The FOLD-OVER taxonomy counts "same-side apexes" pairs as genuine
+/// double coverage. That test is LINE-side: both wedges share a side of
+/// the shared-edge LINE. For TANGENTIAL-BLEND seams (measured: the
+/// SPEEDOMETER plates × s148 near-iso band strips — the blade leaves the
+/// plate rim at ~1° tilt, radially OUTSIDE the planar face) the two
+/// wedges share the line side but cover DISJOINT regions — the pair is a
+/// phantom fold, not debt.
+///
+/// Explicit test: each triangle's interior representative — 25% of the
+/// way from the shared-edge midpoint toward its apex (safely inside:
+/// 25% of the apex height) — orthogonally projected onto the partner's
+/// plane must fall inside the partner triangle (3D barycentric, eps
+/// 1e-9). An overlap exists when EITHER direction contains; neither →
+/// phantom. Degenerate inputs return `false` (never exempt on malformed
+/// geometry). Mirrors the production bornfold guard
+/// (DRAPPER_BORNFOLD_CONTAINMENT in draper-mesh/watertight.rs).
+pub fn phantom_fold(
+    verts: &[Point3d],
+    tri0: &[u32; 3],
+    tri1: &[u32; 3],
+) -> (bool, String) {
+    // shared edge (either traversal orientation)
+    let dirs = |t: &[u32; 3]| -> [(u32, u32); 3] {
+        [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])]
+    };
+    let d0 = dirs(tri0);
+    let d1 = dirs(tri1);
+    let mut shared: Option<(u32, u32)> = None;
+    for e0 in &d0 {
+        for e1 in &d1 {
+            if (e0.0 == e1.0 && e0.1 == e1.1) || (e0.0 == e1.1 && e0.1 == e1.0) {
+                shared = Some((e0.0, e0.1));
+            }
+        }
+    }
+    let Some((ea, eb)) = shared else {
+        return (false, "no-shared-edge".to_string());
+    };
+    let a = verts[ea as usize];
+    let b = verts[eb as usize];
+    let apex_of = |t: &[u32; 3]| -> Option<Point3d> {
+        for &v in t {
+            if v != ea && v != eb {
+                return Some(verts[v as usize]);
+            }
+        }
+        None
+    };
+    let (Some(c0), Some(c1)) = (apex_of(tri0), apex_of(tri1)) else {
+        return (false, "degenerate-apex".to_string());
+    };
+    // interior representative: 25% from the shared-edge midpoint toward
+    // the apex
+    let q_of = |c: &Point3d| -> [f64; 3] {
+        let mid = [
+            (a.x + b.x) * 0.5,
+            (a.y + b.y) * 0.5,
+            (a.z + b.z) * 0.5,
+        ];
+        [
+            mid[0] + 0.25 * (c.x - mid[0]),
+            mid[1] + 0.25 * (c.y - mid[1]),
+            mid[2] + 0.25 * (c.z - mid[2]),
+        ]
+    };
+    let contains = |q: [f64; 3], keeper: &[u32; 3]| -> bool {
+        let k0 = verts[keeper[0] as usize];
+        let k1 = verts[keeper[1] as usize];
+        let k2 = verts[keeper[2] as usize];
+        let e1 = [k1.x - k0.x, k1.y - k0.y, k1.z - k0.z];
+        let e2 = [k2.x - k0.x, k2.y - k0.y, k2.z - k0.z];
+        let n = [
+            e1[1] * e2[2] - e1[2] * e2[1],
+            e1[2] * e2[0] - e1[0] * e2[2],
+            e1[0] * e2[1] - e1[1] * e2[0],
+        ];
+        let n2 = n[0] * n[0] + n[1] * n[1] + n[2] * n[2];
+        if n2 < 1e-30 {
+            return false; // degenerate keeper — not a containment proof
+        }
+        let nl = n2.sqrt();
+        let dq = [q[0] - k0.x, q[1] - k0.y, q[2] - k0.z];
+        let dist = (dq[0] * n[0] + dq[1] * n[1] + dq[2] * n[2]) / nl;
+        let qp = [
+            q[0] - dist * n[0] / nl,
+            q[1] - dist * n[1] / nl,
+            q[2] - dist * n[2] / nl,
+        ];
+        let d = [qp[0] - k0.x, qp[1] - k0.y, qp[2] - k0.z];
+        let a11 = e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2];
+        let a12 = e1[0] * e2[0] + e1[1] * e2[1] + e1[2] * e2[2];
+        let a22 = e2[0] * e2[0] + e2[1] * e2[1] + e2[2] * e2[2];
+        let b1 = e1[0] * d[0] + e1[1] * d[1] + e1[2] * d[2];
+        let b2 = e2[0] * d[0] + e2[1] * d[1] + e2[2] * d[2];
+        let det = a11 * a22 - a12 * a12;
+        if det.abs() < 1e-30 {
+            return false;
+        }
+        let beta = (a22 * b1 - a12 * b2) / det;
+        let gamma = (a11 * b2 - a12 * b1) / det;
+        let alpha = 1.0 - beta - gamma;
+        alpha >= -1e-9 && beta >= -1e-9 && gamma >= -1e-9
+    };
+    let overlap = contains(q_of(&c0), tri1) || contains(q_of(&c1), tri0);
+    if overlap {
+        (false, "regions-overlap".to_string())
+    } else {
+        (true, "phantom-containment".to_string())
+    }
+}

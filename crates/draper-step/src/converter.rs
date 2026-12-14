@@ -17963,7 +17963,7 @@ fn earcutr_triangulate_planar_converter(
     }
 
     // Run triangulation via draper-mesh adapter (tries earcut int, i_triangle, earcutr)
-    let triangle_indices = draper_mesh::earcut_adapter::triangulate_polygon_with_holes(&coords, &hole_indices);
+    let mut triangle_indices = draper_mesh::earcut_adapter::triangulate_polygon_with_holes(&coords, &hole_indices);
 
     // Diagnostic: count degenerate triangles produced by adapter
     {
@@ -18035,6 +18035,242 @@ fn earcutr_triangulate_planar_converter(
         if idx as usize >= n_verts {
             log::warn!("earcutr produced out-of-bounds index {} (max {})", idx, n_verts - 1);
             return None;
+        }
+    }
+
+    // ── s149: PLANE EQUAL-RIM CLEAN-INTERIOR CDT ARM ──────────────────
+    // The s88 (Torus) / s127 (Cylinder) / s139 (Extrusion) CDT family's
+    // planar member. Measured root of the SPEEDOMETER 45-bnd residual
+    // (s148-п.1д, "planar Steiner encroachment"): earcut's ear-clipping
+    // on a DENSE smooth rim emits an EAR-NEEDLE WHEEL — every eaten ear
+    // is a triangle of three CONSECUTIVE rim points (i, i+1, i+2) whose
+    // base chord (i, i+2) is interior-shared with the next connector.
+    // Topologically clean pre-merge (chords 2-user), but geometrically
+    // each needle is a sub-resolution sliver (measured h=0.0012 <
+    // res_tol 0.0043): when the neighbouring face attaches near-coplanar
+    // blades to the same rim (the s148 near-iso band strips), the s89
+    // flap-cleaner eats each needle as a fold-over ear and OPENS the
+    // welded rim — 3 bnd per ear (the chord + both half-edges; measured
+    // 15 ears on two plate faces = the 45-bnd census, f7 26 + f1 12 +
+    // f2 4 + f6 3).
+    //
+    // The arm re-routes the emission to the constrained Delaunay CDT
+    // (custom_cdt: earcut + Lawson flips + unused-ring repair): the
+    // Delaunay flips dissolve the ear wheel into proper rim fans
+    // (thickness ≈ ring separation, far above any res_tol) — nothing
+    // for the flap-cleaner to eat, the rims weld cross-face.
+    //
+    // Never-worsen gates (all must hold; legacy kept otherwise):
+    //   1. equal RIM coverage (cdt_ring == legacy_ring — the cross-face
+    //      watertight contract: consecutive (i,i+1) pairs of the outer
+    //      AND every hole rim present as triangle edges);
+    //   2. FULLY-clean CDT interior (cdt_extra == 0: no 1-user
+    //      non-rim edges — the s139 clean-interior doctrine);
+    //   3. strictly FEWER ear-needles (cdt_ears < legacy_ears — the
+    //      measured class signature; a needle = a triangle whose three
+    //      vertices are consecutive on one rim);
+    //   4. fold gate (cdt_neg <= legacy_neg — the s65 lesson, planar
+    //      form: winding-inverted triangles, 2D signed area < 0);
+    //   5. s82 overlap guard (reject a corrupted CDT: overlap > 15%
+    //      AND far worse than legacy's — self-intersecting input).
+    // Kill-switch: DRAPPER_PLANE_CDT=0 (bit-exact legacy).
+    if !valid_hole_indices.is_empty()
+        && std::env::var("DRAPPER_PLANE_CDT").as_deref() != Ok("0")
+    {
+        let n_outer = outer_2d.len();
+        // hole spans in the combined vertex array ([outer]ole0]...])
+        let hole_spans: Vec<(usize, usize)> = hole_indices
+            .iter()
+            .enumerate()
+            .map(|(k, &start)| {
+                (
+                    start,
+                    if k + 1 < hole_indices.len() {
+                        hole_indices[k + 1]
+                    } else {
+                        n_verts
+                    },
+                )
+            })
+            .collect();
+        // rim edge set: outer (i, i+1 mod n) + each hole's ring
+        let rim_edges: std::collections::HashSet<(usize, usize)> = {
+            let mut rims = std::collections::HashSet::new();
+            for i in 0..n_outer {
+                let j = (i + 1) % n_outer;
+                rims.insert((i.min(j), i.max(j)));
+            }
+            for &(hs, he) in &hole_spans {
+                let hlen = he - hs;
+                for i in 0..hlen {
+                    let a = hs + i;
+                    let b = hs + (i + 1) % hlen;
+                    rims.insert((a.min(b), a.max(b)));
+                }
+            }
+            rims
+        };
+        let edge_counts = |flat: &[u32]| -> std::collections::HashMap<(usize, usize), usize> {
+            let mut m = std::collections::HashMap::new();
+            for c in flat.chunks_exact(3) {
+                for k in 0..3 {
+                    let a = c[k] as usize;
+                    let b = c[(k + 1) % 3] as usize;
+                    if a != b {
+                        *m.entry((a.min(b), a.max(b))).or_default() += 1;
+                    }
+                }
+            }
+            m
+        };
+        let ring_present = |counts: &std::collections::HashMap<(usize, usize), usize>| -> usize {
+            let mut n = 0;
+            for e in &rim_edges {
+                if counts.contains_key(e) {
+                    n += 1;
+                }
+            }
+            n
+        };
+        let extra_bnd = |counts: &std::collections::HashMap<(usize, usize), usize>| -> usize {
+            counts
+                .iter()
+                .filter(|(e, &n)| n == 1 && !rim_edges.contains(e))
+                .count()
+        };
+        // ear-needle: a triangle whose three vertices are consecutive
+        // indices of ONE rim (outer or a hole), including wraparound
+        let is_consec = |sorted: [usize; 3], len: usize| -> bool {
+            let [i, j, k] = sorted;
+            (j == i + 1 && k == j + 1)
+                || (i == 0 && j == 1 && k == len - 1)
+                || (i == 0 && j == len - 2 && k == len - 1)
+        };
+        let rim_ears = |flat: &[u32]| -> usize {
+            let mut n = 0;
+            for c in flat.chunks_exact(3) {
+                let mut v = [c[0] as usize, c[1] as usize, c[2] as usize];
+                v.sort();
+                if v[0] < n_outer && v[2] < n_outer {
+                    if is_consec(v, n_outer) {
+                        n += 1;
+                    }
+                } else {
+                    for &(hs, he) in &hole_spans {
+                        if v[0] >= hs && v[2] < he {
+                            if is_consec([v[0] - hs, v[1] - hs, v[2] - hs], he - hs) {
+                                n += 1;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+            n
+        };
+        // planar fold gate: winding-inverted triangles (2D signed
+        // area sign against the CCW-normalized outer convention)
+        let neg_wound = |flat: &[u32]| -> usize {
+            let mut n = 0;
+            for c in flat.chunks_exact(3) {
+                let pa = [coords[c[0] as usize * 2], coords[c[0] as usize * 2 + 1]];
+                let pb = [coords[c[1] as usize * 2], coords[c[1] as usize * 2 + 1]];
+                let pc = [coords[c[2] as usize * 2], coords[c[2] as usize * 2 + 1]];
+                let s = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0]);
+                if s < 0.0 {
+                    n += 1;
+                }
+            }
+            n
+        };
+        // s82 overlap guard (sum|A| vs polygon area; EXCESS only)
+        let overlap_ratio = |flat: &[u32]| -> f64 {
+            let mut sum_abs = 0.0f64;
+            for c in flat.chunks_exact(3) {
+                let pa = [coords[c[0] as usize * 2], coords[c[0] as usize * 2 + 1]];
+                let pb = [coords[c[1] as usize * 2], coords[c[1] as usize * 2 + 1]];
+                let pc = [coords[c[2] as usize * 2], coords[c[2] as usize * 2 + 1]];
+                let s = (pb[0] - pa[0]) * (pc[1] - pa[1])
+                    - (pb[1] - pa[1]) * (pc[0] - pa[0]);
+                sum_abs += s.abs();
+            }
+            let shoelace = |ring: &[Point2d]| -> f64 {
+                let n = ring.len();
+                if n < 3 {
+                    return 0.0;
+                }
+                let mut s = 0.0;
+                for i in 0..n {
+                    let j = (i + 1) % n;
+                    s += ring[i].u * ring[j].v - ring[j].u * ring[i].v;
+                }
+                s
+            };
+            let poly2 = (shoelace(&outer_2d).abs()
+                - valid_hole_indices
+                    .iter()
+                    .map(|&hi| shoelace(&holes_2d[hi]).abs())
+                    .sum::<f64>())
+            .abs();
+            if poly2 > 1e-30 {
+                (sum_abs / poly2 - 1.0).max(0.0)
+            } else {
+                0.0
+            }
+        };
+
+        // The adapter returns usize indices; view it as u32 for the shared
+        // gate helpers (values are vertex indices < n_verts — lossless).
+        let legacy_flat: Vec<u32> = triangle_indices
+            .iter()
+            .map(|&i| i as u32)
+            .collect();
+        let legacy_counts = edge_counts(&legacy_flat);
+        let legacy_ring = ring_present(&legacy_counts);
+        let legacy_extra = extra_bnd(&legacy_counts);
+        let legacy_ears = rim_ears(&legacy_flat);
+        let legacy_neg = neg_wound(&legacy_flat);
+        if legacy_ears > 0 {
+            let outer_flat: Vec<[f64; 2]> =
+                outer_2d.iter().map(|p| [p.u, p.v]).collect();
+            let hole_flats: Vec<Vec<[f64; 2]>> = valid_hole_indices
+                .iter()
+                .map(|&hi| holes_2d[hi].iter().map(|p| [p.u, p.v]).collect())
+                .collect();
+            let cdt =
+                draper_mesh::custom_cdt::triangulate_polygon_cdt(&outer_flat, &hole_flats, &[]);
+            let cdt_flat: Vec<u32> = cdt.iter().flat_map(|t| [t[0], t[1], t[2]]).collect();
+            if !cdt_flat.is_empty()
+                && cdt.iter().all(|t| {
+                    (t[0] as usize) < n_verts
+                        && (t[1] as usize) < n_verts
+                        && (t[2] as usize) < n_verts
+                })
+            {
+                let cdt_counts = edge_counts(&cdt_flat);
+                let cdt_ring = ring_present(&cdt_counts);
+                let cdt_extra = extra_bnd(&cdt_counts);
+                let cdt_ears = rim_ears(&cdt_flat);
+                let cdt_neg = neg_wound(&cdt_flat);
+                let legacy_overlap = overlap_ratio(&legacy_flat);
+                let cdt_overlap = overlap_ratio(&cdt_flat);
+                if cdt_ring == legacy_ring
+                    && cdt_extra == 0
+                    && cdt_ears < legacy_ears
+                    && cdt_neg <= legacy_neg
+                    && !(cdt_overlap > 0.15 && cdt_overlap > 3.0 * legacy_overlap + 0.05)
+                {
+                    log::info!(
+                        "PLANE_CDT_ARM accepted: ear-needles {} → {} (extra {} → {}, ring {}, folds {} → {})",
+                        legacy_ears, cdt_ears, legacy_extra, cdt_extra,
+                        cdt_ring, legacy_neg, cdt_neg,
+                    );
+                    // splice the CDT triangles back into the usize
+                    // triangle_indices consumed by the mesh builder
+                    triangle_indices =
+                        cdt_flat.iter().map(|&i| i as usize).collect();
+                }
+            }
         }
     }
 

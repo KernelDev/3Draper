@@ -2217,6 +2217,114 @@ fn bornfold_scan(
                 }
             }
         }
+        // s149: PHANTOM-FOLD EXEMPTION (region containment; kill-switch
+        // DRAPPER_BORNFOLD_CONTAINMENT=0, default ON). The fold_proof
+        // "same-side apexes" is a LINE-side test: both wedges share a
+        // side of the shared-edge LINE, but for TANGENTIAL-BLEND seams
+        // (measured: the s148 near-iso band blades leaving the plate
+        // rim at ~1° tilt) the blade's wedge extends radially OUTSIDE
+        // the planar face while the planar triangle's wedge hugs the
+        // inside — same side of the line, ZERO region overlap. The s100
+        // split unwelds such healthy seams (measured on SPEEDOMETER with
+        // the s149 Plane CDT arm: 4+ clone splits on f1/f6/f2/f8,
+        // +18 bnd, and the clone remap births NEW same-face flip pairs
+        // on the strips). Explicit containment: the candidate triangle's
+        // interior point — 25% of the way from the shared-edge midpoint
+        // toward its apex — projected onto the partner's plane must fall
+        // inside the partner triangle (barycentric, eps 1e-9). An
+        // overlap exists when EITHER direction contains; neither does
+        // → phantom → exempt from the split. Applied ONLY when both
+        // apexes are solid (the degenerate-apex same-trav classes keep
+        // the legacy signature test — their apexes sit on the edge
+        // line where the 25% point degenerates onto the shared edge).
+        // (s149 scoping: CROSS-FACE OPPOSITE-TRAVERSAL pairs only —
+        // the measured phantom class (planar rim fans × band blades).
+        // Same-face pairs keep the legacy s100 behavior entirely: the
+        // drill merge-deform classes ((62,62)/(206,206) hairs) were
+        // MEASURED good with the split — exempting them resurrected
+        // their census REAL pairs (drill 0→2, measured); same-trav
+        // winding classes keep the legacy signature test — containment
+        // is irrelevant to a winding defect.)
+        if !same_face
+            && opp_trav
+            && mag0 > solid_floor
+            && mag1 > solid_floor
+            && std::env::var("DRAPPER_BORNFOLD_CONTAINMENT")
+                .map(|v| v != "0")
+                .unwrap_or(true)
+        {
+            // interior representative of `ear` over the shared edge (ea, eb)
+            let q_repr = |tri: &[u32; 3], apex: u32| -> [f64; 3] {
+                let pea = p(ea);
+                let peb = p(eb);
+                let pq = p(apex);
+                let mid = [
+                    (pea.x + peb.x) * 0.5,
+                    (pea.y + peb.y) * 0.5,
+                    (pea.z + peb.z) * 0.5,
+                ];
+                [
+                    mid[0] + 0.25 * (pq.x - mid[0]),
+                    mid[1] + 0.25 * (pq.y - mid[1]),
+                    mid[2] + 0.25 * (pq.z - mid[2]),
+                ]
+            };
+            // barycentric containment of q in `keeper`'s plane
+            let contains = |q: [f64; 3], keeper: &[u32; 3]| -> bool {
+                let k0 = p(keeper[0]);
+                let k1 = p(keeper[1]);
+                let k2 = p(keeper[2]);
+                let e1 = [k1.x - k0.x, k1.y - k0.y, k1.z - k0.z];
+                let e2 = [k2.x - k0.x, k2.y - k0.y, k2.z - k0.z];
+                let n = [
+                    e1[1] * e2[2] - e1[2] * e2[1],
+                    e1[2] * e2[0] - e1[0] * e2[2],
+                    e1[0] * e2[1] - e1[1] * e2[0],
+                ];
+                let n2 = n[0] * n[0] + n[1] * n[1] + n[2] * n[2];
+                if n2 < 1e-30 {
+                    return true; // degenerate keeper — keep legacy
+                }
+                let nl = n2.sqrt();
+                let dq = [q[0] - k0.x, q[1] - k0.y, q[2] - k0.z];
+                let dist = (dq[0] * n[0] + dq[1] * n[1] + dq[2] * n[2]) / nl;
+                let qp = [
+                    q[0] - dist * n[0] / nl,
+                    q[1] - dist * n[1] / nl,
+                    q[2] - dist * n[2] / nl,
+                ];
+                let d = [qp[0] - k0.x, qp[1] - k0.y, qp[2] - k0.z];
+                let a11 = e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2];
+                let a12 = e1[0] * e2[0] + e1[1] * e2[1] + e1[2] * e2[2];
+                let a22 = e2[0] * e2[0] + e2[1] * e2[1] + e2[2] * e2[2];
+                let b1 = e1[0] * d[0] + e1[1] * d[1] + e1[2] * d[2];
+                let b2 = e2[0] * d[0] + e2[1] * d[1] + e2[2] * d[2];
+                let det = a11 * a22 - a12 * a12;
+                if det.abs() < 1e-30 {
+                    return true; // degenerate — keep legacy
+                }
+                let beta = (a22 * b1 - a12 * b2) / det;
+                let gamma = (a11 * b2 - a12 * b1) / det;
+                let alpha = 1.0 - beta - gamma;
+                alpha >= -1e-9 && beta >= -1e-9 && gamma >= -1e-9
+            };
+            let overlap = contains(q_repr(&tri0, ap0), &tri1)
+                || contains(q_repr(&tri1, ap1), &tri0);
+            if tmatch {
+                eprintln!(
+                    "BFTE   s149 containment: overlap={}", overlap
+                );
+            }
+            if !overlap {
+                if std::env::var("DRAPPER_BORNFOLD_DEBUG").is_ok() {
+                    eprintln!(
+                        "BORNFOLD_CONTAIN: exempt phantom fold edge=({},{}) fids=({},{})",
+                        ea, eb, fid0, fid1
+                    );
+                }
+                continue;
+            }
+        }
         out.push(BornFoldPair {
             ea,
             eb,
