@@ -206,10 +206,20 @@ fn s144_negative_control_gear_lever() {
     // has NO near-pairs in its sewing scan (its tolerance comes from
     // the default path) — the exclusion must not move its state
     // (measured bit-identical in both legs, s144/s145).
+    //
+    // s150 REFRESH: the GEAR_LEVER lune class itself is closed by the
+    // sphere RIM-BAND GUARD + LUNE PLANAR-ARM (this session: 225 bnd →
+    // 29, f8 Sphere 0 / f1 4 / f4 4 / f7 21; the 4 lune faces re-emit
+    // through the tangent-plane CDT with rim-offset Steiner rings, so
+    // the band-path garbage — 512-tris/416-degenerate rings — is gone).
+    // The NEGATIVE-CONTROL contract is unchanged: the sewing exclusion
+    // still does not move GEAR_LEVER (unset vs =1 both give the same
+    // 29 — the class rides the emission layer, not the sewing tol);
+    // the expected boundary count is re-measured to the s150 default.
     let (bnd, total) = count_edges(&inst.mesh);
     assert_eq!(
-        bnd, 225,
-        "GEAR_LEVER must keep its legacy boundary (of {} edges) under the exclusion",
+        bnd, 29,
+        "GEAR_LEVER must keep its s150 boundary (of {} edges) under the exclusion",
         total
     );
 }

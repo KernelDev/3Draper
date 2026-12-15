@@ -185,6 +185,15 @@ fn s106_cyl_band_killswitch_reproduces_needles() {
     // winding-manufactured fold) no longer re-appears (measured: with
     // SEAM_FOLD off, (7,7) returns but (37,37) still reads 0).
     std::env::set_var("DRAPPER_WINDING_DEFLIP", "0");
+    // s150: the SPHERE RIM-BAND GUARD + LUNE PLANAR-ARM (default ON) — the
+    // sixth switch of the needle family. The collector's full-wrap sphere
+    // lune faces now emit through the tangent-plane CDT (rim-offset
+    // Steiner rings) instead of the legacy band path, which changes the
+    // face-7 retry/split states the (7,7) needle used to ride on: measured
+    // s150 with the five classic switches OFF, the apex-559 needle no
+    // longer reproduces (folds7 0). Switching this layer off too restores
+    // the leg's LIVE reproduction target (folds7 ≥ 1).
+    std::env::set_var("DRAPPER_SPHERE_RIM_BAND", "0");
     let comp = brep_instance("compressor-13920_top.stp", 2860);
     let drill = brep_instance("drill_top.stp", 47598);
     std::env::remove_var("DRAPPER_CYL_BAND_GRID");
@@ -192,6 +201,7 @@ fn s106_cyl_band_killswitch_reproduces_needles() {
     std::env::remove_var("DRAPPER_DEGEN_FAN_SPLIT");
     std::env::remove_var("DRAPPER_SEAM_FOLD_SPLIT");
     std::env::remove_var("DRAPPER_WINDING_DEFLIP");
+    std::env::remove_var("DRAPPER_SPHERE_RIM_BAND");
     let comp = comp.expect("COLLECTOR BREP#2860 triangulation failed (kill-switch leg)");
     let drill = drill.expect("HOUSING BREP#47598 triangulation failed (kill-switch leg)");
     let folds7 = same_face_needle_pairs(&comp, 7);
