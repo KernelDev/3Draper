@@ -8766,6 +8766,74 @@ fn triangulate_sphere_face_with_boundary_uv(
     // a band of V (e.g., a sphere band between two latitudes). In this case,
     // the boundary has two ring loops at v_min and v_max connected by seam
     // edges at u=0 and u=2π. We use a tube-like grid triangulation.
+    //
+    // s150: RIM-COMPLETENESS GUARD. The raw bbox test (u_range > 1.9π) is
+    // SEAM-FOOLABLE by sphere LUNE faces (a wedge between two meridians of
+    // a sphere whose STEP axis is ⊥ the canonical Z axis — GEAR_LEVER
+    // #3556 ball-joint): their outer loop walks nearly all azimuths, so the
+    // unwrapped u span reaches ~2π even though the face is NOT a band. In
+    // such cases both extreme v levels are open arcs / a handful of points,
+    // while a true band has BOTH extreme v levels as closed rings with a
+    // full, uniform u-coverage. Gated by DRAPPER_SPHERE_RIM_BAND (default
+    // on; =0 restores the legacy detector bit-for-bit, including the
+    // legacy v_max fold — see below).
+    let sphere_rim_band = std::env::var("DRAPPER_SPHERE_RIM_BAND")
+        .map(|v| v != "0")
+        .unwrap_or(true);
+    let rim_band_ok = |v_lo: f64, v_hi: f64| -> bool {
+        // Collect u of points within the outer 10% of the v-range at each edge.
+        let v_range = v_hi - v_lo;
+        if v_range <= 1e-12 {
+            return false;
+        }
+        let tol = 0.1 * v_range;
+        let edge_us = |edge_low: bool| -> Vec<f64> {
+            boundary_uvs
+                .iter()
+                .filter(|p| {
+                    if edge_low {
+                        p.v < v_lo + tol
+                    } else {
+                        p.v > v_hi - tol
+                    }
+                })
+                .map(|p| p.u)
+                .collect()
+        };
+        // Full-ring test: normalized u must cover ≥90% of the period with
+        // no gap wider than 25% of it (true ring: gaps ≈ arc step; lune
+        // edge: a couple of arc apex points with a huge hole).
+        let ring_full = |us: &[f64]| -> bool {
+            if us.len() < 8 {
+                return false;
+            }
+            let mut n: Vec<f64> = us
+                .iter()
+                .map(|u| {
+                    let mut x = *u % (2.0 * PI);
+                    if x < 0.0 {
+                        x += 2.0 * PI;
+                    }
+                    x
+                })
+                .collect();
+            n.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+            let m = n.len();
+            let mut max_gap = 0.0f64;
+            for i in 0..m {
+                let next = if i + 1 < m { n[i + 1] } else { n[0] + 2.0 * PI };
+                let gap = next - n[i];
+                if gap > max_gap {
+                    max_gap = gap;
+                }
+            }
+            let wrapped = 2.0 * PI - max_gap;
+            wrapped >= 0.9 * 2.0 * PI && max_gap <= 0.25 * 2.0 * PI
+        };
+        let lo = edge_us(true);
+        let hi = edge_us(false);
+        ring_full(&lo) && ring_full(&hi)
+    };
     let is_full_u_band = !boundary_uvs.is_empty()
         && hole_polylines.is_empty()
         && {
@@ -8776,7 +8844,8 @@ fn triangulate_sphere_face_with_boundary_uv(
             let u_range = u_max - u_min;
             let v_range = v_max - v_min;
             // Full U band: u covers ~2π, v is a small range not at the poles
-            u_range > 1.9 * PI && v_range < 0.9 * PI && v_min > 0.05 && v_max < PI - 0.05
+            let bbox_ok = u_range > 1.9 * PI && v_range < 0.9 * PI && v_min > 0.05 && v_max < PI - 0.05;
+            bbox_ok && (!sphere_rim_band || rim_band_ok(v_min, v_max))
         };
 
     if is_full_u_band {
@@ -8784,7 +8853,87 @@ fn triangulate_sphere_face_with_boundary_uv(
             "Sphere face: full-U band boundary detected ({} bnd pts) — using band grid triangulation",
             boundary_points.len()
         );
+        // s150 forensic dump (read-only, gated): per-point UV of the outer
+        // loop right before the band-grid decision — answers the
+        // seam-bimodality question for sphere LUNE faces (GEAR_LEVER
+        // #3556: bbox u_range≈2π from a lune whose unwrapped azimuth
+        // chain spans the whole period although the face is a wedge).
+        if std::env::var("DRAPPER_DUMP_SPHERE_BAND").is_ok() {
+            let v_proj_min = boundary_points
+                .iter()
+                .map(|p| sphere.project_point(p).1)
+                .fold(f64::MAX, f64::min);
+            let v_proj_max = boundary_points
+                .iter()
+                .map(|p| sphere.project_point(p).1)
+                .fold(f64::MIN, f64::max);
+            let n_lo = boundary_uvs.iter().filter(|p| p.u < PI).count();
+            let n_hi = boundary_uvs.iter().filter(|p| p.u >= PI).count();
+            println!(
+                "SPHEREBDBG n={} u_lo(<pi)={} u_hi(>=pi)={} v_proj=[{:.4},{:.4}] r={:.3}",
+                boundary_uvs.len(),
+                n_lo,
+                n_hi,
+                v_proj_min,
+                v_proj_max,
+                sphere.radius
+            );
+            for (i, p) in boundary_uvs.iter().enumerate() {
+                let q = boundary_points[i];
+                println!(
+                    "SPHEREBDBG i={} uv=({:.6},{:.6}) p3d=({:.4},{:.4},{:.4})",
+                    i, p.u, p.v, q.x, q.y, q.z
+                );
+            }
+        }
         return triangulate_sphere_band_from_boundary(sphere, boundary_points, params, forward);
+    }
+
+    // s150: SPHERE LUNE PLANAR-ARM. A lune face (a wedge whose unwrapped
+    // azimuth chain spans ~the whole period while its polar extent is a
+    // narrow band — GEAR_LEVER #3556 ball-joint spheres) is NOT
+    // representable as a simple polygon in the canonical (azimuth, polar)
+    // UV plane: the loop is a self-intersecting "snake" spanning ~2π of u,
+    // so the consistent UV path clips garbage triangles across the seam.
+    // A lune is nevertheless a CONVEX spherical patch seen from its own
+    // centroid direction: project the CACHED rim points onto the tangent
+    // plane through the centroid direction, run the s149 polygon CDT there
+    // (boundary vertices keep their bit-exact 3D coordinates → merge
+    // identity welding with the neighbouring faces' cached rims), and
+    // place interior Steiner points ON the sphere (grid → point-in-polygon
+    // → radial re-projection). Falls back to the consistent path when the
+    // projection degenerates or the CDT fails.
+    if sphere_rim_band && hole_polylines.is_empty() && !boundary_points.is_empty() {
+        let u_min_dbg = boundary_uvs.iter().map(|p| p.u).fold(f64::MAX, f64::min);
+        let u_max_dbg = boundary_uvs.iter().map(|p| p.u).fold(f64::MIN, f64::max);
+        let v_min_dbg = boundary_uvs.iter().map(|p| p.v).fold(f64::MAX, f64::min);
+        let v_max_dbg = boundary_uvs.iter().map(|p| p.v).fold(f64::MIN, f64::max);
+        let u_span = u_max_dbg - u_min_dbg;
+        let v_span = v_max_dbg - v_min_dbg;
+        // s150: catch ONLY the faces the legacy bbox detector would have
+        // routed to the band path (u_span > 1.9π, narrow v) — those are the
+        // lune wedges rejected by the rim-completeness guard. Faces with
+        // smaller u spans keep their historical consistent-path emission
+        // bit-for-bit.
+        let lune_shape = u_span > 1.9 * PI && v_span < 0.9 * PI;
+        if lune_shape {
+            let mesh = triangulate_sphere_lune_planar(sphere, boundary_points, params, forward);
+            if mesh.triangles.len() >= boundary_points.len().min(3) {
+                log::info!(
+                    "Sphere face: LUNE planar-arm ({} bnd pts, u-span {:.3}, v-span {:.3}) — {} tris",
+                    boundary_points.len(),
+                    u_span,
+                    v_span,
+                    mesh.triangles.len()
+                );
+                return mesh;
+            }
+            log::warn!(
+                "Sphere face: LUNE planar-arm failed ({} tris from {} bnd pts) — falling back to consistent path",
+                mesh.triangles.len(),
+                boundary_points.len()
+            );
+        }
     }
 
     // Default path: use the consistent UV-aware triangulation.
@@ -8889,6 +9038,297 @@ fn triangulate_sphere_full_grid_from_boundary(
     mesh
 }
 
+// ============================================================
+// s150: sphere LUNE planar-arm triangulation
+// ============================================================
+
+/// Triangulate a sphere LUNE face (a convex spherical wedge whose unwrapped
+/// azimuth chain spans ~2π — NOT a UV-simple polygon) by projecting the
+/// CACHED boundary points onto the tangent plane at the patch centroid
+/// direction and running the constrained-Delaunay polygon CDT there.
+/// Boundary vertices keep their bit-exact 3D coordinates (edge-cache identity
+/// → merge welding with the neighbours); interior Steiner points are snapped
+/// back onto the sphere. Returns an empty mesh on degenerate input so the
+/// caller can fall back to the consistent UV path.
+fn triangulate_sphere_lune_planar(
+    sphere: &SphereSurface,
+    boundary_points: &[Point3d],
+    _params: &TriangulationParams,
+    forward: bool,
+) -> TriangleMesh {
+    let mut mesh = TriangleMesh::new();
+    let n = boundary_points.len();
+    if n < 3 {
+        return mesh;
+    }
+
+    // 1. Centroid of the patch and its outward (radial) direction.
+    let mut cx = 0.0f64;
+    let mut cy = 0.0f64;
+    let mut cz = 0.0f64;
+    for p in boundary_points {
+        cx += p.x;
+        cy += p.y;
+        cz += p.z;
+    }
+    let centroid = Point3d::new(cx / n as f64, cy / n as f64, cz / n as f64);
+    let nx = centroid.x - sphere.center.x;
+    let ny = centroid.y - sphere.center.y;
+    let nz = centroid.z - sphere.center.z;
+    let n_len = (nx * nx + ny * ny + nz * nz).sqrt();
+    if n_len < 1e-12 {
+        return mesh; // degenerate: centroid at sphere center
+    }
+    let n_hat = [nx / n_len, ny / n_len, nz / n_len];
+
+    // 2. Deterministic right-handed tangent basis (e1, e2, n_hat).
+    let seed = if n_hat[0].abs() < 0.9 {
+        [1.0f64, 0.0, 0.0]
+    } else {
+        [0.0f64, 1.0, 0.0]
+    };
+    let sd = seed[0] * n_hat[0] + seed[1] * n_hat[1] + seed[2] * n_hat[2];
+    let e1_raw = [seed[0] - sd * n_hat[0], seed[1] - sd * n_hat[1], seed[2] - sd * n_hat[2]];
+    let e1_len = (e1_raw[0] * e1_raw[0] + e1_raw[1] * e1_raw[1] + e1_raw[2] * e1_raw[2]).sqrt();
+    if e1_len < 1e-12 {
+        return mesh;
+    }
+    let e1 = [e1_raw[0] / e1_len, e1_raw[1] / e1_len, e1_raw[2] / e1_len];
+    let e2 = [
+        n_hat[1] * e1[2] - n_hat[2] * e1[1],
+        n_hat[2] * e1[0] - n_hat[0] * e1[2],
+        n_hat[0] * e1[1] - n_hat[1] * e1[0],
+    ];
+
+    // 3. Project boundary points to 2D (tangent-plane coordinates).
+    let mut poly2: Vec<[f64; 2]> = Vec::with_capacity(n);
+    for p in boundary_points {
+        let dx = p.x - sphere.center.x;
+        let dy = p.y - sphere.center.y;
+        let dz = p.z - sphere.center.z;
+        poly2.push([
+            dx * e1[0] + dy * e1[1] + dz * e1[2],
+            dx * e2[0] + dy * e2[1] + dz * e2[2],
+        ]);
+    }
+
+    // 4. Enforce CCW orientation in the (e1, e2) plane (signed shoelace area):
+    //    CCW there means triangles look CCW from OUTSIDE the sphere (n_hat
+    //    outward, right-handed basis), which matches the forward/outward
+    //    face sense.
+    let mut area2 = 0.0f64;
+    for i in 0..n {
+        let j = (i + 1) % n;
+        area2 += poly2[i][0] * poly2[j][1] - poly2[j][0] * poly2[i][1];
+    }
+    let mut idx_order: Vec<usize> = (0..n).collect();
+    if area2 < 0.0 {
+        idx_order.reverse();
+        poly2.reverse();
+    }
+
+    // 5. Interior Steiner grid: step ≈ 2× median boundary edge length
+    //    (matches the rim sampling density; deterministic regular grid).
+    let mut edge_lens: Vec<f64> = Vec::with_capacity(n);
+    for i in 0..n {
+        let j = (i + 1) % n;
+        let dx = boundary_points[j].x - boundary_points[i].x;
+        let dy = boundary_points[j].y - boundary_points[i].y;
+        let dz = boundary_points[j].z - boundary_points[i].z;
+        edge_lens.push((dx * dx + dy * dy + dz * dz).sqrt());
+    }
+    edge_lens.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let median_edge = edge_lens[edge_lens.len() / 2];
+    let step = (2.0 * median_edge).max(1e-6);
+
+    let min_x = poly2.iter().map(|p| p[0]).fold(f64::MAX, f64::min);
+    let max_x = poly2.iter().map(|p| p[0]).fold(f64::MIN, f64::max);
+    let min_y = poly2.iter().map(|p| p[1]).fold(f64::MAX, f64::min);
+    let max_y = poly2.iter().map(|p| p[1]).fold(f64::MIN, f64::max);
+
+    // 5b. s150: RIM-OFFSET Steiner ring — one offset point per boundary
+    // vertex, shifted inward along the local interior-normal. Without this
+    // ring, a sparse grid leaves the rim zone Steiner-free and the CDT
+    // builds "ears" out of PURE CACHE vertices of the shared rim; the
+    // neighbouring face (same sphere, opposite lune) builds THE SAME ears
+    // from the same shared cache vertices, and the merge drops them as
+    // cross-face duplicates (measured: GEAR_LEVER f8 lost 42 of 107 tris,
+    // leaving bnd chords with partners at 0.000 on BOTH sides). The offset
+    // ring gives each face its OWN interior vertices next to the rim, so
+    // the rim chords are 2-user edges of DIFFERENT triangles.
+    let offset_dist = {
+        let min_sep_pre = 1e-6 * sphere.radius.max(1e-9);
+        (0.5 * step).max((0.3 * median_edge).max(0.5 * min_sep_pre) * 2.0)
+    };
+    let mut interior2: Vec<[f64; 2]> = Vec::new();
+    for i in 0..n {
+        let prev = if i == 0 { n - 1 } else { i - 1 };
+        let next = if i + 1 == n { 0 } else { i + 1 };
+        // interior normal = normalized bisector of the two edge normals
+        let (ax, ay) = (poly2[i][0], poly2[i][1]);
+        let (px, py) = (poly2[prev][0], poly2[prev][1]);
+        let (qx, qy) = (poly2[next][0], poly2[next][1]);
+        // edge normals pointing inward (polygon is CCW → interior is left
+        // of each directed edge → normal = (-ey, ex))
+        let e1x = ax - px;
+        let e1y = ay - py;
+        let e2x = qx - ax;
+        let e2y = qy - ay;
+        let l1 = (e1x * e1x + e1y * e1y).sqrt().max(1e-15);
+        let l2 = (e2x * e2x + e2y * e2y).sqrt().max(1e-15);
+        let nx = -e1y / l1 - e2y / l2;
+        let ny = e1x / l1 + e2x / l2;
+        let nl = (nx * nx + ny * ny).sqrt().max(1e-15);
+        let ox = ax + nx / nl * offset_dist;
+        let oy = ay + ny / nl * offset_dist;
+        if crate::custom_cdt::point_in_polygon([ox, oy], &poly2) {
+            interior2.push([ox, oy]);
+        }
+    }
+
+    // 5c. Interior grid Steiner points (regular deterministic grid).
+    let min_sep = 1e-6 * sphere.radius.max(1e-9);
+    // s150: Steiner INSET — a grid point that lands ON or very close to a
+    // boundary chord SPLITS the constraint edge into two segments (the CDT
+    // inserts it on the edge) and the neighbour face keeps the whole chord:
+    // the merge then has no edge identity and BOTH sides leak as bnd (measured
+    // on GEAR_LEVER #3556 f7/f8: chords 0.1865 with partners at 0.000).
+    // Keep every grid Steiner a clear distance away from the polygon EDGES
+    // (not just the vertices) — and OUTSIDE the rim-offset ring's zone, so
+    // grid points cannot coincide with (or come sub-tolerance close to) the
+    // offset points and breed degenerate CDT slivers that the repair eats.
+    let inset = (0.75 * step).max(0.3 * median_edge).max(0.5 * min_sep);
+    let nx_cells = ((max_x - min_x) / step).ceil() as usize;
+    let ny_cells = ((max_y - min_y) / step).ceil() as usize;
+    for ix in 0..=nx_cells {
+        for iy in 0..=ny_cells {
+            let x = min_x + step * ix as f64;
+            let y = min_y + step * iy as f64;
+            // strictly interior test + keep away from the boundary EDGES
+            if !crate::custom_cdt::point_in_polygon([x, y], &poly2) {
+                continue;
+            }
+            let mut near_edge = false;
+            for i in 0..n {
+                let j = (i + 1) % n;
+                let (ax, ay) = (poly2[i][0], poly2[i][1]);
+                let (bx, by) = (poly2[j][0], poly2[j][1]);
+                let ex = bx - ax;
+                let ey = by - ay;
+                let elen2 = ex * ex + ey * ey;
+                let t = if elen2 > 1e-30 {
+                    (((x - ax) * ex + (y - ay) * ey) / elen2).clamp(0.0, 1.0)
+                } else {
+                    0.0
+                };
+                let qx = ax + t * ex - x;
+                let qy = ay + t * ey - y;
+                if (qx * qx + qy * qy).sqrt() < inset {
+                    near_edge = true;
+                    break;
+                }
+            }
+            if near_edge {
+                continue;
+            }
+            let mut too_close = false;
+            for p in &poly2 {
+                if (p[0] - x).abs() < min_sep && (p[1] - y).abs() < min_sep {
+                    too_close = true;
+                    break;
+                }
+            }
+            if too_close {
+                continue;
+            }
+            // also keep clear of the already-placed offset-ring Steiner points
+            let sep2 = (0.4 * step).max(min_sep);
+            let mut clash = false;
+            for p in &interior2 {
+                let dx = p[0] - x;
+                let dy = p[1] - y;
+                if (dx * dx + dy * dy).sqrt() < sep2 {
+                    clash = true;
+                    break;
+                }
+            }
+            if !clash {
+                interior2.push([x, y]);
+            }
+        }
+    }
+    // Cap the Steiner count for pathological density (huge faces).
+    if interior2.len() > 4096 {
+        interior2.truncate(4096);
+    }
+
+    // 6. Constrained Delaunay triangulation on the tangent plane.
+    let tris = crate::custom_cdt::triangulate_polygon_cdt(&poly2, &[], &interior2);
+    if tris.is_empty() {
+        return mesh;
+    }
+
+    // 7. Assemble the 3D mesh: boundary vertices BIT-EXACT (cache), interior
+    //    vertices re-projected ONTO the sphere.
+    let nb = poly2.len();
+    for &bi in &idx_order {
+        let p = boundary_points[bi];
+        let idx = mesh.add_vertex(p);
+        // radial normal in the ORIGINAL point (exact sphere normal)
+        let dx = p.x - sphere.center.x;
+        let dy = p.y - sphere.center.y;
+        let dz = p.z - sphere.center.z;
+        let l = (dx * dx + dy * dy + dz * dz).sqrt().max(1e-15);
+        let nrm = orient_normal(
+            draper_geometry::Direction3d::new(dx / l, dy / l, dz / l).unwrap_or(draper_geometry::Direction3d::Z),
+            forward,
+        );
+        mesh.add_vertex_normal(idx, [nrm.x, nrm.y, nrm.z]);
+    }
+    for q in &interior2 {
+        // s150: lift the 2D point onto the TANGENT plane at the patch pole
+        // (center + R·n̂1 + x·e1 + y·e2), then project radially onto the
+        // sphere. Lifting through center + x·e1 + y·e2 (the plane through
+        // the CENTER) instead squashes every Steiner into the "equator"
+        // plane ⊥ n̂1 — measured: GEAR_LEVER f1 got ALL its Steiner points
+        // collapsed into the meridian plane z=0, breeding flat fans the
+        // flap-cleaner ate wholesale. The tangent lift keeps the dome shape.
+        let px = sphere.center.x + sphere.radius * n_hat[0] + q[0] * e1[0] + q[1] * e2[0];
+        let py = sphere.center.y + sphere.radius * n_hat[1] + q[0] * e1[1] + q[1] * e2[1];
+        let pz = sphere.center.z + sphere.radius * n_hat[2] + q[0] * e1[2] + q[1] * e2[2];
+        let dx = px - sphere.center.x;
+        let dy = py - sphere.center.y;
+        let dz = pz - sphere.center.z;
+        let l = (dx * dx + dy * dy + dz * dz).sqrt().max(1e-15);
+        let p = Point3d::new(
+            sphere.center.x + sphere.radius * dx / l,
+            sphere.center.y + sphere.radius * dy / l,
+            sphere.center.z + sphere.radius * dz / l,
+        );
+        let idx = mesh.add_vertex(p);
+        let nrm = orient_normal(
+            draper_geometry::Direction3d::new(dx / l, dy / l, dz / l).unwrap_or(draper_geometry::Direction3d::Z),
+            forward,
+        );
+        mesh.add_vertex_normal(idx, [nrm.x, nrm.y, nrm.z]);
+    }
+
+    // 8. Triangles: CDT indices refer to [boundary (CCW order) | interior].
+    //    CCW in the (e1, e2) plane == outward normals for a forward face.
+    for t in &tris {
+        let (a, b, c) = (t[0] as usize, t[1] as usize, t[2] as usize);
+        if a >= nb + interior2.len() || b >= nb + interior2.len() || c >= nb + interior2.len() {
+            return TriangleMesh::new(); // index desync — degenerate, let caller fall back
+        }
+        if forward {
+            mesh.add_triangle(a as u32, b as u32, c as u32);
+        } else {
+            mesh.add_triangle(a as u32, c as u32, b as u32);
+        }
+    }
+    mesh
+}
+
 /// Sphere band triangulation: full U range, V range is a band not at the poles.
 /// Used for sphere bands / strips between two latitudes.
 /// Produces a watertight mesh: n_u vertices per ring × (n_v + 1) rings.
@@ -8905,10 +9345,27 @@ fn triangulate_sphere_band_from_boundary(
         .map(|p| sphere.project_point(p).1)
         .fold(f64::MAX, f64::min)
         .max(0.0);
-    let v_max = boundary_points.iter()
-        .map(|p| sphere.project_point(p).1)
-        .fold(f64::MIN, f64::min)
-        .min(PI);
+    // s150: the legacy code folded with f64::min here, so v_max always
+    // collapsed to f64::MIN (−1.8e308) — the band grid then sampled rows at
+    // astronomically large v values whose sin/cos produce garbage points,
+    // and the merge had to degenerate 416 of 512 triangles per sphere face
+    // (GEAR_LEVER #3556 class). Correct fold is MAX. The kill-switch
+    // DRAPPER_SPHERE_RIM_BAND=0 keeps the legacy fold bit-for-bit.
+    let legacy_fold = std::env::var("DRAPPER_SPHERE_RIM_BAND")
+        .map(|v| v == "0")
+        .unwrap_or(false);
+    let v_max = if legacy_fold {
+        // bit-for-bit legacy behavior (f64::MIN accumulator with min)
+        boundary_points.iter()
+            .map(|p| sphere.project_point(p).1)
+            .fold(f64::MIN, f64::min)
+            .min(PI)
+    } else {
+        boundary_points.iter()
+            .map(|p| sphere.project_point(p).1)
+            .fold(f64::MIN, f64::max)
+            .min(PI)
+    };
 
     let n_u = params.angular_samples.max(8);
     let n_v = (params.angular_samples / 4).max(4);

@@ -207,12 +207,24 @@ fn s105_band_grid_killswitch_reproduces_rim_zipper() {
     // too (the s106-1 maintenance doctrine: an OFF leg switches off
     // every newer fix of the same family).
     std::env::set_var("DRAPPER_TFB_CONE_FAN", "0");
+    // s150: the SPHERE RIM-BAND GUARD + LUNE PLANAR-ARM (default ON) is
+    // the SIXTH switch of the family — it re-routes the collector's
+    // full-wrap sphere lune faces (u-span≈2π, rim levels = arcs, not
+    // rings) from the legacy band path into a tangent-plane CDT with
+    // rim-offset Steiner rings, and the OFF-leg degradation SHRINKS
+    // (measured: 295 bnd < the 424 the five-switch leg used to show)
+    // because the lune emission no longer leaks the rim chords those
+    // five switches degrade. The OFF leg must switch it off as well —
+    // same s106-1 doctrine: measured s150 OFF-leg: 5 switches → 295;
+    // 6 switches (this one included) → ≥400 restored.
+    std::env::set_var("DRAPPER_SPHERE_RIM_BAND", "0");
     let inst = collector_instance();
     std::env::remove_var("DRAPPER_SPHERE_BAND_GRID");
     std::env::remove_var("DRAPPER_CYL_BAND_GRID");
     std::env::remove_var("DRAPPER_BORNFOLD_WINDING_RECORD");
     std::env::remove_var("DRAPPER_DEGEN_FAN_SPLIT");
     std::env::remove_var("DRAPPER_TFB_CONE_FAN");
+    std::env::remove_var("DRAPPER_SPHERE_RIM_BAND");
     let inst = inst.expect("COLLECTOR BREP#2860 triangulation failed (kill-switch leg)");
     let folds = rim_zipper_pairs(&inst);
     // s145 REFRESH: the historical pre-s105 state (12 folds) is dead
