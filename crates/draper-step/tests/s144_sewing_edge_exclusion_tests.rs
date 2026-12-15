@@ -208,18 +208,22 @@ fn s144_negative_control_gear_lever() {
     // (measured bit-identical in both legs, s144/s145).
     //
     // s150 REFRESH: the GEAR_LEVER lune class itself is closed by the
-    // sphere RIM-BAND GUARD + LUNE PLANAR-ARM (this session: 225 bnd →
-    // 29, f8 Sphere 0 / f1 4 / f4 4 / f7 21; the 4 lune faces re-emit
-    // through the tangent-plane CDT with rim-offset Steiner rings, so
-    // the band-path garbage — 512-tris/416-degenerate rings — is gone).
-    // The NEGATIVE-CONTROL contract is unchanged: the sewing exclusion
-    // still does not move GEAR_LEVER (unset vs =1 both give the same
-    // 29 — the class rides the emission layer, not the sewing tol);
-    // the expected boundary count is re-measured to the s150 default.
+    // sphere RIM-BAND GUARD + LUNE PLANAR-ARM (225 bnd → 29).
+    //
+    // s151 REFRESH: the wrap-lune remainder (f7/f8 — halves of a big
+    // polar cap whose tangent-plane projection FOLDS along the shared
+    // great circle) is closed by the POLAR SECTOR FAN (f7 21 → 0:
+    // apex + φ-zipper strips in the cut-axis polar frame, bit-exact
+    // rim chains; measured GEAR_LEVER 29 → 8 = f1 4 + f4 4, the slot-
+    // apex repair-clone residue). The NEGATIVE-CONTROL contract is
+    // unchanged: the sewing exclusion still does not move GEAR_LEVER
+    // (unset vs =1 both give the same 8 — the class rides the
+    // emission layer, not the sewing tol); the expected boundary
+    // count is re-measured to the s151 default.
     let (bnd, total) = count_edges(&inst.mesh);
     assert_eq!(
-        bnd, 29,
-        "GEAR_LEVER must keep its s150 boundary (of {} edges) under the exclusion",
+        bnd, 8,
+        "GEAR_LEVER must keep its s151 boundary (of {} edges) under the exclusion",
         total
     );
 }
