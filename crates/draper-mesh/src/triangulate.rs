@@ -8930,6 +8930,10 @@ fn triangulate_sphere_face_with_boundary_uv(
                     v_span
                 );
                 for (i, p) in boundary_points.iter().enumerate() {
+                    // s152 forensics: full per-point rim dump (the python
+                    // probes parse the PT lines to re-derive the polar
+                    // frame — on-G classification, cut planes, θ levels).
+                    eprintln!("LUNEDBG PT{} ({:.12},{:.12},{:.12})", i, p.x, p.y, p.z);
                     let key = (p.x.to_bits(), p.y.to_bits(), p.z.to_bits());
                     if let Some(&j) = seen.get(&key) {
                         eprintln!(
@@ -8974,6 +8978,48 @@ fn triangulate_sphere_face_with_boundary_uv(
                     }
                     log::warn!(
                         "Sphere face: POLAR SECTOR fan failed ({} tris) — falling back to lune planar-arm",
+                        mesh.triangles.len()
+                    );
+                }
+            }
+            // s152: POLAR ANNULUS pre-check. A slot-lune whose rim is
+            // [two great-circle chains of ONE plane through the center]
+            // + [two constant-θ cut arcs of PARALLEL planes] is a polar
+            // ANNULUS sector — the f1/f4 GEAR_LEVER class the sector
+            // detector correctly rejects at site02 (exactly ONE off-G
+            // run required — these rims have TWO). The tangent-plane
+            // projection folds the two-arc rim (it is non-convex from
+            // the centroid), the rim-offset Steiner ring lands on the
+            // meridian circle, and the merge/repair bornfold clone-split
+            // births a bit-identical same-face vertex pair — 2 bnd
+            // chords per clone × 2 lunes = the residual GEAR_LEVER 8.
+            // Emit it as φ-zipper ring strips with bit-exact rims
+            // instead. Family hierarchy: the annulus gate is OFF
+            // whenever the s151 sector switch is OFF, so
+            // DRAPPER_SPHERE_SECTOR_FAN=0 stays bitwise s150 and
+            // DRAPPER_SPHERE_RIM_BAND=0 stays bitwise s149.
+            let annulus_fan_on = sector_fan_on
+                && std::env::var("DRAPPER_SPHERE_ANNULUS_FAN")
+                    .map(|v| v != "0")
+                    .unwrap_or(true);
+            if annulus_fan_on {
+                if let Some(ann) = detect_sphere_polar_annulus(sphere, boundary_points) {
+                    let mesh =
+                        triangulate_sphere_polar_annulus(sphere, boundary_points, &ann, params, forward);
+                    if mesh.triangles.len() >= 3 {
+                        log::info!(
+                            "Sphere face: POLAR ANNULUS fan ({} bnd pts, φ-span {:.3} rad, θ [{:.3},{:.3}], {} levels) — {} tris",
+                            boundary_points.len(),
+                            ann.phi_span,
+                            ann.theta_in,
+                            ann.theta_out,
+                            ann.theta_levels.len(),
+                            mesh.triangles.len()
+                        );
+                        return mesh;
+                    }
+                    log::warn!(
+                        "Sphere face: POLAR ANNULUS fan failed ({} tris) — falling back to lune planar-arm",
                         mesh.triangles.len()
                     );
                 }
@@ -10001,6 +10047,699 @@ fn triangulate_sphere_polar_sector(
     // toward the cut; triangle (A_lo, A_hi, B_hi) / (A_lo, B_hi, B_lo)
     // with A = ring nearer the apex and B = ring nearer the cut is
     // CCW seen from OUTSIDE the sphere.
+    fn emit_tri(mesh: &mut TriangleMesh, a: u32, b: u32, c: u32, forward: bool) {
+        if forward {
+            mesh.add_triangle(a, b, c);
+        } else {
+            mesh.add_triangle(a, c, b);
+        }
+    }
+    for w in 0..rings.len() - 1 {
+        let ring_a = &rings[w];
+        let ring_b = &rings[w + 1];
+        let vert_a = &vertex_of[w];
+        let vert_b = &vertex_of[w + 1];
+        let (na, nb) = (ring_a.len(), ring_b.len());
+        let (mut ia, mut ib) = (0usize, 0usize);
+        while ia + 1 < na || ib + 1 < nb {
+            let advance_a = if ia + 1 >= na {
+                false
+            } else if ib + 1 >= nb {
+                true
+            } else {
+                ring_a[ia + 1].phi <= ring_b[ib + 1].phi
+            };
+            let (va, vb) = (vert_a[ia], vert_b[ib]);
+            if advance_a {
+                let van = vert_a[ia + 1];
+                let vbn = vert_b[ib.min(nb - 1)];
+                emit_tri(&mut mesh, va, van, vbn, forward);
+                ia += 1;
+            } else {
+                let vbn = vert_b[ib + 1];
+                emit_tri(&mut mesh, va, vbn, vb, forward);
+                ib += 1;
+            }
+        }
+    }
+
+    mesh
+}
+
+/// s152: the polar-annulus-sector structure of a sphere rim loop:
+/// [two constant-φ meridian chains of ONE great circle] +
+/// [two constant-θ cut arcs of parallel cut planes ⊥ â].
+struct SpherePolarAnnulus {
+    /// Polar frame axis (unit; cut planes are perpendicular to it).
+    axis: [f64; 3],
+    /// Deterministic right-handed basis (e1, e2, axis).
+    e1: [f64; 3],
+    e2: [f64; 3],
+    /// Unwrapped φ of the low side (chain_lo).
+    phi_lo: f64,
+    /// Unwrapped φ span of the sector (> 0).
+    phi_span: f64,
+    /// θ of the inner cut arc (SMALLER polar angle).
+    theta_in: f64,
+    /// θ of the outer cut arc (LARGER polar angle, nearer the far pole).
+    theta_out: f64,
+    /// Inner cut-arc polyline (bit-exact rim points), unwrapped φ increasing.
+    arc_in: Vec<usize>,
+    /// Outer cut-arc polyline (bit-exact rim points), unwrapped φ increasing.
+    arc_out: Vec<usize>,
+    /// Low-φ meridian chain: outer end → inner end (θ from theta_out → theta_in).
+    chain_lo: Vec<usize>,
+    /// High-φ meridian chain: outer end → inner end.
+    chain_hi: Vec<usize>,
+    /// Interior θ levels (excluding the two arc levels), descending theta_out → theta_in.
+    theta_levels: Vec<f64>,
+}
+
+/// s152: detect the polar-annulus structure on a sphere rim loop.
+/// Returns None when the rim is not exactly [two great-circle chains of
+/// ONE plane through the center] + [two constant-θ cut arcs of parallel
+/// planes] — the caller then keeps its historical emission bit-for-bit.
+fn detect_sphere_polar_annulus(
+    sphere: &SphereSurface,
+    boundary_points: &[Point3d],
+) -> Option<SpherePolarAnnulus> {
+    let n = boundary_points.len();
+    let dbg = std::env::var("DRAPPER_DUMP_ANNULUS").is_ok();
+    macro_rules! reject {
+        ($site:expr, $why:expr) => {{
+            if dbg {
+                eprintln!("ANNDBG reject {}: {}", $site, $why);
+            }
+            return None;
+        }};
+    }
+    if n < 12 {
+        reject!("A01", "n < 12");
+    }
+    let o = &sphere.center;
+    let r = sphere.radius;
+    let tol_g = 1e-6 * r.max(1e-9);
+
+    // 1. Great-circle plane G through the center carrying the most rim
+    //    points (the two meridian chains). Same search as s151.
+    let mut best_normal = [0.0f64; 3];
+    let mut best_count = 0usize;
+    for i in 0..n {
+        let a = &boundary_points[i];
+        let b = &boundary_points[(i + 1) % n];
+        let (ax, ay, az) = (a.x - o.x, a.y - o.y, a.z - o.z);
+        let (bx, by, bz) = (b.x - o.x, b.y - o.y, b.z - o.z);
+        let nx = ay * bz - az * by;
+        let ny = az * bx - ax * bz;
+        let nz = ax * by - ay * bx;
+        let len = (nx * nx + ny * ny + nz * nz).sqrt();
+        if len < 1e-12 * r * r {
+            continue;
+        }
+        let (nx, ny, nz) = (nx / len, ny / len, nz / len);
+        let mut cnt = 0usize;
+        for p in boundary_points {
+            let d = (p.x - o.x) * nx + (p.y - o.y) * ny + (p.z - o.z) * nz;
+            if d.abs() <= tol_g {
+                cnt += 1;
+            }
+        }
+        if cnt > best_count {
+            best_count = cnt;
+            best_normal = [nx, ny, nz];
+        }
+    }
+    if best_count * 2 <= n || best_count < 6 {
+        reject!("A02", format!("great circle carries only {}/{}", best_count, n));
+    }
+    let on_g: Vec<bool> = boundary_points
+        .iter()
+        .map(|p| {
+            let d = (p.x - o.x) * best_normal[0]
+                + (p.y - o.y) * best_normal[1]
+                + (p.z - o.z) * best_normal[2];
+            d.abs() <= tol_g
+        })
+        .collect();
+
+    // 2. Cyclic off-G runs: exactly TWO (the two cut-arc interiors).
+    let mut off_runs: Vec<(usize, usize)> = Vec::new();
+    let mut i = 0usize;
+    while i < n {
+        if !on_g[i] {
+            let start = i;
+            let mut len = 0usize;
+            while i < n && !on_g[i] {
+                len += 1;
+                i += 1;
+            }
+            off_runs.push((start, len));
+        } else {
+            i += 1;
+        }
+    }
+    if off_runs.len() >= 2 && off_runs[0].0 == 0 && off_runs[off_runs.len() - 1].0 + off_runs[off_runs.len() - 1].1 == n {
+        let last = off_runs.pop().unwrap();
+        off_runs[0].1 += last.1;
+    }
+    if off_runs.len() != 2 {
+        reject!("A03", format!("off-G runs = {} (need exactly 2)", off_runs.len()));
+    }
+    for &(_start, len) in &off_runs {
+        if len < 2 {
+            reject!("A04", "a cut-arc run has < 2 points");
+        }
+    }
+    let run_pts = |run: (usize, usize)| -> Vec<usize> {
+        (0..run.1).map(|k| (run.0 + k) % n).collect()
+    };
+    let run_a = run_pts(off_runs[0]);
+    let run_b = run_pts(off_runs[1]);
+
+    // 3. Axis: Newell normal of run A, oriented toward run A's centroid.
+    //    Run B's Newell normal must be PARALLEL (parallel cut planes).
+    let newell = |ids: &[usize]| -> [f64; 3] {
+        let mut nx = 0.0f64;
+        let mut ny = 0.0f64;
+        let mut nz = 0.0f64;
+        for k in 0..ids.len() {
+            let p = &boundary_points[ids[k]];
+            let q = &boundary_points[ids[(k + 1) % ids.len()]];
+            nx += (p.y - q.y) * (p.z + q.z);
+            ny += (p.z - q.z) * (p.x + q.x);
+            nz += (p.x - q.x) * (p.y + q.y);
+        }
+        [nx, ny, nz]
+    };
+    let centroid_of = |ids: &[usize]| -> [f64; 3] {
+        let mut c = [0.0f64; 3];
+        for &ai in ids {
+            c[0] += boundary_points[ai].x;
+            c[1] += boundary_points[ai].y;
+            c[2] += boundary_points[ai].z;
+        }
+        let m = ids.len() as f64;
+        [c[0] / m, c[1] / m, c[2] / m]
+    };
+    let na = newell(&run_a);
+    let na_len = (na[0] * na[0] + na[1] * na[1] + na[2] * na[2]).sqrt();
+    if na_len < 1e-12 * r * r {
+        reject!("A05", "run A Newell degenerate");
+    }
+    let mut axis = [na[0] / na_len, na[1] / na_len, na[2] / na_len];
+    let ca = centroid_of(&run_a);
+    let da = (ca[0] - o.x) * axis[0] + (ca[1] - o.y) * axis[1] + (ca[2] - o.z) * axis[2];
+    if da < 0.0 {
+        axis = [-axis[0], -axis[1], -axis[2]];
+    }
+    let nb = newell(&run_b);
+    let nb_len = (nb[0] * nb[0] + nb[1] * nb[1] + nb[2] * nb[2]).sqrt();
+    if nb_len < 1e-12 * r * r {
+        reject!("A06", "run B Newell degenerate");
+    }
+    let nb_hat = [nb[0] / nb_len, nb[1] / nb_len, nb[2] / nb_len];
+    let par = nb_hat[0] * axis[0] + nb_hat[1] * axis[1] + nb_hat[2] * axis[2];
+    if par.abs() < 1.0 - 1e-6 {
+        reject!("A07", format!("cut planes not parallel (cos={:.6})", par));
+    }
+
+    // 4. θ of the two cut planes; label inner (smaller θ) / outer (larger).
+    let cb = centroid_of(&run_b);
+    let d_a = ((ca[0] - o.x) * axis[0] + (ca[1] - o.y) * axis[1] + (ca[2] - o.z) * axis[2]) / r;
+    let d_b = ((cb[0] - o.x) * axis[0] + (cb[1] - o.y) * axis[1] + (cb[2] - o.z) * axis[2]) / r;
+    let th_a = d_a.clamp(-1.0, 1.0).acos();
+    let th_b = d_b.clamp(-1.0, 1.0).acos();
+    for th in [th_a, th_b] {
+        if !(0.02..(PI - 0.02)).contains(&th) {
+            reject!("A08", format!("cut θ out of range: {:.4}", th));
+        }
+    }
+    if (th_a - th_b).abs() <= 0.02 {
+        reject!("A09", format!("cut planes coincide in θ ({:.6} vs {:.6})", th_a, th_b));
+    }
+    // plane constancy: every run point sits on its cut plane
+    for &ai in run_a.iter() {
+        let p = &boundary_points[ai];
+        let d = (p.x - ca[0]) * axis[0] + (p.y - ca[1]) * axis[1] + (p.z - ca[2]) * axis[2];
+        if d.abs() > tol_g {
+            reject!("A10", "run A point off its cut plane");
+        }
+    }
+    for &ai in run_b.iter() {
+        let p = &boundary_points[ai];
+        let d = (p.x - cb[0]) * axis[0] + (p.y - cb[1]) * axis[1] + (p.z - cb[2]) * axis[2];
+        if d.abs() > tol_g {
+            reject!("A11", "run B point off its cut plane");
+        }
+    }
+    let (theta_in, arc_in_ids, theta_out, arc_out_ids) = if th_a < th_b {
+        (th_a, run_a.clone(), th_b, run_b.clone())
+    } else {
+        (th_b, run_b.clone(), th_a, run_a.clone())
+    };
+
+    // 5. Deterministic right-handed basis (e1, e2, axis) — s151 seed rule.
+    let seed = if axis[0].abs() < 0.9 {
+        [1.0f64, 0.0, 0.0]
+    } else {
+        [0.0f64, 1.0, 0.0]
+    };
+    let sd = seed[0] * axis[0] + seed[1] * axis[1] + seed[2] * axis[2];
+    let e1_raw = [
+        seed[0] - sd * axis[0],
+        seed[1] - sd * axis[1],
+        seed[2] - sd * axis[2],
+    ];
+    let e1_len = (e1_raw[0] * e1_raw[0] + e1_raw[1] * e1_raw[1] + e1_raw[2] * e1_raw[2]).sqrt();
+    if e1_len < 1e-12 {
+        reject!("A12", "frame e1 degenerate");
+    }
+    let e1 = [e1_raw[0] / e1_len, e1_raw[1] / e1_len, e1_raw[2] / e1_len];
+    let e2 = [
+        axis[1] * e1[2] - axis[2] * e1[1],
+        axis[2] * e1[0] - axis[0] * e1[2],
+        axis[0] * e1[1] - axis[1] * e1[0],
+    ];
+    let phi_of = |p: &Point3d| -> f64 {
+        let dx = p.x - o.x;
+        let dy = p.y - o.y;
+        let dz = p.z - o.z;
+        let a = dx * e1[0] + dy * e1[1] + dz * e1[2];
+        let b = dx * e2[0] + dy * e2[1] + dz * e2[2];
+        b.atan2(a)
+    };
+    let theta_of = |p: &Point3d| -> f64 {
+        let dx = p.x - o.x;
+        let dy = p.y - o.y;
+        let dz = p.z - o.z;
+        let d = (dx * axis[0] + dy * axis[1] + dz * axis[2]) / r.max(1e-15);
+        d.clamp(-1.0, 1.0).acos()
+    };
+
+    // 6. Full-loop cyclic φ unwrap (RAW loop order; φ and index stay
+    //    paired — s151 lesson 4). Each run must be strictly monotonic in
+    //    unwrapped φ (a circular arc); both runs sweep the SAME span.
+    let mut phis: Vec<f64> = Vec::with_capacity(n);
+    {
+        let raw: Vec<f64> = boundary_points.iter().map(|p| phi_of(p)).collect();
+        phis.push(raw[0]);
+        for k in 1..n {
+            let mut d = raw[k] - raw[k - 1];
+            while d > PI {
+                d -= 2.0 * PI;
+            }
+            while d < -PI {
+                d += 2.0 * PI;
+            }
+            phis.push(phis[k - 1] + d);
+        }
+        // fold guard: no consecutive rim step may exceed half a period —
+        // a folded rim (the s150 wrap-lune signature) walks long jumps.
+        for k in 1..n {
+            if (phis[k] - phis[k - 1]).abs() > PI * 1.001 {
+                reject!("A13", format!("rim step {} exceeds π (fold signature)", k));
+            }
+        }
+    }
+    let unwrap_run = |ids: &[usize]| -> Option<Vec<f64>> {
+        let base = phis[ids[0]];
+        let mut out = Vec::with_capacity(ids.len());
+        for &ai in ids {
+            let mut phi = phis[ai];
+            // align to the base
+            while phi - base > PI {
+                phi -= 2.0 * PI;
+            }
+            while base - phi > PI {
+                phi += 2.0 * PI;
+            }
+            out.push(phi);
+        }
+        for w in 1..out.len() {
+            if (out[w] - out[w - 1]).abs() < 1e-12 {
+                return None;
+            }
+        }
+        Some(out)
+    };
+    let phis_a = match unwrap_run(&run_a) {
+        Some(v) => v,
+        None => reject!("A14", "run A φ not strictly monotonic"),
+    };
+    let phis_b = match unwrap_run(&run_b) {
+        Some(v) => v,
+        None => reject!("A15", "run B φ not strictly monotonic"),
+    };
+    let span_a = phis_a[phis_a.len() - 1] - phis_a[0];
+    let span_b = phis_b[phis_b.len() - 1] - phis_b[0];
+    if span_a.abs() >= 2.0 * PI - 1e-9 || span_b.abs() >= 2.0 * PI - 1e-9 {
+        reject!("A16", "cut arc sweeps a full circle");
+    }
+    if (span_a.abs() - span_b.abs()).abs() > 1e-6 * span_a.abs().max(1.0) {
+        reject!("A17", format!("arc φ-spans differ ({:.6} vs {:.6})", span_a, span_b));
+    }
+
+    // 7. Chains: the two on-G runs between the arc runs (cyclic order:
+    //    arc A → chain X → arc B → chain Y). Each chain includes its two
+    //    corner vertices (the arc endpoints, classified on-G).
+    let a_first = run_a[0];
+    let a_last = run_a[run_a.len() - 1];
+    let b_first = run_b[0];
+    let b_last = run_b[run_b.len() - 1];
+    // collect the on-G points strictly between two run ends (the corner
+    // vertices adjacent to the runs are on-G and belong to the chains —
+    // exactly the s151 on_run semantics)
+    let walk_on = |from: usize, before: usize| -> Option<Vec<usize>> {
+        let mut out = Vec::new();
+        let mut k = from;
+        while k != before {
+            if !on_g[k] {
+                return None;
+            }
+            out.push(k);
+            k = (k + 1) % n;
+            if out.len() > n {
+                return None;
+            }
+        }
+        Some(out)
+    };
+    let chain_x = match walk_on((a_last + 1) % n, b_first) {
+        Some(c) => c,
+        None => reject!("A18", "on-G walk A→B broken"),
+    };
+    let chain_y = match walk_on((b_last + 1) % n, a_first) {
+        Some(c) => c,
+        None => reject!("A19", "on-G walk B→A broken"),
+    };
+    if chain_x.len() < 3 || chain_y.len() < 3 {
+        reject!("A20", format!("chains too short ({} / {})", chain_x.len(), chain_y.len()));
+    }
+    if chain_x.len() != chain_y.len() {
+        reject!("A21", format!("chain lengths differ ({} vs {})", chain_x.len(), chain_y.len()));
+    }
+
+    // 8. Chain sides by φ VALUE (aligned to the arcs' φ window).
+    let arc_lo = phis_a[0].min(phis_a[phis_a.len() - 1]).min(phis_b[0].min(phis_b[phis_b.len() - 1]));
+    let arc_hi = phis_a[0].max(phis_a[phis_a.len() - 1]).max(phis_b[0].max(phis_b[phis_b.len() - 1]));
+    let mid = 0.5 * (arc_lo + arc_hi);
+    let align = |mut phi: f64, target: f64| -> f64 {
+        while phi - target > PI {
+            phi -= 2.0 * PI;
+        }
+        while target - phi > PI {
+            phi += 2.0 * PI;
+        }
+        phi
+    };
+    let mid_phi_x = align(phi_of(&boundary_points[chain_x[chain_x.len() / 2]]), mid);
+    let mid_phi_y = align(phi_of(&boundary_points[chain_y[chain_y.len() / 2]]), mid);
+    let (chain_lo, chain_hi) = if mid_phi_x < mid_phi_y {
+        (chain_x, chain_y)
+    } else {
+        (chain_y, chain_x)
+    };
+    let phi_lo_raw = align(phi_of(&boundary_points[chain_lo[0]]), mid);
+    let phi_hi_raw = align(phi_of(&boundary_points[chain_hi[0]]), mid);
+    for &ci in chain_lo.iter() {
+        let p = &boundary_points[ci];
+        let d = (phi_of(p) - phi_lo_raw).abs();
+        let d = d.min((d - 2.0 * PI).abs());
+        if d > 1e-6 {
+            reject!("A22", "chain_lo φ not constant");
+        }
+    }
+    for &ci in chain_hi.iter() {
+        let p = &boundary_points[ci];
+        let d = (phi_of(p) - phi_hi_raw).abs();
+        let d = d.min((d - 2.0 * PI).abs());
+        if d > 1e-6 {
+            reject!("A23", "chain_hi φ not constant");
+        }
+    }
+    if phi_hi_raw <= phi_lo_raw {
+        reject!("A24", format!("φ sides inverted ({:.6} >= {:.6})", phi_hi_raw, phi_lo_raw));
+    }
+    let phi_lo = phi_lo_raw;
+    let phi_hi = phi_hi_raw;
+    let phi_span = phi_hi - phi_lo;
+    if phi_span >= 2.0 * PI - 1e-9 {
+        reject!("A25", "φ-span is a full circle");
+    }
+    // The chains EXTEND the arcs' φ range (the corners are chain ends and
+    // the arc interiors nest strictly inside).
+    if !(phi_lo <= arc_lo + 1e-6 && arc_hi <= phi_hi + 1e-6) {
+        reject!("A26", format!("arcs escape the chain window [{:.6},{:.6}] vs [{:.6},{:.6}]", phi_lo, phi_hi, arc_lo, arc_hi));
+    }
+
+    // 9. θ monotonicity + level matching: orient both chains outer→inner.
+    let th_chain = |chain: &[usize]| -> Vec<f64> {
+        chain.iter().map(|&ci| theta_of(&boundary_points[ci])).collect()
+    };
+    let orient_outer_first = |chain: Vec<usize>, ths: Vec<f64>| -> (Vec<usize>, Vec<f64>) {
+        if ths[0] < ths[ths.len() - 1] {
+            let mut c = chain;
+            let mut t = ths;
+            c.reverse();
+            t.reverse();
+            (c, t)
+        } else {
+            (chain, ths)
+        }
+    };
+    let th_lo_pre = th_chain(&chain_lo);
+    let th_hi_pre = th_chain(&chain_hi);
+    let (chain_lo, th_lo) = orient_outer_first(chain_lo, th_lo_pre);
+    let (chain_hi, th_hi) = orient_outer_first(chain_hi, th_hi_pre);
+    for ths in [&th_lo, &th_hi] {
+        for w in 1..ths.len() {
+            if ths[w] >= ths[w - 1] {
+                reject!("A27", "chain θ not strictly monotonic");
+            }
+        }
+    }
+    for (ta, tb) in th_lo.iter().zip(th_hi.iter()) {
+        if (ta - tb).abs() > 1e-7 {
+            reject!("A28", format!("chain θ levels mismatch ({:.9} vs {:.9})", ta, tb));
+        }
+    }
+    // chain θ endpoints == the arc planes
+    if (th_lo[0] - theta_out).abs() > 1e-7 || (th_lo[th_lo.len() - 1] - theta_in).abs() > 1e-7 {
+        reject!("A29", "chain endpoints do not sit on the cut planes");
+    }
+    let theta_levels: Vec<f64> = th_lo[1..th_lo.len() - 1].to_vec();
+    if theta_levels.is_empty() {
+        reject!("A30", "no interior θ levels");
+    }
+
+    // 10. Arc polylines: [chain-lo corner] + run sorted by unwrapped φ
+    //     (pairs stay together) + [chain-hi corner]. The runs EXCLUDE
+    //     their corner vertices (the corners are classified on-G — they
+    //     belong to the meridian chains), so the corner-identity contract
+    //     is ADJACENCY: each run's loop neighbours must be exactly the
+    //     chain end corners at the matching θ level.
+    let corners_in: [usize; 2] = [chain_lo[chain_lo.len() - 1], chain_hi[chain_hi.len() - 1]];
+    let corners_out: [usize; 2] = [chain_lo[0], chain_hi[0]];
+    let run_corners_ok = |ids: &[usize], corners: &[usize; 2]| -> bool {
+        let before = (ids[0] + n - 1) % n;
+        let after = (ids[ids.len() - 1] + 1) % n;
+        corners.contains(&before) && corners.contains(&after)
+    };
+    if !run_corners_ok(&arc_in_ids, &corners_in) {
+        if dbg {
+            eprintln!(
+                "ANNDBG A32 inner run [{}..{}] neighbours ({},{}) ∉ corners {:?}",
+                arc_in_ids[0],
+                arc_in_ids[arc_in_ids.len() - 1],
+                (arc_in_ids[0] + n - 1) % n,
+                (arc_in_ids[arc_in_ids.len() - 1] + 1) % n,
+                corners_in
+            );
+        }
+        reject!("A32", "inner arc run is not corner-adjacent to the meridian chains");
+    }
+    if !run_corners_ok(&arc_out_ids, &corners_out) {
+        reject!("A33", "outer arc run is not corner-adjacent to the meridian chains");
+    }
+    let sort_arc = |ids: &[usize], phis_run: &[f64]| -> Vec<usize> {
+        let mut pairs: Vec<(f64, usize)> = ids
+            .iter()
+            .zip(phis_run.iter())
+            .map(|(&ai, &ph)| (ph, ai))
+            .collect();
+        pairs.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
+        pairs.into_iter().map(|(_, ai)| ai).collect()
+    };
+    let mut arc_in: Vec<usize> = Vec::with_capacity(arc_in_ids.len() + 2);
+    arc_in.push(chain_lo[chain_lo.len() - 1]);
+    arc_in.extend(sort_arc(&arc_in_ids, if th_a < th_b { &phis_a } else { &phis_b }));
+    arc_in.push(chain_hi[chain_hi.len() - 1]);
+    let mut arc_out: Vec<usize> = Vec::with_capacity(arc_out_ids.len() + 2);
+    arc_out.push(chain_lo[0]);
+    arc_out.extend(sort_arc(&arc_out_ids, if th_a < th_b { &phis_b } else { &phis_a }));
+    arc_out.push(chain_hi[0]);
+    if arc_in.len() < 3 || arc_out.len() < 3 {
+        reject!("A34", "arc polyline degenerate");
+    }
+
+    Some(SpherePolarAnnulus {
+        axis,
+        e1,
+        e2,
+        phi_lo,
+        phi_span,
+        theta_in,
+        theta_out,
+        arc_in,
+        arc_out,
+        chain_lo,
+        chain_hi,
+        theta_levels,
+    })
+}
+
+/// s152: emit the polar annulus sector as φ-zipper ring strips.
+///
+/// All RIM geometry is bit-exact from the edge cache: both cut-arc
+/// polylines (the two outermost rings) and both chain polylines (the
+/// bit-exact side ends of every interior ring). Interior ring points
+/// sit at uniform unwrapped φ with the s150 2×median-rim-step
+/// convention. Ring order: outer cut arc (θ_out, the apex-side analog)
+/// → interior levels (θ descending) → inner cut arc (θ_in). The
+/// φ-zipper and the winding mirror the s151 sector fan verbatim
+/// (CCW seen from outside, forward-flip).
+fn triangulate_sphere_polar_annulus(
+    sphere: &SphereSurface,
+    boundary_points: &[Point3d],
+    ann: &SpherePolarAnnulus,
+    _params: &TriangulationParams,
+    forward: bool,
+) -> TriangleMesh {
+    let mut mesh = TriangleMesh::new();
+    let o = &sphere.center;
+    let r = sphere.radius;
+    let n = boundary_points.len();
+    if n < 12 || ann.arc_in.len() < 2 || ann.arc_out.len() < 2 {
+        return mesh;
+    }
+
+    // Target azimuthal step: 2× median rim chord (s150 convention).
+    let mut chords: Vec<f64> = Vec::with_capacity(n);
+    for i in 0..n {
+        let a = &boundary_points[i];
+        let b = &boundary_points[(i + 1) % n];
+        let d = ((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y) + (b.z - a.z) * (b.z - a.z)).sqrt();
+        if d > 1e-12 {
+            chords.push(d);
+        }
+    }
+    if chords.is_empty() {
+        return mesh;
+    }
+    chords.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let step_phi = (2.0 * chords[chords.len() / 2]).max(1e-6);
+
+    let point_at = |phi: f64, theta: f64| -> Point3d {
+        let s = theta.sin();
+        let c = theta.cos();
+        let ex = s * (phi.cos() * ann.e1[0] + phi.sin() * ann.e2[0]) + c * ann.axis[0];
+        let ey = s * (phi.cos() * ann.e1[1] + phi.sin() * ann.e2[1]) + c * ann.axis[1];
+        let ez = s * (phi.cos() * ann.e1[2] + phi.sin() * ann.e2[2]) + c * ann.axis[2];
+        Point3d::new(o.x + r * ex, o.y + r * ey, o.z + r * ez)
+    };
+    let phi_lo = ann.phi_lo;
+    let phi_hi = ann.phi_lo + ann.phi_span;
+    let phi_unwrap_to = |mut phi: f64, lo: f64| -> f64 {
+        while phi - lo > PI {
+            phi -= 2.0 * PI;
+        }
+        while lo - phi > PI {
+            phi += 2.0 * PI;
+        }
+        phi
+    };
+
+    struct RingPt {
+        phi: f64,
+    }
+    fn add_radial_vertex(mesh: &mut TriangleMesh, p: &Point3d, o: &Point3d, forward: bool) -> u32 {
+        let idx = mesh.add_vertex(*p);
+        let dx = p.x - o.x;
+        let dy = p.y - o.y;
+        let dz = p.z - o.z;
+        let l = (dx * dx + dy * dy + dz * dz).sqrt().max(1e-15);
+        let nrm = orient_normal(
+            draper_geometry::Direction3d::new(dx / l, dy / l, dz / l).unwrap_or(draper_geometry::Direction3d::Z),
+            forward,
+        );
+        mesh.add_vertex_normal(idx, [nrm.x, nrm.y, nrm.z]);
+        idx
+    }
+
+    let mut rings: Vec<Vec<RingPt>> = Vec::with_capacity(ann.theta_levels.len() + 2);
+    let mut vertex_of: Vec<Vec<u32>> = Vec::with_capacity(ann.theta_levels.len() + 2);
+
+    let push_arc_ring = |mesh: &mut TriangleMesh,
+                         rings: &mut Vec<Vec<RingPt>>,
+                         vertex_of: &mut Vec<Vec<u32>>,
+                         arc: &[usize]| {
+        let mut ring: Vec<RingPt> = Vec::with_capacity(arc.len());
+        let mut verts: Vec<u32> = Vec::with_capacity(arc.len());
+        for &ai in arc {
+            let p = &boundary_points[ai];
+            let idx = add_radial_vertex(mesh, p, o, forward);
+            let dx = p.x - o.x;
+            let dy = p.y - o.y;
+            let dz = p.z - o.z;
+            let a = dx * ann.e1[0] + dy * ann.e1[1] + dz * ann.e1[2];
+            let b = dx * ann.e2[0] + dy * ann.e2[1] + dz * ann.e2[2];
+            let phi = phi_unwrap_to(b.atan2(a), phi_lo);
+            verts.push(idx);
+            ring.push(RingPt { phi });
+        }
+        rings.push(ring);
+        vertex_of.push(verts);
+    };
+
+    // Ring 0: the OUTER cut arc (θ_out — the apex-side analog).
+    push_arc_ring(&mut mesh, &mut rings, &mut vertex_of, &ann.arc_out);
+
+    // Interior rings: chain_lo[j] (low-φ) … uniform-φ Steiner … chain_hi[j]
+    // (high-φ), θ descending from θ_out toward θ_in. Chains are oriented
+    // outer→inner: level t (0-based) uses chain index t+1.
+    let m_levels = ann.theta_levels.len();
+    for t in 0..m_levels {
+        let theta = ann.theta_levels[t];
+        let cl_j = ann.chain_lo[t + 1];
+        let ch_j = ann.chain_hi[t + 1];
+        let arc = r * theta.sin() * ann.phi_span;
+        let n_seg = ((arc / step_phi).round() as i64).max(1) as usize;
+        let mut ring: Vec<RingPt> = Vec::with_capacity(n_seg + 1);
+        let mut verts: Vec<u32> = Vec::with_capacity(n_seg + 1);
+        let pl = &boundary_points[cl_j];
+        let il = add_radial_vertex(&mut mesh, pl, o, forward);
+        verts.push(il);
+        ring.push(RingPt { phi: phi_lo });
+        for s in 1..n_seg {
+            let phi = phi_lo + ann.phi_span * s as f64 / n_seg as f64;
+            let p = point_at(phi, theta);
+            let is = add_radial_vertex(&mut mesh, &p, o, forward);
+            verts.push(is);
+            ring.push(RingPt { phi });
+        }
+        let ph = &boundary_points[ch_j];
+        let ih = add_radial_vertex(&mut mesh, ph, o, forward);
+        verts.push(ih);
+        ring.push(RingPt { phi: phi_hi });
+        rings.push(ring);
+        vertex_of.push(verts);
+    }
+
+    // Last ring: the INNER cut arc (θ_in).
+    push_arc_ring(&mut mesh, &mut rings, &mut vertex_of, &ann.arc_in);
+
+    // φ-zipper strips between consecutive rings — s151 verbatim
+    // (A = ring nearer θ_out = the apex-side analog).
     fn emit_tri(mesh: &mut TriangleMesh, a: u32, b: u32, c: u32, forward: bool) {
         if forward {
             mesh.add_triangle(a, b, c);
