@@ -215,15 +215,24 @@ fn s144_negative_control_gear_lever() {
     // great circle) is closed by the POLAR SECTOR FAN (f7 21 → 0:
     // apex + φ-zipper strips in the cut-axis polar frame, bit-exact
     // rim chains; measured GEAR_LEVER 29 → 8 = f1 4 + f4 4, the slot-
-    // apex repair-clone residue). The NEGATIVE-CONTROL contract is
-    // unchanged: the sewing exclusion still does not move GEAR_LEVER
-    // (unset vs =1 both give the same 8 — the class rides the
-    // emission layer, not the sewing tol); the expected boundary
-    // count is re-measured to the s151 default.
+    // apex repair-clone residue).
+    //
+    // s152 REFRESH: the f1/f4 slot-lune residue is closed by the POLAR
+    // ANNULUS FAN — their rims are [two great-circle chains] + [two
+    // constant-θ cut arcs of parallel planes] (a polar annulus sector
+    // the sector detector correctly rejects at site02), the planar arm
+    // folds them and the merge/repair bornfold clone-split births a
+    // bit-identical same-face vertex pair (2 bnd chords per clone ×
+    // 2 lunes = 8). The annulus fan emits bit-exact ring strips →
+    // measured GEAR_LEVER 8 → 0, BREP WATERTIGHT. The NEGATIVE-CONTROL
+    // contract is unchanged: the sewing exclusion still does not move
+    // GEAR_LEVER (unset vs =1 both give the same 0 — the class rides
+    // the emission layer, not the sewing tol); the expected boundary
+    // count is re-measured to the s152 default.
     let (bnd, total) = count_edges(&inst.mesh);
     assert_eq!(
-        bnd, 8,
-        "GEAR_LEVER must keep its s151 boundary (of {} edges) under the exclusion",
+        bnd, 0,
+        "GEAR_LEVER must keep its s152 boundary (of {} edges) under the exclusion",
         total
     );
 }

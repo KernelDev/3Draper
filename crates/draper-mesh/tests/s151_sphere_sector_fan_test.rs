@@ -337,12 +337,16 @@ fn s151_killswitch_sector_fan_off_falls_back_to_planar_arm() {
     assert_ne!(mesh_off.triangles.len(), mesh_on.triangles.len(), "kill-switch leg identical to the fan — switch dead?");
 }
 
-/// 5. The r=3 first-head lune (the s150 f1 class: slot arcs on a SMALL
-/// circle + 2 great-circle arcs + LINE-like chains) does NOT match the
-/// sector detector — its off-G rim splits into MULTIPLE runs, so the
-/// planar arm keeps handling it bit-for-bit (no regression of the s150 fix).
+/// 5. s152 REFRESH: the r=3 first-head lune (the s150 f1 class) now
+/// matches the s152 POLAR ANNULUS detector (its off-G rim has TWO
+/// runs — the two slot cut arcs — where the s151 sector detector
+/// demands exactly one) and is emitted by the ANNULUS FAN instead of
+/// the s150 planar arm. The s150 invariant (bit-exact rim coverage)
+/// carries over unchanged; the annulus emission is denser (ring strips
+/// in the slot-axis polar frame). The planar-arm fallback itself is
+/// asserted by the s152 test file (kill-switch + family legs).
 #[test]
-fn s151_r3_slot_lune_keeps_planar_arm() {
+fn s152_r3_slot_lune_takes_annulus_fan() {
     // f1-shaped lune: two cylinder-slot half circles at y=±2.727 (a SMALL
     // circle around the Y axis) + the east/west meridians of the z=0 great
     // circle through (±3,0,0) — the s150 fixture proportions.
@@ -419,10 +423,8 @@ fn s151_r3_slot_lune_keeps_planar_arm() {
         .collect();
 
     let mesh = triangulate_face_with_boundary_and_holes_uv(&Surface::Sphere(r3), &pts, &uvs, &[], &[], true, &default_params());
-    assert!(mesh.triangles.len() >= 100, "r3 lune emission failed: {} tris", mesh.triangles.len());
-    // the r=3 lune went through the PLANAR ARM (s150 bit-compat): its
-    // Steiner points are tangent-lifted but the rim chords are still all
-    // present (s150 guarantee) — verify rim coverage as the invariant.
+    assert!(mesh.triangles.len() >= 200, "annulus fan emission failed: {} tris", mesh.triangles.len());
+    // rim-coverage invariant (the s150 guarantee carries over to the fan)
     let keys = edge_keys_by_coords(&mesh);
     for i in 0..pts.len() {
         let j = (i + 1) % pts.len();
@@ -430,7 +432,7 @@ fn s151_r3_slot_lune_keeps_planar_arm() {
         match (ia, ib) {
             (Some(a), Some(b)) => {
                 let k = if a < b { (a, b) } else { (b, a) };
-                assert!(keys.contains(&k), "r3 lune (planar arm) lost rim chord ({}, {})", i, j);
+                assert!(keys.contains(&k), "r3 lune (annulus fan) lost rim chord ({}, {})", i, j);
             }
             _ => panic!("r3 rim vertex missing"),
         }
