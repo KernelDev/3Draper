@@ -14943,11 +14943,64 @@ pub fn triangulate_surface_consistent(
                             || std::env::var("DRAPPER_TORUS_CDT_RESCUE").as_deref()
                                 != Ok("0");
                         if !strip_accepted && torus_cdt_ok {
+                            // s153-п.1a forensic (env-gated, read-only): dump
+                            // the EXACT rescue-CDT inputs + output so the
+                            // hole-bridge sliver class can be replayed in an
+                            // isolated unit test (TRANS_HOUSING f55/f29).
+                            // Per-call suffix: the gated retry re-enters the
+                            // rescue and would overwrite the first leg.
+                            static S153_DUMP: std::sync::atomic::AtomicUsize =
+                                std::sync::atomic::AtomicUsize::new(0);
+                            let s153_n = S153_DUMP.fetch_add(
+                                1,
+                                std::sync::atomic::Ordering::Relaxed,
+                            );
+                            if let Ok(dir) = std::env::var("DRAPPER_DUMP_CDT_POLY") {
+                                let _ = std::fs::create_dir_all(&dir);
+                                let lbl = current_face_label()
+                                    .replace(|c: char| !c.is_ascii_alphanumeric(), "_");
+                                let mut s = String::new();
+                                s.push_str(&format!(
+                                    "n_outer={}\nn_holes={}\n",
+                                    boundary_2d.len(),
+                                    holes_2d.len()
+                                ));
+                                for (i, p) in boundary_2d.iter().enumerate() {
+                                    s.push_str(&format!("O {} {:.17} {:.17}\n", i, p[0], p[1]));
+                                }
+                                for (hi, h) in holes_2d.iter().enumerate() {
+                                    for (i, p) in h.iter().enumerate() {
+                                        s.push_str(&format!(
+                                            "H {} {} {:.17} {:.17}\n",
+                                            hi, i, p[0], p[1]
+                                        ));
+                                    }
+                                }
+                                for (i, p) in interior_2d.iter().enumerate() {
+                                    s.push_str(&format!("I {} {:.17} {:.17}\n", i, p[0], p[1]));
+                                }
+                                let _ = std::fs::write(
+                                    format!("{}/{}_n{}.txt", dir, lbl, s153_n),
+                                    s,
+                                );
+                            }
                             let cdt2 = crate::custom_cdt::triangulate_polygon_cdt(
                                 &boundary_2d,
                                 &holes_2d,
                                 &interior_2d,
                             );
+                            if let Ok(dir) = std::env::var("DRAPPER_DUMP_CDT_POLY") {
+                                let lbl = current_face_label()
+                                    .replace(|c: char| !c.is_ascii_alphanumeric(), "_");
+                                let mut s = String::new();
+                                for t in cdt2.iter() {
+                                    s.push_str(&format!("T {} {} {}\n", t[0], t[1], t[2]));
+                                }
+                                let _ = std::fs::write(
+                                    format!("{}/{}_n{}_out.txt", dir, lbl, s153_n),
+                                    s,
+                                );
+                            }
                             // session-64 acceptance gate: the rescue exists to
                             // restore RING coverage — accept the CDT result
                             // only when it actually carries MORE ring edges
@@ -16378,10 +16431,53 @@ pub fn triangulate_surface_consistent(
             }
         }
         // Check: for each consecutive pair of boundary vertices, is there an edge?
+        //
+        // s153: LOOP-AWARE ring adjacency. The legacy scan
+        // `(i + 1) % n_bnd` treated the concatenated
+        // [outer | hole0 | hole1 | ...] ring array as ONE closed loop,
+        // so the two CROSS-LOOP wrap pairs (outer_last → hole0_first,
+        // holeN_last → outer_first) were falsely reported as MISSING
+        // boundary edges and the gap-fill below added fill triangles
+        // spanning the domain from the hole rim to the outer rim
+        // (measured TRANS_HOUSING f55/f29: the two phantom pairs
+        // corner↔hole-endpoint at 3D distance 3.04/2.80 and 7.61/4.64
+        // were filled by 2 triangles whose 6 edges = the ENTIRE
+        // surviving f55 6-bnd class; on f29 they also overlapped the
+        // accepted CDT coverage → 3-user fold edges + 3 bnd). The ring
+        // adjacency is PER-LOOP: the outer ring closes
+        // (n_boundary−1 → 0), each hole ring closes inside its own
+        // [start, next_start) range — the same structure the rescue
+        // ring-edge gate already uses (hole_start_indices). Faces
+        // WITHOUT holes keep the legacy scan bit-exactly (the two
+        // scans coincide when hole_start_indices is empty).
+        // Kill-switch: DRAPPER_GAPFILL_RING_PAIRS=0 restores the
+        // legacy concatenated scan bit-for-bit.
+        let legacy_scan = std::env::var("DRAPPER_GAPFILL_RING_PAIRS")
+            .map(|v| v == "0")
+            .unwrap_or(false);
+        let ring_adjacency: Vec<(usize, usize)> = if legacy_scan {
+            (0..n_bnd).map(|i| (i, (i + 1) % n_bnd)).collect()
+        } else {
+            let mut pairs: Vec<(usize, usize)> = Vec::with_capacity(n_bnd);
+            for i in 0..n_boundary {
+                pairs.push((i, (i + 1) % n_boundary));
+            }
+            for (k, &hs) in hole_start_indices.iter().enumerate() {
+                let he = if k + 1 < hole_start_indices.len() {
+                    hole_start_indices[k + 1]
+                } else {
+                    n_boundary_and_holes_actual
+                };
+                for i in hs..he {
+                    let j = if i + 1 < he { i + 1 } else { hs };
+                    pairs.push((i, j));
+                }
+            }
+            pairs
+        };
         let mut missing_boundary_edges = 0usize;
         let mut missing_edges_list: Vec<(u32, u32)> = Vec::new();
-        for i in 0..n_bnd {
-            let i_next = (i + 1) % n_bnd;
+        for &(i, i_next) in &ring_adjacency {
             let va = *vertex_map.get(&(i as u32)).unwrap_or(&u32::MAX);
             let vb = *vertex_map.get(&(i_next as u32)).unwrap_or(&u32::MAX);
             if va != u32::MAX && vb != u32::MAX {
