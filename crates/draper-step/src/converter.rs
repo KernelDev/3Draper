@@ -6980,7 +6980,14 @@ impl<'a> StepConverter<'a> {
         };
 
         // ─── Fix inconsistent winding (face orientation repair) ──────────
-        draper_mesh::fix_inconsistent_winding(&mut mesh);
+        // s154: pass the BREP's effective resolution so sub-tolerance
+        // razor rims keep the calibrated legacy flip while REAL-sized
+        // tangent-blend feet earn the containment guard (kill-switch
+        // DRAPPER_WINDING_TANGENT_GUARD=0).
+        draper_mesh::fix_inconsistent_winding_with_tol(
+            &mut mesh,
+            self.last_brep_eff_tol.get(),
+        );
         draper_mesh::scan_fold_pairs_stage(&mesh, &format!("b{}-d-after-winding", brep_id));
         s135_dump_stage(&mesh, brep_id, "05_after_windfix");
 

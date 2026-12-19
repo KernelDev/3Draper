@@ -1000,6 +1000,21 @@ fn scan_pair(mesh: &TriangleMesh, t0: usize, t1: usize, stage: &str, so_far: usi
 ///
 /// Returns the number of triangles flipped.
 pub fn fix_inconsistent_winding(mesh: &mut TriangleMesh) -> usize {
+    // s154: legacy entry — no REAL-size floor (the containment gate
+    // applies to every solid-apex >170° pair). The production detailed
+    // path calls fix_inconsistent_winding_with_tol with the BREP's
+    // effective resolution so sub-tolerance razor rims keep the
+    // calibrated legacy flip (measured: Spit #31359 (7,13) razor feet
+    // h=0.0003–0.0096 « res_tol 0.0157).
+    fix_inconsistent_winding_with_tol(mesh, 0.0)
+}
+
+/// s154: fix_inconsistent_winding with the BREP's effective vertex
+/// resolution — sub-tolerance (>170° + consistent-traversal) pairs keep
+/// the legacy BFS flip; only REAL-sized pairs (apex height ≥ res_tol,
+/// the bornfold anchor doctrine: "only pairs the census could count
+/// REAL are ours") earn the tangent-blend containment gate.
+pub fn fix_inconsistent_winding_with_tol(mesh: &mut TriangleMesh, res_tol: f64) -> usize {
     use std::collections::{HashMap, HashSet, VecDeque};
 
     if mesh.triangles.is_empty() {
@@ -1331,6 +1346,10 @@ pub fn fix_inconsistent_winding(mesh: &mut TriangleMesh) -> usize {
 
     // BFS flood-fill: for each connected component, pick a reference triangle
     // and propagate consistent winding.
+    // s154: hoist the env read out of the loop (one lock per call, not per edge).
+    let tangent_guard_on = std::env::var("DRAPPER_WINDING_TANGENT_GUARD")
+        .as_deref()
+        != Ok("0");
     let mut visited = vec![false; mesh.triangles.len()];
     let mut flipped_count = 0usize;
 
@@ -1387,6 +1406,22 @@ pub fn fix_inconsistent_winding(mesh: &mut TriangleMesh) -> usize {
                 // "consistent" (opposite), the 3D normals might be opposite
                 // (180° angle) due to non-coplanar vertices. In that case,
                 // flip the neighbor to make the normals consistent.
+                //
+                // s154 TANGENT-BLEND GUARD (kill-switch
+                // DRAPPER_WINDING_TANGENT_GUARD=0, default ON): the
+                // >170°-under-consistent-traversal branch has TWO
+                // sub-classes with OPPOSITE correct actions:
+                //  - WELD-FLIP (s115): the folded thin triangle overlaps
+                //    its neighbor's region — flipping restores it;
+                //  - TANGENT BLEND FOOT (s154): a blend strip leaving a
+                //    plate at 170–179° (the SPEEDOMETER spiral strips ×
+                //    plates: 110 measured rim pairs, ALL phantom —
+                //    containment NONE) — both normals are correct
+                //    outward; flipping MANUFACTURES same-face winding
+                //    flips (measured: 179 born at this stage, 44 survive
+                //    to the final mesh, 16 = census REAL). Gate the flip
+                //    on actual region overlap (the s149 phantom-fold
+                //    containment test).
                 let needs_flip = if !consistent {
                     true // edge direction inconsistent → flip
                 } else {
@@ -1400,8 +1435,70 @@ pub fn fix_inconsistent_winding(mesh: &mut TriangleMesh) -> usize {
                         if len0 > 1e-15 && len1 > 1e-15 {
                             let cos_angle = (dot / (len0 * len1)).max(-1.0).min(1.0);
                             let angle_deg = cos_angle.acos().to_degrees();
-                            // If normals are nearly opposite (>170°), flip
-                            angle_deg > 170.0
+                            // If normals are nearly opposite (>170°), flip —
+                            // but only when the regions genuinely overlap
+                            // (the s154 tangent-blend guard). Sub-tolerance
+                            // razor rims (both apex heights < res_tol) keep
+                            // the calibrated legacy flip (measured: the
+                            // Spit #31359 (7,13) Nurbs×Cone razor feet
+                            // h=0.0003–0.0096 « res_tol 0.0157 — flipping
+                            // them is what kept flapclean off the rim;
+                            // the census counts such pairs sub-tol either
+                            // way). res_tol ≤ 0 → no floor (legacy entry).
+                            if angle_deg > 170.0 {
+                                let flip_legacy = !tangent_guard_on;
+                                if flip_legacy {
+                                    true
+                                } else {
+                                    // REAL-size floor: apex heights over
+                                    // the shared-edge line.
+                                    let real_sized = if res_tol > 0.0 {
+                                        let pa = &mesh.vertices[ev0 as usize];
+                                        let pb = &mesh.vertices[ev1 as usize];
+                                        let ex = pb.x - pa.x;
+                                        let ey = pb.y - pa.y;
+                                        let ez = pb.z - pa.z;
+                                        let el2 = ex * ex + ey * ey + ez * ez;
+                                        let h_of = |tri: &[u32; 3]| -> f64 {
+                                            let ap = tri
+                                                .iter()
+                                                .find(|&&v| v != ev0 && v != ev1)
+                                                .map(|&v| &mesh.vertices[v as usize]);
+                                            match ap {
+                                                Some(q) => {
+                                                    let dx = q.x - pa.x;
+                                                    let dy = q.y - pa.y;
+                                                    let dz = q.z - pa.z;
+                                                    let cx = ey * dz - ez * dy;
+                                                    let cy = ez * dx - ex * dz;
+                                                    let cz = ex * dy - ey * dx;
+                                                    ((cx * cx + cy * cy + cz * cz)
+                                                        / el2)
+                                                        .sqrt()
+                                                }
+                                                None => 0.0,
+                                            }
+                                        };
+                                        let (h0, h1) = (h_of(&tri), h_of(&neighbor));
+                                        h0.max(h1) >= res_tol
+                                    } else {
+                                        true
+                                    };
+                                    if real_sized {
+                                        winding_pair_regions_overlap(
+                                            &mesh.vertices,
+                                            &tri,
+                                            &neighbor,
+                                            ev0,
+                                            ev1,
+                                        )
+                                    } else {
+                                        true // sub-tol razor rim — legacy flip
+                                    }
+                                }
+                            } else {
+                                false
+                            }
                         } else {
                             false
                         }
@@ -1676,6 +1773,10 @@ pub fn remove_cross_face_fold_flaps(mesh: &mut TriangleMesh, res_tol: f64) -> us
         return 0;
     }
     let debug = std::env::var("DRAPPER_FLAP_DEBUG").is_ok();
+    // s154: hoist the containment kill-switch read (one lock per call).
+    let flap_containment_on = std::env::var("DRAPPER_FLAP_CONTAINMENT")
+        .map(|v| v != "0")
+        .unwrap_or(true);
     if res_tol <= 0.0 || mesh.triangles.is_empty() {
         return 0;
     }
@@ -1790,6 +1891,48 @@ pub fn remove_cross_face_fold_flaps(mesh: &mut TriangleMesh, res_tol: f64) -> us
         let (s0, s1) = (side(&q0), side(&q1));
         if s0.0 * s1.0 + s0.1 * s1.1 + s0.2 * s1.2 <= 0.0 {
             continue; // opposite sides — WINDING-FLIP territory, not ours
+        }
+
+        // ── s154: PHANTOM-FOOT EXEMPTION (region containment) ──────
+        // The same-side apex test above is LINE-side: both wedges share
+        // a side of the shared-edge LINE. For a TANGENT BLEND FOOT (the
+        // s154 SPEEDOMETER strips × plates; the Vulcan #10211 sphere
+        // blends × planes — measured 265 phantom pairs at the
+        // pre-winding stage) the two wedges share the line side but
+        // cover DISJOINT regions: the blend cell rises off the plate,
+        // the plate cell hugs its plane. Eating the "ear" opens a rim
+        // SLIT (+bnd) — measured: +299 bnd on Vulcan #10211, +1188 on
+        // drill, +231 on Spit when the s154 winding tangent-guard left
+        // the feet manifold-correct and THIS pass ate them (the legacy
+        // pipeline was protected by the BFS's misflip, which changed
+        // the feet's signature to WINDING-FLIP — collateral debt the
+        // census counted as 16 REAL on transmission_top). Scope mirrors
+        // the s149 bornfold exemption: solid apexes only; the
+        // degenerate-apex same-trav ear classes keep the legacy
+        // signature test (their 25% representative degenerates onto
+        // the shared edge).
+        // Kill-switch: DRAPPER_FLAP_CONTAINMENT=0 (bit-exact legacy).
+        // REAL-size floor (the bornfold anchor doctrine): only pairs the
+        // census could count REAL (apex height ≥ res_tol) earn the
+        // exemption; sub-tolerance razor rims keep the legacy s89
+        // removal (measured: the Spit #31359 (7,13) Nurbs×Cone razor
+        // feet — eating them is the calibrated base behavior there).
+        if flap_containment_on {
+            let mag0 = (s0.0 * s0.0 + s0.1 * s0.1 + s0.2 * s0.2).sqrt();
+            let mag1 = (s1.0 * s1.0 + s1.1 * s1.1 + s1.2 * s1.2).sqrt();
+            let edge_len2 = e.0 * e.0 + e.1 * e.1 + e.2 * e.2;
+            let solid_floor = 0.02 * edge_len2;
+            let real_sized = if res_tol > 0.0 && edge_len2 > 1e-30 {
+                let edge_len = edge_len2.sqrt();
+                (mag0 / edge_len).max(mag1 / edge_len) >= res_tol
+            } else {
+                true
+            };
+            if mag0 > solid_floor && mag1 > solid_floor && real_sized {
+                if !winding_pair_regions_overlap(&mesh.vertices, &tri0, &tri1, ea, eb) {
+                    continue; // phantom tangent foot — the ONLY rim coverage
+                }
+            }
         }
 
         // ── Removal decision ─────────────────────────────────────────
@@ -2631,6 +2774,101 @@ fn tri_area(vertices: &[Point3d], tri: &[u32; 3]) -> f64 {
     let cy = e1.2 * e2.0 - e1.0 * e2.2;
     let cz = e1.0 * e2.1 - e1.1 * e2.0;
     0.5 * (cx*cx + cy*cy + cz*cz).sqrt()
+}
+
+/// s154: do the two triangles sharing edge (ev0, ev1) actually OVERLAP
+/// in region (the s149 phantom-fold containment test, mirrored here for
+/// the production BFS)?
+///
+/// For each triangle the interior representative is the point 25% of the
+/// way from the shared-edge midpoint toward its apex; "overlap" = either
+/// representative (projected onto the partner's plane) falls inside the
+/// partner's triangle. The test discriminates the two sub-classes of a
+/// >170°-dihedral consistent-traversal pair:
+///  - WELD-FLIP (s115 class): a tolerance-weld folded a thin triangle
+///    ON TOP of its neighbor — the regions genuinely overlap → the BFS
+///    winding swap is the correct repair;
+///  - TANGENT BLEND FOOT (s154 SPEEDOMETER class): a blend strip leaves
+///    a plate almost tangentially (170–179° dihedral), both normals are
+///    correct outward — the wedges share the edge line but cover
+///    DISJOINT regions (the strip rises off the plate). Measured on
+///    transmission_top BREP#63306: ALL 110 strip×plate rim pairs are
+///    phantom (containment NONE) — the BFS flipped them anyway,
+///    manufacturing 179 same-face winding flips at the 05_after_windfix
+///    stage (44 surviving to the final mesh, 16 of them census REAL).
+pub fn winding_pair_regions_overlap(
+    vertices: &[Point3d],
+    tri0: &[u32; 3],
+    tri1: &[u32; 3],
+    ev0: u32,
+    ev1: u32,
+) -> bool {
+    let apex_of = |t: &[u32; 3]| -> Option<u32> {
+        for &v in t {
+            if v != ev0 && v != ev1 {
+                return Some(v);
+            }
+        }
+        None
+    };
+    let (Some(a0), Some(a1)) = (apex_of(tri0), apex_of(tri1)) else {
+        return false;
+    };
+    let pa = &vertices[ev0 as usize];
+    let pb = &vertices[ev1 as usize];
+    let mid = [
+        (pa.x + pb.x) * 0.5,
+        (pa.y + pb.y) * 0.5,
+        (pa.z + pb.z) * 0.5,
+    ];
+    let q_of = |ap: &Point3d| -> [f64; 3] {
+        [
+            mid[0] + 0.25 * (ap.x - mid[0]),
+            mid[1] + 0.25 * (ap.y - mid[1]),
+            mid[2] + 0.25 * (ap.z - mid[2]),
+        ]
+    };
+    let q0 = q_of(&vertices[a0 as usize]);
+    let q1 = q_of(&vertices[a1 as usize]);
+    let contains = |q: [f64; 3], keeper: &[u32; 3]| -> bool {
+        let k0 = &vertices[keeper[0] as usize];
+        let k1 = &vertices[keeper[1] as usize];
+        let k2 = &vertices[keeper[2] as usize];
+        let e1 = [k1.x - k0.x, k1.y - k0.y, k1.z - k0.z];
+        let e2 = [k2.x - k0.x, k2.y - k0.y, k2.z - k0.z];
+        let n = [
+            e1[1] * e2[2] - e1[2] * e2[1],
+            e1[2] * e2[0] - e1[0] * e2[2],
+            e1[0] * e2[1] - e1[1] * e2[0],
+        ];
+        let n2 = n[0] * n[0] + n[1] * n[1] + n[2] * n[2];
+        if n2 < 1e-30 {
+            return false; // degenerate keeper — not a containment proof
+        }
+        let nl = n2.sqrt();
+        let dq = [q[0] - k0.x, q[1] - k0.y, q[2] - k0.z];
+        let dist = (dq[0] * n[0] + dq[1] * n[1] + dq[2] * n[2]) / nl;
+        let qp = [
+            q[0] - dist * n[0] / nl,
+            q[1] - dist * n[1] / nl,
+            q[2] - dist * n[2] / nl,
+        ];
+        let d = [qp[0] - k0.x, qp[1] - k0.y, qp[2] - k0.z];
+        let a11 = e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2];
+        let a12 = e1[0] * e2[0] + e1[1] * e2[1] + e1[2] * e2[2];
+        let a22 = e2[0] * e2[0] + e2[1] * e2[1] + e2[2] * e2[2];
+        let b1 = e1[0] * d[0] + e1[1] * d[1] + e1[2] * d[2];
+        let b2 = e2[0] * d[0] + e2[1] * d[1] + e2[2] * d[2];
+        let det = a11 * a22 - a12 * a12;
+        if det.abs() < 1e-30 {
+            return false;
+        }
+        let beta = (a22 * b1 - a12 * b2) / det;
+        let gamma = (a11 * b2 - a12 * b1) / det;
+        let alpha = 1.0 - beta - gamma;
+        alpha >= -1e-9 && beta >= -1e-9 && gamma >= -1e-9
+    };
+    contains(q0, tri1) || contains(q1, tri0)
 }
 
 
