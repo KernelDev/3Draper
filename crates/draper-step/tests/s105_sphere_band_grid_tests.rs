@@ -218,6 +218,17 @@ fn s105_band_grid_killswitch_reproduces_rim_zipper() {
     // same s106-1 doctrine: measured s150 OFF-leg: 5 switches → 295;
     // 6 switches (this one included) → ≥400 restored.
     std::env::set_var("DRAPPER_SPHERE_RIM_BAND", "0");
+    // s157: the SPHERE TEAR-COMB CDT rescue (default ON) is the SEVENTH
+    // switch of the family — it routes debt-laden Sphere faces (legacy
+    // non-rim single-user edges > 0, no unused ring verts — the same
+    // collector lune emission debt the six older switches band-aid) through
+    // the per-face CDT under never-worsen + fold gates. Measured on this
+    // fixture: with the six switches off the s157 rescue alone holds the
+    // COLLECTOR at 142 bnd — BELOW the historical fully-on 247 — so the
+    // OFF leg can no longer observe the family's degradation without
+    // switching it off too (the s106-1 doctrine: an OFF leg switches off
+    // every newer fix of the same family).
+    std::env::set_var("DRAPPER_SPHERE_TEAR_CDT", "0");
     let inst = collector_instance();
     std::env::remove_var("DRAPPER_SPHERE_BAND_GRID");
     std::env::remove_var("DRAPPER_CYL_BAND_GRID");
@@ -225,6 +236,7 @@ fn s105_band_grid_killswitch_reproduces_rim_zipper() {
     std::env::remove_var("DRAPPER_DEGEN_FAN_SPLIT");
     std::env::remove_var("DRAPPER_TFB_CONE_FAN");
     std::env::remove_var("DRAPPER_SPHERE_RIM_BAND");
+    std::env::remove_var("DRAPPER_SPHERE_TEAR_CDT");
     let inst = inst.expect("COLLECTOR BREP#2860 triangulation failed (kill-switch leg)");
     let folds = rim_zipper_pairs(&inst);
     // s145 REFRESH: the historical pre-s105 state (12 folds) is dead

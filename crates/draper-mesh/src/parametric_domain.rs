@@ -14072,6 +14072,36 @@ pub fn triangulate_surface_consistent(
                             && legacy_extra_bnd > 0
                             && std::env::var("DRAPPER_CYL_HOLED_CDT").as_deref()
                                 != Ok("0"))
+                        // s157: debt-laden SPHERE faces with NO unused ring
+                        // vertices — the Vulcan #10211 razor-patch class.
+                        // MEASURED (s157 forensics, tools/s157_emission_probe
+                        // + DRAPPER_DUMP_FACE_MESH + the UV coverage map):
+                        // the tiny lat/long patches (r=0.062 spheres, 179-pt
+                        // bit-exact rims, converging trapezoid domain) make
+                        // the spike-chain earcutr emit a COMB — the covered
+                        // Steiner towers + rim bands leave the inter-column
+                        // strips UNtriangulated (UV area coverage 55%, 38-68
+                        // non-rim single-user edges per face, hub fans of
+                        // degree 42-60); every rim vertex stays USED
+                        // (n_unused == 0) so the s64 arm cannot fire, the
+                        // s65 crescent rejects the density-mismatched chains
+                        // (31-pt right column vs 117-pt far side), and no
+                        // sphere arm existed at this entry gate — the face
+                        // shipped the comb to the post-pipeline (measured
+                        // per instance: 773 bnd at face-loop exit, 7 REAL
+                        // 179°-pairs, bornfold per-tri-clone +169). The
+                        // sibling faces WITH unused ring verts (f24/f26/
+                        // f27/f28/f33/f35/f37/f38/f86/f100 on the same
+                        // sphere) already ride the s64 arm to a CLEAN CDT
+                        // (extra_bnd 17-33 → 0, emission folds 0 → 0) —
+                        // this arm routes the equal-rim tear-comb class to
+                        // the same CDT fallback. Accepted below only under
+                        // the s157 never-worsen + fold gates.
+                        // Kill-switch: DRAPPER_SPHERE_TEAR_CDT=0.
+                        || (matches!(surface, Surface::Sphere(_))
+                            && legacy_extra_bnd > 0
+                            && std::env::var("DRAPPER_SPHERE_TEAR_CDT").as_deref()
+                                != Ok("0"))
                     {
                         // session-65 candidate 1 (crescent region-drop):
                         // the two-chain monotone strip. Deterministic and
@@ -15289,8 +15319,36 @@ pub fn triangulate_surface_consistent(
                                     != Ok("0")
                                 && cdt_ring_edges == legacy_ring_edges
                                 && cdt_extra_bnd == 0;
+                            // s157: SPHERE TEAR-COMB arm — the Vulcan
+                            // #10211 razor-patch class (see the entry-gate
+                            // comment): all rim vertices used, rim edges
+                            // fully covered by the legacy (equal-or-greater
+                            // rim — the s64 strictly-greater gate cannot
+                            // fire), but the spike-chain comb tears the
+                            // interior (38-68 non-rim single-user edges,
+                            // 55% UV coverage). Accept the CDT when it
+                            // covers at least the legacy rim AND strictly
+                            // reduces the non-rim boundary edges, and
+                            // fold-gate the swap (the s65 drill_top
+                            // lesson: fold-gate every structural change;
+                            // measured on the #10211 siblings the CDT is
+                            // fold-neutral — f24-class rescues logged
+                            // "emission folds 0 → 0"). Interior Steiner
+                            // points the CDT sliver-guard skips are NOT
+                            // required here (s139 doctrine: interior
+                            // Steiners are not a cross-face contract).
+                            // Kill-switch: DRAPPER_SPHERE_TEAR_CDT=0 (also
+                            // disables the entry gate above bit-exactly).
+                            let sphere_tear_cdt = matches!(surface, Surface::Sphere(_))
+                                && legacy_extra_bnd > 0
+                                && std::env::var("DRAPPER_SPHERE_TEAR_CDT")
+                                    .as_deref()
+                                    != Ok("0")
+                                && cdt_ring_edges >= legacy_ring_edges
+                                && cdt_extra_bnd < legacy_extra_bnd;
                             let count_emission_folds_needed =
-                                torus_windmill || cyl_holed_equal_rim || extrusion_equal_rim;
+                                torus_windmill || cyl_holed_equal_rim || extrusion_equal_rim
+                                    || sphere_tear_cdt;
                             // s131: ARM-1 FAT-FOLD instrumentation +
                             // opt-in gate. The strictly-greater-rim arm
                             // (s64) was the last structural acceptance
@@ -15584,6 +15642,13 @@ pub fn triangulate_surface_consistent(
                                     || (cyl_holed_equal_rim
                                         && torus_fold_ok)
                                     || (extrusion_equal_rim
+                                        && torus_fold_ok)
+                                    // s157: the Sphere tear-comb arm — the
+                                    // #10211 razor-patch class (see the
+                                    // entry-gate comment); rim kept
+                                    // (>=), strictly fewer non-rim bnd
+                                    // edges, fold-gated (cf <= lf).
+                                    || (sphere_tear_cdt
                                         && torus_fold_ok));
                             if cdt_improves {
                                 log::warn!(
@@ -15597,7 +15662,7 @@ pub fn triangulate_surface_consistent(
                                 cdt_extra_bnd,
                                 tris.len() / 3,
                                 cdt2.len(),
-                                if torus_windmill { " [TORUS WINDMILL]" } else if cyl_holed_equal_rim { " [CYL EQUAL-RIM]" } else if extrusion_equal_rim { " [EXT EQUAL-RIM]" } else { "" },
+                                if torus_windmill { " [TORUS WINDMILL]" } else if cyl_holed_equal_rim { " [CYL EQUAL-RIM]" } else if extrusion_equal_rim { " [EXT EQUAL-RIM]" } else if sphere_tear_cdt { " [SPHERE TEAR-COMB]" } else { "" },
                                 legacy_emission_folds,
                                 cdt_emission_folds,
                                 // s131: arm-1 gate visibility — the 0→0

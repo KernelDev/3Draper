@@ -193,9 +193,17 @@ fn s107_default_both_chronic_hm_pairs_dead() {
 #[test]
 fn s107_killswitch_eff_tol_restore_reintroduces_33() {
     let _g = S107_ENV_LOCK.lock().unwrap();
+    // s157: the SPHERE TEAR-COMB rescue (default ON) re-routes the HM's
+    // debt-laden sphere faces through the per-face CDT and the mesh
+    // around the chronic (3,3) pair changes wholesale — the pair no
+    // longer resurrects with EFF_TOL_RESTORE=0 alone. Switch it off in
+    // this OFF leg to isolate the s107 substrate (the s106-1 doctrine:
+    // an OFF leg switches off every newer fix of the same family).
+    std::env::set_var("DRAPPER_SPHERE_TEAR_CDT", "0");
     std::env::set_var("DRAPPER_EFF_TOL_RESTORE", "0");
     let pair_33 = hm_real_pairs(HM_BREP, 3, 3);
     std::env::remove_var("DRAPPER_EFF_TOL_RESTORE");
+    std::env::remove_var("DRAPPER_SPHERE_TEAR_CDT");
     assert!(
         pair_33 >= 1,
         "s107 OFF-leg: with DRAPPER_EFF_TOL_RESTORE=0 the retry eff_tol leaks into the snapshot and the (3,3) pair (h=0.030262 between the rulers) is census-REAL again"
@@ -205,9 +213,12 @@ fn s107_killswitch_eff_tol_restore_reintroduces_33() {
 #[test]
 fn s107_killswitch_winding_record_reintroduces_3030() {
     let _g = S107_ENV_LOCK.lock().unwrap();
+    // s157: same isolation as the (3,3) leg — see above.
+    std::env::set_var("DRAPPER_SPHERE_TEAR_CDT", "0");
     std::env::set_var("DRAPPER_BORNFOLD_WINDING_RECORD", "0");
     let pair_3030 = hm_real_pairs(HM_BREP, 30, 30);
     std::env::remove_var("DRAPPER_BORNFOLD_WINDING_RECORD");
+    std::env::remove_var("DRAPPER_SPHERE_TEAR_CDT");
     assert!(
         pair_3030 >= 1,
         "s107 OFF-leg: with DRAPPER_BORNFOLD_WINDING_RECORD=0 the BFS-relabel pair is never recorded and survives as a census-REAL fold"
