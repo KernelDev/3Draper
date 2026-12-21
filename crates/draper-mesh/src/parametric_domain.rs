@@ -5898,6 +5898,621 @@ pub fn vertex_resolution_tol() -> f64 {
     VERTEX_RESOLUTION_TOL.with(|t| *t.borrow())
 }
 
+/// s159: the s158 bait census as a TRI-INDEX SET — every rim-pair
+/// triangle whose thickness over its shortest edge is below `res_tol`
+/// (the same formula `remove_cross_face_fold_flaps` uses; see
+/// `s158_count_rim_needles`).  Returns the triangle INDICES (into the
+/// flat array, tri = flat[3i..3i+3]) in ascending order.
+fn s159_needle_tri_indices(
+    flat: &[usize],
+    all_uv: &[Point2d],
+    surface: &Surface,
+    rims: &std::collections::HashSet<(usize, usize)>,
+    p3: &mut std::collections::HashMap<usize, [f64; 3]>,
+    res_tol: f64,
+) -> Vec<usize> {
+    let mut out = Vec::new();
+    for (ti, c) in flat.chunks_exact(3).enumerate() {
+        let has_rim = (0..3).any(|k| {
+            let a = c[k];
+            let b = c[(k + 1) % 3];
+            a != b && rims.contains(&(a.min(b), a.max(b)))
+        });
+        if !has_rim {
+            continue;
+        }
+        let mut resolve = |i: usize| -> [f64; 3] {
+            if let Some(&q) = p3.get(&i) {
+                return q;
+            }
+            let uv = all_uv[i];
+            let q = surface.point_at(uv.u, uv.v);
+            let r = [q.x, q.y, q.z];
+            p3.insert(i, r);
+            r
+        };
+        let pa = resolve(c[0]);
+        let pb = resolve(c[1]);
+        let pc = resolve(c[2]);
+        let e1 = [pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]];
+        let e2 = [pc[0] - pa[0], pc[1] - pa[1], pc[2] - pa[2]];
+        let cx = e1[1] * e2[2] - e1[2] * e2[1];
+        let cy = e1[2] * e2[0] - e1[0] * e2[2];
+        let cz = e1[0] * e2[1] - e1[1] * e2[0];
+        let cross = (cx * cx + cy * cy + cz * cz).sqrt();
+        if cross <= 1e-30 {
+            continue;
+        }
+        let l01 = (e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2]).sqrt();
+        let e3 = [pc[0] - pb[0], pc[1] - pb[1], pc[2] - pb[2]];
+        let l12 = (e3[0] * e3[0] + e3[1] * e3[1] + e3[2] * e3[2]).sqrt();
+        let e4 = [pa[0] - pc[0], pa[1] - pc[1], pa[2] - pc[2]];
+        let l20 = (e4[0] * e4[0] + e4[1] * e4[1] + e4[2] * e4[2]).sqrt();
+        let shortest = l01.min(l12).min(l20);
+        if shortest > 1e-15 && cross / shortest < res_tol {
+            out.push(ti);
+        }
+    }
+    out
+}
+
+/// s159: BAND POCKET-COMB — the f131/f132 class of the #10211 needle
+/// remainder.  MEASURED (s159 stage-01 forensics on the f132 band
+/// emission): the surviving bait needles are CORNER WHEELS — fans of
+/// sub-tol rim ears (corner, r_k, r_{k+1}) over the DENSE
+/// near-collinear rim polyline at the converging trapezoid corners
+/// (5 wheels on f132: apexes at the corner vertices, thickness growing
+/// ~1e-5 → res_tol over 4-6 consecutive rim segments).  Post-merge each
+/// ear plus the planar partner's rim ear forms the >170° same-side
+/// cross-face pair and remove_cross_face_fold_flaps eats it — orphaning
+/// the seam (the 10 bnd/instance on f132 + the planar share on f171).
+///
+/// The s158 wholesale CDT swap cannot take these faces: its own retry
+/// measurement shows the sliver-guard DROPS the interior lattice there
+/// (f131: 34/58, f132: 18/58 Steiners — the near-collinear corridor
+/// long-chord parents trip the aspect guard), leaving long tent chords
+/// that fold in 3D (f132: 5 FAT folds 170.1-172.7°, apexes up to 0.0065
+/// vs res_tol 2e-4) — the fold gate keeps the band.  The whole-domain
+/// CDT is the wrong tool at these corners; the s149 principle is: attach
+/// the tiny rim segments to the interior Steiner lattice at REAL
+/// thickness, LOCALLY.
+///
+/// The comb: for every CHAIN of bait needles (dual-adjacent via shared
+/// edges), cut a POCKET (the chain + a 2-ring dilation into the band
+/// grid), re-triangulate the pocket with the production per-face CDT
+/// (triangulate_polygon_cdt on the pocket loop + the pocket's interior
+/// Steiners), and gate the swap per pocket with the compact never-worsen
+/// set (needles strictly fewer, rim kept >=, non-rim debt <=, folds <=,
+/// s82 overlap guard) measured on the FULL face.  A rejected pocket
+/// keeps its raw band cells — the rest of the face is untouched, so the
+/// fold-free band structure survives where the wholesale swap could not
+/// pass.  Deterministic: chains iterate in min-tri-index order, pocket
+/// loops walk from the lexicographically smallest boundary edge, pocket
+/// Steiners sort by global index.
+///
+/// Returns (combed flat, pockets seen, pockets accepted).  An empty
+/// flat means "no pocket changed anything" (caller keeps the original).
+fn s159_comb_band_pockets(
+    flat: &[usize],
+    all_uv: &[Point2d],
+    surface: &Surface,
+    rims: &std::collections::HashSet<(usize, usize)>,
+    p3: &mut std::collections::HashMap<usize, [f64; 3]>,
+    res_tol: f64,
+    outer_ring_winding_ccw: bool,
+) -> (Vec<usize>, usize, usize) {
+    let n_tris = flat.len() / 3;
+    let needle_tris = s159_needle_tri_indices(flat, all_uv, surface, rims, p3, res_tol);
+    if needle_tris.is_empty() || needle_tris.len() == n_tris {
+        return (Vec::new(), 0, 0);
+    }
+    // ── edge → tris map (over the ORIGINAL flat, once — chain grouping) ─
+    let mut edge_tris: std::collections::HashMap<(usize, usize), Vec<usize>> =
+        std::collections::HashMap::with_capacity(n_tris * 3);
+    for (ti, c) in flat.chunks_exact(3).enumerate() {
+        for k in 0..3 {
+            let a = c[k];
+            let b = c[(k + 1) % 3];
+            if a != b {
+                edge_tris.entry((a.min(b), a.max(b))).or_default().push(ti);
+            }
+        }
+    }
+    // tri-edges reader parameterized by the slice it reads (the s159
+    // stale-index bug: an accepted pocket re-orders `cur`, so anything
+    // reading the ORIGINAL `flat` mis-indexes the next chain — caught on
+    // f132 chain 3)
+    let tri_edges_of = |fl: &[usize], ti: usize| -> [(usize, usize); 3] {
+        let c = &fl[ti * 3..ti * 3 + 3];
+        let mut es = [(0usize, 0usize); 3];
+        for k in 0..3 {
+            let a = c[k];
+            let b = c[(k + 1) % 3];
+            es[k] = if a < b { (a, b) } else { (b, a) };
+        }
+        es
+    };
+    let build_edge_tris = |fl: &[usize]| -> std::collections::HashMap<(usize, usize), Vec<usize>> {
+        let mut m: std::collections::HashMap<(usize, usize), Vec<usize>> =
+            std::collections::HashMap::with_capacity(fl.len());
+        for (ti, c) in fl.chunks_exact(3).enumerate() {
+            for k in 0..3 {
+                let a = c[k];
+                let b = c[(k + 1) % 3];
+                if a != b {
+                    m.entry((a.min(b), a.max(b))).or_default().push(ti);
+                }
+            }
+        }
+        m
+    };
+    // ── compact full-face gate helpers (needles / ring / extra / folds /
+    //    overlap — the retry-block forms, self-contained) ──────────
+    let ring_count = |flat: &[usize]| -> usize {
+        let mut edges: std::collections::HashSet<(usize, usize)> =
+            std::collections::HashSet::new();
+        for c in flat.chunks_exact(3) {
+            for k in 0..3 {
+                let a = c[k];
+                let b = c[(k + 1) % 3];
+                if a != b {
+                    edges.insert((a.min(b), a.max(b)));
+                }
+            }
+        }
+        rims.iter().filter(|e| edges.contains(e)).count()
+    };
+    let extra_count = |flat: &[usize]| -> usize {
+        let mut ecount: std::collections::HashMap<(usize, usize), usize> =
+            std::collections::HashMap::new();
+        for c in flat.chunks_exact(3) {
+            for k in 0..3 {
+                let a = c[k];
+                let b = c[(k + 1) % 3];
+                if a != b {
+                    *ecount.entry((a.min(b), a.max(b))).or_default() += 1;
+                }
+            }
+        }
+        ecount
+            .into_iter()
+            .filter(|(e, n)| *n == 1 && !rims.contains(e))
+            .count()
+    };
+    let fold_count =
+        |flat: &[usize],
+         p3: &mut std::collections::HashMap<usize, [f64; 3]>|
+         -> usize {
+        let mut edge_t: std::collections::HashMap<(usize, usize), Vec<usize>> =
+                std::collections::HashMap::new();
+            for (ti, c) in flat.chunks_exact(3).enumerate() {
+                for k in 0..3 {
+                    let a = c[k];
+                    let b = c[(k + 1) % 3];
+                    if a != b {
+                        edge_t.entry((a.min(b), a.max(b))).or_default().push(ti);
+                    }
+                }
+            }
+            let mut resolve = |i: usize| -> [f64; 3] {
+                if let Some(&q) = p3.get(&i) {
+                    return q;
+                }
+                let uv = all_uv[i];
+                let q = surface.point_at(uv.u, uv.v);
+                let r = [q.x, q.y, q.z];
+                p3.insert(i, r);
+                r
+            };
+            let mut n_folds = 0usize;
+            for ts in edge_t.values() {
+                if ts.len() != 2 {
+                    continue;
+                }
+                let mut norm = |t: &[usize]| -> Option<[f64; 3]> {
+                    let pa = resolve(t[0]);
+                    let pb = resolve(t[1]);
+                    let pc = resolve(t[2]);
+                    let e1 = [pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]];
+                    let e2 = [pc[0] - pa[0], pc[1] - pa[1], pc[2] - pa[2]];
+                    Some([
+                        e1[1] * e2[2] - e1[2] * e2[1],
+                        e1[2] * e2[0] - e1[0] * e2[2],
+                        e1[0] * e2[1] - e1[1] * e2[0],
+                    ])
+                };
+                let (c0, c1) = (&flat[ts[0] * 3..ts[0] * 3 + 3], &flat[ts[1] * 3..ts[1] * 3 + 3]);
+                let (Some(n0), Some(n1)) = (norm(c0), norm(c1)) else {
+                    continue;
+                };
+                let d = n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2];
+                let l0 = (n0[0] * n0[0] + n0[1] * n0[1] + n0[2] * n0[2]).sqrt();
+                let l1 = (n1[0] * n1[0] + n1[1] * n1[1] + n1[2] * n1[2]).sqrt();
+                if l0 < 1e-15 || l1 < 1e-15 {
+                    continue;
+                }
+                let cosang = (d / (l0 * l1)).clamp(-1.0, 1.0);
+                if cosang.acos().to_degrees() > 170.0 {
+                    n_folds += 1;
+                }
+            }
+            n_folds
+        };
+
+    let mut cur: Vec<usize> = flat.to_vec();
+    let mut n_pockets = 0usize;
+    let mut n_accepted = 0usize;
+    let dbg = std::env::var("DRAPPER_NURBS_NEEDLE_DEBUG").is_ok();
+    // rejected-chain signatures (sorted rim-pair edges) — stable across
+    // the per-round re-numbering
+    let mut rejected_sigs: Vec<Vec<(usize, usize)>> = Vec::new();
+    'outer: for _round in 0..64 {
+        // s159 round loop: fresh census + fresh chain grouping over the
+        // CURRENT flat every round — an accepted pocket re-orders `cur`,
+        // so any index carried across rounds (the drill_top panic:
+        // chain tri indices over the ORIGINAL flat read past the
+        // re-ordered `cur`) must be rebuilt; rejected chains are
+        // identified by their sorted rim-pair edge SIGNATURE so they
+        // stay rejected across the re-numbering.
+        let n_tris_cur = cur.len() / 3;
+        let needle_tris = s159_needle_tri_indices(&cur, all_uv, surface, rims, p3, res_tol);
+        if needle_tris.is_empty() || needle_tris.len() >= n_tris_cur || needle_tris.len() > 64 {
+            break;
+        }
+        let edge_tris_cur = build_edge_tris(&cur);
+        let tri_edges = |ti: usize| -> [(usize, usize); 3] { tri_edges_of(&cur, ti) };
+        let needle_set: std::collections::HashSet<usize> =
+            needle_tris.iter().copied().collect();
+        let mut chains: Vec<Vec<usize>> = Vec::new();
+        let mut visited: std::collections::HashSet<usize> = std::collections::HashSet::new();
+        for &start in needle_tris.iter() {
+            if visited.contains(&start) {
+                continue;
+            }
+            let mut chain = vec![start];
+            visited.insert(start);
+            let mut qi = 0;
+            while qi < chain.len() {
+                let t = chain[qi];
+                qi += 1;
+                for e in tri_edges(t) {
+                    for &nb in edge_tris_cur.get(&e).into_iter().flatten() {
+                        if needle_set.contains(&nb) && !visited.contains(&nb) {
+                            visited.insert(nb);
+                            chain.push(nb);
+                        }
+                    }
+                }
+            }
+            chains.push(chain);
+        }
+        chains.sort_by_key(|c| c[0]);
+        if dbg {
+            log::warn!(
+                "[f{}] NEEDLE pocket-comb: round {}: {} bait tri(s) in {} chain(s)",
+                current_face_label(),
+                _round,
+                needle_tris.len(),
+                chains.len()
+            );
+        }
+        for chain in &chains {
+        // signature: the chain's sorted rim-pair edges (stable identity
+        // across re-numbering)
+        let sig: Vec<(usize, usize)> = {
+            let mut s: Vec<(usize, usize)> = Vec::new();
+            for &ti in chain.iter() {
+                for e in tri_edges(ti) {
+                    if rims.contains(&e) && !s.contains(&e) {
+                        s.push(e);
+                    }
+                }
+            }
+            s.sort_unstable();
+            s
+        };
+        if sig.is_empty() || rejected_sigs.iter().any(|r| *r == sig) {
+            continue;
+        }
+        // pessimistic rejection bookkeeping: the sig stays in the
+        // rejected set unless this pocket is accepted below
+        rejected_sigs.push(sig.clone());
+        // ── pocket: chain + adaptive dilation ───────────────────
+        // s159 measurement: at the converging trapezoid corners the
+        // band rows collapse INTO the rim — the whole ear-wheel region
+        // is RIM-ONLY, and a pocket carrying only sub-tol first-row
+        // points re-emits rim ears (f131: 23 → 23 twice — the pocket CDT
+        // has nothing at REAL thickness to attach the tiny rim
+        // segments to; guard ON/OFF is irrelevant, measured).  Dilate
+        // until the pocket contains an ANCHOR — an off-loop vertex at
+        // >= res_tol 3D distance from every rim segment (the s149
+        // Delaunay rim-fan principle) — or 6 rings / the size cap.
+        // s159: the chain's OWN rim segments — the near-duplicate pairs
+        // the bait ears hang on.  MEASURED ENDPOINT of the anchor search:
+        // at the converging trapezoid tips NO real-thickness anchor is
+        // reachable — the first band rows collapse INTO the rim (12 dual
+        // rings / 57 tris on f131 still anchorless), the sub-tol vertices
+        // stud the whole tip and remain on the pocket LOOP where Delaunay
+        // re-attaches the rim segments to them (23 → 23 four times); the
+        // anchor-only Steiner set even broke the ONE pocket that worked
+        // (f132 chain 2: islands, extra 3/0).  The tip class is intrinsic
+        // to the EMISSION level — the cross-face seam tessellation owns
+        // it (s160 candidate).  The comb therefore ships as an
+        // OPPORTUNISTIC rescue: fixed 2-ring pockets, ALL off-loop
+        // pocket vertices as Steiners, strict never-worsen gates — it
+        // fires only where the local structure admits a strictly
+        // needle-fewer re-triangulation (measured: f132 chain 2
+        // 11 → 6, f131 chain 2 23 → 21).
+        let mut pocket: std::collections::HashSet<usize> = chain.iter().copied().collect();
+        for _ in 0..2 {
+            let frontier: Vec<usize> = pocket.iter().copied().collect();
+            for ti in frontier {
+                for e in tri_edges(ti) {
+                    for &nb in edge_tris_cur.get(&e).into_iter().flatten() {
+                        pocket.insert(nb);
+                    }
+                }
+            }
+        }
+        if pocket.len() > 192 {
+            if dbg {
+                log::warn!(
+                    "[f{}] NEEDLE pocket-comb: pocket of {} tris > 192 cap — skipped",
+                    current_face_label(),
+                    pocket.len()
+                );
+            }
+            continue; // safety cap
+        }
+        n_pockets += 1;
+        // ── pocket boundary: edges used exactly once among pocket tris ─
+        let mut pedge_cnt: std::collections::HashMap<(usize, usize), usize> =
+            std::collections::HashMap::new();
+        for &ti in pocket.iter() {
+            for e in tri_edges(ti) {
+                *pedge_cnt.entry(e).or_default() += 1;
+            }
+        }
+        let boundary: Vec<(usize, usize)> = pedge_cnt
+            .iter()
+            .filter(|(_, n)| **n == 1)
+            .map(|(e, _)| *e)
+            .collect();
+        if boundary.is_empty() {
+            continue;
+        }
+        // walk ONE closed cycle consuming every boundary edge
+        // (BTreeSet: deterministic edge order at pinch vertices)
+        let mut bset: std::collections::BTreeSet<(usize, usize)> =
+            boundary.iter().copied().collect();
+        let start_edge = *boundary.iter().min().unwrap();
+        bset.remove(&start_edge);
+        let mut loop_verts: Vec<usize> = vec![start_edge.0];
+        let mut cur_v = start_edge.1;
+        let mut guard = 0usize;
+        while cur_v != start_edge.0 {
+            guard += 1;
+            if guard > boundary.len() + 2 {
+                break;
+            }
+            let mut next = None;
+            for e in bset.iter() {
+                if e.0 == cur_v {
+                    next = Some((*e, e.1));
+                    break;
+                }
+                if e.1 == cur_v {
+                    next = Some((*e, e.0));
+                    break;
+                }
+            }
+            let Some((e, nv)) = next else {
+                break;
+            };
+            bset.remove(&e);
+            loop_verts.push(cur_v);
+            cur_v = nv;
+        }
+        if cur_v != start_edge.0 || !bset.is_empty() || loop_verts.len() != boundary.len() {
+            if dbg {
+                log::warn!(
+                    "[f{}] NEEDLE pocket-comb: pocket boundary not a simple cycle ({} boundary edges, {} walked, closed={}) — skipped",
+                    current_face_label(),
+                    boundary.len(),
+                    loop_verts.len(),
+                    cur_v == start_edge.0
+                );
+            }
+            continue; // not a single simple cycle — skip pocket
+        }
+        // s159 pinch guard: a repeated loop vertex (a bowtie/pinch
+        // boundary — two pockets touching at one point) corrupts
+        // earcutr: it silently drops the pinch region (measured: ring
+        // 212/220 + extra 4/0 on an f131 pocket — the rim run behind
+        // the pinch vanished).  Reject non-simple loops outright.
+        {
+            let mut seen_v: std::collections::HashSet<usize> = std::collections::HashSet::new();
+            if loop_verts.iter().any(|v| !seen_v.insert(*v)) {
+                if dbg {
+                    log::warn!(
+                        "[f{}] NEEDLE pocket-comb: pocket loop has a pinch vertex ({} verts) — skipped",
+                        current_face_label(),
+                        loop_verts.len()
+                    );
+                }
+                continue;
+            }
+        }
+        // orientation: match the outer ring's winding so the CDT emits
+        // tris wound like the face's own emission
+        let shoelace = |verts: &[usize]| -> f64 {
+            let mut s = 0.0f64;
+            for i in 0..verts.len() {
+                let a = all_uv[verts[i]];
+                let b = all_uv[verts[(i + 1) % verts.len()]];
+                s += a.u * b.v - b.u * a.v;
+            }
+            s
+        };
+        if (shoelace(&loop_verts) > 0.0) != outer_ring_winding_ccw {
+            loop_verts.reverse();
+        }
+        // pocket Steiner set: ALL off-loop pocket vertices (ascending) —
+        // the measured working configuration (the anchor-only variant
+        // breaks working pockets with islands, see the block above)
+        let on_loop: std::collections::HashSet<usize> = loop_verts.iter().copied().collect();
+        let mut inner: Vec<usize> = Vec::new();
+        {
+            let mut seen: std::collections::HashSet<usize> = std::collections::HashSet::new();
+            for &ti in pocket.iter() {
+                for &v in &cur[ti * 3..ti * 3 + 3] {
+                    if !on_loop.contains(&v) && seen.insert(v) {
+                        inner.push(v);
+                    }
+                }
+            }
+        }
+        inner.sort_unstable();
+        if loop_verts.len() < 3 {
+            continue;
+        }
+        let loop_2d: Vec<[f64; 2]> = loop_verts
+            .iter()
+            .map(|&v| [all_uv[v].u, all_uv[v].v])
+            .collect();
+        let inner_2d: Vec<[f64; 2]> = inner
+            .iter()
+            .map(|&v| [all_uv[v].u, all_uv[v].v])
+            .collect();
+        let cdt = crate::custom_cdt::triangulate_polygon_cdt(&loop_2d, &[], &inner_2d);
+        if cdt.is_empty() {
+            if dbg {
+                log::warn!(
+                    "[f{}] NEEDLE pocket-comb: pocket CDT empty (loop {}, steiners {}) — skipped",
+                    current_face_label(),
+                    loop_verts.len(),
+                    inner.len()
+                );
+            }
+            continue;
+        }
+        // map local CDT indices back to global vertex ids
+        let mut mapped: Vec<usize> = Vec::with_capacity(cdt.len() * 3);
+        let mut bad = false;
+        for t in cdt.iter() {
+            for &x in t.iter() {
+                let xi = x as usize;
+                if xi < loop_verts.len() {
+                    mapped.push(loop_verts[xi]);
+                } else if xi < loop_verts.len() + inner.len() {
+                    mapped.push(inner[xi - loop_verts.len()]);
+                } else {
+                    bad = true;
+                    break;
+                }
+            }
+            if bad {
+                break;
+            }
+        }
+        if bad {
+            continue;
+        }
+        // candidate flat: non-pocket tris (in order) + the combed pocket
+        let mut cand: Vec<usize> = Vec::with_capacity(cur.len());
+        for (ti, c) in cur.chunks_exact(3).enumerate() {
+            if !pocket.contains(&ti) {
+                cand.extend_from_slice(c);
+            }
+        }
+        cand.extend_from_slice(&mapped);
+        // ── per-pocket never-worsen gates (full-face, compact set) ──
+        let n_cur = s158_count_rim_needles(&cur, all_uv, surface, rims, p3, res_tol);
+        let n_cand = s158_count_rim_needles(&cand, all_uv, surface, rims, p3, res_tol);
+        if n_cand >= n_cur {
+            if dbg {
+                log::warn!(
+                    "[f{}] NEEDLE pocket-comb: pocket rejected [NEEDLES {} -> {}] (chain {}, pocket {} tris, loop {}, steiners {})",
+                    current_face_label(),
+                    n_cur,
+                    n_cand,
+                    chain.len(),
+                    pocket.len(),
+                    loop_verts.len(),
+                    inner.len()
+                );
+            }
+            continue;
+        }
+        if ring_count(&cand) < ring_count(&cur)
+            || extra_count(&cand) > extra_count(&cur)
+            || fold_count(&cand, p3) > fold_count(&cur, p3)
+        {
+            if dbg {
+                log::warn!(
+                    "[f{}] NEEDLE pocket-comb: pocket rejected [STRUCT ring {}/{} extra {}/{} folds {}/{}] (chain {}, pocket {} tris)",
+                    current_face_label(),
+                    ring_count(&cand),
+                    ring_count(&cur),
+                    extra_count(&cand),
+                    extra_count(&cur),
+                    fold_count(&cand, p3),
+                    fold_count(&cur, p3),
+                    chain.len(),
+                    pocket.len()
+                );
+            }
+            continue;
+        }
+        // s82 overlap guard (pocket-local comparison of sum|A|)
+        let area_sum = |fl: &[usize]| -> f64 {
+            let mut s = 0.0f64;
+            for c in fl.chunks_exact(3) {
+                let a = all_uv[c[0]];
+                let b = all_uv[c[1]];
+                let d = all_uv[c[2]];
+                s += ((b.u - a.u) * (d.v - a.v) - (b.v - a.v) * (d.u - a.u)).abs();
+            }
+            s
+        };
+        if area_sum(&cand) > area_sum(&cur) * 1.001 + 1e-12 {
+            if dbg {
+                log::warn!(
+                    "[f{}] NEEDLE pocket-comb: pocket rejected [OVERLAP area {:.6e} vs {:.6e}]",
+                    current_face_label(),
+                    area_sum(&cand),
+                    area_sum(&cur)
+                );
+            }
+            continue;
+        }
+        if dbg {
+            log::warn!(
+                "[f{}] NEEDLE pocket-comb: pocket COMBED (chain {} tris, pocket {} -> {} tris, needles {} -> {})",
+                current_face_label(),
+                chain.len(),
+                pocket.len(),
+                cdt.len(),
+                n_cur,
+                n_cand
+            );
+        }
+        cur = cand;
+        n_accepted += 1;
+        // accepted: un-reject the signature and restart the round with
+        // a fresh census (the re-ordered `cur` invalidates every index)
+        rejected_sigs.pop();
+        continue 'outer;
+        }
+        // every chain of this round rejected or skipped — done
+        break;
+    }
+    if n_accepted == 0 {
+        return (Vec::new(), n_pockets, 0);
+    }
+    (cur, n_pockets, n_accepted)
+}
+
 // Thread-local face label for per-face log attribution (session-54).
 // The STEP converter sets this around each per-face triangulation call
 // with the same sequential face id that lands in `triangle_face_ids`
@@ -15966,7 +16581,7 @@ pub fn triangulate_surface_consistent(
                             && std::env::var("DRAPPER_NURBS_NEEDLE_CDT").as_deref()
                                 != Ok("0")
                         {
-                            let final_needles = s158_count_rim_needles(
+                            let mut final_needles = s158_count_rim_needles(
                                 &tris,
                                 &all_uv,
                                 &surface,
@@ -15974,6 +16589,92 @@ pub fn triangulate_surface_consistent(
                                 &mut nurbs_needle_p3,
                                 nurbs_needle_res_tol,
                             );
+                            // s159: BAND POCKET-COMB — before offering the
+                            // wholesale per-face CDT (which cannot take the
+                            // f131/f132 corner class: the sliver-guard eats
+                            // the near-collinear corridor lattice there and
+                            // the tent chords fold in 3D — measured 34/58
+                            // and 18/58 Steiners dropped, 5 FAT folds), comb
+                            // the NEEDLE-CHAIN POCKETS of the accepted band
+                            // emission locally: pocket CDT + per-pocket
+                            // never-worsen gates (needles strictly fewer,
+                            // rim >=, extra <=, folds <=, overlap).  The
+                            // fold-free band structure outside the pockets
+                            // survives — that is exactly what the wholesale
+                            // swap could not deliver on these faces.
+                            //
+                            // s159 MEASURED-AND-DEFAULTED-OFF (the s131
+                            // arm-1 precedent): the comb's emission gates
+                            // are never-worsen, but the #10211 instance is
+                            // WELD-COUPLED — combing f131/f132 shifts the
+                            // instance weld pool and f127's seams BIRTH
+                            // weld-born same-face REAL pairs the emission
+                            // census cannot see (Vulcan REAL 2 → 12: +2 per
+                            // #10211 instance, h=(0.0020,0.0000) FOLD-OVER
+                            // at the f127 combed corner seam).  The mixed
+                            // measured ledger at the corpus level:
+                            //   drill bnd 1403 → 1364 (−39), Spit 5863 →
+                            //   5829 (−34), Spit #27977 REAL 68 → 25 (−43)
+                            //   vs Vulcan #10211 REAL +10, bnd 18 → 18.
+                            // Emission-local fixes are not instance-
+                            // monotone on weld-coupled families (the s131
+                            // lesson, third repetition) — the seam-
+                            // tessellation level owns the tip class (the
+                            // s160 candidate).  Default OFF = bit-exact
+                            // s158; opt-in experiment:
+                            // DRAPPER_NURBS_POCKET_COMB=1.
+                            if final_needles > 0
+                                && std::env::var("DRAPPER_NURBS_POCKET_COMB")
+                                    .as_deref()
+                                    == Ok("1")
+                            {
+                                let outer_ring_winding_ccw = {
+                                    let mut s = 0.0f64;
+                                    for i in 0..boundary_2d.len() {
+                                        let a = boundary_2d[i];
+                                        let b = boundary_2d[(i + 1) % boundary_2d.len()];
+                                        s += a[0] * b[1] - b[0] * a[1];
+                                    }
+                                    s > 0.0
+                                };
+                                let (combed, pockets, combs) = s159_comb_band_pockets(
+                                    &tris,
+                                    &all_uv,
+                                    &surface,
+                                    &nurbs_needle_rims,
+                                    &mut nurbs_needle_p3,
+                                    nurbs_needle_res_tol,
+                                    outer_ring_winding_ccw,
+                                );
+                                if !combed.is_empty() {
+                                    // belt-and-suspenders: the pocket gates
+                                    // already ran per pocket; re-verify the
+                                    // whole-face needle count before the swap.
+                                    let combed_needles = s158_count_rim_needles(
+                                        &combed,
+                                        &all_uv,
+                                        &surface,
+                                        &nurbs_needle_rims,
+                                        &mut nurbs_needle_p3,
+                                        nurbs_needle_res_tol,
+                                    );
+                                    if combed_needles < final_needles {
+                                        log::warn!(
+                                            "[f{}] NURBS NEEDLE-COMB pocket-comb: {} needle-chain pockets, {} combed — keeping band structure, re-triangulated {} → {} tris (needles {} → {})",
+                                            current_face_label(),
+                                            pockets,
+                                            combs,
+                                            tris.len() / 3,
+                                            combed.len() / 3,
+                                            final_needles,
+                                            combed_needles
+                                        );
+                                        tris = combed;
+                                        final_needles = combed_needles;
+                                        rescued_by_cdt = true;
+                                    }
+                                }
+                            }
                             if final_needles > 0 {
                                 let retry_cdt = crate::custom_cdt::triangulate_polygon_cdt(
                                     &boundary_2d,
