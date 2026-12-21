@@ -577,6 +577,152 @@ fn main() {
                 for e in examples.iter() {
                     println!("{}", e);
                 }
+                // s158 FINAL rulers: the fi polylines are BREP-LOCAL while
+                // inst.mesh is WORLD — every earlier mesh-vs-polyline ruler
+                // was frame-blind.  Inverse-apply the instance transform,
+                // project through the face's plane basis, and classify
+                // every single-user edge of the face against the TRUE rings
+                // (outer + each hole).  For unwelded rim segments also
+                // measure the partner side: nearest OTHER-face polyline
+                // point (are partners near-but-different — a chain-density
+                // / tessellation divergence — or entirely absent).
+                {
+                    // inst.transform is LOCAL→WORLD; invert it (rigid or
+                    // affine placement: invert the upper-left 3×3, apply
+                    // to the translation column).
+                    let tr_inv: Option<[[f64; 4]; 4]> = inst.transform.and_then(|m| {
+                        let det = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+                            - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+                            + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+                        if det.abs() < 1e-12 {
+                            return None;
+                        }
+                        let inv_det = 1.0 / det;
+                        let mut r = [[0.0; 4]; 4];
+                        r[0][0] = (m[1][1] * m[2][2] - m[1][2] * m[2][1]) * inv_det;
+                        r[0][1] = (m[0][2] * m[2][1] - m[0][1] * m[2][2]) * inv_det;
+                        r[0][2] = (m[0][1] * m[1][2] - m[0][2] * m[1][1]) * inv_det;
+                        r[1][0] = (m[1][2] * m[2][0] - m[1][0] * m[2][2]) * inv_det;
+                        r[1][1] = (m[0][0] * m[2][2] - m[0][2] * m[2][0]) * inv_det;
+                        r[1][2] = (m[0][2] * m[1][0] - m[0][0] * m[1][2]) * inv_det;
+                        r[2][0] = (m[1][0] * m[2][1] - m[1][1] * m[2][0]) * inv_det;
+                        r[2][1] = (m[0][1] * m[2][0] - m[0][0] * m[2][1]) * inv_det;
+                        r[2][2] = (m[0][0] * m[1][1] - m[0][1] * m[1][0]) * inv_det;
+                        for k in 0..3 {
+                            r[k][3] = -(r[k][0] * m[0][3] + r[k][1] * m[1][3] + r[k][2] * m[2][3]);
+                            r[3][k] = 0.0;
+                        }
+                        r[3][3] = 1.0;
+                        Some(r)
+                    });
+                    let to_local = |p: &Point3d| -> Point3d {
+                        match &tr_inv {
+                            Some(m) => {
+                                let x = m[0][0] * p.x + m[0][1] * p.y + m[0][2] * p.z + m[0][3];
+                                let y = m[1][0] * p.x + m[1][1] * p.y + m[1][2] * p.z + m[1][3];
+                                let z = m[2][0] * p.x + m[2][1] * p.y + m[2][2] * p.z + m[2][3];
+                                Point3d::new(x, y, z)
+                            }
+                            None => p.clone(),
+                        }
+                    };
+                    // plane basis (local frame)
+                    let (org, ux, uy, uz, vx, vy, vz) = if let Surface::Plane(pl) =
+                        &fi.surface
+                    {
+                        (
+                            [pl.origin.x, pl.origin.y, pl.origin.z],
+                            pl.u_dir.x, pl.u_dir.y, pl.u_dir.z,
+                            pl.v_dir.x, pl.v_dir.y, pl.v_dir.z,
+                        )
+                    } else {
+                        ([0.0, 0.0, 0.0], 1.0, 0.0, 0.0, 0.0, 1.0, 0.0)
+                    };
+                    let to2 = |p: &Point3d| -> [f64; 2] {
+                        let d = [p.x - org[0], p.y - org[1], p.z - org[2]];
+                        [d[0] * ux + d[1] * uy + d[2] * uz, d[0] * vx + d[1] * vy + d[2] * vz]
+                    };
+                    let d_seg2 = |p: [f64; 2], a: [f64; 2], b: [f64; 2]| -> f64 {
+                        let ab = [b[0] - a[0], b[1] - a[1]];
+                        let ap = [p[0] - a[0], p[1] - a[1]];
+                        let dd = ab[0] * ab[0] + ab[1] * ab[1];
+                        if dd <= 1e-30 {
+                            return (ap[0] * ap[0] + ap[1] * ap[1]).sqrt();
+                        }
+                        let t = ((ap[0] * ab[0] + ap[1] * ab[1]) / dd).clamp(0.0, 1.0);
+                        ((p[0] - a[0] - t * ab[0]).powi(2) + (p[1] - a[1] - t * ab[1]).powi(2))
+                            .sqrt()
+                    };
+                    // 2D ring polylines: outer + each hole (local frame)
+                    let ring2: Vec<(usize, Vec<[f64; 2]>)> = {
+                        let mut v = vec![(0usize, fi.outer_boundary.iter().flatten().map(|p| to2(p)).collect::<Vec<_>>())];
+                        for (k, h) in fi.inner_boundaries.iter().enumerate() {
+                            v.push((k + 1, h.iter().map(|p| to2(p)).collect::<Vec<_>>()));
+                        }
+                        v
+                    };
+                    let ring_d =
+                        |q: [f64; 2]| -> (usize, f64) {
+                            let mut best = (usize::MAX, f64::INFINITY);
+                            for (k, r) in ring2.iter() {
+                                let n = r.len();
+                                if n < 2 {
+                                    continue;
+                                }
+                                let d = (0..n)
+                                    .map(|i| d_seg2(q, r[i], r[(i + 1) % n]))
+                                    .fold(f64::INFINITY, f64::min);
+                                if d < best.1 {
+                                    best = (*k, d);
+                                }
+                            }
+                            best
+                        };
+                    // other faces' polyline points (LOCAL frame, 3D)
+                    let other_pts: Vec<&Point3d> = inst
+                        .faces
+                        .iter()
+                        .filter(|f| f.face_id != *fid)
+                        .flat_map(|f| {
+                            f.outer_boundary.iter().chain(f.inner_boundaries.iter()).flatten()
+                        })
+                        .collect();
+                    let mut per_ring: HashMap<usize, usize> = HashMap::new();
+                    let mut examples: Vec<String> = Vec::new();
+                    for &(a, b) in edges_f.iter() {
+                        let pa = to_local(&mesh.vertices[a as usize]);
+                        let pb = to_local(&mesh.vertices[b as usize]);
+                        let (ra, da) = ring_d(to2(&pa));
+                        let (rb, db) = ring_d(to2(&pb));
+                        let ring = if da <= db { ra } else { rb };
+                        *per_ring.entry(ring).or_default() += 1;
+                        // partner-side distance (3D, local)
+                        let near_a = other_pts
+                            .iter()
+                            .map(|q| dist(&pa, q))
+                            .fold(f64::INFINITY, f64::min);
+                        let near_b = other_pts
+                            .iter()
+                            .map(|q| dist(&pb, q))
+                            .fold(f64::INFINITY, f64::min);
+                        if examples.len() < 12 {
+                            examples.push(format!(
+                                "  unwelded ring{} seg {}-{} d_ring=({:.2e},{:.2e}) partner_min_d=({:.2e},{:.2e})",
+                                ring, a, b, da, db, near_a, near_b
+                            ));
+                        }
+                    }
+                    println!("  s158 unwelded rim segments per ring (0=outer, k=hole k-1):");
+                    let mut rings_sorted: Vec<(usize, usize)> =
+                        per_ring.iter().map(|(k, v)| (*k, *v)).collect();
+                    rings_sorted.sort();
+                    for (k, v) in rings_sorted {
+                        println!("    ring {}: {} bnd", k, v);
+                    }
+                    for e in examples.iter() {
+                        println!("{}", e);
+                    }
+                }
             }
         }
         break;

@@ -200,10 +200,16 @@ fn s107_killswitch_eff_tol_restore_reintroduces_33() {
     // this OFF leg to isolate the s107 substrate (the s106-1 doctrine:
     // an OFF leg switches off every newer fix of the same family).
     std::env::set_var("DRAPPER_SPHERE_TEAR_CDT", "0");
+    // s158: the NURBS NEEDLE-COMB retry (default ON) re-routes the HM's
+    // needle-laden Nurbs sail faces the same wholesale way — the (3,3)
+    // chronic pair no longer resurrects without this switch either.
+    // Same s106-1 doctrine.
+    std::env::set_var("DRAPPER_NURBS_NEEDLE_CDT", "0");
     std::env::set_var("DRAPPER_EFF_TOL_RESTORE", "0");
     let pair_33 = hm_real_pairs(HM_BREP, 3, 3);
     std::env::remove_var("DRAPPER_EFF_TOL_RESTORE");
     std::env::remove_var("DRAPPER_SPHERE_TEAR_CDT");
+    std::env::remove_var("DRAPPER_NURBS_NEEDLE_CDT");
     assert!(
         pair_33 >= 1,
         "s107 OFF-leg: with DRAPPER_EFF_TOL_RESTORE=0 the retry eff_tol leaks into the snapshot and the (3,3) pair (h=0.030262 between the rulers) is census-REAL again"
@@ -215,10 +221,14 @@ fn s107_killswitch_winding_record_reintroduces_3030() {
     let _g = S107_ENV_LOCK.lock().unwrap();
     // s157: same isolation as the (3,3) leg — see above.
     std::env::set_var("DRAPPER_SPHERE_TEAR_CDT", "0");
+    // s158: same isolation as the (3,3) leg — the needle-comb retry
+    // also moves the HM substrate wholesale.
+    std::env::set_var("DRAPPER_NURBS_NEEDLE_CDT", "0");
     std::env::set_var("DRAPPER_BORNFOLD_WINDING_RECORD", "0");
     let pair_3030 = hm_real_pairs(HM_BREP, 30, 30);
     std::env::remove_var("DRAPPER_BORNFOLD_WINDING_RECORD");
     std::env::remove_var("DRAPPER_SPHERE_TEAR_CDT");
+    std::env::remove_var("DRAPPER_NURBS_NEEDLE_CDT");
     assert!(
         pair_3030 >= 1,
         "s107 OFF-leg: with DRAPPER_BORNFOLD_WINDING_RECORD=0 the BFS-relabel pair is never recorded and survives as a census-REAL fold"

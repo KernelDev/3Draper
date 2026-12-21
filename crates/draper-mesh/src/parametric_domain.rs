@@ -5830,6 +5830,69 @@ pub fn clear_vertex_resolution_tol() {
     VERTEX_RESOLUTION_TOL.with(|t| *t.borrow_mut() = 0.0);
 }
 
+/// s158: count RIM-ADJACENT SUB-RESOLUTION NEEDLES in a flat emission —
+/// the flap-bait set of the NURBS NEEDLE-COMB arm (see the entry-gate
+/// comment in triangulate_surface_consistent).  A needle is a triangle
+/// that (a) carries a rim-pair edge (consecutive outer/hole ring pair —
+/// the cross-face seam contract) and (b) has thickness over its
+/// shortest edge below `res_tol` — the SAME formula
+/// remove_cross_face_fold_flaps' thickness_of uses (2·area/shortest),
+/// so the bait set mirrors the post-pipeline's bite exactly.  `p3`
+/// caches surface-point resolutions across the legacy/CDT pair of
+/// calls (shared per face).
+fn s158_count_rim_needles(
+    flat: &[usize],
+    all_uv: &[Point2d],
+    surface: &Surface,
+    rims: &std::collections::HashSet<(usize, usize)>,
+    p3: &mut std::collections::HashMap<usize, [f64; 3]>,
+    res_tol: f64,
+) -> usize {
+    let mut n_needles = 0usize;
+    for c in flat.chunks_exact(3) {
+        let has_rim = (0..3).any(|k| {
+            let a = c[k];
+            let b = c[(k + 1) % 3];
+            a != b && rims.contains(&(a.min(b), a.max(b)))
+        });
+        if !has_rim {
+            continue;
+        }
+        let mut resolve = |i: usize| -> [f64; 3] {
+            if let Some(&q) = p3.get(&i) {
+                return q;
+            }
+            let uv = all_uv[i];
+            let q = surface.point_at(uv.u, uv.v);
+            let r = [q.x, q.y, q.z];
+            p3.insert(i, r);
+            r
+        };
+        let pa = resolve(c[0]);
+        let pb = resolve(c[1]);
+        let pc = resolve(c[2]);
+        let e1 = [pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]];
+        let e2 = [pc[0] - pa[0], pc[1] - pa[1], pc[2] - pa[2]];
+        let cx = e1[1] * e2[2] - e1[2] * e2[1];
+        let cy = e1[2] * e2[0] - e1[0] * e2[2];
+        let cz = e1[0] * e2[1] - e1[1] * e2[0];
+        let cross = (cx * cx + cy * cy + cz * cz).sqrt();
+        if cross <= 1e-30 {
+            continue; // degenerate — filter_degenerate_triangles' territory
+        }
+        let l01 = (e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2]).sqrt();
+        let e3 = [pc[0] - pb[0], pc[1] - pb[1], pc[2] - pb[2]];
+        let l12 = (e3[0] * e3[0] + e3[1] * e3[1] + e3[2] * e3[2]).sqrt();
+        let e4 = [pa[0] - pc[0], pa[1] - pc[1], pa[2] - pc[2]];
+        let l20 = (e4[0] * e4[0] + e4[1] * e4[1] + e4[2] * e4[2]).sqrt();
+        let shortest = l01.min(l12).min(l20);
+        if shortest > 1e-15 && cross / shortest < res_tol {
+            n_needles += 1;
+        }
+    }
+    n_needles
+}
+
 /// The current vertex-resolution tolerance (0.0 when unset).
 pub fn vertex_resolution_tol() -> f64 {
     VERTEX_RESOLUTION_TOL.with(|t| *t.borrow())
@@ -13624,6 +13687,56 @@ pub fn triangulate_surface_consistent(
                             .count()
                     };
                     let legacy_extra_bnd = extra_boundary_edges(&tris);
+                    // s158: NURBS NEEDLE-COMB bait census — the measured
+                    // root of the #10211 remainder (107 bnd after s157:
+                    // fid 171 Plane 39 + 8 Nurbs ribbons 68, ALL born at
+                    // the s89 flap-clean stage, not at emission).  The
+                    // ribbons' legacy earcutr emissions are Euler-clean
+                    // (single-user == rim, zero interior tears — measured
+                    // on the f116/f120/f130/f131/f132/f112/f123/f127 local
+                    // dumps) but carry EAR-NEEDLE slivers on DENSE rims
+                    // with near-duplicate consecutive points (the s149
+                    // plane-class signature): a triangle of three rim
+                    // points whose thickness over its shortest edge is
+                    // below the BREP resolution (measured f132: 19
+                    // sub-tol needles, f116/f127: 3 each, h 0.00002-0.0002
+                    // vs res_tol 0.0002).  Post-merge such a needle plus
+                    // the planar partner's rim ear forms a >170° same-side
+                    // cross-face pair; remove_cross_face_fold_flaps eats
+                    // the needle (calibrated sub-resolution ear rule) and
+                    // orphans up to 3 edges: the rim segment (→39 bnd on
+                    // the PLANE side) and two interior chords (→68 bnd on
+                    // the RIBBON side).  The emission-side cure (the
+                    // s139/s157 doctrine): re-route the face through the
+                    // per-face CDT — Delaunay rim fans attach the tiny
+                    // near-duplicate rim segments to the nearest INTERIOR
+                    // Steiner point (thickness ≈ row spacing, far above
+                    // res_tol), so no flap pair forms and the seam welds.
+                    // Mirror of the s149 PLANE_CDT arm for the Nurbs cell
+                    // of the (surface × debt) cascade matrix (s157 lesson
+                    // 3).  Kill-switch: DRAPPER_NURBS_NEEDLE_CDT=0
+                    // (bit-exact legacy; also disables the entry gate).
+                    let nurbs_needle_res_tol = vertex_resolution_tol();
+                    let nurbs_needle_rims: std::collections::HashSet<(usize, usize)> =
+                        if nurbs_needle_res_tol > 0.0 && matches!(surface, Surface::Nurbs(_)) {
+                            rim_edge_set(())
+                        } else {
+                            std::collections::HashSet::new()
+                        };
+                    let mut nurbs_needle_p3: std::collections::HashMap<usize, [f64; 3]> =
+                        std::collections::HashMap::new();
+                    let nurbs_needle_count = if nurbs_needle_rims.is_empty() {
+                        0
+                    } else {
+                        s158_count_rim_needles(
+                            &tris,
+                            &all_uv,
+                            &surface,
+                            &nurbs_needle_rims,
+                            &mut nurbs_needle_p3,
+                            nurbs_needle_res_tol,
+                        )
+                    };
                     // session-88 diagnostics: dump the LEGACY earcut
                     // triangulation (indices + UV + 3D) for offline flip
                     // analysis (DRAPPER_DUMP_LEGACY).
@@ -14101,6 +14214,38 @@ pub fn triangulate_surface_consistent(
                         || (matches!(surface, Surface::Sphere(_))
                             && legacy_extra_bnd > 0
                             && std::env::var("DRAPPER_SPHERE_TEAR_CDT").as_deref()
+                                != Ok("0"))
+                        // s158: NURBS NEEDLE-COMB — the #10211 remainder
+                        // class (fid 171 Plane 39 + 8 Nurbs ribbons 68 of
+                        // the 107 bnd/instance after s157).  MEASURED
+                        // (s158 stage bisection, DRAPPER_DUMP_STAGE_TRIS +
+                        // DRAPPER_FLAP_DEBUG): the ribbon emissions are
+                        // Euler-clean (no s64/s65/s157 debt signature:
+                        // n_unused == 0, extra_bnd == 0, rim fully
+                        // covered) but carry EAR-NEEDLE slivers on the
+                        // dense near-duplicate rims (thickness below
+                        // res_tol — f132: 19 needles, f116/f127: 3 each).
+                        // Post-merge each needle + the planar partner's
+                        // rim ear forms a >170° same-side cross-face pair
+                        // and remove_cross_face_fold_flaps eats the needle
+                        // (sub-resolution ear rule) — orphaning the rim
+                        // segment (39 bnd on the PLANE) and two interior
+                        // chords (68 bnd on the RIBBONS).  ALL 101 welded
+                        // edges of the final 107 exist 2-user through
+                        // stages 01-06 and die at the flap stage — the
+                        // debt is born POST-merge from emission-quality
+                        // bait.  This arm routes needle-laden Nurbs faces
+                        // through the per-face CDT (the s149 PLANE_CDT
+                        // mechanism: Delaunay rim fans attach the tiny
+                        // rim segments to interior Steiner rows at real
+                        // thickness — no flap pair, the seam welds).
+                        // Accepted below only under never-worsen +
+                        // strictly-fewer-needles + fold gates.
+                        // Kill-switch: DRAPPER_NURBS_NEEDLE_CDT=0 (also
+                        // disables this entry arm bit-exactly).
+                        || (matches!(surface, Surface::Nurbs(_))
+                            && nurbs_needle_count > 0
+                            && std::env::var("DRAPPER_NURBS_NEEDLE_CDT").as_deref()
                                 != Ok("0"))
                     {
                         // session-65 candidate 1 (crescent region-drop):
@@ -15346,9 +15491,42 @@ pub fn triangulate_surface_consistent(
                                     != Ok("0")
                                 && cdt_ring_edges >= legacy_ring_edges
                                 && cdt_extra_bnd < legacy_extra_bnd;
+                            // s158: NURBS NEEDLE-COMB arm — the #10211
+                            // ribbon class (see the entry-gate comment).
+                            // Never-worsen: rim coverage kept (>=), the
+                            // non-rim boundary debt must not grow (<=),
+                            // and the bait needles must STRICTLY drop.
+                            // Fold-gated via count_emission_folds_needed
+                            // below (cf <= lf — the s65 lesson); the s82
+                            // overlap guard applies through cdt_improves.
+                            // Interior Steiner points the CDT sliver-guard
+                            // skips are NOT required (s139 doctrine).
+                            // Kill-switch: DRAPPER_NURBS_NEEDLE_CDT=0
+                            // (also disables the entry gate above).
+                            let cdt_needles = if nurbs_needle_count > 0 {
+                                s158_count_rim_needles(
+                                    &cdt_flat,
+                                    &all_uv,
+                                    &surface,
+                                    &nurbs_needle_rims,
+                                    &mut nurbs_needle_p3,
+                                    nurbs_needle_res_tol,
+                                )
+                            } else {
+                                0
+                            };
+                            let nurbs_needle_cdt = matches!(surface, Surface::Nurbs(_))
+                                && nurbs_needle_count > 0
+                                && std::env::var("DRAPPER_NURBS_NEEDLE_CDT")
+                                    .as_deref()
+                                    != Ok("0")
+                                && cdt_ring_edges >= legacy_ring_edges
+                                && cdt_extra_bnd <= legacy_extra_bnd
+                                && cdt_needles < nurbs_needle_count;
                             let count_emission_folds_needed =
                                 torus_windmill || cyl_holed_equal_rim || extrusion_equal_rim
-                                    || sphere_tear_cdt;
+                                    || sphere_tear_cdt
+                                    || nurbs_needle_cdt;
                             // s131: ARM-1 FAT-FOLD instrumentation +
                             // opt-in gate. The strictly-greater-rim arm
                             // (s64) was the last structural acceptance
@@ -15649,6 +15827,13 @@ pub fn triangulate_surface_consistent(
                                     // (>=), strictly fewer non-rim bnd
                                     // edges, fold-gated (cf <= lf).
                                     || (sphere_tear_cdt
+                                        && torus_fold_ok)
+                                    // s158: the Nurbs needle-comb arm —
+                                    // the #10211 ribbon class; rim kept
+                                    // (>=), non-rim debt not grown (<=),
+                                    // strictly fewer bait needles,
+                                    // fold-gated (cf <= lf).
+                                    || (nurbs_needle_cdt
                                         && torus_fold_ok));
                             if cdt_improves {
                                 log::warn!(
@@ -15662,7 +15847,7 @@ pub fn triangulate_surface_consistent(
                                 cdt_extra_bnd,
                                 tris.len() / 3,
                                 cdt2.len(),
-                                if torus_windmill { " [TORUS WINDMILL]" } else if cyl_holed_equal_rim { " [CYL EQUAL-RIM]" } else if extrusion_equal_rim { " [EXT EQUAL-RIM]" } else if sphere_tear_cdt { " [SPHERE TEAR-COMB]" } else { "" },
+                                if torus_windmill { " [TORUS WINDMILL]" } else if cyl_holed_equal_rim { " [CYL EQUAL-RIM]" } else if extrusion_equal_rim { " [EXT EQUAL-RIM]" } else if sphere_tear_cdt { " [SPHERE TEAR-COMB]" } else if nurbs_needle_cdt { " [NURBS NEEDLE-COMB]" } else { "" },
                                 legacy_emission_folds,
                                 cdt_emission_folds,
                                 // s131: arm-1 gate visibility — the 0→0
@@ -15747,6 +15932,304 @@ pub fn triangulate_surface_consistent(
                                 }
                             }
                         } // !strip_accepted (CDT fallback)
+                        // s158: NURBS NEEDLE-COMB post-band retry — the
+                        // #10211 ribbon class reaches the FINAL emission
+                        // through an accepted BAND strip (NURBS_FILLET_BAND
+                        // / LUNE_FILLET_BAND), which the CDT fallback above
+                        // never sees (its `!strip_accepted` gate).  MEASURED
+                        // (s158 stage bisection + DRAPPER_FLAP_DEBUG): the
+                        // band grids' rim-adjacent cells still carry
+                        // sub-resolution needles at the converging trapezoid
+                        // ends (apex within res_tol of the rim chord — f116:
+                        // 3, f132: 19); post-merge they form >170° same-side
+                        // cross-face pairs with the planar partner's rim
+                        // ears and remove_cross_face_fold_flaps eats them —
+                        // orphaning the seam (39 bnd on the Plane f171 side
+                        // + 68 ribbon-side chords per #10211 instance, ALL
+                        // born at the flap stage; the emission is clean and
+                        // welded through stage 06).  When the final cascade
+                        // result still carries bait needles, offer the
+                        // per-face CDT (the s149 PLANE_CDT mechanism:
+                        // Delaunay rim fans attach the tiny rim segments to
+                        // the interior Steiner lattice at real thickness —
+                        // no flap pair, the seam welds).  Never-worsen vs
+                        // the FINAL (band) result: rim coverage kept (>=),
+                        // non-rim debt not grown (<=), needles strictly
+                        // fewer, fold-gated (cf <= ff — the s65 lesson),
+                        // s82 overlap guard.  Interior Steiner points the
+                        // CDT sliver-guard skips are NOT required (s139
+                        // doctrine).  Kill-switch: DRAPPER_NURBS_NEEDLE_CDT=0
+                        // (shared with the entry arm — one switch, one
+                        // class).
+                        if matches!(surface, Surface::Nurbs(_))
+                            && !nurbs_needle_rims.is_empty()
+                            && std::env::var("DRAPPER_NURBS_NEEDLE_CDT").as_deref()
+                                != Ok("0")
+                        {
+                            let final_needles = s158_count_rim_needles(
+                                &tris,
+                                &all_uv,
+                                &surface,
+                                &nurbs_needle_rims,
+                                &mut nurbs_needle_p3,
+                                nurbs_needle_res_tol,
+                            );
+                            if final_needles > 0 {
+                                let retry_cdt = crate::custom_cdt::triangulate_polygon_cdt(
+                                    &boundary_2d,
+                                    &holes_2d,
+                                    &interior_2d,
+                                );
+                                // s158 forensic (env-gated, read-only): the
+                                // retry's exact CDT inputs + result — the
+                                // unit-test source for the needle-comb class
+                                // (mirrors the s153 fallback dump).
+                                if let Ok(dir) = std::env::var("DRAPPER_DUMP_NURBS_RETRY") {
+                                    let _ = std::fs::create_dir_all(&dir);
+                                    let lbl = current_face_label()
+                                        .replace(|c: char| !c.is_ascii_alphanumeric(), "_");
+                                    let mut s = String::new();
+                                    s.push_str(&format!(
+                                        "n_outer={}\nn_holes={}\nn_interior={}\n",
+                                        boundary_2d.len(),
+                                        holes_2d.len(),
+                                        interior_2d.len()
+                                    ));
+                                    for (i, p) in boundary_2d.iter().enumerate() {
+                                        s.push_str(&format!("O {} {:.17} {:.17}\n", i, p[0], p[1]));
+                                    }
+                                    for (hi, h) in holes_2d.iter().enumerate() {
+                                        for (i, p) in h.iter().enumerate() {
+                                            s.push_str(&format!(
+                                                "H {} {} {:.17} {:.17}\n",
+                                                hi, i, p[0], p[1]
+                                            ));
+                                        }
+                                    }
+                                    for (i, p) in interior_2d.iter().enumerate() {
+                                        s.push_str(&format!("I {} {:.17} {:.17}\n", i, p[0], p[1]));
+                                    }
+                                    for t in retry_cdt.iter() {
+                                        s.push_str(&format!(
+                                            "T {} {} {}\n", t[0], t[1], t[2]
+                                        ));
+                                    }
+                                    let _ = std::fs::write(format!("{}/{}.txt", dir, lbl), s);
+                                }
+                                let retry_flat: Vec<usize> = retry_cdt
+                                    .iter()
+                                    .flat_map(|t| [t[0] as usize, t[1] as usize, t[2] as usize])
+                                    .collect();
+                                let retry_in_bounds = !retry_flat.is_empty()
+                                    && retry_cdt.iter().all(|t| {
+                                        (t[0] as usize) < all_uv.len()
+                                            && (t[1] as usize) < all_uv.len()
+                                            && (t[2] as usize) < all_uv.len()
+                                    });
+                                if retry_in_bounds {
+                                    let retry_needles = s158_count_rim_needles(
+                                        &retry_flat,
+                                        &all_uv,
+                                        &surface,
+                                        &nurbs_needle_rims,
+                                        &mut nurbs_needle_p3,
+                                        nurbs_needle_res_tol,
+                                    );
+                                    // rim coverage of the final result
+                                    let ring_count = |flat: &[usize]| -> usize {
+                                        let mut edges: std::collections::HashSet<(usize, usize)> =
+                                            std::collections::HashSet::new();
+                                        for c in flat.chunks_exact(3) {
+                                            for k in 0..3 {
+                                                let a = c[k];
+                                                let b = c[(k + 1) % 3];
+                                                if a != b {
+                                                    edges.insert((a.min(b), a.max(b)));
+                                                }
+                                            }
+                                        }
+                                        nurbs_needle_rims
+                                            .iter()
+                                            .filter(|e| edges.contains(e))
+                                            .count()
+                                    };
+                                    let final_ring = ring_count(&tris);
+                                    let retry_ring = ring_count(&retry_flat);
+                                    let final_extra = extra_boundary_edges(&tris);
+                                    let retry_extra = extra_boundary_edges(&retry_flat);
+                                    // fold gate: same-face >170° pairs, 3D-
+                                    // resolved through point_at (the s65
+                                    // lesson, compact form).
+                                    let mut fold_pairs = |flat: &[usize]| -> usize {
+                                        let mut edge_tris: std::collections::HashMap<
+                                            (usize, usize),
+                                            Vec<usize>,
+                                        > = std::collections::HashMap::new();
+                                        for (ti, c) in flat.chunks_exact(3).enumerate() {
+                                            for k in 0..3 {
+                                                let x = c[k];
+                                                let y = c[(k + 1) % 3];
+                                                if x != y {
+                                                    edge_tris
+                                                        .entry((x.min(y), x.max(y)))
+                                                        .or_default()
+                                                        .push(ti);
+                                                }
+                                            }
+                                        }
+                                        let mut resolve = |i: usize| -> [f64; 3] {
+                                            if let Some(&q) = nurbs_needle_p3.get(&i) {
+                                                return q;
+                                            }
+                                            let uv = all_uv[i];
+                                            let q = surface.point_at(uv.u, uv.v);
+                                            let r = [q.x, q.y, q.z];
+                                            nurbs_needle_p3.insert(i, r);
+                                            r
+                                        };
+                                        let mut n_folds = 0usize;
+                                        for (_e, ts) in edge_tris.iter() {
+                                            if ts.len() != 2 {
+                                                continue;
+                                            }
+                                            let (c0, c1) = (
+                                                &flat[ts[0] * 3..ts[0] * 3 + 3],
+                                                &flat[ts[1] * 3..ts[1] * 3 + 3],
+                                            );
+                                            let mut norm = |t: &[usize]| -> Option<[f64; 3]> {
+                                                let pa = resolve(t[0]);
+                                                let pb = resolve(t[1]);
+                                                let pc = resolve(t[2]);
+                                                let e1 = [
+                                                    pb[0] - pa[0],
+                                                    pb[1] - pa[1],
+                                                    pb[2] - pa[2],
+                                                ];
+                                                let e2 = [
+                                                    pc[0] - pa[0],
+                                                    pc[1] - pa[1],
+                                                    pc[2] - pa[2],
+                                                ];
+                                                Some([
+                                                    e1[1] * e2[2] - e1[2] * e2[1],
+                                                    e1[2] * e2[0] - e1[0] * e2[2],
+                                                    e1[0] * e2[1] - e1[1] * e2[0],
+                                                ])
+                                            };
+                                            let (Some(n0), Some(n1)) = (norm(c0), norm(c1))
+                                            else {
+                                                continue;
+                                            };
+                                            let d = n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2];
+                                            let l0 = (n0[0] * n0[0] + n0[1] * n0[1]
+                                                + n0[2] * n0[2])
+                                                .sqrt();
+                                            let l1 = (n1[0] * n1[0] + n1[1] * n1[1]
+                                                + n1[2] * n1[2])
+                                                .sqrt();
+                                            if l0 < 1e-15 || l1 < 1e-15 {
+                                                continue;
+                                            }
+                                            let cosang = (d / (l0 * l1)).clamp(-1.0, 1.0);
+                                            if cosang.acos().to_degrees() > 170.0 {
+                                                n_folds += 1;
+                                            }
+                                        }
+                                        n_folds
+                                    };
+                                    let final_folds = fold_pairs(&tris);
+                                    let retry_folds = fold_pairs(&retry_flat);
+                                    // s82 overlap guard (sum|A| vs polygon
+                                    // area, EXCESS only).
+                                    let shoelace = |ring: &[[f64; 2]]| -> f64 {
+                                        let n = ring.len();
+                                        if n < 3 {
+                                            return 0.0;
+                                        }
+                                        let mut s = 0.0;
+                                        for i in 0..n {
+                                            let j = (i + 1) % n;
+                                            s += ring[i][0] * ring[j][1] - ring[j][0] * ring[i][1];
+                                        }
+                                        s.abs()
+                                    };
+                                    let overlap_excess = |flat: &[usize]| -> f64 {
+                                        let mut sum_abs = 0.0f64;
+                                        for c in flat.chunks_exact(3) {
+                                            let pa = [all_uv[c[0]].u, all_uv[c[0]].v];
+                                            let pb = [all_uv[c[1]].u, all_uv[c[1]].v];
+                                            let pc = [all_uv[c[2]].u, all_uv[c[2]].v];
+                                            let s = (pb[0] - pa[0]) * (pc[1] - pa[1])
+                                                - (pb[1] - pa[1]) * (pc[0] - pa[0]);
+                                            sum_abs += s.abs();
+                                        }
+                                        let poly = (shoelace(&boundary_2d)
+                                            - holes_2d.iter().map(|h| shoelace(h)).sum::<f64>())
+                                        .abs();
+                                        if poly > 1e-30 {
+                                            (sum_abs / poly - 1.0).max(0.0)
+                                        } else {
+                                            0.0
+                                        }
+                                    };
+                                    let final_overlap = overlap_excess(&tris);
+                                    let retry_overlap = overlap_excess(&retry_flat);
+                                    let overlap_ok = !(retry_overlap > 0.15
+                                        && retry_overlap > 3.0 * final_overlap + 0.05);
+                                    if retry_needles < final_needles
+                                        && retry_ring >= final_ring
+                                        && retry_extra <= final_extra
+                                        && retry_folds <= final_folds
+                                        && overlap_ok
+                                    {
+                                        log::warn!(
+                                            "[f{}] NURBS NEEDLE-COMB retry: band-strip result kept {} sub-tol rim needles — swapping to per-face CDT (needles {} → {}, ring {} → {}, extra bnd {} → {}, folds {} → {}, overlap {:.6} → {:.6}, {} → {} tris)",
+                                            current_face_label(),
+                                            final_needles,
+                                            final_needles,
+                                            retry_needles,
+                                            final_ring,
+                                            retry_ring,
+                                            final_extra,
+                                            retry_extra,
+                                            final_folds,
+                                            retry_folds,
+                                            final_overlap,
+                                            retry_overlap,
+                                            tris.len() / 3,
+                                            retry_flat.len() / 3,
+                                        );
+                                        tris = retry_flat;
+                                        rescued_by_cdt = true;
+                                    } else if std::env::var("DRAPPER_NURBS_NEEDLE_DEBUG").is_ok() {
+                                        // s158 rejection visibility (diagnostic
+                                        // leg only — default silent, the
+                                        // never-worsen keeps the band result).
+                                        log::warn!(
+                                            "[f{}] NURBS NEEDLE-COMB retry kept band result (needles {} → {}, ring {} → {}, extra {} → {}, folds {} → {}, overlap {:.6} → {:.6}, {} → {} tris) [{}{}{}{}{}]",
+                                            current_face_label(),
+                                            final_needles,
+                                            retry_needles,
+                                            final_ring,
+                                            retry_ring,
+                                            final_extra,
+                                            retry_extra,
+                                            final_folds,
+                                            retry_folds,
+                                            final_overlap,
+                                            retry_overlap,
+                                            tris.len() / 3,
+                                            retry_flat.len() / 3,
+                                            if retry_needles >= final_needles { " NEEDLES" } else { "" },
+                                            if retry_ring < final_ring { " RING" } else { "" },
+                                            if retry_extra > final_extra { " EXTRA" } else { "" },
+                                            if retry_folds > final_folds { " FOLDS" } else { "" },
+                                            if !overlap_ok { " OVERLAP" } else { "" },
+                                        );
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

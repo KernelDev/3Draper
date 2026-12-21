@@ -229,6 +229,17 @@ fn s105_band_grid_killswitch_reproduces_rim_zipper() {
     // switching it off too (the s106-1 doctrine: an OFF leg switches off
     // every newer fix of the same family).
     std::env::set_var("DRAPPER_SPHERE_TEAR_CDT", "0");
+    // s158: the NURBS NEEDLE-COMB retry (default ON) is the EIGHTH
+    // switch of the family — it re-routes needle-laden Nurbs faces
+    // (sub-resolution rim slivers the s89 flap pass eats post-merge,
+    // orphaning the collector's lune seam rims) through the per-face
+    // CDT under never-worsen + fold gates. Measured on this fixture:
+    // with the seven switches off the s158 retry alone eats a further
+    // ~50 bnd of the family's degradation debt (the OFF-leg count fell
+    // below the s145-refresh 400 floor), so the OFF leg can no longer
+    // observe the family degradation without switching it off too
+    // (same s106-1 doctrine).
+    std::env::set_var("DRAPPER_NURBS_NEEDLE_CDT", "0");
     let inst = collector_instance();
     std::env::remove_var("DRAPPER_SPHERE_BAND_GRID");
     std::env::remove_var("DRAPPER_CYL_BAND_GRID");
@@ -237,6 +248,7 @@ fn s105_band_grid_killswitch_reproduces_rim_zipper() {
     std::env::remove_var("DRAPPER_TFB_CONE_FAN");
     std::env::remove_var("DRAPPER_SPHERE_RIM_BAND");
     std::env::remove_var("DRAPPER_SPHERE_TEAR_CDT");
+    std::env::remove_var("DRAPPER_NURBS_NEEDLE_CDT");
     let inst = inst.expect("COLLECTOR BREP#2860 triangulation failed (kill-switch leg)");
     let folds = rim_zipper_pairs(&inst);
     // s145 REFRESH: the historical pre-s105 state (12 folds) is dead

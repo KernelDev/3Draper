@@ -7186,6 +7186,9 @@ impl<'a> StepConverter<'a> {
         {
             let res_tol = self.last_brep_eff_tol.get();
             let n_flaps = draper_mesh::remove_cross_face_fold_flaps(&mut mesh, res_tol);
+            // s158 recon (read-only stage dump): bisect the 06→07 bnd jump
+            // (#10211: 101 welded edges → single-user, −37 tris).
+            s135_dump_stage(&mesh, brep_id, "06b_after_flapclean");
             if n_flaps > 0 {
                 log::info!(
                     "BREP #{} detailed: removed {} cross-face fold flaps (res_tol={:.2e})",
@@ -15798,6 +15801,49 @@ impl<'a> StepConverter<'a> {
             // staircase using ONLY original edge-cache points (watertight
             // by construction). Non-annulus inputs return None and fall
             // through to earcutr unchanged.
+            // ── s158 recon: dump the FINAL planar WITH-HOLES polygon
+            // (read-only) — the s124 DRAPPER_DUMP_PLANAR_POLY lives in the
+            // hole-less branch only, so the 5-hole tear class had no
+            // ground-truth ring dump. Same format + the hole rings.
+            if let Ok(dir) = std::env::var("DRAPPER_DUMP_PLANAR2") {
+                let label = draper_mesh::parametric_domain::current_face_label();
+                let filter = std::env::var("DRAPPER_DUMP_PLANAR2_FILTER")
+                    .unwrap_or_default();
+                if filter.is_empty() || label.contains(&filter) {
+                    let _ = std::fs::create_dir_all(&dir);
+                    let path = format!("{}/poly2_{}.txt", dir, label);
+                    let mut s = String::with_capacity(1 << 14);
+                    s.push_str(&format!(
+                        "# PLANAR2 label={} n_outer={} n_holes={} fwd={}\n",
+                        label,
+                        outer_2d.len(),
+                        hole_points_2d.len(),
+                        forward
+                    ));
+                    for (i, (p, q)) in
+                        outer_points_3d.iter().zip(outer_2d.iter()).enumerate()
+                    {
+                        s.push_str(&format!(
+                            "p {:5} {:.9} {:.9} {:.9} {:.9} {:.9}\n",
+                            i, q.u, q.v, p.x, p.y, p.z
+                        ));
+                    }
+                    for (hi, (hp, hq)) in hole_points_3d
+                        .iter()
+                        .zip(hole_points_2d.iter())
+                        .enumerate()
+                    {
+                        s.push_str(&format!("hole {} n={}\n", hi, hp.len()));
+                        for (i, (p, q)) in hp.iter().zip(hq.iter()).enumerate() {
+                            s.push_str(&format!(
+                                "h {} {:5} {:.9} {:.9} {:.9} {:.9} {:.9}\n",
+                                hi, i, q.u, q.v, p.x, p.y, p.z
+                            ));
+                        }
+                    }
+                    let _ = std::fs::write(&path, s);
+                }
+            }
             if hole_points_2d.len() == 1 && hole_points_3d[0].len() == hole_points_2d[0].len() {
                 if let Some(mut m) = try_radial_zipper_annulus(
                     &outer_2d,
