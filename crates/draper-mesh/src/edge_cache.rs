@@ -652,6 +652,39 @@ impl EdgeDiscretizationCache {
     /// unset (tests, direct calls). Kill-switches: DRAPPER_EDGE_DECIM=0
     /// (skip interior decimation), DRAPPER_VERT_UNIFY=0 (converter skips
     /// building the leader map — endpoint substitution off).
+    ///
+    /// s160: BAIT-TRIPLE decimation — the SECOND pass, after the spacing
+    /// pass above.  The s95 spacing rule is BLIND to the converging-end
+    /// wheel class (Vulcan #10211, 18 bnd/instance after s159): a dense
+    /// small-radius chain (the fixed-count B-spline sampler over-refines
+    /// short arcs — 56 samples on a R≈0.006-0.011 curve) can have every
+    /// step ≥ vres yet every CONSECUTIVE-TRIPLE ear thickness below vres
+    /// (measured s160 probe: thickness ≈ 5e-6·k², reaching res_tol only at
+    /// spans of 7-9 steps — the SAGITTA of a small-radius dense chain is
+    /// sub-resolution even though the spacing is not).  ANY emission over
+    /// such a rim — band side fans, earcutr ears, CDT rim fans — then
+    /// carries sub-res_tol bait; post-merge the bait ear plus the planar
+    /// partner's rim ear forms a >170° same-side cross-face pair and
+    /// `remove_cross_face_fold_flaps` eats it, orphaning the shared seam
+    /// segment on BOTH sides (the 18 bnd: f132 10 + f171 6 + f131 2).
+    /// The s159 verdict named the owner: the SEAM LEVEL — the cross-face
+    /// tessellation of the converging-ends cache chain.  The s160 rule:
+    /// iteratively drop the middle of every consecutive triple whose ear
+    /// thickness (2·|cross|/shortest — the EXACT flap-rule formula) is
+    /// below `vres * bait_factor`, guarded by a chord-deviation budget
+    /// (deviation of the dropped point from the chord of its surviving
+    /// neighbors ≤ `vres * bait_dev` — the drop never degrades the seam
+    /// geometry beyond the model's declared resolution), until every
+    /// consecutive triple on the chain is flap-bait-free.  Per cache
+    /// entry (canonical direction) — both faces sharing the edge read
+    /// the identical decimated chain, so the cross-face contract holds
+    /// BY CONSTRUCTION and the seam welds over bait-free ears.  The
+    /// pass is self-limiting: chains without sub-tol triples (large-
+    /// radius arcs, chord-tol-driven circles) are bit-identical no-ops.
+    /// OPT-IN (default OFF = bit-identical legacy — measured; see the
+    /// pass header): DRAPPER_EDGE_BAIT_DECIM=1.  Tunables:
+    /// DRAPPER_EDGE_BAIT_FACTOR (bait threshold, default 1.0),
+    /// DRAPPER_EDGE_BAIT_DEV (deviation budget, default 1.0).
     fn decimate_sub_resolution(
         &self,
         points_3d: &mut Vec<Point3d>,
@@ -724,6 +757,149 @@ impl EdgeDiscretizationCache {
         new_par.push(params[n - 1]);
         *points_3d = new_pts;
         *params = new_par;
+
+        // ── s160: BAIT-TRIPLE pass (see the method doc above) ────────
+        // OPT-IN (default OFF = bit-identical legacy): the first corpus
+        // leg MEASURED the default-ON variant a corpus regression
+        // (drill 1403→3284 bnd + leaky + a latent empty-slice panic
+        // (co-fixed separately); trans 0→1826 bnd — the WATERTIGHT
+        // break; compr 39→350→225 after the chord-min budget) while the
+        // TARGET class responded (#10211 18→8 bnd/instance, Vulcan
+        // 4485→1479) — the s131/s159 MEASURED-AND-DEFAULTED-OFF
+        // precedent.  The cache-entry view cannot discriminate which
+        // sub-tol bait the flap pass actually eats (the flap threshold
+        // is the BREP's eff_tol — merge + every weld pass, s74 — which
+        // is only known POST-weld; the cross-face >170° same-side pair
+        // condition is post-merge): a per-entry rule decimates bait
+        // that never materializes as eaten flaps and shifts the
+        // weld pool on weld-linked families (the s159 lesson-2 at the
+        // cache level).  Opt-in: DRAPPER_EDGE_BAIT_DECIM=1.
+        if std::env::var("DRAPPER_EDGE_BAIT_DECIM").as_deref() != Ok("1") {
+            return;
+        }
+        let bait_factor = std::env::var("DRAPPER_EDGE_BAIT_FACTOR")
+            .ok()
+            .and_then(|v| v.parse::<f64>().ok())
+            .filter(|f| f.is_finite() && *f > 0.0 && *f <= 10.0)
+            .unwrap_or(1.0);
+        let bait_dev = std::env::var("DRAPPER_EDGE_BAIT_DEV")
+            .ok()
+            .and_then(|v| v.parse::<f64>().ok())
+            .filter(|f| f.is_finite() && *f > 0.0 && *f <= 10.0)
+            .unwrap_or(1.0);
+        let threshold = vres * bait_factor;
+        // s160 refinement (the first corpus leg MEASURED the vres-only
+        // budget TOO GREEDY: trans 0→1826 bnd, compr 39→350, drill 101 —
+        // vres (merge tol) is ~10-100× coarser than the edge's own chord
+        // contract, so a vres-budgeted drop can coarsen a chain FAR below
+        // the density the chord-driven sampler itself would have chosen,
+        // and the weld-linked families pay for it in new flap pairs).  The
+        // drop budget is the MIN of the two: never coarser than the
+        // model's declared vertex resolution AND never beyond the edge's
+        // own chord tolerance — a chain decimated under this budget is
+        // indistinguishable in quality from the sampler's own contract
+        // (each new segment deviates from the true curve by ≤ chord_tol,
+        // exactly what adaptive refinement guarantees per segment).
+        let dev_budget = (vres * bait_dev).min(self.effective_chord_tolerance());
+        // 2·|cross|/shortest — the EXACT `remove_cross_face_fold_flaps`
+        // thickness formula (watertight.rs `thickness_of`): the bait set
+        // mirrors what the post-pipeline flap pass will eat.
+        let tri_thickness = |a: &Point3d, b: &Point3d, c: &Point3d| -> f64 {
+            let e1 = [b.x - a.x, b.y - a.y, b.z - a.z];
+            let e2 = [c.x - a.x, c.y - a.y, c.z - a.z];
+            let cx = e1[1] * e2[2] - e1[2] * e2[1];
+            let cy = e1[2] * e2[0] - e1[0] * e2[2];
+            let cz = e1[0] * e2[1] - e1[1] * e2[0];
+            let cross = (cx * cx + cy * cy + cz * cz).sqrt();
+            if cross <= 1e-30 {
+                return 0.0;
+            }
+            let l01 = (e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2]).sqrt();
+            let e3 = [c.x - b.x, c.y - b.y, c.z - b.z];
+            let l12 = (e3[0] * e3[0] + e3[1] * e3[1] + e3[2] * e3[2]).sqrt();
+            let e4 = [a.x - c.x, a.y - c.y, a.z - c.z];
+            let l20 = (e4[0] * e4[0] + e4[1] * e4[1] + e4[2] * e4[2]).sqrt();
+            let shortest = l01.min(l12).min(l20);
+            if shortest > 1e-15 {
+                cross / shortest
+            } else {
+                0.0
+            }
+        };
+        // Perpendicular distance of p from segment a→b (the chord the
+        // drop introduces).  Clamped-projection, same as the probes.
+        let dev_from_chord = |p: &Point3d, a: &Point3d, b: &Point3d| -> f64 {
+            let abx = b.x - a.x;
+            let aby = b.y - a.y;
+            let abz = b.z - a.z;
+            let apx = p.x - a.x;
+            let apy = p.y - a.y;
+            let apz = p.z - a.z;
+            let len2 = abx * abx + aby * aby + abz * abz;
+            if len2 < 1e-30 {
+                return p.distance_to(a);
+            }
+            let t = ((apx * abx + apy * aby + apz * abz) / len2).clamp(0.0, 1.0);
+            let cx = a.x + t * abx;
+            let cy = a.y + t * aby;
+            let cz = a.z + t * abz;
+            ((p.x - cx).powi(2) + (p.y - cy).powi(2) + (p.z - cz).powi(2)).sqrt()
+        };
+        // Iterate to a fixpoint: one pass marks a NON-ADJACENT drop set
+        // (both chord endpoints of every marked drop survive the pass —
+        // the deviation guard stays valid for each drop), drops it,
+        // then rescans.  Ascending scan → deterministic (same input,
+        // same output; no RNG, no map iteration).
+        loop {
+            let m = points_3d.len();
+            if m < 3 {
+                break;
+            }
+            let mut drop = vec![false; m];
+            let mut any = false;
+            let mut last_marked: Option<usize> = None;
+            for i in 1..m - 1 {
+                if last_marked == Some(i - 1) {
+                    // Adjacent to a drop this pass — its guard chord would
+                    // not survive; let the NEXT pass re-evaluate.
+                    continue;
+                }
+                let t = tri_thickness(
+                    &points_3d[i - 1],
+                    &points_3d[i],
+                    &points_3d[i + 1],
+                );
+                if t >= threshold {
+                    continue;
+                }
+                let dev = dev_from_chord(
+                    &points_3d[i],
+                    &points_3d[i - 1],
+                    &points_3d[i + 1],
+                );
+                if dev > dev_budget {
+                    // The drop would push the seam geometry beyond the
+                    // model's declared resolution — keep the point.
+                    continue;
+                }
+                drop[i] = true;
+                any = true;
+                last_marked = Some(i);
+            }
+            if !any {
+                break;
+            }
+            let mut new_pts: Vec<Point3d> = Vec::with_capacity(m);
+            let mut new_par: Vec<f64> = Vec::with_capacity(m);
+            for (i, (&p, &t)) in points_3d.iter().zip(params.iter()).enumerate() {
+                if !drop[i] {
+                    new_pts.push(p);
+                    new_par.push(t);
+                }
+            }
+            *points_3d = new_pts;
+            *params = new_par;
+        }
     }
 
     /// Get or compute the discretization for an edge.

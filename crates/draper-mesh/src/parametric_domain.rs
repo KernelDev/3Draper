@@ -8669,7 +8669,17 @@ pub fn nurbs_fillet_band_strip(
                         if worst <= tol_edge || guard > 64 || slice.len() + 2 > 4 * n {
                             break;
                         }
-                        let mid = if worst_at == 0 {
+                        let mid = if slice.is_empty() {
+                            // s160 co-fix: an EMPTY slice (all grid u's
+                            // fell outside (u_l, u_r)) with the last-span
+                            // sagitta above tol — the only refinement
+                            // possible is the span midpoint.  The old
+                            // branches indexed slice[0]/slice[len-1]
+                            // unconditionally and PANICKED here (drill
+                            // exit 101, first observed when decimated
+                            // rim anchors widened a connector span).
+                            (u_l + u_r) * 0.5
+                        } else if worst_at == 0 {
                             (u_l + slice[0]) * 0.5
                         } else if worst_at == slice.len() {
                             (slice[slice.len() - 1] + u_r) * 0.5
