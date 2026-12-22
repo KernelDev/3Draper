@@ -6083,11 +6083,48 @@ impl<'a> StepConverter<'a> {
         {
             return Some(picked);
         }
+        // s162 characterize knob: the armed ruler scales multiplicatively
+        // by DRAPPER_EDGE_BAIT_FACTOR (default 1.0 = the s161 anchor,
+        // bit-identical — IEEE-754 x·1.0 == x).  The SAME env var the
+        // s160 env arm consumes as a vres-multiplier; under the armed
+        // retry leg it multiplies the LEARNED eff_tol instead (armed
+        // takes precedence inside decimate_sub_resolution).  Measured on
+        // the razor corpus (s162 sweep, f1.001..f6.0):
+        //   * the razor class (#10211, 5 inst × 18 bnd) flips CLOSED on
+        //     a razor-thin cliff in (1.004, 1.005] — a discrete weld-pool
+        //     regime change, not a monotone threshold effect — and stays
+        //     closed on a wide plateau 1.005..6.0 (bnd 18→0/instance,
+        //     tris −45%, accepted eff_tol FINER than picked: 1e-4 vs
+        //     2e-4 — the RESOLUTION GUARD passes legitimately, no weld
+        //     escalation, the s161 equivocation mode does NOT fire);
+        //   * f≥1.2 flips #10203's bait accept coarser (+7 bnd, −131 tris
+        //     — the weld-pool lottery, third repeat);
+        //   * LOD 0.50 (s162 gate the s161 gates never ran on the ON
+        //     state): the RETRY LEG ITSELF breaks the LOD50 corpus at
+        //     EVERY factor 1.0..1.5 — drill ok→leaky (1695→1287 bnd at
+        //     tris −77%, per-BREP picks accept coarse baits the merged
+        //     file pays for), trans WATERTIGHT 0→84 bnd, Spit stays
+        //     leaky 5.4% either way — 25/2/0 vs the OFF 26/1/0.  The
+        //     greedy-break is the LEG's, not the factor's; the razor
+        //     cliff and the LOD50 break are two flips of one shared
+        //     weld pool;
+        //   * census: the razor residual (1 REAL winding-flip self-pair
+        //     on the needle-tip Nurbs face + 1 phantom-fold per
+        //     instance) is emission-intrinsic (s159 corner-wheel) and
+        //     does NOT close with any factor.
+        let bait_factor = std::env::var("DRAPPER_EDGE_BAIT_FACTOR")
+            .ok()
+            .and_then(|v| v.parse::<f64>().ok())
+            .filter(|f| f.is_finite() && *f > 0.0 && *f <= 10.0)
+            .unwrap_or(1.0);
+        let bait_threshold = picked_eff_tol * bait_factor;
         log::info!(
-            "BREP #{}: not watertight after §1.2 pick ({} defects) — s161 bait retry at learned eff_tol {:.6e} (vres {:.6e}, DRAPPER_EDGE_BAIT_RETRY=1)",
+            "BREP #{}: not watertight after §1.2 pick ({} defects) — s161 bait retry at learned eff_tol {:.6e} × s162 factor {:.4} = {:.6e} (vres {:.6e}, DRAPPER_EDGE_BAIT_RETRY=1)",
             brep_id,
             picked_defects,
             picked_eff_tol,
+            bait_factor,
+            bait_threshold,
             draper_mesh::parametric_domain::vertex_resolution_tol()
         );
         // s161 refinement (MEASURED on the current tree, Vulcan #10211):
@@ -6104,7 +6141,9 @@ impl<'a> StepConverter<'a> {
         // Call-scoped arming (RAII): early returns inside the conversion
         // cannot leak the armed threshold into any later leg.
         {
-            let _arm = draper_mesh::edge_cache::BaitRetryGuard::at(picked_eff_tol);
+            // s162: arm at the FACTOR-scaled ruler (default 1.0 = the
+            // s161 learned anchor, bit-identical).
+            let _arm = draper_mesh::edge_cache::BaitRetryGuard::at(bait_threshold);
             let bait = self.triangulate_brep_detailed(brep_id, &retry_params, bbox);
             drop(_arm);
             match bait {
