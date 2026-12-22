@@ -362,6 +362,60 @@ impl Default for AdaptiveTolerance {
     }
 }
 
+// ── s161: eff-tol-anchored bait-retry arming ────────────────────────
+// The s160 bait arm reads its threshold from the environment
+// (vres·FACTOR) — a per-entry view that provably CANNOT see the flap
+// bite boundary: the flap pass eats ears under eff_tol (post-weld:
+// merge + every weld pass, s74), while the cross-face >170° same-side
+// pairs only materialize post-merge.  A GLOBAL vres·factor arm is
+// model-specific (#10211: factor ≈ eff_tol/vres ≈ 6) and corpus-greedy
+// (measured f6: drill — vres of the coarse sew-model covers the whole
+// feature scale; trans — WATERTIGHT broken 0→1826; compr +186).
+// The s161 retry leg (converter's gated structure, s160-остаток item
+// 1a) LEARNS the ruler per BREP from the first pass and arms the same
+// decimation pass programmatically: threshold = the picked mesh's
+// eff_tol — the EXACT ruler the flap pass will apply to the retried
+// emission, so the pass kills exactly the ears the flap pass would
+// eat, and the converter's deterministic pick accepts the retried
+// mesh only when strictly better (watertight > fewer defects > fewer
+// triangles).  Watertight BREPs never reach the leg — the f6
+// WATERTIGHT-break class is structurally excluded.
+// Arming is call-scoped (RAII guard, never a global default); the
+// corpus measures it via the converter env DRAPPER_EDGE_BAIT_RETRY=1
+// (default OFF).
+thread_local! {
+    static BAIT_RETRY_THRESHOLD: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+}
+
+/// s161: the armed bait-retry threshold (0.0 = not armed).
+pub fn bait_retry_threshold() -> f64 {
+    BAIT_RETRY_THRESHOLD.with(|t| t.get())
+}
+
+/// s161: RAII guard — arms the bait decimation pass at `tol` for the
+/// current thread, disarms on drop (early returns and `?` in the
+/// caller cannot leak the armed state into later legs).
+pub struct BaitRetryGuard {
+    _priv: (),
+}
+
+impl BaitRetryGuard {
+    /// Arm at the learned eff_tol ruler.  A non-finite or ≤0 `tol` is
+    /// a caller bug — the guard disarms immediately (the pass stays
+    /// OFF rather than decimating at a garbage threshold).
+    pub fn at(tol: f64) -> Self {
+        let valid = tol.is_finite() && tol > 0.0;
+        BAIT_RETRY_THRESHOLD.with(|t| t.set(if valid { tol } else { 0.0 }));
+        Self { _priv: () }
+    }
+}
+
+impl Drop for BaitRetryGuard {
+    fn drop(&mut self) {
+        BAIT_RETRY_THRESHOLD.with(|t| t.set(0.0));
+    }
+}
+
 /// Cache that ensures each edge is discretized exactly once.
 /// When multiple faces share the same edge, they receive identical
 /// 3D point sequences and computed UV coordinates.
@@ -685,6 +739,12 @@ impl EdgeDiscretizationCache {
     /// pass header): DRAPPER_EDGE_BAIT_DECIM=1.  Tunables:
     /// DRAPPER_EDGE_BAIT_FACTOR (bait threshold, default 1.0),
     /// DRAPPER_EDGE_BAIT_DEV (deviation budget, default 1.0).
+    ///
+    /// s161: a second arming path — the converter's eff-tol-anchored
+    /// retry leg arms the same pass programmatically at the LEARNED
+    /// per-BREP eff_tol (`BaitRetryGuard::at`, see the arming block
+    /// near the top of this file); the armed threshold replaces the
+    /// vres·FACTOR guess, DRAPPER_EDGE_BAIT_DECIM=0 disarms both.
     fn decimate_sub_resolution(
         &self,
         points_3d: &mut Vec<Point3d>,
@@ -774,7 +834,24 @@ impl EdgeDiscretizationCache {
         // that never materializes as eaten flaps and shifts the
         // weld pool on weld-linked families (the s159 lesson-2 at the
         // cache level).  Opt-in: DRAPPER_EDGE_BAIT_DECIM=1.
-        if std::env::var("DRAPPER_EDGE_BAIT_DECIM").as_deref() != Ok("1") {
+        //
+        // s161: a second arming path — the converter's eff-tol-anchored
+        // retry leg (see the arming block near the top of this file)
+        // arms the SAME pass programmatically with the LEARNED per-BREP
+        // eff_tol (the ruler the flap pass itself will use), so the
+        // threshold is no longer a vres·factor guess.  The armed state
+        // takes precedence over the env arm (the converter-orchestrated
+        // leg and the global env instrument are measured on separate
+        // corpus legs); DRAPPER_EDGE_BAIT_DECIM=0 explicitly disarms
+        // BOTH (the retry leg reads it as its kill-switch for the
+        // §1.2-only A/B baseline).
+        let armed_threshold = bait_retry_threshold();
+        let decim_kill = std::env::var("DRAPPER_EDGE_BAIT_DECIM").as_deref() == Ok("0");
+        let env_arm = std::env::var("DRAPPER_EDGE_BAIT_DECIM").as_deref() == Ok("1");
+        if decim_kill {
+            return;
+        }
+        if !env_arm && armed_threshold <= 0.0 {
             return;
         }
         let bait_factor = std::env::var("DRAPPER_EDGE_BAIT_FACTOR")
@@ -787,7 +864,16 @@ impl EdgeDiscretizationCache {
             .and_then(|v| v.parse::<f64>().ok())
             .filter(|f| f.is_finite() && *f > 0.0 && *f <= 10.0)
             .unwrap_or(1.0);
-        let threshold = vres * bait_factor;
+        // s161: the armed leg's threshold IS the learned eff_tol —
+        // the exact ruler the flap pass applies (s160's f6 leg hit the
+        // class by GUESSING factor 6 ≈ eff_tol/vres; the learned value
+        // removes the guess).  The env arm keeps the vres·FACTOR form
+        // (the s160 corpus protocol stays byte-compatible).
+        let threshold = if armed_threshold > 0.0 {
+            armed_threshold
+        } else {
+            vres * bait_factor
+        };
         // s160 refinement (the first corpus leg MEASURED the vres-only
         // budget TOO GREEDY: trans 0→1826 bnd, compr 39→350, drill 101 —
         // vres (merge tol) is ~10-100× coarser than the edge's own chord

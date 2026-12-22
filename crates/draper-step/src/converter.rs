@@ -5998,7 +5998,13 @@ impl<'a> StepConverter<'a> {
             retry.0.triangle_count() < first.0.triangle_count()
         };
 
-        if retry_wins {
+        // s161: bind the §1.2 pick as the `picked` state — the s161 bait
+        // retry leg below measures itself against this result with the
+        // SAME deterministic tuple.  `picked_eff_tol` is the ruler of the
+        // mesh we keep at this point (the retry's own Cell value when the
+        // retry won, the restored first-pass value otherwise — the s107
+        // discipline guarantees the ruler matches the returned mesh).
+        let (picked, picked_report, picked_eff_tol) = if retry_wins {
             log::info!(
                 "BREP #{}: §1.2 retry accepted — {} tris, {} boundary + {} non-manifold (first: {} tris, {} defects)",
                 brep_id,
@@ -6010,7 +6016,7 @@ impl<'a> StepConverter<'a> {
             );
             // s107: the retry's mesh is returned — its Cell value
             // (already current) is the correct ruler.
-            Some(retry)
+            (retry, report_retry, self.last_brep_eff_tol.get())
         } else {
             log::info!(
                 "BREP #{}: §1.2 retry rejected ({} tris, {} defects vs first {} tris, {} defects) — keeping first result",
@@ -6025,7 +6031,161 @@ impl<'a> StepConverter<'a> {
             if eff_tol_restore_on {
                 self.last_brep_eff_tol.set(first_eff_tol);
             }
-            Some(first)
+            (first, report_first, first_eff_tol)
+        };
+
+        // ─── s161: eff-tol-anchored bait retry (third conditional leg) ──
+        // The s160 remainder identified the missing discriminator of the
+        // bait-decimation arm: the flap bite boundary (eff_tol POST-weld
+        // + cross-face >170° same-side pairs POST-merge) is invisible to
+        // the per-entry cache view, so a GLOBAL vres·FACTOR threshold is
+        // model-specific (#10211: factor ≈ eff_tol/vres ≈ 6) and
+        // corpus-greedy (measured s160 f6: drill — the coarse sew-model's
+        // vres covers the whole feature scale, leaky + tris −80%; trans —
+        // WATERTIGHT broken 0→1826; compr +186) even though the TARGET
+        // class closed completely (#10211 18→0 bnd/instance, #10203 −1526,
+        // #10220 −1539).
+        //
+        // This leg LEARNS the ruler per BREP instead of guessing it:
+        // the picked mesh above was produced under eff_tol =
+        // `picked_eff_tol` — the exact threshold its own flap pass applied
+        // (`remove_cross_face_fold_flaps` eats ears thinner than eff_tol,
+        // orphaning the seam on both sides).  Re-triangulating the BREP
+        // with the bait decimation armed at EXACTLY that threshold kills
+        // precisely the ears the flap pass ate — the seam welds over
+        // bait-free ears instead of being orphaned — and the SAME
+        // deterministic tuple as the §1.2 pick above accepts the retried
+        // mesh only when it is strictly better (watertight > fewer
+        // defects > fewer triangles).  Structural guarantees the global
+        // arm could not offer:
+        //   * watertight BREPs never reach this leg (the watertight gates
+        //     above return early) — the f6 WATERTIGHT-break class (trans)
+        //     is excluded BY CONSTRUCTION, at zero cost;
+        //   * a greedier decimation is REJECTED by the pick (drill/compr
+        //     keep the picked result) — never-worsen per BREP;
+        //   * the ruler is learned per BREP, not per corpus.
+        // Opt-in: DRAPPER_EDGE_BAIT_RETRY=1 (default OFF).  Kill-switch:
+        // DRAPPER_EDGE_BAIT_DECIM=0 (disarms the armed pass — the
+        // §1.2-only A/B baseline).  The §1.2 triangle budget applies to
+        // this leg as well (a retry over the budget risks the same
+        // memory/time explosion §1.2 guards against).  wasm32 returned
+        // at the top of this function — the web never pays the leg.
+        let picked_defects =
+            picked_report.boundary_edge_count + picked_report.non_manifold_edge_count;
+        let bait_retry_on = std::env::var("DRAPPER_EDGE_BAIT_RETRY").as_deref() == Ok("1");
+        let decim_kill = std::env::var("DRAPPER_EDGE_BAIT_DECIM").as_deref() == Ok("0");
+        if picked_report.is_watertight()
+            || !bait_retry_on
+            || decim_kill
+            || picked.0.triangle_count() > Self::MANIFOLD_RETRY_TRIANGLE_BUDGET
+            || !picked_eff_tol.is_finite()
+            || picked_eff_tol <= 0.0
+        {
+            return Some(picked);
+        }
+        log::info!(
+            "BREP #{}: not watertight after §1.2 pick ({} defects) — s161 bait retry at learned eff_tol {:.6e} (vres {:.6e}, DRAPPER_EDGE_BAIT_RETRY=1)",
+            brep_id,
+            picked_defects,
+            picked_eff_tol,
+            draper_mesh::parametric_domain::vertex_resolution_tol()
+        );
+        // s161 refinement (MEASURED on the current tree, Vulcan #10211):
+        // the s160 f6 closure of the razor class came from the §1.2
+        // RETRY recipe — halved deviation + the decimation — NOT from
+        // the decimation alone at the original params (first decimated
+        // pass: 6 bnd + 5 nm = 11 defects left; halved-params decimated
+        // retry: 0 boundary + 0 non-manifold, WATERTIGHT — the finer
+        // interior emission keeps the flap pass from re-biting the
+        // thinned seams).  The bait leg therefore REUSES the §1.2
+        // retry's halved `retry_params`: the measured winning recipe,
+        // with the threshold anchored at the learned ruler instead of a
+        // global vres·FACTOR guess.
+        // Call-scoped arming (RAII): early returns inside the conversion
+        // cannot leak the armed threshold into any later leg.
+        {
+            let _arm = draper_mesh::edge_cache::BaitRetryGuard::at(picked_eff_tol);
+            let bait = self.triangulate_brep_detailed(brep_id, &retry_params, bbox);
+            drop(_arm);
+            match bait {
+                Some(b) if b.0.triangle_count() > 0 => {
+                    let report_bait = draper_mesh::check_manifold(&b.0);
+                    let defects_bait =
+                        report_bait.boundary_edge_count + report_bait.non_manifold_edge_count;
+                    // s161 RESOLUTION GUARD (measured the hard way on
+                    // Vulcan #10211): the bait conversion can "close"
+                    // boundary edges via WELD ESCALATION — the
+                    // second-pass mesh weld grew to 1.99e-2 (from 2e-4)
+                    // and left 3 bnd where the undecimated legs left 17 —
+                    // a better defect count on a mesh whose resolution
+                    // GUARANTEE collapsed 100× (vertices moved by up to
+                    // 0.02; the census ruler reads 0.0199 and every fold
+                    // pair becomes "sub-tol noise").  Defect-count
+                    // improvements bought by resolution degradation are
+                    // equivocations, not closures: the accepted mesh must
+                    // never carry a coarser ruler than the mesh it
+                    // replaces (the s107 discipline promoted from a
+                    // bookkeeping rule to an acceptance gate).
+                    let bait_eff_tol = self.last_brep_eff_tol.get();
+                    // The SAME deterministic tuple as the §1.2 pick,
+                    // conjoined with the resolution guard.
+                    let tuple_wins =
+                        if report_bait.is_watertight() != picked_report.is_watertight() {
+                            report_bait.is_watertight()
+                        } else if defects_bait != picked_defects {
+                            defects_bait < picked_defects
+                        } else {
+                            b.0.triangle_count() < picked.0.triangle_count()
+                        };
+                    let guard_wins = bait_eff_tol.is_finite() && bait_eff_tol <= picked_eff_tol;
+                    let bait_wins = tuple_wins && guard_wins;
+                    if bait_wins {
+                        log::info!(
+                            "BREP #{}: s161 bait retry accepted — {} tris, {} boundary + {} non-manifold, eff_tol {:.2e} (picked: {} tris, {} defects, eff_tol {:.2e})",
+                            brep_id,
+                            b.0.triangle_count(),
+                            report_bait.boundary_edge_count,
+                            report_bait.non_manifold_edge_count,
+                            bait_eff_tol,
+                            picked.0.triangle_count(),
+                            picked_defects,
+                            picked_eff_tol
+                        );
+                        // s107: the bait mesh is returned — its own Cell
+                        // value (already current) is the correct ruler.
+                        Some(b)
+                    } else {
+                        log::info!(
+                            "BREP #{}: s161 bait retry rejected ({} tris, {} defects, eff_tol {:.2e} vs picked {} tris, {} defects, eff_tol {:.2e}{}) — keeping picked result",
+                            brep_id,
+                            b.0.triangle_count(),
+                            defects_bait,
+                            bait_eff_tol,
+                            picked.0.triangle_count(),
+                            picked_defects,
+                            picked_eff_tol,
+                            if !guard_wins { " — RESOLUTION GUARD" } else { "" }
+                        );
+                        // s107 discipline: the bait call reset the Cell to
+                        // its own merge_tol/weld growth — restore the
+                        // PICKED mesh's ruler.
+                        if eff_tol_restore_on {
+                            self.last_brep_eff_tol.set(picked_eff_tol);
+                        }
+                        Some(picked)
+                    }
+                }
+                _ => {
+                    log::warn!(
+                        "BREP #{}: s161 bait retry produced no mesh — keeping picked result",
+                        brep_id
+                    );
+                    if eff_tol_restore_on {
+                        self.last_brep_eff_tol.set(picked_eff_tol);
+                    }
+                    Some(picked)
+                }
+            }
         }
     }
 
