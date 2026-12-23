@@ -456,6 +456,12 @@ pub struct ViewerApp {
     /// Per-instance triangle ranges in the merged mesh: Vec<(start_tri, end_tri)>
     /// When an instance is selected, triangles outside its range are dimmed.
     instance_triangle_ranges: Vec<(usize, usize)>,
+    /// s164: the RESOLVED merge color per successful instance (the
+    /// count-based fallback is resolved ONCE at merge time; the bait
+    /// revert's mesh rebuild replays the merge with the SAME colors —
+    /// no recomputation, no shift).  Populated only during STEP loads,
+    /// cleared with `instance_triangle_ranges`.
+    instance_colors: Vec<[f32; 4]>,
     /// Set of instance indices that are currently hidden (not rendered).
     /// Users toggle visibility via checkboxes in the assembly tree.
     hidden_instances: std::collections::HashSet<usize>,
@@ -1425,6 +1431,7 @@ impl ViewerApp {
             highlighted_face: None,
             highlight_dirty: false,
             instance_triangle_ranges: Vec::new(),
+            instance_colors: Vec::new(),
             hidden_instances: std::collections::HashSet::new(),
             hidden_faces: std::collections::HashSet::new(),
             open_tree_nodes: std::collections::HashSet::new(),
@@ -4259,6 +4266,7 @@ impl ViewerApp {
             // (which has a 4GB limit in Chrome) and eventually crash the tab.
             self.detailed_instances.clear();
             self.instance_triangle_ranges.clear();
+            self.instance_colors.clear();
             self.selected_instance = None;
             self.selected_face = None;
             self.highlighted_face = None;
@@ -4657,6 +4665,8 @@ impl ViewerApp {
         }
 
         self.pending_breps.clear();
+        // s164: the bait ledger dies with the partial load.
+        self.instance_colors.clear();
         // Abort any remaining chunked BREP session (already salvaged above if show_partial).
         if let Some(ref mut ctx) = self.conversion_ctx {
             ctx.abort_active_session();
@@ -5656,6 +5666,39 @@ impl ViewerApp {
                 let mut success_count = 0usize;
                 let mut fail_count = 0usize;
 
+                // s164: file-class bait arbitration — the workers' accepts
+                // were merged into the context's own session inside
+                // `triangulate_breps_parallel`; finalize the file verdict
+                // NOW, before any instance merges into the render mesh,
+                // and re-fetch the retro-rejected instances IN PLACE
+                // (the context swapped their per-BREP cache entries to
+                // the picked §1.2 results; the re-fetch serves them).
+                // The `results[i].is_some()` guard never resurrects a
+                // failed conversion — a reverted BREP has, by
+                // construction, a non-empty picked result.
+                let (results, s164_revert_log) = if let Some(ref mut ctx) = self.conversion_ctx {
+                    let mut results = results;
+                    let mut s164_log = None;
+                    let reverted = ctx.finalize_bait_file_arbitration(&pending_snapshot);
+                    if !reverted.is_empty() {
+                        for (i, p) in pending_snapshot.iter().enumerate() {
+                            if reverted.contains(&p.brep_id) && results[i].is_some() {
+                                results[i] = ctx.triangulate_pending(p);
+                            }
+                        }
+                        s164_log = Some(format!(
+                            "s164: bait file arbitration retro-rejected {} BREP id(s) — re-fetching picked results",
+                            reverted.len()
+                        ));
+                    }
+                    (results, s164_log)
+                } else {
+                    (results, None)
+                };
+                if let Some(msg) = s164_revert_log {
+                    self.log(&msg);
+                }
+
                 for (i, result) in results.into_iter().enumerate() {
                     match result {
                         Some(inst) => {
@@ -5676,6 +5719,9 @@ impl ViewerApp {
                                 self.mesh.merge_with_color(&inst.mesh, color);
                                 let tri_end = self.mesh.triangle_count();
                                 self.instance_triangle_ranges.push((tri_start, tri_end));
+                                // s164: the resolved color — the revert
+                                // rebuild replays the merge with it.
+                                self.instance_colors.push(color);
 
                                 let inst_idx = self.instance_triangle_ranges.len() - 1;
                                 if let Some(ref mut tree) = self.assembly_tree {
@@ -5809,6 +5855,9 @@ impl ViewerApp {
                             self.mesh.merge_with_color(&inst.mesh, color);
                             let tri_end = self.mesh.triangle_count();
                             self.instance_triangle_ranges.push((tri_start, tri_end));
+                            // s164: the resolved color — the revert
+                            // rebuild replays the merge with it.
+                            self.instance_colors.push(color);
 
                             let inst_idx = self.instance_triangle_ranges.len() - 1;
                             if let Some(ref mut tree) = self.assembly_tree {
@@ -5839,6 +5888,72 @@ impl ViewerApp {
             self.wireframe_overlay_dirty = true;
 
             if self.pending_breps.is_empty() {
+                // s164: file-class bait arbitration — the sequential
+                // path's accepts finalize HERE (the last pending is
+                // converted; the deferred FULL-file view exists only
+                // now — the s163 order-invariance point).  On a
+                // retro-reject: re-fetch the affected instances from
+                // the swapped per-BREP cache and REBUILD the merged
+                // render mesh from `detailed_instances` (same order,
+                // the stored resolved colors — a deterministic replay;
+                // the assembly tree's instance indices are
+                // list-positional and survive the in-place swap).
+                if let Some(ref mut ctx) = self.conversion_ctx {
+                    // The pendings-equivalent: the successful instances
+                    // ARE the shipped rows (a failed BREP has no session
+                    // record — its multiplicity cannot affect any
+                    // recorded BREP's weight).
+                    let pendings: Vec<PendingBrepInstance> = self
+                        .detailed_instances
+                        .iter()
+                        .map(|i| PendingBrepInstance {
+                            name: i.name.clone(),
+                            brep_id: i.brep_id,
+                            transform: i.transform,
+                            color: i.color,
+                            face_count_estimate: None,
+                        })
+                        .collect();
+                    let reverted = ctx.finalize_bait_file_arbitration(&pendings);
+                    if !reverted.is_empty() {
+                        let mut re_fetched = 0usize;
+                        for i in 0..self.detailed_instances.len() {
+                            let brep_id = self.detailed_instances[i].brep_id;
+                            if reverted.contains(&brep_id) {
+                                if let Some(inst) = ctx.triangulate_pending(&pendings[i]) {
+                                    self.detailed_instances[i] = inst;
+                                    re_fetched += 1;
+                                }
+                            }
+                        }
+                        if re_fetched > 0 {
+                            self.log(&format!(
+                                "s164: bait file arbitration retro-rejected {} BREP id(s) — rebuilt {}/{} instances",
+                                reverted.len(),
+                                re_fetched,
+                                self.detailed_instances.len()
+                            ));
+                            let mut merged = TriangleMesh::new();
+                            let mut ranges =
+                                Vec::with_capacity(self.detailed_instances.len());
+                            for (inst, color) in self
+                                .detailed_instances
+                                .iter()
+                                .zip(self.instance_colors.iter())
+                            {
+                                let tri_start = merged.triangle_count();
+                                merged.merge_with_color(&inst.mesh, *color);
+                                let tri_end = merged.triangle_count();
+                                ranges.push((tri_start, tri_end));
+                            }
+                            self.mesh = merged;
+                            self.instance_triangle_ranges = ranges;
+                            self.mesh_dirty = true;
+                            self.edge_dirty = true;
+                            self.wireframe_overlay_dirty = true;
+                        }
+                    }
+                }
                 // Loading complete — free the conversion context (and its StepFile)
                 self.is_loading = false;
                 self.conversion_ctx = None;
@@ -5923,6 +6038,7 @@ impl ViewerApp {
             self.triangulated_count = 0;
             self.detailed_instances.clear();
             self.instance_triangle_ranges.clear();
+            self.instance_colors.clear();
             self.selected_instance = None;
             self.selected_face = None;
             self.highlighted_face = None;

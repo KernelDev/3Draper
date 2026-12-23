@@ -513,6 +513,127 @@ pub fn bait_file_status_class_u128(bnd: u128, total_edges: u128) -> BaitFileClas
     }
 }
 
+/// The cross-thread handoff unit (s164): one drained per-BREP record —
+/// the shipped census plus the picked alternative when the leg accepted
+/// on a WORKER thread (the parallel path).  Plain owned data (mesh,
+/// faces, integers) — `Send` by construction, so a rayon worker can
+/// drain its thread-local session and hand the records back to the
+/// calling thread, where [`session_merge_records`] upserts them into
+/// the context's own session — the one the caller's
+/// `finalize_bait_file_arbitration` arbitrates.
+///
+/// Accountability is preserved END TO END: a worker session is never
+/// silently discarded — drain + merge is a MOVE (no clone, no drop);
+/// merging without an open receiver session WARNs (never-silent, the
+/// s163 lesson-4 discipline).
+pub struct BaitSessionRecord {
+    /// The SHIPPED variant's boundary-edge census (the bait's, when the
+    /// leg accepted).
+    pub shipped_bnd: u64,
+    /// The shipped variant's distinct undirected edge count.
+    pub shipped_edges: u64,
+    /// `Some` ⇔ the leg ACCEPTED a bait for this BREP on the worker.
+    pub picked_alt: Option<BaitPickedAlternative>,
+}
+
+/// Drain the INNERMOST session's records (s164 worker handoff): takes
+/// every record out (moves, no clone), marks the session finalized (the
+/// records were handed to an accountable merger — the RAII drop must
+/// NOT warn), and returns the drained map.  No-op without an open
+/// session (empty map).
+pub fn session_drain_records() -> HashMap<i64, BaitSessionRecord> {
+    let mut out: HashMap<i64, BaitSessionRecord> = HashMap::new();
+    SESSIONS.with(|s| {
+        let mut stack = s.borrow_mut();
+        let Some(state) = stack.last_mut() else {
+            return;
+        };
+        state.finalized = true;
+        for (brep_id, record) in std::mem::take(&mut state.records) {
+            out.insert(
+                brep_id,
+                BaitSessionRecord {
+                    shipped_bnd: record.shipped_bnd,
+                    shipped_edges: record.shipped_edges,
+                    picked_alt: record.picked_alt,
+                },
+            );
+        }
+    });
+    out
+}
+
+/// Merge drained worker records into the INNERMOST session of the
+/// calling thread (s164: the conversion context's own session — the
+/// one the caller's finalizer arbitrates).  Upsert semantics per
+/// distinct BREP:
+/// * an incoming record with a picked alternative (a worker ACCEPT)
+///   overwrites both the census and the alternative — the newest
+///   conversion wins;
+/// * an incoming no-accept record refreshes the shipped census but
+///   PRESERVES an existing picked alternative — never silently lose an
+///   accept's accountability.
+///
+/// Returns how many records landed in an open session.  Warns when
+/// records are dropped (no open session, or the innermost session is
+/// already finalized — its verdict has shipped) — the never-silent
+/// discipline.
+pub fn session_merge_records(records: HashMap<i64, BaitSessionRecord>) -> usize {
+    let n = records.len();
+    if n == 0 {
+        return 0;
+    }
+    let accepts = records.values().filter(|r| r.picked_alt.is_some()).count();
+    let mut merged = 0usize;
+    SESSIONS.with(|s| {
+        let mut stack = s.borrow_mut();
+        let Some(state) = stack.last_mut() else {
+            return;
+        };
+        if state.finalized {
+            log::warn!(
+                "s164: {} drained worker record(s) ({} accept(s)) merged into a FINALIZED bait session — the file verdict already shipped; the late records were recorded but the shipped verdict stands",
+                n,
+                accepts
+            );
+        }
+        for (brep_id, rec) in records {
+            let entry = state.records.entry(brep_id).or_insert(BaitBrepRecord {
+                shipped_bnd: 0,
+                shipped_edges: 0,
+                picked_alt: None,
+            });
+            entry.shipped_bnd = rec.shipped_bnd;
+            entry.shipped_edges = rec.shipped_edges;
+            if rec.picked_alt.is_some() {
+                entry.picked_alt = rec.picked_alt;
+            }
+            merged += 1;
+        }
+    });
+    if merged < n {
+        log::warn!(
+            "s164: {} drained worker record(s) ({} accept(s)) had NO open bait session to merge into — the accepts shipped without file-class accountability (open the session before the conversion, or set DRAPPER_EDGE_BAIT_FILE_GATE=0 for the unaccountable s162 A/B leg)",
+            n - merged,
+            accepts
+        );
+    }
+    merged
+}
+
+/// Instance multiplicity per distinct BREP from a shipped instance list
+/// (s164 whole-file twin of [`pending_brep_multiplicities`]): the
+/// whole-file APIs walk the assembly tree and produce one result row
+/// per occurrence — the ROWS are the pendings-equivalent for the
+/// arbitration weights (missing ids default to 1 inside `arbitrate`).
+pub fn instance_brep_multiplicities(brep_ids: &[i64]) -> HashMap<i64, u64> {
+    let mut mults: HashMap<i64, u64> = HashMap::new();
+    for id in brep_ids {
+        *mults.entry(*id).or_insert(0) += 1;
+    }
+    mults
+}
+
 /// Take (drain) the picked alternatives for the reverted BREP set —
 /// the caller swaps its per-BREP cache entries with them and re-fetches
 /// the affected instances.  No-op without an open session (the

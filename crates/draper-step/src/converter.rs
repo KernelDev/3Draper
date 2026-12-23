@@ -1956,6 +1956,20 @@ impl OwnedStepConversionContext {
         let cancel_flag = std::sync::Arc::new(cancel_flag);
         let progress_callback = std::sync::Arc::new(progress_callback);
 
+        // s164: the worker-session collector — every rayon thread opens its
+        // OWN thread-local bait session (the leg's accountability is
+        // thread-local by construction), and hands its DRAINED records
+        // back here; after the scope this thread merges them into the
+        // context's own session (the innermost session of the CALLING
+        // thread — the one the caller's `finalize_bait_file_arbitration`
+        // arbitrates).  Kill mode (`DRAPPER_EDGE_BAIT_FILE_GATE=0`):
+        // no worker sessions — the s162 A/B leg fires sessionless and
+        // ships un-arbitrated, exactly as before.
+        let bait_gate_on = crate::bait_file_gate::file_gate_enabled();
+        let collected_records: std::sync::Arc<
+            std::sync::Mutex<Vec<HashMap<i64, crate::bait_file_gate::BaitSessionRecord>>>,
+        > = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+
         // Dispatch uncached BREPs to rayon.
         // We use a scoped thread pool so we can borrow step_file by reference.
         let parallel_results: Vec<(usize, DetailedMeshInstance, (TriangleMesh, Vec<FaceInfo>))> =
@@ -1974,6 +1988,7 @@ impl OwnedStepConversionContext {
                     let cancel_flag = cancel_flag.clone();
                     let progress_callback = progress_callback.clone();
                     let completed = completed.clone();
+                    let collected_records = collected_records.clone();
 
                     s.spawn(move |_| {
                         // Check cancellation
@@ -1990,10 +2005,43 @@ impl OwnedStepConversionContext {
                             nauo_transform_map,
                         );
 
+                        // s164: the WORKER file session — the s163 contract's
+                        // missing piece on this surface.  The leg fires only
+                        // where its file-level accountability exists: the
+                        // session makes the worker accountable, its accepts
+                        // land in the ledger, and the drain below hands the
+                        // records to the calling thread's merge (the drain
+                        // marks the frame finalized — the RAII drop stays
+                        // silent: the records were MOVED, not lost).
+                        let _bait_session = if bait_gate_on {
+                            Some(crate::bait_file_gate::BaitFileSessionGuard::open(
+                                "parallel brep worker",
+                            ))
+                        } else {
+                            None
+                        };
+
                         let (mesh, faces) = match converter.triangulate_brep_detailed_gated(brep_id, &params, &bbox) {
                             Some(result) => result,
                             None => return, // triangulation failed
                         };
+
+                        // s164: drain the worker session into the collector —
+                        // a failed/empty conversion drains an empty map
+                        // (harmless); an accepted BREP hands its picked
+                        // alternative over (a MOVE — no clone).
+                        if bait_gate_on {
+                            let drained = crate::bait_file_gate::session_drain_records();
+                            if !drained.is_empty() {
+                                // Poisoned-lock recovery: the records are
+                                // plain pushed data — a panicked worker's
+                                // poison does not invalidate them.
+                                collected_records
+                                    .lock()
+                                    .unwrap_or_else(|p| p.into_inner())
+                                    .push(drained);
+                            }
+                        }
 
                         // Cache the mesh in BREP-local space (before transform/decimation)
                         let cache_entry = (mesh.clone(), faces.clone());
@@ -2005,9 +2053,28 @@ impl OwnedStepConversionContext {
                         }
 
                         // Apply decimation for non-adaptive LOD
-                        // DISABLED: decimation breaks watertightness at low LOD.
-                        // Safe decimation (item 7.1)
-                        if params.keep_ratio < 1.0 && instance_mesh.triangle_count() >= 100 {
+                        //
+                        // s164 (co-fix, measured): adaptive-LOD alignment with
+                        // the sequential path.  `safe_decimate` SKIPS
+                        // post-decimation when `adaptive_lod_enabled` (each
+                        // face already respects its per-face budget at
+                        // generation time; global decimation only risks
+                        // breaking watertightness — ROADMAP_VISION_2036
+                        // §4.2).  The parallel path applied the raw decimation
+                        // whenever keep_ratio < 1.0, so at LOD 0.5 the >4-BREP
+                        // viewer path shipped DECIMATED instances while the
+                        // ≤4-BREP sequential path shipped the adaptive budget
+                        // meshes — the SAME file + LOD rendered DIFFERENT
+                        // meshes depending on the instance count (drill LOD50
+                        // measured pre-s164: par 47036 tris / 2181 bnd vs seq
+                        // 69242 / 1695 — decimation −32% tris, +486 bnd).
+                        // The non-adaptive keep_ratio path keeps the raw
+                        // decimation (its safe_decimate-twin boundary-revert
+                        // asymmetry is remaindered — s164 notes).
+                        if !params.adaptive_lod_enabled
+                            && params.keep_ratio < 1.0
+                            && instance_mesh.triangle_count() >= 100
+                        {
                             // TODO: use safe_decimate when self is available
                             draper_mesh::decimate_mesh(&mut instance_mesh, params.keep_ratio);
                             // Post-decimation cleanup (uses self.bbox for tolerance)
@@ -2060,6 +2127,26 @@ impl OwnedStepConversionContext {
             let brep_id = instance.brep_id;
             results[result_idx] = Some(instance);
             self.brep_detail_cache.insert(brep_id, cache_entry);
+        }
+
+        // s164: fold the drained worker records into THIS thread's bait
+        // session (the context's own — opened at construction).  From
+        // here the parallel accepts are accountable exactly like the
+        // sequential ones: the caller's `finalize_bait_file_arbitration`
+        // sees them, weighs them by pending multiplicity, and its revert
+        // swaps the per-BREP cache entries (the re-fetch serves the
+        // picked results).  Merging without an open session warns
+        // (never silent — see `session_merge_records`).
+        let mut drained_maps = match std::sync::Arc::try_unwrap(collected_records) {
+            // Poisoned-lock recovery: the drained records are plain
+            // pushed data — take them regardless of a worker's poison.
+            Ok(mutex) => mutex.into_inner().unwrap_or_else(|p| p.into_inner()),
+            // Cannot happen: the rayon scope has joined, so this thread
+            // holds the only Arc reference.
+            Err(_) => return results,
+        };
+        for drained in drained_maps.drain(..) {
+            crate::bait_file_gate::session_merge_records(drained);
         }
 
         results
@@ -4105,9 +4192,48 @@ impl<'a> StepConverter<'a> {
         Ok(mesh)
     }
 
+    /// s164: the shared whole-file arbitration verdict (kill-aware) —
+    /// the file-class finalize of the two whole-file surfaces
+    /// (`convert_instances` / `convert_detailed_instances`).  The
+    /// instance rows ARE the pendings-equivalent: the assembly walk
+    /// produces one row per occurrence, so their per-BREP
+    /// multiplicities are the arbitration weights.  Returns the
+    /// reverted BREP set (empty ⇔ keep everything — the common case);
+    /// the caller swaps its per-BREP cache entries with the stored
+    /// picked alternatives and re-walks.
+    ///
+    /// Kill-switch `DRAPPER_EDGE_BAIT_FILE_GATE=0`: the s162 A/B state —
+    /// the leg fired without the session (the arming gate skips its
+    /// check in kill mode), the finalize keeps everything.
+    fn bait_whole_file_verdict(instance_brep_ids: &[i64]) -> std::collections::HashSet<i64> {
+        if !crate::bait_file_gate::file_gate_enabled() {
+            return crate::bait_file_gate::arbitrate_killed().reverted;
+        }
+        let mults = crate::bait_file_gate::instance_brep_multiplicities(instance_brep_ids);
+        let outcome = crate::bait_file_gate::arbitrate(&mults);
+        outcome.log_summary();
+        outcome.reverted
+    }
+
     /// Convert STEP to mesh instances, walking the assembly tree from root.
     /// Each leaf BREP produces one mesh instance per assembly occurrence,
     /// with the composed transform from root → leaf applied.
+    ///
+    /// s164: the whole-file surface now carries the s163 file-class bait
+    /// arbitration end to end.  A file session opens for the conversion
+    /// (the s163 contract: the bait leg fires only where its
+    /// accountability exists — this surface HAD no session, so the leg
+    /// was structurally disabled here), every converted BREP records
+    /// its shipped census, and after the LAST phase the file verdict
+    /// weighs the results by per-BREP instance multiplicity.  On a class
+    /// FLIP-UP the accepts are retro-rejected: the per-BREP cache
+    /// entries are swapped to their stored picked §1.2 results and the
+    /// phases RE-WALK (cheap — every BREP is in the cache; the re-walk
+    /// is pure cache reads + transform application, no re-triangulation).
+    /// Kill-switch `DRAPPER_EDGE_BAIT_FILE_GATE=0`: the s162 A/B leg —
+    /// the leg fires without the session (the arming gate skips the
+    /// session check in kill mode) and the finalize keeps everything,
+    /// bit-identical to the pre-s164 whole-file kill state.
     fn convert_instances(&self) -> Result<Vec<MeshInstance>, String> {
         let bbox = self.compute_bounding_box();
         let mut params = TriangulationParams::default();
@@ -4122,8 +4248,19 @@ impl<'a> StepConverter<'a> {
             }
         }
         let color_map = self.extract_color_map();
+        // s164: the whole-file bait session — innermost for this call
+        // (nesting with an outer lazy-context session is supported: the
+        // innermost frame records).  The guard finalizes via the shared
+        // verdict below; an un-finalized drop would warn (never silent).
+        let _bait_session =
+            crate::bait_file_gate::BaitFileSessionGuard::open("whole-file instances conversion");
         let mut brep_mesh_cache: HashMap<i64, TriangleMesh> = HashMap::new();
-        let mut results: Vec<MeshInstance> = Vec::new();
+        // The phases as a RE-WALKABLE closure: `true` ⇔ a phase produced
+        // results (the walk stops where the original early-returned
+        // `Ok(results)`), `false` ⇔ nothing convertible was found.
+        let walk = |cache: &mut HashMap<i64, TriangleMesh>,
+                    results: &mut Vec<MeshInstance>|
+         -> bool {
 
         // ─── Phase 1: Assembly-based conversion via NAUO tree walk ────────
         let nauos = self.step.find_entities_by_type("NEXT_ASSEMBLY_USAGE_OCCURRENCE");
@@ -4164,11 +4301,11 @@ impl<'a> StepConverter<'a> {
                         &root_name,
                         &None,
                         &color_map,
-                        &mut brep_mesh_cache,
+                        cache,
                         &params,
                         &bbox,
                         &parent_pd_to_children,
-                        &mut results,
+                        results,
                         &mut std::collections::HashSet::new(),
                     );
                 }
@@ -4176,7 +4313,7 @@ impl<'a> StepConverter<'a> {
 
             if !results.is_empty() {
                 info!("Assembly conversion: {} mesh instances", results.len());
-                return Ok(results);
+                return true;
             }
         }
 
@@ -4185,7 +4322,7 @@ impl<'a> StepConverter<'a> {
         if !breps.is_empty() {
             for brep in &breps {
                 let name = self.get_brep_name(brep.id);
-                if let Some(mesh) = self.triangulate_brep_cached(brep.id, &mut brep_mesh_cache, &params, &bbox) {
+                if let Some(mesh) = self.triangulate_brep_cached(brep.id, cache, &params, &bbox) {
                     let color = color_map.get(&brep.id).copied();
                     results.push(MeshInstance {
                         name,
@@ -4199,7 +4336,7 @@ impl<'a> StepConverter<'a> {
         }
 
         if !results.is_empty() {
-            return Ok(results);
+            return true;
         }
 
         // FACETED_BREP
@@ -4207,7 +4344,7 @@ impl<'a> StepConverter<'a> {
         if !faceted.is_empty() {
             for fb in &faceted {
                 let name = self.get_brep_name(fb.id);
-                if let Some(mesh) = self.triangulate_brep_cached(fb.id, &mut brep_mesh_cache, &params, &bbox) {
+                if let Some(mesh) = self.triangulate_brep_cached(fb.id, cache, &params, &bbox) {
                     let color = color_map.get(&fb.id).copied();
                     results.push(MeshInstance {
                         name,
@@ -4221,7 +4358,7 @@ impl<'a> StepConverter<'a> {
         }
 
         if !results.is_empty() {
-            return Ok(results);
+            return true;
         }
 
         // ADVANCED_BREP_SHAPE_REPRESENTATION
@@ -4232,7 +4369,7 @@ impl<'a> StepConverter<'a> {
                     if let Some(entity) = self.step.find_entity(ref_id) {
                         if entity.type_name == "MANIFOLD_SOLID_BREP" {
                             let name = self.get_brep_name(entity.id);
-                            if let Some(mesh) = self.triangulate_brep_cached(entity.id, &mut brep_mesh_cache, &params, &bbox) {
+                            if let Some(mesh) = self.triangulate_brep_cached(entity.id, cache, &params, &bbox) {
                                 let color = color_map.get(&entity.id).copied();
                                 results.push(MeshInstance {
                                     name,
@@ -4251,7 +4388,7 @@ impl<'a> StepConverter<'a> {
                             if let Some(entity) = self.step.find_entity(ref_id) {
                                 if entity.type_name == "MANIFOLD_SOLID_BREP" {
                                     let name = self.get_brep_name(entity.id);
-                                    if let Some(mesh) = self.triangulate_brep_cached(entity.id, &mut brep_mesh_cache, &params, &bbox) {
+                                    if let Some(mesh) = self.triangulate_brep_cached(entity.id, cache, &params, &bbox) {
                                         let color = color_map.get(&entity.id).copied();
                                         results.push(MeshInstance {
                                             name,
@@ -4270,7 +4407,7 @@ impl<'a> StepConverter<'a> {
         }
 
         if !results.is_empty() {
-            return Ok(results);
+            return true;
         }
 
         // ─── Phase 3: SHELL_BASED_SURFACE_MODEL / MANIFOLD_SURFACE_SHAPE_REPRESENTATION ──
@@ -4380,7 +4517,7 @@ impl<'a> StepConverter<'a> {
         }
 
         if !results.is_empty() {
-            return Ok(results);
+            return true;
         }
 
         // Direct surface extraction fallback
@@ -4407,7 +4544,7 @@ impl<'a> StepConverter<'a> {
         }
 
         if !results.is_empty() {
-            return Ok(results);
+            return true;
         }
 
         // Point cloud fallback
@@ -4429,14 +4566,45 @@ impl<'a> StepConverter<'a> {
                     transform: None,
                     brep_id: 0,
                 });
-                return Ok(results);
+                return true;
             }
         }
+        false
+        };
 
-        Err("No convertible surface geometry found in STEP file".to_string())
+        // ─── s164: file-class arbitration over the COMPLETE result set ───
+        let mut results: Vec<MeshInstance> = Vec::new();
+        walk(&mut brep_mesh_cache, &mut results);
+        let reverted = Self::bait_whole_file_verdict(
+            &results.iter().map(|r| r.brep_id).collect::<Vec<_>>(),
+        );
+        if !reverted.is_empty() {
+            // Retro-reject the accept group: swap the per-BREP cache to
+            // the stored picked §1.2 results (mesh-only cache — the
+            // faces die with the simple surface) and RE-WALK (all BREPs
+            // cached — pure cache reads + transforms, deterministic).
+            let alts =
+                crate::bait_file_gate::session_take_picked_alternatives(&reverted);
+            for (brep_id, alt) in alts {
+                brep_mesh_cache.insert(brep_id, alt.mesh);
+            }
+            results.clear();
+            walk(&mut brep_mesh_cache, &mut results);
+        }
+        if results.is_empty() {
+            return Err("No convertible surface geometry found in STEP file".to_string());
+        }
+        Ok(results)
     }
 
     /// Convert STEP to detailed mesh instances with per-face information.
+    ///
+    /// s164: the whole-file detailed surface carries the s163 file-class
+    /// bait arbitration end to end — the session/verdict/re-walk twin of
+    /// [`StepConverter::convert_instances`] (see the s164 notes there;
+    /// the cache here carries (mesh, faces) pairs, so the retro-swap
+    /// restores both).  Kill-switch: the s162 A/B leg (fires
+    /// sessionless, finalize keeps everything).
     fn convert_detailed_instances(&self) -> Result<Vec<DetailedMeshInstance>, String> {
         let bbox = self.compute_bounding_box();
         let mut params = TriangulationParams::default();
@@ -4451,8 +4619,14 @@ impl<'a> StepConverter<'a> {
             }
         }
         let color_map = self.extract_color_map();
+        let _bait_session = crate::bait_file_gate::BaitFileSessionGuard::open(
+            "whole-file detailed conversion",
+        );
         let mut brep_detail_cache: HashMap<i64, (TriangleMesh, Vec<FaceInfo>)> = HashMap::new();
-        let mut results: Vec<DetailedMeshInstance> = Vec::new();
+        // The phases as a RE-WALKABLE closure (the detailed twin of
+        // convert_instances' walk).
+        let walk = |cache: &mut HashMap<i64, (TriangleMesh, Vec<FaceInfo>)>,
+                    results: &mut Vec<DetailedMeshInstance>| -> bool {
 
         // ─── Phase 1: Assembly-based conversion via NAUO tree walk ────────
         let nauos = self.step.find_entities_by_type("NEXT_ASSEMBLY_USAGE_OCCURRENCE");
@@ -4486,18 +4660,18 @@ impl<'a> StepConverter<'a> {
                         &root_name,
                         &None,
                         &color_map,
-                        &mut brep_detail_cache,
+                        cache,
                         &params,
                         &bbox,
                         &parent_pd_to_children,
-                        &mut results,
+                        results,
                         &mut std::collections::HashSet::new(),
                     );
                 }
             }
 
             if !results.is_empty() {
-                return Ok(results);
+                return true;
             }
         }
 
@@ -4505,7 +4679,7 @@ impl<'a> StepConverter<'a> {
         let breps = self.step.find_entities_by_type("MANIFOLD_SOLID_BREP");
         for brep in &breps {
             let name = self.get_brep_name(brep.id);
-            if let Some((mesh, faces)) = self.triangulate_brep_detailed_cached(brep.id, &mut brep_detail_cache, &params, &bbox) {
+            if let Some((mesh, faces)) = self.triangulate_brep_detailed_cached(brep.id, cache, &params, &bbox) {
                 let color = color_map.get(&brep.id).copied();
                 results.push(DetailedMeshInstance {
                     name,
@@ -4519,14 +4693,14 @@ impl<'a> StepConverter<'a> {
         }
 
         if !results.is_empty() {
-            return Ok(results);
+            return true;
         }
 
         // FACETED_BREP
         let faceted = self.step.find_entities_by_type("FACETED_BREP");
         for fb in &faceted {
             let name = self.get_brep_name(fb.id);
-            if let Some((mesh, faces)) = self.triangulate_brep_detailed_cached(fb.id, &mut brep_detail_cache, &params, &bbox) {
+            if let Some((mesh, faces)) = self.triangulate_brep_detailed_cached(fb.id, cache, &params, &bbox) {
                 let color = color_map.get(&fb.id).copied();
                 results.push(DetailedMeshInstance {
                     name,
@@ -4539,6 +4713,28 @@ impl<'a> StepConverter<'a> {
             }
         }
 
+        !results.is_empty()
+        };
+
+        // ─── s164: file-class arbitration over the COMPLETE result set ───
+        let mut results: Vec<DetailedMeshInstance> = Vec::new();
+        walk(&mut brep_detail_cache, &mut results);
+        let reverted = Self::bait_whole_file_verdict(
+            &results.iter().map(|r| r.brep_id).collect::<Vec<_>>(),
+        );
+        if !reverted.is_empty() {
+            // Retro-reject the accept group: swap the per-BREP cache to
+            // the stored picked §1.2 results (mesh AND faces — the
+            // detailed surface ships both) and RE-WALK (all BREPs
+            // cached — pure cache reads + transforms, deterministic).
+            let alts =
+                crate::bait_file_gate::session_take_picked_alternatives(&reverted);
+            for (brep_id, alt) in alts {
+                brep_detail_cache.insert(brep_id, (alt.mesh, alt.faces));
+            }
+            results.clear();
+            walk(&mut brep_detail_cache, &mut results);
+        }
         Ok(results)
     }
 
