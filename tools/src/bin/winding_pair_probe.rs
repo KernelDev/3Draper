@@ -28,8 +28,19 @@ fn main() {
     params.use_surface_canonical_cdt = true;
 
     let mut ctx = OwnedStepConversionContext::new_with_params(step_file, params);
-    for p in &pending {
-        let Some(inst) = ctx.triangulate_pending(p) else {
+    // s163: collect → file-class arbitration → re-fetch retro-rejected
+    // instances (the census must reflect the post-arbitration shipped
+    // state — see the s155 twin comment).
+    let mut insts: Vec<Option<draper_step::DetailedMeshInstance>> =
+        pending.iter().map(|p| ctx.triangulate_pending(p)).collect();
+    let reverted = ctx.finalize_bait_file_arbitration(&pending);
+    for (i, p) in pending.iter().enumerate() {
+        if reverted.contains(&p.brep_id) {
+            insts[i] = ctx.triangulate_pending(p);
+        }
+    }
+    for (i, p) in pending.iter().enumerate() {
+        let Some(inst) = &insts[i] else {
             continue;
         };
         if p.brep_id != target {

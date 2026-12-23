@@ -144,6 +144,30 @@ fn main() {
 
     let mut grand: HashMap<String, usize> = HashMap::new();
 
+    // s163: file-class arbitration for the "all" scan — collect every
+    // pending, finalize the verdict (the retro-rejected baits get swapped
+    // back in the ctx cache), re-fetch the affected instances, THEN
+    // analyze.  The single-target diagnostic mode stays un-arbitrated
+    // (the file verdict needs the all-BREP view — the guard's drop
+    // warning covers the skipped finalization).
+    let mut insts: Vec<Option<draper_step::DetailedMeshInstance>> = vec![None; pending.len()];
+    if target == "all" {
+        for (i, p) in pending.iter().enumerate() {
+            insts[i] = ctx.triangulate_pending(p);
+        }
+        let reverted = ctx.finalize_bait_file_arbitration(&pending);
+        for (i, p) in pending.iter().enumerate() {
+            if reverted.contains(&p.brep_id) {
+                insts[i] = ctx.triangulate_pending(p);
+            }
+        }
+    } else {
+        let want: usize = target.parse().unwrap_or(usize::MAX);
+        if want < pending.len() {
+            insts[want] = ctx.triangulate_pending(&pending[want]);
+        }
+    }
+
     for (i, p) in pending.iter().enumerate() {
         if target != "all" {
             let want: usize = target.parse().unwrap_or(usize::MAX);
@@ -151,7 +175,7 @@ fn main() {
                 continue;
             }
         }
-        let Some(inst) = ctx.triangulate_pending(p) else {
+        let Some(inst) = &insts[i] else {
             continue;
         };
         // Session-74: per-BREP effective vertex-resolution tolerance

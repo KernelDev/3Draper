@@ -11,6 +11,7 @@ pub mod parser;
 pub mod exporter;
 pub mod schema;
 pub mod converter;
+pub mod bait_file_gate;
 pub mod validation;
 pub mod pmi;
 pub mod pmi_render;

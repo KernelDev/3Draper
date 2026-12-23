@@ -55,22 +55,39 @@ fn main() {
     let mut per_brep: std::collections::BTreeMap<i64, (usize, usize, usize)> =
         std::collections::BTreeMap::new();
 
+    // s163: collect → file-class arbitration → re-fetch retro-rejected
+    // instances (the census numbers must reflect the post-arbitration
+    // shipped state — the accepted baits that flipped the file's status
+    // class are swapped back to their §1.2 picked results).
+    let mut insts: Vec<(usize, i64, draper_mesh::TriangleMesh)> = Vec::new();
     for (i, p) in pending.iter().enumerate() {
-        let Some(inst) = ctx.triangulate_pending(p) else {
-            eprintln!("INST {} brep {} FAILED", i, p.brep_id);
-            continue;
-        };
-        let (bnd, nm) = count_edges(&inst.mesh);
-        let tris = inst.mesh.triangle_count();
+        match ctx.triangulate_pending(p) {
+            Some(inst) => insts.push((i, p.brep_id, inst.mesh)),
+            None => eprintln!("INST {} brep {} FAILED", i, p.brep_id),
+        }
+    }
+    let reverted = ctx.finalize_bait_file_arbitration(&pending);
+    for (i, p) in pending.iter().enumerate() {
+        if reverted.contains(&p.brep_id) {
+            if let Some(inst) = ctx.triangulate_pending(p) {
+                if let Some(slot) = insts.iter_mut().find(|(j, _, _)| *j == i) {
+                    slot.2 = inst.mesh;
+                }
+            }
+        }
+    }
+    for (i, brep, mesh) in &insts {
+        let (bnd, nm) = count_edges(mesh);
+        let tris = mesh.triangle_count();
         total_tris += tris;
         total_bnd += bnd;
-        let e = per_brep.entry(p.brep_id).or_insert((0, 0, 0));
+        let e = per_brep.entry(*brep).or_insert((0, 0, 0));
         e.0 += tris;
         e.1 += bnd;
         e.2 += 1;
         println!(
             "BREPCEN inst={} brep={} tris={} bnd={} nm={}",
-            i, p.brep_id, tris, bnd, nm
+            i, brep, tris, bnd, nm
         );
     }
 

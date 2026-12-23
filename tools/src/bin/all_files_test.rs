@@ -183,11 +183,21 @@ fn test_file(path: &str, lod: Option<f64>) -> Result<(usize, usize, usize, usize
     };
     let mut total_tris = 0;
     let mut merged = draper_mesh::TriangleMesh::new();
-    for p in &pending {
-        if let Some(inst) = ctx.triangulate_pending(p) {
-            total_tris += inst.mesh.triangle_count();
-            merged.merge(&inst.mesh);
+    // s163: collect → file-class arbitration → re-fetch retro-rejected
+    // instances (the accepted baits that flipped the file's status
+    // class are swapped back to their §1.2 picked results in the ctx's
+    // per-BREP cache; the re-fetch serves them).
+    let mut insts: Vec<Option<draper_step::DetailedMeshInstance>> =
+        pending.iter().map(|p| ctx.triangulate_pending(p)).collect();
+    let reverted = ctx.finalize_bait_file_arbitration(&pending);
+    for (i, p) in pending.iter().enumerate() {
+        if reverted.contains(&p.brep_id) {
+            insts[i] = ctx.triangulate_pending(p);
         }
+    }
+    for inst in insts.into_iter().flatten() {
+        total_tris += inst.mesh.triangle_count();
+        merged.merge(&inst.mesh);
     }
     let (bnd, total) = count_edges(&merged);
     Ok((breps, total_tris, bnd, total))

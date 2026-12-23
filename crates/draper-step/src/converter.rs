@@ -1204,6 +1204,13 @@ pub struct StepConversionContext<'a> {
     /// Exposed via [`StepConversionContext::brep_eff_tol`] so the gate
     /// tools can classify sub-tolerance fold pairs as weld noise.
     brep_eff_tol_cache: std::cell::RefCell<HashMap<i64, f64>>,
+    /// s163: the file-level bait arbitration session (RAII, thread-local).
+    /// Open for the context's lifetime — the s161 bait leg fires only
+    /// where this accountability exists (see `bait_file_gate`), and
+    /// [`StepConversionContext::finalize_bait_file_arbitration`] closes
+    /// the verdict.  Dropping an un-finalized session with live accepts
+    /// warns (never silent).
+    bait_session: crate::bait_file_gate::BaitFileSessionGuard,
 }
 
 impl<'a> StepConversionContext<'a> {
@@ -1231,7 +1238,7 @@ impl<'a> StepConversionContext<'a> {
             }
         }
 
-        Self { converter, bbox, params, brep_detail_cache: std::cell::RefCell::new(HashMap::new()), brep_eff_tol_cache: std::cell::RefCell::new(HashMap::new()) }
+        Self { converter, bbox, params, brep_detail_cache: std::cell::RefCell::new(HashMap::new()), brep_eff_tol_cache: std::cell::RefCell::new(HashMap::new()), bait_session: crate::bait_file_gate::BaitFileSessionGuard::open("lazy conversion context") }
     }
 
     /// Session-74: effective vertex-resolution tolerance of a triangulated
@@ -1242,6 +1249,57 @@ impl<'a> StepConversionContext<'a> {
     /// Returns None for a BREP that has not been triangulated yet.
     pub fn brep_eff_tol(&self, brep_id: i64) -> Option<f64> {
         self.brep_eff_tol_cache.borrow().get(&brep_id).copied()
+    }
+
+    /// s163: FILE-CLASS bait arbitration — finalize the file's verdict
+    /// after the LAST pending has been triangulated.
+    ///
+    /// Weighs every distinct BREP by its instance multiplicity in
+    /// `pendings`, computes the ON file boundary share (the accepted
+    /// baits shipping) and the OFF counterfactual (accepts swapped back
+    /// to their §1.2 picked results), classifies both with the corpus
+    /// rule (WATERTIGHT / ok / leaky / BAD), and on a class FLIP-UP
+    /// retro-rejects the whole accept group: the per-BREP caches for the
+    /// reverted BREPs are swapped to their stored picked alternatives
+    /// (their eff-tol rulers restored with them — the s107 discipline)
+    /// and the caller RE-FETCHES the affected instances by calling
+    /// [`StepConversionContext::triangulate_pending`] again for every
+    /// pending whose `brep_id` is in the returned set.
+    ///
+    /// Idempotent: a second call re-arbitrates the post-swap state (an
+    /// empty or kept verdict).  No accepts → empty set, zero cost.
+    /// Deterministic: integer accumulation, no map-iteration order in
+    /// the verdict (sums are order-independent).
+    pub fn finalize_bait_file_arbitration(
+        &self,
+        pendings: &[PendingBrepInstance],
+    ) -> std::collections::HashSet<i64> {
+        // A/B kill-switch: the s162 un-arbitrated leg, end to end —
+        // the finalizer keeps every shipped bait (the leg already fired
+        // without the session requirement) and merely marks the session
+        // finalized (no drop warning — the kill is explicit).
+        if !crate::bait_file_gate::file_gate_enabled() {
+            return crate::bait_file_gate::arbitrate_killed().reverted;
+        }
+        let mults = crate::bait_file_gate::pending_brep_multiplicities(pendings);
+        let outcome = crate::bait_file_gate::arbitrate(&mults);
+        outcome.log_summary();
+        if outcome.reverted.is_empty() {
+            return outcome.reverted;
+        }
+        let alts =
+            crate::bait_file_gate::session_take_picked_alternatives(&outcome.reverted);
+        for (brep_id, alt) in alts {
+            self.brep_detail_cache
+                .borrow_mut()
+                .insert(brep_id, (alt.mesh, alt.faces));
+            // s107: the swapped-back picked mesh is judged by its OWN
+            // ruler — restore its eff_tol with it.
+            self.brep_eff_tol_cache
+                .borrow_mut()
+                .insert(brep_id, alt.eff_tol);
+        }
+        outcome.reverted
     }
 
     /// Triangulate a single pending BREP instance.
@@ -1353,6 +1411,11 @@ pub struct OwnedStepConversionContext {
     /// instead of recomputing. This enables incremental triangulation
     /// after model edits (only affected faces are re-triangulated).
     face_cache: HashMap<(i64, u64), TriangleMesh>,
+    /// s163: the file-level bait arbitration session (RAII, thread-local)
+    /// — the owned twin of the borrowed context's field; see
+    /// [`StepConversionContext::finalize_bait_file_arbitration`] and the
+    /// `bait_file_gate` module docs for the s163 contract.
+    bait_session: crate::bait_file_gate::BaitFileSessionGuard,
 }
 
 impl OwnedStepConversionContext {
@@ -1512,7 +1575,7 @@ impl OwnedStepConversionContext {
         // Use consistent max_face_triangles on all platforms
         // (no WASM-specific cap — quality should match native)
 
-        Self { step_file, bbox, params, pd_brep_map, nauo_transform_map, entity_map, config, bbox_computed: false, brep_detail_cache: HashMap::new(), active_session: None, face_cache: HashMap::new() }
+        Self { step_file, bbox, params, pd_brep_map, nauo_transform_map, entity_map, config, bbox_computed: false, brep_detail_cache: HashMap::new(), active_session: None, face_cache: HashMap::new(), bait_session: crate::bait_file_gate::BaitFileSessionGuard::open("owned conversion context") }
     }
 
     /// Replace the triangulation parameters used by subsequent `triangulate_pending()` calls.
@@ -1552,6 +1615,50 @@ impl OwnedStepConversionContext {
         // Invalidate any cached meshes — they were triangulated at the old LOD.
         self.brep_detail_cache.clear();
         self.face_cache.clear();
+        // s163: the cached BREP results (including any accepted baits) are
+        // dead — the next conversion round is a fresh file verdict.  Reset
+        // the arbitration session in lockstep with the caches.
+        crate::bait_file_gate::session_reset();
+    }
+
+    /// s163: FILE-CLASS bait arbitration — the owned-context twin of
+    /// [`StepConversionContext::finalize_bait_file_arbitration`].
+    ///
+    /// Call after the LAST pending has been triangulated: the verdict
+    /// weighs every distinct BREP by its instance multiplicity in
+    /// `pendings`, classifies the ON state (accepted baits shipping)
+    /// and the OFF counterfactual (accepts swapped back to their §1.2
+    /// picked results) with the corpus rule (WATERTIGHT / ok / leaky /
+    /// BAD), and on a class FLIP-UP retro-rejects the whole accept
+    /// group — the per-BREP caches for the reverted BREPs are swapped
+    /// to their stored picked alternatives and the caller RE-FETCHES
+    /// the affected instances by calling `triangulate_pending` again
+    /// for every pending whose `brep_id` is in the returned set.
+    ///
+    /// Idempotent per conversion round (a second call re-arbitrates the
+    /// post-swap state); `set_params` starts a fresh round.  No accepts
+    /// → empty set, zero cost.  Deterministic (integer accumulation).
+    pub fn finalize_bait_file_arbitration(
+        &mut self,
+        pendings: &[PendingBrepInstance],
+    ) -> std::collections::HashSet<i64> {
+        // A/B kill-switch: the s162 un-arbitrated leg, end to end —
+        // see the borrowed twin for the semantics.
+        if !crate::bait_file_gate::file_gate_enabled() {
+            return crate::bait_file_gate::arbitrate_killed().reverted;
+        }
+        let mults = crate::bait_file_gate::pending_brep_multiplicities(pendings);
+        let outcome = crate::bait_file_gate::arbitrate(&mults);
+        outcome.log_summary();
+        if outcome.reverted.is_empty() {
+            return outcome.reverted;
+        }
+        let alts =
+            crate::bait_file_gate::session_take_picked_alternatives(&outcome.reverted);
+        for (brep_id, alt) in alts {
+            self.brep_detail_cache.insert(brep_id, (alt.mesh, alt.faces));
+        }
+        outcome.reverted
     }
 
     /// Audit item 7.3 (2026-07-19): Get a cached face triangulation.
@@ -5906,7 +6013,32 @@ impl<'a> StepConverter<'a> {
     /// unaffected. The edge discretization cache is created fresh inside
     /// each `triangulate_brep_detailed` call, so the retry genuinely
     /// re-samples edges at the finer chord tolerance (not a cache replay).
+    ///
+    /// s163: this WRAPPER records the shipped variant's edge census into
+    /// the open file-level bait session (see `bait_file_gate`) AFTER the
+    /// core below runs, so the ledger's `shipped_*` census reflects the
+    /// finally-returned mesh (picked OR accepted bait).  With no open
+    /// session the record is a no-op (the whole-file/parallel paths run
+    /// the leg-less contract by construction — see the leg's arming gate).
     fn triangulate_brep_detailed_gated(
+        &self,
+        brep_id: i64,
+        params: &TriangulationParams,
+        bbox: &Option<(Point3d, Point3d)>,
+    ) -> Option<(TriangleMesh, Vec<FaceInfo>)> {
+        let result = self.triangulate_brep_detailed_gated_core(brep_id, params, bbox);
+        if crate::bait_file_gate::session_is_open() {
+            if let Some((mesh, _faces)) = &result {
+                crate::bait_file_gate::session_record_shipped(brep_id, mesh);
+            }
+        }
+        result
+    }
+
+    /// The §1.2 gate core (the pre-s163 body of
+    /// `triangulate_brep_detailed_gated`, unchanged apart from the s163
+    /// session checks inside the bait leg).
+    fn triangulate_brep_detailed_gated_core(
         &self,
         brep_id: i64,
         params: &TriangulationParams,
@@ -6074,6 +6206,27 @@ impl<'a> StepConverter<'a> {
             picked_report.boundary_edge_count + picked_report.non_manifold_edge_count;
         let bait_retry_on = std::env::var("DRAPPER_EDGE_BAIT_RETRY").as_deref() == Ok("1");
         let decim_kill = std::env::var("DRAPPER_EDGE_BAIT_DECIM").as_deref() == Ok("0");
+        // s163 FILE-CLASS GATE (default ON; kill-switch
+        // DRAPPER_EDGE_BAIT_FILE_GATE=0 restores the s162 A/B leg —
+        // fires without a session, no file-level arbitration; the
+        // shared env read is `bait_file_gate::file_gate_enabled`).
+        //
+        // Measured WHY the leg needs file-level accountability (s162's
+        // LOD-0.50 gate): at coarse LODs the leg accepts
+        // emission-collapsed baits on marginal nm→bnd tuple wins
+        // (drill LOD50: five BREPs accept baits at tris ratios
+        // 0.189–0.532; file tris −77%), and the per-BREP tuple+guard are
+        // structurally blind to the FILE boundary share (a RATIO:
+        // numerator improves, denominator collapses — drill 1.63% ok →
+        // 5.34% LEAKY).  The s163 contract: the leg fires ONLY where a
+        // file session is open (the lazy conversion contexts), so the
+        // file-class arbitration (bait_file_gate::arbitrate) can
+        // retro-reject the accept group when it flips the file's
+        // status class.  Unsessioned callers (the parallel per-thread
+        // path, sessionless custom drivers) get NO leg — the
+        // collapsed baits they would ship are exactly the measured
+        // break.
+        let bait_file_gate_on = crate::bait_file_gate::file_gate_enabled();
         if picked_report.is_watertight()
             || !bait_retry_on
             || decim_kill
@@ -6081,6 +6234,13 @@ impl<'a> StepConverter<'a> {
             || !picked_eff_tol.is_finite()
             || picked_eff_tol <= 0.0
         {
+            return Some(picked);
+        }
+        if bait_file_gate_on && !crate::bait_file_gate::session_is_open() {
+            log::info!(
+                "BREP #{}: s161 bait retry SKIPPED — no open file-level arbitration session (s163 contract: the leg fires only where its file-class accountability exists; DRAPPER_EDGE_BAIT_FILE_GATE=0 arms the s162 A/B leg)",
+                brep_id
+            );
             return Some(picked);
         }
         // s162 characterize knob: the armed ruler scales multiplicatively
@@ -6179,6 +6339,23 @@ impl<'a> StepConverter<'a> {
                     let guard_wins = bait_eff_tol.is_finite() && bait_eff_tol <= picked_eff_tol;
                     let bait_wins = tuple_wins && guard_wins;
                     if bait_wins {
+                        // s163: record the picked alternative for the
+                        // file-class arbitration.  The picked mesh/faces
+                        // are dead here (the bait ships) — MOVE them into
+                        // the ledger, no clone.  The census comes from
+                        // the accept-time report + one O(n) edge count.
+                        // Runs BEFORE the gated wrapper's shipped-record,
+                        // whose upsert preserves this alternative.
+                        let picked_tris = picked.0.triangle_count();
+                        let picked_report_edges = draper_mesh::check_manifold(&picked.0).edge_count;
+                        crate::bait_file_gate::session_record_accept(
+                            brep_id,
+                            picked.0,
+                            picked.1,
+                            picked_report.boundary_edge_count as u64,
+                            picked_report_edges as u64,
+                            picked_eff_tol,
+                        );
                         log::info!(
                             "BREP #{}: s161 bait retry accepted — {} tris, {} boundary + {} non-manifold, eff_tol {:.2e} (picked: {} tris, {} defects, eff_tol {:.2e})",
                             brep_id,
@@ -6186,7 +6363,7 @@ impl<'a> StepConverter<'a> {
                             report_bait.boundary_edge_count,
                             report_bait.non_manifold_edge_count,
                             bait_eff_tol,
-                            picked.0.triangle_count(),
+                            picked_tris,
                             picked_defects,
                             picked_eff_tol
                         );
