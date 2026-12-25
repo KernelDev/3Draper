@@ -888,8 +888,42 @@ pub fn extract_solids_with_config(
     converter.extract_all_solids()
 }
 
+/// s166: reset the process-global Hamiltonian-chain step pool at every
+/// OWNING whole-file conversion entry — under the SAME kill-switch as
+/// `OwnedStepConversionContext::new_with_params` (s115).
+///
+/// MEASURED GAP (the s166 budget probe, compressor-13920_top.stp ×2 in
+/// one process): the s115 reset lived ONLY in the owned context (the
+/// viewer path), while every whole-file API (`step_to_detailed_instances`,
+/// `step_structure_with_instances`, `step_structure_lazy`, …) constructs
+/// the BORROWED `StepConverter` — no reset. Round 2 of a same-model
+/// pair-convert started with `budget_before=0` and produced a DIFFERENT
+/// mesh (10092/81 fresh vs 9763/84 drained, digests
+/// 4f523c7d261fe123 vs c36a04f6f703fe0b): the pre-s115 order-dependence
+/// (s110: «+255» cross-file contamination) has been LIVE on the
+/// whole-file surface ever since — the s164 lesson again (a gate that
+/// races only its own surface misses the rest).
+///
+/// The reset deliberately does NOT live in `StepConverter::with_config`
+/// or `StepConversionContext::new`: those are mid-conversion helpers
+/// (per-frame `triangulate_pending_instance`, per-BREP probes) — a reset
+/// there would change the per-MODEL budget contract into per-BREP and
+/// re-anchor every measured state. Only OWNING entries reset, exactly
+/// as s115 specified: "the pool is now reset per CONVERSION at the
+/// owning converter entry".
+///
+/// Kill-switch `DRAPPER_HM_BUDGET_RESET=0` reproduces the drained-pool
+/// state END-TO-END on every surface (the long-lived A/B leg — without
+/// it the integration test could pass vacuously).
+fn reset_hm_step_pool_if_enabled() {
+    if std::env::var("DRAPPER_HM_BUDGET_RESET").as_deref() != Ok("0") {
+        draper_mesh::reset_hamiltonian_step_budget();
+    }
+}
+
 /// Convert a parsed STEP file to a single merged triangle mesh with custom configuration.
 pub fn step_to_mesh_with_config(step_file: &StepFile, config: &StepConversionConfig) -> Result<TriangleMesh, String> {
+    reset_hm_step_pool_if_enabled();
     let converter = StepConverter::with_config(step_file, config.clone());
     converter.convert()
 }
@@ -903,6 +937,7 @@ pub fn step_to_mesh_instances(step_file: &StepFile) -> Result<Vec<MeshInstance>,
 
 /// Convert a parsed STEP file to mesh instances with custom configuration.
 pub fn step_to_mesh_instances_with_config(step_file: &StepFile, config: &StepConversionConfig) -> Result<Vec<MeshInstance>, String> {
+    reset_hm_step_pool_if_enabled(); // s166 owning entry (see the helper docs)
     let converter = StepConverter::with_config(step_file, config.clone());
     converter.convert_instances()
 }
@@ -916,6 +951,7 @@ pub fn step_to_detailed_instances(step_file: &StepFile) -> Result<Vec<DetailedMe
 
 /// Convert a parsed STEP file to detailed mesh instances with custom configuration.
 pub fn step_to_detailed_instances_with_config(step_file: &StepFile, config: &StepConversionConfig) -> Result<Vec<DetailedMeshInstance>, String> {
+    reset_hm_step_pool_if_enabled(); // s166 owning entry (see the helper docs)
     let converter = StepConverter::with_config(step_file, config.clone());
     converter.convert_detailed_instances()
 }
@@ -931,6 +967,7 @@ pub fn step_structure(step_file: &StepFile) -> AssemblyNode {
 /// entry in the returned instances Vec). This solves the problem of multiple
 /// assembly nodes sharing the same brep_id (e.g., same bolt at different positions).
 pub fn step_structure_with_instances(step_file: &StepFile) -> (AssemblyNode, Vec<DetailedMeshInstance>) {
+    reset_hm_step_pool_if_enabled(); // s166 owning entry (see the helper docs)
     let converter = StepConverter::new(step_file);
     let mut tree = converter.build_assembly_tree();
     let instances = converter.convert_detailed_instances().unwrap_or_default();
@@ -1153,6 +1190,7 @@ mod time_guard_tests {
 /// This function is fast (O(n) in STEP entity count) because it only resolves
 /// references and collects metadata — no mesh computation is performed.
 pub fn step_structure_lazy(step_file: &StepFile) -> (AssemblyNode, Vec<PendingBrepInstance>) {
+    reset_hm_step_pool_if_enabled(); // s166 owning entry (see the helper docs)
     let converter = StepConverter::new(step_file);
     let mut tree = converter.build_assembly_tree();
     let pending = converter.collect_pending_instances();
@@ -1507,7 +1545,10 @@ impl OwnedStepConversionContext {
         // is the single delegation point of new / new_with_lod /
         // new_with_lod_and_profile, so one call covers every owning entry.
         // Single-conversion processes are unaffected (pool starts full).
-        draper_mesh::reset_hamiltonian_step_budget();
+        //
+        // s166: the whole-file API entries reset through the same
+        // kill-switched helper (see `reset_hm_step_pool_if_enabled`).
+        reset_hm_step_pool_if_enabled();
 
         // Enable healing with default preset — it fixes gaps, holes,
         // flipped normals, degenerate edges, and small features.

@@ -3368,6 +3368,18 @@ pub fn reset_hamiltonian_step_budget() {
     GLOBAL_STEPS.store(HAMILTONIAN_STEP_BUDGET, std::sync::atomic::Ordering::Relaxed);
 }
 
+/// The remaining process-global Hamiltonian-chain step allowance
+/// (s166 measurement hook).
+///
+/// Diagnostic twin of [`reset_hamiltonian_step_budget`]: the probe and
+/// the long-lived integration test read the ACTUAL pool state
+/// (before/after each conversion) so the per-conversion reset is
+/// verified against measured consumption, not assumed. A plain
+/// `Relaxed` load — the budget itself is advisory, not an invariant.
+pub fn hamiltonian_step_budget_remaining() -> u64 {
+    GLOBAL_STEPS.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 /// Hamiltonian path over the Steiner grid graph (adjacency = nearest
 /// lattice neighbors), endpoints near `attach` and within 2 hops of
 /// each other. Deterministic LCG; bounded work; None on failure.

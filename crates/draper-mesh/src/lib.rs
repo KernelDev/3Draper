@@ -51,6 +51,7 @@ pub use wasm_api::*;
 pub use gdt_check::*;
 pub use parametric_domain::reproject_nurbs_point;
 pub use parametric_domain::reset_hamiltonian_step_budget;
+pub use parametric_domain::hamiltonian_step_budget_remaining;
 pub use decimate::decimate_mesh;
 
 // ============================================================
