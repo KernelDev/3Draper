@@ -111,6 +111,7 @@ fn total_area(mesh: &TriangleMesh) -> f64 {
 
 #[test]
 fn s91_component_flip_repairs_whole_cluster() {
+    let _guard = S91_ENV_LOCK.lock().unwrap();
     let mut mesh = synthetic_cluster_mesh();
     let fids = mesh.triangle_face_ids.clone().unwrap();
     let face_surf = plane_face_surf();
@@ -153,6 +154,7 @@ fn s91_allthin_cluster_is_skipped() {
 
 #[test]
 fn s91_audit_idempotent_and_topology_preserving() {
+    let _guard = S91_ENV_LOCK.lock().unwrap();
     let mut mesh = synthetic_cluster_mesh();
     let fids = mesh.triangle_face_ids.clone().unwrap();
     let face_surf = plane_face_surf();

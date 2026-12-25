@@ -18,6 +18,15 @@ use draper_mesh::{triangulate_face_with_boundary_and_holes_uv, TriangulationPara
 
 /// s134 lesson: env-mutating tests race in parallel cargo test — a static
 /// ENV_LOCK serialises the legs.
+///
+/// s165 MEASURED LESSON (the in-suite flake «kept 10 of 22», 3/500
+/// direct-binary loops): a lock held ONLY by the mutating leg
+/// serialises NOTHING — the READING legs (any test whose code-under-test
+/// consults the kill-switch) must hold the SAME lock, or the mutator's
+/// process-wide `set_var` window poisons their gate read. The flake value
+/// was bit-exact the legacy outcome (5 bottom + 5 coinciding analytic-top
+/// points); the mesh path itself is deterministic (2000-run census → one
+/// digest, tools/src/bin/s137_env_race_probe.rs). ALL legs take the lock.
 static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 fn cone_petal_boundary(n_top: usize, n_bottom: usize) -> (Vec<Point3d>, Vec<Point2d>) {
@@ -69,6 +78,9 @@ fn count_boundary_points_in_mesh(
 
 #[test]
 fn s137_mismatched_rings_keep_all_cached_seam_points() {
+    // s165: mismatched rings → the gate READS DRAPPER_TUBE_RING_EQ —
+    // this leg is an env READER and must share the mutator's lock.
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // 17 top (CIRCLE-like) + 5 bottom (sagging band) — the measured Zent
     // petal signature at LOD 0.15. The gate must route the face to the
     // consistent path so EVERY cached boundary vertex survives emission.
@@ -121,6 +133,10 @@ fn s137_mismatched_rings_legacy_drops_cached_seam() {
 
 #[test]
 fn s137_equal_rings_tube_grid_unchanged() {
+    // s165: equal rings short-circuit the gate's env read today, but the
+    // leg shares the binary with a mutator — held for uniformity (a
+    // future gate edit must not silently re-open the race).
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // Positive control: EQUAL ring sizes (5+5) — the classic partial-tube
     // class keeps its legacy tube-grid path with full cached coverage.
     let (pts, uvs) = cone_petal_boundary(5, 5);

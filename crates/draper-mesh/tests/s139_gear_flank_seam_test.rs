@@ -12,6 +12,16 @@ use std::collections::HashMap;
 use draper_mesh::custom_cdt::{lawson_flip, repair_unused_ring_vertices, triangulate_polygon_cdt};
 use draper_mesh::earcut_adapter::triangulate_polygon_with_holes;
 
+/// s134 lesson: env-mutating tests race in parallel cargo test — a
+/// static ENV_LOCK serialises the legs.
+///
+/// s165: the static USED to live inside `s139_end_to_end_route_and_kill_switch`
+/// (a fn-LOCAL static) — a private lock the reading legs could not even
+/// name, i.e. the mutator was effectively unlocked at file scope. Moved
+/// to file scope; every leg of this binary takes it (the s137 rule: a
+/// lock held only by the mutating leg serialises NOTHING).
+static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
     const RING: [[f64; 2]; 112] = [
         [0.020312500,-4.544000000], [0.035937500,-4.544000000], [0.053125000,-4.544000000], [0.071875000,-4.544000000],
         [0.089062500,-4.544000000], [0.107812500,-4.544000000], [0.125000000,-4.544000000], [0.142187500,-4.544000000],
@@ -142,6 +152,7 @@ fn stage_a_earcut() -> Vec<[u32; 3]> {
 
 #[test]
 fn s139_stage_replay_f19() {
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // Stage A: earcut only
     let tris_a = stage_a_earcut();
     let ca = census(&RING, &tris_a, 112);
@@ -182,6 +193,7 @@ fn s139_stage_replay_f19() {
 
 #[test]
 fn s139_prefix_scan_f19() {
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // Insert interior points one prefix at a time; report the first
     // prefix length where the result develops a one-sided non-ring edge.
     for k in (0..=INTERIOR.len()).step_by(5) {
@@ -196,6 +208,7 @@ fn s139_prefix_scan_f19() {
 
 #[test]
 fn s139_spkike_chain_reproduces_production() {
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     // Stage E: legacy spike-chain — interior points appended after the
     // ring (what use_cdt_steiner=false does in production). Expect the
     // EXACT production result: 185 tris, 75 one-sided non-ring edges.
@@ -246,9 +259,8 @@ fn s139_spkike_chain_reproduces_production() {
 fn s139_end_to_end_route_and_kill_switch() {
     use draper_geometry::{Circle, Curve3d, Direction3d, Point3d, Surface};
 
-    // s134 lesson: env-mutating tests race in parallel cargo test — a
-    // static ENV_LOCK serialises the legs.
-    static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    // s165: the lock is now file-scoped (see the static above) — this
+    // mutating leg and every reading leg share it.
     let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
 
     // Synthetic Extrusion with the gear-flank geometry: Circle profile

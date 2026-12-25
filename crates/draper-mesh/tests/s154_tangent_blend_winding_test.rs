@@ -151,6 +151,7 @@ fn genuine_ear_mesh() -> TriangleMesh {
 /// surf_exempt::phantom_fold).
 #[test]
 fn s154_regions_overlap_discriminates_foot_vs_duplicate() {
+    let _g = S154_ENV_LOCK.lock().unwrap();
     // tangent foot: phantom (no overlap)
     {
         let m = tangent_foot_mesh();

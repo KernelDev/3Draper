@@ -193,6 +193,7 @@ fn find_vertex(mesh: &TriangleMesh, p: &Point3d) -> Option<usize> {
 ///    interior Steiner point lies ON the sphere.
 #[test]
 fn s151_sector_fan_emits_all_bitexact_rim_chords() {
+    let _lock = S151_ENV_LOCK.lock().unwrap();
     let (pts, uvs) = sector_boundary(true);
     let mesh = triangulate_face_with_boundary_and_holes_uv(
         &Surface::Sphere(sphere()),
@@ -236,6 +237,7 @@ fn s151_sector_fan_emits_all_bitexact_rim_chords() {
 ///    non-manifold 4-user chords per lune on this class).
 #[test]
 fn s151_sector_fan_manifold_single_cover() {
+    let _lock = S151_ENV_LOCK.lock().unwrap();
     let (pts, uvs) = sector_boundary(true);
     let mesh = triangulate_face_with_boundary_and_holes_uv(
         &Surface::Sphere(sphere()),
@@ -284,6 +286,7 @@ fn s151_sector_fan_manifold_single_cover() {
 ///    networks along these shared chains).
 #[test]
 fn s151_mirror_sectors_share_bitexact_chain_chords() {
+    let _lock = S151_ENV_LOCK.lock().unwrap();
     let (pts_b, uvs_b) = sector_boundary(true);
     let (pts_f, uvs_f) = sector_boundary(false);
     let mesh_b = triangulate_face_with_boundary_and_holes_uv(&Surface::Sphere(sphere()), &pts_b, &uvs_b, &[], &[], true, &default_params());
@@ -347,6 +350,7 @@ fn s151_killswitch_sector_fan_off_falls_back_to_planar_arm() {
 /// asserted by the s152 test file (kill-switch + family legs).
 #[test]
 fn s152_r3_slot_lune_takes_annulus_fan() {
+    let _lock = S151_ENV_LOCK.lock().unwrap();
     // f1-shaped lune: two cylinder-slot half circles at y=±2.727 (a SMALL
     // circle around the Y axis) + the east/west meridians of the z=0 great
     // circle through (±3,0,0) — the s150 fixture proportions.

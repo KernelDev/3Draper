@@ -169,6 +169,7 @@ fn tri_surface(s: &SphereSurface, pts: &[Point3d], uvs: &[Point2d]) -> TriangleM
 ///    an OUTWARD radial normal.
 #[test]
 fn s152_annulus_fan_emits_all_bitexact_rim_chords() {
+    let _lock = S152_ENV_LOCK.lock().unwrap();
     let (pts, uvs) = annulus_boundary(true);
     assert_eq!(pts.len(), 124, "fixture rim size drifted");
     let mesh = tri_surface(&sphere(), &pts, &uvs);
@@ -213,6 +214,7 @@ fn s152_annulus_fan_emits_all_bitexact_rim_chords() {
 ///    clone v170/v2771 class) and non-manifold residue here.
 #[test]
 fn s152_annulus_fan_manifold_single_cover() {
+    let _lock = S152_ENV_LOCK.lock().unwrap();
     let (pts, uvs) = annulus_boundary(true);
     let mesh = tri_surface(&sphere(), &pts, &uvs);
     let mut uses: std::collections::HashMap<(usize, usize), usize> = std::collections::HashMap::new();
@@ -252,6 +254,7 @@ fn s152_annulus_fan_manifold_single_cover() {
 ///    merge material that the s150 folded arm could not produce.
 #[test]
 fn s152_mirror_annuli_share_bitexact_chain_chords() {
+    let _lock = S152_ENV_LOCK.lock().unwrap();
     let (pts_f, uvs_f) = annulus_boundary(true);
     let (pts_b, uvs_b) = annulus_boundary(false);
     let mesh_f = tri_surface(&sphere(), &pts_f, &uvs_f);

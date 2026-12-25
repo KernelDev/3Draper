@@ -124,6 +124,7 @@ fn plane_face_surf() -> HashMap<u64, (&'static Surface, bool, &'static str)> {
 
 #[test]
 fn s92_nurbs_vote_flips_inverted_nurbs_triangle() {
+    let _guard = S92_ENV_LOCK.lock().unwrap();
     let mut mesh = planar_two_tri_mesh(true);
     let fids = mesh.triangle_face_ids.clone().unwrap();
     let face_surf = nurbs_face_surf();
@@ -153,6 +154,7 @@ fn s92_nurbs_vote_killswitch_disables_layer() {
 
 #[test]
 fn s92_nurbs_vote_forward_false_expects_opposite() {
+    let _guard = S92_ENV_LOCK.lock().unwrap();
     // !forward face: the expected winding is −du×dv — an emission that
     // winds +z is BAD against the flipped reference and must flip.
     let mut mesh = planar_two_tri_mesh(false); // both CCW (+z)
@@ -171,6 +173,7 @@ fn s92_nurbs_vote_forward_false_expects_opposite() {
 
 #[test]
 fn s92_planar_allthin_cluster_flips() {
+    let _guard = S92_ENV_LOCK.lock().unwrap();
     let mut mesh = planar_two_tri_mesh(true);
     let fids = mesh.triangle_face_ids.clone().unwrap();
     let face_surf = plane_face_surf();
@@ -202,6 +205,7 @@ fn s92_planar_allthin_killswitch_restores_v5_skip() {
 
 #[test]
 fn s92_cylinder_allthin_cluster_still_skipped() {
+    let _guard = S92_ENV_LOCK.lock().unwrap();
     // The s90 "thin flip = relabel" lesson stays true for CURVED
     // surfaces: an all-thin bad cluster on a cylinder is weld noise —
     // flipping it relabels the pair class (dihedral stays ~180° on a
@@ -245,6 +249,7 @@ fn s92_cylinder_allthin_cluster_still_skipped() {
 
 #[test]
 fn s92_hgate_blocks_thin_strip_with_long_base() {
+    let _guard = S92_ENV_LOCK.lock().unwrap();
     // A thin STRIP with a LONG shared base: thin by 2·area/shortest
     // (the s91 thickness gate would skip it as free) but FAT by the
     // apex height over the shared edge (h = 1.0 >> res_tol). The
