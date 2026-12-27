@@ -181,7 +181,22 @@ pub fn decimate_mesh(mesh: &mut TriangleMesh, keep_ratio: f64) -> (usize, usize)
         }
 
         // Sort by length ascending (shortest first) — O(E log E)
-        candidates.sort_by(|x, y| x.0.partial_cmp(&y.0).unwrap_or(std::cmp::Ordering::Equal));
+        //
+        // DETERMINISM (s167): candidates are collected from `edge_count`,
+        // a HashMap with per-process random iteration order; sorting by
+        // length ALONE is a STABLE sort, so equal-length edges kept their
+        // hash order and the union-find merge sequence — hence the
+        // surviving topology — varied from run to run (as1-oc-214 @
+        // LOD 0.5 keep 0.68: 3 runs → 3 different FNV digests, edges
+        // 15969/15970/15971).  The total order below ties every candidate
+        // to its vertex indices, making the sequence — and the result —
+        // bit-stable across processes.
+        candidates.sort_by(|x, y| {
+            x.0.partial_cmp(&y.0)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then(x.1.cmp(&y.1))
+                .then(x.2.cmp(&y.2))
+        });
 
         // Fresh Union-Find for this pass
         let n_vertices = mesh.vertices.len();
@@ -390,9 +405,20 @@ fn find_shortest_collapsible_edge(
         let dy = pa.y - pb.y;
         let dz = pa.z - pb.z;
         let len_sq = dx * dx + dy * dy + dz * dz;
+        // DETERMINISM (s167): the strict-`<` minimum made ties on the
+        // shortest length resolve to whichever edge the HashMap
+        // iteration served first (`edge_count` is a HashMap — per-process
+        // random order), so the iterative fallback collapsed a DIFFERENT
+        // edge each run and the cascade diverged.  Ties are now broken
+        // by the vertex-index pair — a total order.
         match best {
             None => best = Some((len_sq, a, b)),
-            Some((best_len, _, _)) if len_sq < best_len => best = Some((len_sq, a, b)),
+            Some((best_len, best_a, best_b))
+                if len_sq < best_len
+                    || (len_sq == best_len && (a, b) < (best_a, best_b)) =>
+            {
+                best = Some((len_sq, a, b))
+            }
             _ => {}
         }
     }

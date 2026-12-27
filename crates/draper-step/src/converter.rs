@@ -2109,38 +2109,29 @@ impl OwnedStepConversionContext {
                         // meshes depending on the instance count (drill LOD50
                         // measured pre-s164: par 47036 tris / 2181 bnd vs seq
                         // 69242 / 1695 — decimation −32% tris, +486 bnd).
-                        // The non-adaptive keep_ratio path keeps the raw
-                        // decimation (its safe_decimate-twin boundary-revert
-                        // asymmetry is remaindered — s164 notes).
-                        if !params.adaptive_lod_enabled
-                            && params.keep_ratio < 1.0
-                            && instance_mesh.triangle_count() >= 100
-                        {
-                            // TODO: use safe_decimate when self is available
-                            draper_mesh::decimate_mesh(&mut instance_mesh, params.keep_ratio);
-                            // Post-decimation cleanup (uses self.bbox for tolerance)
-                            // Note: this is a closure, so we inline the cleanup
-                            filter_degenerate_triangles(&mut instance_mesh, 1e-10);
-                            instance_mesh.remove_duplicate_triangles();
-                            let report = validate_watertight(&instance_mesh, false);
-                            // T-junctions from mixed edge discretization (2-pt LINE
-                            // vs chord-adaptive chain on the same geometric seam)
-                            // manifest as BOUNDARY edges (count==1), not as
-                            // non-manifold (count>2) — gate on either.
-                            if report.non_manifold_edge_count > 0 || report.boundary_edge_count > 0 {
-                                let model_scale = bbox
-                                    .map(|(bmin, bmax)| {
-                                        let dx = bmax.x - bmin.x;
-                                        let dy = bmax.y - bmin.y;
-                                        let dz = bmax.z - bmin.z;
-                                        ((dx * dx + dy * dy + dz * dz).sqrt()).max(1.0)
-                                    })
-                                    .unwrap_or(100.0);
-                                let tj_tol = (model_scale * 1e-9).max(1e-10);
-                                draper_mesh::repair_t_junctions(&mut instance_mesh, tj_tol);
-                                instance_mesh.remove_duplicate_triangles();
-                            }
-                        }
+                        //
+                        // s167 (fix, measured): the non-adaptive remainder is
+                        // CLOSED — the worker runs the SAME core routine as
+                        // every sequential surface (`safe_decimate_core`).
+                        // Pre-fix this block was a RAW `decimate_mesh` with
+                        // no `fill_boundary_gaps`, no +10 boundary-revert
+                        // guard, plus a t-junction repair `safe_decimate`
+                        // lacked: the same file + params + BREP rendered
+                        // DIFFERENT meshes per dispatch path (as1-oc-214 @
+                        // LOD 0.5, measured pre-fix: seq 10648 tris / bnd 24
+                        // vs par 10662 / bnd 0), and one parallel run was
+                        // asymmetric WITHIN itself (the uncached first
+                        // instance of a BREP took the raw path while its
+                        // cache-hit twins took `safe_decimate`).  The core
+                        // gates internally — the adaptive surface (the s164
+                        // anchors) is untouched.
+                        safe_decimate_core(
+                            &mut instance_mesh,
+                            params.keep_ratio,
+                            brep_id,
+                            params.adaptive_lod_enabled,
+                            model_scale_from_bbox(bbox),
+                        );
 
                         let instance = DetailedMeshInstance {
                             name: pending_inst.name.clone(),
@@ -2421,124 +2412,27 @@ impl OwnedStepConversionContext {
         })
     }
 
-    /// Post-decimation cleanup: repairs non-manifold edges and removes
-    /// duplicate triangles created by edge collapse during decimation.
-    ///
-    /// Decimation collapses internal edges (shared by exactly 2 triangles).
-    /// When two triangles share an edge and that edge is collapsed, the
-    /// triangles merge — but this can create:
-    ///   1. Non-manifold edges (3+ triangles sharing an edge)
-    ///   2. Duplicate triangles (same 3 vertex indices)
-    ///   3. Degenerate triangles (zero area from collapsed vertices)
-    ///
-    /// This function runs a lightweight cleanup pass:
-    ///   1. filter_degenerate_triangles — remove zero-area triangles
-    ///   2. remove_duplicate_triangles — remove duplicates
-    ///   3. repair_t_junctions — fix non-manifold edges (only if any exist)
-    ///   4. remove_duplicate_triangles — second pass after T-junction repair
-    ///
-    /// Tolerance for T-junction repair is very tight (1e-9 × model_scale)
-    /// to avoid false positives on fine geometry.
-    fn post_decimation_cleanup(&self, mesh: &mut TriangleMesh, brep_id: i64) {
-        let pre_cleanup = mesh.triangle_count();
-
-        // Step 1: Remove degenerate triangles (zero-area from collapsed vertices)
-        filter_degenerate_triangles(mesh, 1e-10);
-
-        // Step 2: Fill boundary gaps (missing triangles from edge collapse)
-        // This is the KEY step: when an interior edge is collapsed, some
-        // triangles adjacent to boundary edges become degenerate and are
-        // removed, creating small gaps. fill_boundary_gaps closes them.
-        let report = validate_watertight(mesh, false);
-        if report.boundary_edge_count > 0 && report.boundary_edge_count < 50 {
-            let n_filled = draper_mesh::fill_boundary_gaps(mesh, 32);
-            if std::env::var("DRAPPER_DUMP_FILL_LOOPS").is_ok() {
-                eprintln!(
-                    "FILLSITE: post_decimation_cleanup brep={} boundary={} filled={}",
-                    brep_id, report.boundary_edge_count, n_filled
-                );
-            }
-        }
-
-        // Step 3: Remove duplicates after gap fill
-        mesh.remove_duplicate_triangles();
-
-        let post_cleanup = mesh.triangle_count();
-        if post_cleanup != pre_cleanup {
-            log::info!(
-                "BREP #{} — post-decimation cleanup: {}→{} tris (bnd was {})",
-                brep_id, pre_cleanup, post_cleanup, report.boundary_edge_count
-            );
-        }
-    }
-
     /// Audit item 7.1 (2026-07-19): Safe decimation wrapper.
     ///
     /// Only decimates meshes with > 100 triangles (worth the overhead).
     /// Checks watertightness before and after — if decimation creates
     /// MORE boundary edges than before, reverts to the original mesh.
     /// This prevents the "decimation breaks watertightness" bug.
+    ///
+    /// s167: the body lives in `safe_decimate_core` — ONE routine shared
+    /// with the parallel worker (the pre-s167 worker inlined a RAW
+    /// decimation with a DIFFERENT cleanup set, so the same file + params
+    /// could render different meshes depending on the dispatch path;
+    /// it also lacked the t-junction repair, so the sequential path
+    /// shipped seams the worker repaired — now both share both).
     fn safe_decimate(&self, mesh: &mut TriangleMesh, keep_ratio: f64, brep_id: i64) {
-        // ROADMAP_VISION_2036 §4.2: Adaptive LOD skips post-decimation.
-        // When adaptive_lod_enabled is true, each face already respects
-        // its triangle budget at generation time, so global decimation
-        // is unnecessary and only risks breaking watertightness.
-        if self.params.adaptive_lod_enabled {
-            log::debug!(
-                "BREP #{}: skipping post-decimation (adaptive_lod_enabled, keep_ratio={:.2})",
-                brep_id, keep_ratio
-            );
-            return;
-        }
-
-        // Skip decimation on WASM — validate_watertight + mesh.clone() are
-        // too expensive on the browser main thread and cause UI hangs.
-        #[cfg(target_arch = "wasm32")]
-        {
-            let _ = (mesh, keep_ratio, brep_id);
-            return;
-        }
-
-        #[cfg(not(target_arch = "wasm32"))]
-        {
-        if keep_ratio >= 1.0 || mesh.triangle_count() < 100 {
-            return;
-        }
-
-        // Snapshot boundary edge count before decimation
-        let pre_report = validate_watertight(mesh, false);
-        let pre_boundary = pre_report.boundary_edge_count;
-        let pre_tris = mesh.triangle_count();
-
-        // Clone mesh for potential revert
-        let backup = mesh.clone();
-
-        // Decimate
-        let (_orig, final_) = draper_mesh::decimate_mesh(mesh, keep_ratio);
-
-        if final_ < pre_tris {
-            // Post-decimation cleanup
-            self.post_decimation_cleanup(mesh, brep_id);
-
-            // Check if decimation made things worse
-            let post_report = validate_watertight(mesh, false);
-            let post_boundary = post_report.boundary_edge_count;
-
-            if post_boundary > pre_boundary + 10 {
-                // Decimation broke watertightness — revert
-                log::warn!(
-                    "BREP #{} — decimation reverted: boundary edges {}→{} (keep_ratio={:.2})",
-                    brep_id, pre_boundary, post_boundary, keep_ratio
-                );
-                *mesh = backup;
-            } else {
-                log::info!(
-                    "BREP #{} — decimated {}→{} triangles (keep_ratio={:.2}, boundary {}→{})",
-                    brep_id, pre_tris, mesh.triangle_count(), keep_ratio, pre_boundary, post_boundary
-                );
-            }
-        }
-        } // end #[cfg(not(target_arch = "wasm32"))]
+        safe_decimate_core(
+            mesh,
+            keep_ratio,
+            brep_id,
+            self.params.adaptive_lod_enabled,
+            model_scale_from_bbox(self.bbox),
+        );
     }
 
     /// Abort any active chunked session (e.g., when the user cancels loading).
@@ -2625,6 +2519,159 @@ impl OwnedStepConversionContext {
 
         Some((mesh, faces, faces_done, faces_total))
     }
+}
+
+/// The t-junction repair tolerance anchor: the model diagonal floored at
+/// 1.0 (unit-scale models must not get a sub-1e-10 relative tolerance),
+/// 100.0 when the bbox is unknown (the pre-s167 worker default).
+fn model_scale_from_bbox(bbox: Option<(Point3d, Point3d)>) -> f64 {
+    bbox.map(|(bmin, bmax)| {
+        let dx = bmax.x - bmin.x;
+        let dy = bmax.y - bmin.y;
+        let dz = bmax.z - bmin.z;
+        ((dx * dx + dy * dy + dz * dz).sqrt()).max(1.0)
+    })
+    .unwrap_or(100.0)
+}
+
+/// The post-decimation cleanup (s167: module-level — the parallel worker
+/// shares it through `safe_decimate_core`; pre-s167 it was a `&self`
+/// method the worker could not name, hence its inlined partial twin that
+/// LACKED the gap-fill step):
+/// 1. degenerate filter, 2. `fill_boundary_gaps` (collapse gaps — the
+/// KEY step), 3. duplicate removal.
+fn post_decimation_cleanup_core(mesh: &mut TriangleMesh, brep_id: i64) {
+    let pre_cleanup = mesh.triangle_count();
+
+    // Step 1: Remove degenerate triangles (zero-area from collapsed vertices)
+    filter_degenerate_triangles(mesh, 1e-10);
+
+    // Step 2: Fill boundary gaps (missing triangles from edge collapse)
+    // This is the KEY step: when an interior edge is collapsed, some
+    // triangles adjacent to boundary edges become degenerate and are
+    // removed, creating small gaps. fill_boundary_gaps closes them.
+    let report = validate_watertight(mesh, false);
+    if report.boundary_edge_count > 0 && report.boundary_edge_count < 50 {
+        let n_filled = draper_mesh::fill_boundary_gaps(mesh, 32);
+        if std::env::var("DRAPPER_DUMP_FILL_LOOPS").is_ok() {
+            eprintln!(
+                "FILLSITE: post_decimation_cleanup brep={} boundary={} filled={}",
+                brep_id, report.boundary_edge_count, n_filled
+            );
+        }
+    }
+
+    // Step 3: Remove duplicates after gap fill
+    mesh.remove_duplicate_triangles();
+
+    let post_cleanup = mesh.triangle_count();
+    if post_cleanup != pre_cleanup {
+        log::info!(
+            "BREP #{} — post-decimation cleanup: {}→{} tris (bnd was {})",
+            brep_id, pre_cleanup, post_cleanup, report.boundary_edge_count
+        );
+    }
+}
+
+/// The ONE decimation routine (s167): the sequential and parallel paths
+/// share a single contract.  Before s167 the parallel worker inlined a
+/// RAW `decimate_mesh` + partial cleanup — no `fill_boundary_gaps`, no
+/// +10 boundary-revert guard, plus a t-junction repair `safe_decimate`
+/// lacked — so the same file + params + BREP rendered DIFFERENT meshes
+/// depending on the dispatch path (as1-oc-214 @ LOD 0.5 non-adaptive,
+/// measured pre-fix: seq 10648 tris / bnd 24 vs par 10662 / bnd 0), and
+/// one parallel run was asymmetric WITHIN itself (the uncached first
+/// instance of a BREP took the raw path while its cache-hit twins took
+/// `safe_decimate`).
+///
+/// Order: decimate → cleanup (degenerate filter, gap fill, dedup) → +10
+/// boundary-revert guard (decimation damage) → t-junction repair for
+/// what survived (mixed-discretization seams the gap-fill cannot
+/// close) → duplicate removal.  Reached only on the custom non-adaptive
+/// surface (`new_with_params` with `keep_ratio < 1.0`); every LOD entry
+/// (`new_with_lod*`, the viewer, the corpus) forces `adaptive_lod_enabled`
+/// and never decimates here.
+fn safe_decimate_core(
+    mesh: &mut TriangleMesh,
+    keep_ratio: f64,
+    brep_id: i64,
+    adaptive_lod_enabled: bool,
+    model_scale: f64,
+) {
+    // ROADMAP_VISION_2036 §4.2: Adaptive LOD skips post-decimation.
+    // When adaptive_lod_enabled is true, each face already respects
+    // its triangle budget at generation time, so global decimation
+    // is unnecessary and only risks breaking watertightness.
+    if adaptive_lod_enabled {
+        log::debug!(
+            "BREP #{}: skipping post-decimation (adaptive_lod_enabled, keep_ratio={:.2})",
+            brep_id, keep_ratio
+        );
+        return;
+    }
+
+    // Skip decimation on WASM — validate_watertight + mesh.clone() are
+    // too expensive on the browser main thread and cause UI hangs.
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = (mesh, keep_ratio, brep_id, model_scale);
+        return;
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        if keep_ratio >= 1.0 || mesh.triangle_count() < 100 {
+            return;
+        }
+
+        // Snapshot boundary edge count before decimation
+        let pre_report = validate_watertight(mesh, false);
+        let pre_boundary = pre_report.boundary_edge_count;
+        let pre_tris = mesh.triangle_count();
+
+        // Clone mesh for potential revert
+        let backup = mesh.clone();
+
+        // Decimate
+        let (_orig, final_) = draper_mesh::decimate_mesh(mesh, keep_ratio);
+
+        if final_ < pre_tris {
+            // Post-decimation cleanup
+            post_decimation_cleanup_core(mesh, brep_id);
+
+            // Check if decimation made things worse
+            let post_report = validate_watertight(mesh, false);
+            let post_boundary = post_report.boundary_edge_count;
+
+            if post_boundary > pre_boundary + 10 {
+                // Decimation broke watertightness — revert
+                log::warn!(
+                    "BREP #{} — decimation reverted: boundary edges {}→{} (keep_ratio={:.2})",
+                    brep_id, pre_boundary, post_boundary, keep_ratio
+                );
+                *mesh = backup;
+            } else {
+                log::info!(
+                    "BREP #{} — decimated {}→{} triangles (keep_ratio={:.2}, boundary {}→{})",
+                    brep_id, pre_tris, mesh.triangle_count(), keep_ratio, pre_boundary, post_boundary
+                );
+
+                // T-junctions from mixed edge discretization (2-pt LINE
+                // vs chord-adaptive chain on the same geometric seam)
+                // manifest as BOUNDARY edges (count==1), not as
+                // non-manifold (count>2) — gate on either.  Pre-s167
+                // this repair lived ONLY in the parallel worker; the
+                // sequential path shipped these seams as boundary edges
+                // (as1-oc-214 @ LOD 0.5: 24 boundary edges on the merged
+                // seq mesh, 0 after the shared repair).
+                if post_report.non_manifold_edge_count > 0 || post_boundary > 0 {
+                    let tj_tol = (model_scale * 1e-9).max(1e-10);
+                    draper_mesh::repair_t_junctions(mesh, tj_tol);
+                    mesh.remove_duplicate_triangles();
+                }
+            }
+        }
+    } // end #[cfg(not(target_arch = "wasm32"))]
 }
 
 impl BrepSession {
