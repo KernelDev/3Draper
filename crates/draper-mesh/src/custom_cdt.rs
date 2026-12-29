@@ -27,6 +27,12 @@ use std::collections::{HashMap, HashSet};
 /// Tolerance for geometric comparisons.
 const EPS: f64 = 1e-10;
 
+/// s169 carve-out env probe (read once per insertion pass — the
+/// lattice-step computation below needs it BEFORE the loop).
+fn needle_carve_env() -> bool {
+    std::env::var("DRAPPER_CDT_NEEDLE_CARVE").as_deref() == Ok("1")
+}
+
 /// Triangulate a polygon with holes and optional interior Steiner points
 /// using Constrained Delaunay Triangulation.
 ///
@@ -115,7 +121,7 @@ pub fn triangulate_polygon_cdt(
 
     // Insert interior Steiner points using Bowyer-Watson
     if !interior_2d.is_empty() {
-        insert_interior_points(
+        let n_carved = insert_interior_points(
             &all_2d,
             &mut triangles,
             interior_start,
@@ -123,6 +129,32 @@ pub fn triangulate_polygon_cdt(
             n_boundary,
             &hole_index_ranges,
         );
+        // s169 POST-INSERTION FLIP (DRAPPER_CDT_POST_FLIP, MEASURED
+        // DEFAULT OFF): the s64 disable measured 276 winding
+        // conflicts + 5 non-manifold edges on Z #1092 f29. Re-exposed
+        // for the s169 carve mechanism with TWO hard lessons from the
+        // isolation A/B (Vulcan all-mode census):
+        //   * FLIP-ONLY (unconditional round) MANUFACTURES fold pairs
+        //     on untouched faces — Vulcan #10203 planes f1418/f1420
+        //     (+2 WINDING-FLIP REAL) and #10204 (+1 REAL on a BREP
+        //     that had ZERO pairs in the baseline): a bare Delaunay
+        //     polish shifts merge-time hinge slivers. The flip is NOT
+        //     a general improvement pass.
+        //   * CARVE-ONLY keeps the long chords (subdivided needles
+        //     still span: the n37 replay 509→668) — the unlock alone
+        //     is not the fix either.
+        // So the flip is the SECOND HALF OF THE CARVE and fires only
+        // where the carve FIRED (n_carved > 0): faces without the
+        // needle deadlock keep the bit-exact s64 emission. Mode "2"
+        // = unconditional flip for A/B isolation (the leg measured
+        // REJECTED above); mode "1" = carve-coupled (the ship form).
+        let post_flip_mode = std::env::var("DRAPPER_CDT_POST_FLIP")
+            .ok()
+            .and_then(|v| v.parse::<u32>().ok())
+            .unwrap_or(0);
+        if post_flip_mode == 2 || (post_flip_mode == 1 && n_carved > 0) {
+            lawson_flip(&all_2d, &mut triangles, n_boundary, &hole_index_ranges);
+        }
     }
 
     // session-83: STRUCTURAL LATTICE rescue. When the standard
@@ -231,7 +263,7 @@ fn insert_interior_points(
     n_interior: usize,
     n_boundary: usize,
     hole_ranges: &[(usize, usize)],
-) {
+) -> usize {
     // Build edge-to-triangle adjacency map for fast neighbor lookups
     let mut edge_map = build_edge_map(triangles);
 
@@ -250,6 +282,7 @@ fn insert_interior_points(
     // s81 diagnostics: drop-reason census (env-gated)
     let dbg = std::env::var("DRAPPER_CDT_DEBUG").is_ok();
     let (mut n_ring_skip, mut n_sliver_skip, mut n_not_found) = (0usize, 0usize, 0usize);
+    let mut n_needle_carve = 0usize; // s169 carve-out census
 
     // session-82 LATTICE-AWARE GUARD MODE (experimental knob — the
     // default `s64` keeps the session-64 behavior bit-identical):
@@ -290,7 +323,10 @@ fn insert_interior_points(
     // the lattice step estimate (O(n^2), capped — the corpus faces
     // sit well under 1k interior points). Computed in every mode:
     // the s82 split fallback needs it to define a LONG edge.
-    let lattice_step = if (lattice_guard || split_fallback) && n_interior >= 2 && n_interior <= 2000 {
+    let lattice_step = if (lattice_guard || split_fallback || needle_carve_env())
+        && n_interior >= 2
+        && n_interior <= 2000
+    {
         let mut nn: Vec<f64> = Vec::with_capacity(n_interior);
         for i in 0..n_interior {
             let pi = all_2d[(interior_start + i) as usize];
@@ -399,7 +435,109 @@ fn insert_interior_points(
                         && max_edge_sq > 0.0
                         && min_prod < MIN_FAN_ASPECT * max_edge_sq;
                     let skip = (skip_relative && long_present) || skip_aspect;
-                    if skip {
+                    // s169 NEEDLE-CARVE-OUT (DRAPPER_CDT_NEEDLE_CARVE=1,
+                    // MEASURED DEFAULT OFF = bit-exact legacy): the s64
+                    // guards refuse to manufacture a sliver CHILD from
+                    // a HEALTHY parent. Two measured witness classes
+                    // say the parent is NOT healthy, and the skip then
+                    // locks a macro structure worse than any child:
+                    //   (a) SUB-FLOOR PARENT: the parent is itself in
+                    //       the forbidden class (aspect — area over its
+                    //       own longest edge² — under the same 0.5%
+                    //       floor the guards apply to children);
+                    //   (b) MACRO-WITNESS PARENT (the f44 density-cliff
+                    //       deadlock — #27977): the parent's
+                    //       circumcircle carries ≥ MACRO_WITNESS_MIN
+                    //       other interior Steiner points (measured:
+                    //       59-60 inside every wall-pair needle of the
+                    //       f44 fan; the sparse-tent class the s64
+                    //       guards were written for carries 0-1) AND is
+                    //       hinged on a sub-lattice SHORTEST edge (the
+                    //       cliff signature — see below). A parent that
+                    //       swallows a lattice-scale neighborhood is
+                    //       not a final structure — inserting p unlocks
+                    //       the points the flip round then restructures
+                    //       (chords replaced by row-to-row edges).
+                    //       Aspect alone CANNOT separate the classes:
+                    //       the f44 needles sit at 0.005-0.14, the Z
+                    //       #1092 tents at 3.3e-3 — the tents are
+                    //       THINNER; only the density-cliff witnesses
+                    //       discriminate (measured in the n37 replay:
+                    //       sub-floor carve fires 0 of 288 skips).
+                    let needle_carve = !guard_off
+                        && std::env::var("DRAPPER_CDT_NEEDLE_CARVE")
+                            .as_deref()
+                            == Ok("1");
+                    let parent_edge_sq = edge_sq(pa, pb, pc);
+                    let parent_sub_floor = parent_edge_sq > 0.0
+                        && parent_area < MIN_FAN_ASPECT * parent_edge_sq;
+                    // s169 density-cliff short-edge discriminator: the
+                    // f44/f26 macro-needle parents are hinged on a
+                    // SUB-LATTICE edge — a micro-dense boundary-chain
+                    // segment (wall-pair 0.002-0.009 vs lattice step
+                    // 0.0254 on f44). The s64 sparse tents the guards
+                    // must keep protecting carry NO short edge (all
+                    // three edges are long; the thinness is altitude
+                    // only — a 300:1 tent over a 10-long chord has its
+                    // shortest edge at ~5). Macro-witness + long-only
+                    // edges = a dense-grid plane tent (Vulcan #10203
+                    // f1418/f1420: the coupled-leg A/B manufactured +2
+                    // WINDING-FLIP REAL there); adding the short-edge
+                    // floor keeps those parents protected.
+                    let short_edge_sq = {
+                        let e1 = (pa[0] - pb[0]) * (pa[0] - pb[0])
+                            + (pa[1] - pb[1]) * (pa[1] - pb[1]);
+                        let e2 = (pb[0] - pc[0]) * (pb[0] - pc[0])
+                            + (pb[1] - pc[1]) * (pb[1] - pc[1]);
+                        let e3 = (pc[0] - pa[0]) * (pc[0] - pa[0])
+                            + (pc[1] - pa[1]) * (pc[1] - pa[1]);
+                        e1.min(e2).min(e3)
+                    };
+                    let short_edge_floor_sq = if lattice_step > 0.0 {
+                        let k = SHORT_EDGE_LATTICE_FLOOR * lattice_step;
+                        k * k
+                    } else {
+                        0.0
+                    };
+                    let macro_witness = needle_carve
+                        && !parent_sub_floor
+                        && short_edge_floor_sq > 0.0
+                        && short_edge_sq < short_edge_floor_sq
+                        && {
+                            let cnt = count_interior_in_circumcircle(
+                                all_2d,
+                                interior_start,
+                                n_interior,
+                                pa,
+                                pb,
+                                pc,
+                                point_idx,
+                                &[a, b, c],
+                            );
+                            cnt >= MACRO_WITNESS_MIN
+                        };
+                    let carved = skip
+                        && needle_carve
+                        && (parent_sub_floor || macro_witness);
+                    if carved {
+                        n_needle_carve += 1;
+                        if dbg {
+                            eprintln!(
+                                "CDT_DEBUG: needle-carve pt {} ({:.9},{:.9}) parent aspect {:.3e} macro-witness={} (label={})",
+                                point_idx,
+                                p[0],
+                                p[1],
+                                if parent_edge_sq > 0.0 {
+                                    parent_area / parent_edge_sq
+                                } else {
+                                    f64::INFINITY
+                                },
+                                macro_witness,
+                                crate::parametric_domain::current_face_label()
+                            );
+                        }
+                    }
+                    if skip && !carved {
                         n_sliver_skip += 1;
                         // s82 diagnostics: per-skip geometry dump
                         if let Ok(path) = std::env::var("DRAPPER_CDT_SKIP_DUMP") {
@@ -522,17 +660,26 @@ fn insert_interior_points(
             }
         }
     }
-    if dbg && (n_ring_skip + n_sliver_skip + n_not_found + n_split_fallback) > 0 {
+    if dbg
+        && (n_ring_skip
+            + n_sliver_skip
+            + n_not_found
+            + n_split_fallback
+            + n_needle_carve)
+            > 0
+    {
         eprintln!(
-            "CDT_DEBUG: interior drops: ring_skip={} sliver_skip={} not_found={} split_fallback={} of {} (label={})",
+            "CDT_DEBUG: interior drops: ring_skip={} sliver_skip={} not_found={} split_fallback={} needle_carve={} of {} (label={})",
             n_ring_skip,
             n_sliver_skip,
             n_not_found,
             n_split_fallback,
+            n_needle_carve,
             n_interior,
             crate::parametric_domain::current_face_label()
         );
     }
+    n_needle_carve
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -2919,6 +3066,49 @@ fn insert_point_in_triangle_fast(
     add_tri_to_edge_map(edge_map, tri_idx, &[a, b, point_idx]);
     add_tri_to_edge_map(edge_map, t1 as usize, &[b, c, point_idx]);
     add_tri_to_edge_map(edge_map, t2 as usize, &[c, a, point_idx]);
+}
+
+/// s169 NEEDLE-CARVE-OUT macro-witness threshold: how many OTHER
+/// interior Steiner points inside the skip-parent's circumcircle mark
+/// the parent as a macro triangle at the lattice scale (the f44
+/// density-cliff fans measure 59-60; the sparse-tent class the s64
+/// guards protect carries 0-1).
+const MACRO_WITNESS_MIN: usize = 2;
+
+/// s169 density-cliff short-edge floor: a macro-witness parent only
+/// loses its s64 protection when it is hinged on a boundary-chain
+/// micro-edge SHORTER than this fraction of the median lattice step
+/// (f44 wall-pairs 0.002-0.009 vs step 0.0254 — the cliff signature;
+/// the s64 plane tents carry long edges only).
+const SHORT_EDGE_LATTICE_FLOOR: f64 = 0.5;
+
+/// s169 carve-out witness: count interior points strictly inside the
+/// circumcircle of triangle (pa, pb, pc), excluding the candidate
+/// point itself and the triangle's own vertices. Order-independent
+/// (fixed index scan), so the witness is deterministic regardless of
+/// how many points were already inserted when the skip fires.
+fn count_interior_in_circumcircle(
+    all_2d: &[[f64; 2]],
+    interior_start: usize,
+    n_interior: usize,
+    pa: [f64; 2],
+    pb: [f64; 2],
+    pc: [f64; 2],
+    exclude_point: u32,
+    tri_verts: &[u32; 3],
+) -> usize {
+    let mut cnt = 0usize;
+    for i in 0..n_interior {
+        let idx = (interior_start + i) as u32;
+        if idx == exclude_point || tri_verts.contains(&idx) {
+            continue;
+        }
+        let q = all_2d[idx as usize];
+        if circumcircle_contains_point(pa, pb, pc, q) {
+            cnt += 1;
+        }
+    }
+    cnt
 }
 
 /// Insert a point that lies on an edge of a triangle.

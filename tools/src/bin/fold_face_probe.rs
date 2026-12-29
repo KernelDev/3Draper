@@ -1491,6 +1491,27 @@ fn main() {
                     );
                 }
             }
+            // s169 EXEMPTION DOCUMENTATION — the bnd-debt classes that
+            // are NOT census debt and are NOT fixable under merge_tol
+            // (the s168 п.3 remainder; the #31360 tangle pattern,
+            // s119-п.3):
+            //
+            // * Vulcan #10220 (f25/f27 ribbon tangle): census-dry since
+            //   s168 (52 pairs = 50 subtol + 2 coil-exempt, 0 REAL —
+            //   the s126-s161 weld-chain work closed the chronic
+            //   f(28,28) class), but the BREP still carries its
+            //   boundary debt (V=2543 T=3729 bnd=2774 nm=295 — 74%
+            //   boundary edges). Root (s118/s125): the tangle's ribbon
+            //   width f28 ≈ 8.9e-3 and the inter-turn gap 0.007-0.012
+            //   are BELOW merge_tol 2e-2 — the merge tolerance cannot
+            //   represent the coil's turn separation, so every
+            //   seam-repair either welds turns together or leaves
+            //   one-sided rails. This is the same merge_tol-vs-coil
+            //   geometry collision as the Spit #31359/#31360 tangles
+            //   (s119-п.3, s120): the class is UNREPRESENTABLE in the
+            //   current tolerance model, documented as exempt — a fix
+            //   would need a per-feature tolerance contract (the
+            //   s134-п.3/s135 edge-cache program), not a mesh patch.
             println!(
                 "--- brep_idx={} {} BREP#{}: {} pairs >170° ({} tangent-exempt, {} sub-tol weld-noise, {} knife-fin pinch, {} coil-turn weld, {} junction-sliver, {} thin-face, {} seam-rim microfold, {} phantom-fold, {} real){}",
                 i,
