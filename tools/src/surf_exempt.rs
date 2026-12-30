@@ -1773,3 +1773,112 @@ pub fn phantom_fold(
         (true, "phantom-containment".to_string())
     }
 }
+
+/// session-170: DEGENERATE-PAIR exemption — a same-face >170° pair
+/// where BOTH apex heights sit under the probe's own 1% sliver
+/// line of the shared edge (h < 0.01 · base_len on BOTH sides —
+/// the existing SLIVER metric applied conjunctively) is a symmetric
+/// needle-pair: two zero-extent needles hinged on a common edge
+/// carry no fold geometry — a fold-over debt needs a MEASURABLE
+/// triangle on at least one side.
+///
+/// Measured calibration (DEGEN_RECON, the s170 recon legs):
+///   * the witness — Spit #31357 f(18,18): areas (1.43e-5, 1.72e-5),
+///     h (4.49e-4, 5.38e-4), base 6.39e-2 → h/base 0.70%/0.84%,
+///     BOTH under 1% → claim. Ruler-invariant in the OFF leg
+///     (SUBTOL under 0.0192), reclassified REAL by the s169 ruler
+///     cascade (0.0002) — a reclassification, not new geometry.
+///   * the s162-frozen razor #10211 f(127,127): h (1.98e-3, 3.1e-5),
+///     base 3.1e-3 → 64%/1% — ONE side carries the real fold height
+///     (a razor fold over a degenerate side) → stays REAL (the
+///     census anchor must not move).
+///   * the #10203 hinge slivers: h/base 3.1%/2.9% → stay REAL.
+/// The AREA axis does NOT separate the classes (the razor's areas
+/// 3.07e-6/4.88e-8 are SMALLER than the witness's 1.43e-5/1.72e-5 —
+/// the first s170 draft's 1e-5 area floor claimed the razor and
+/// MISSED the witness, both wrong). Only the two-sided sliver
+/// conjunction discriminates.
+/// Kill-switch: DRAPPER_DEGEN_PAIR_EXEMPT=0.
+pub fn degenerate_pair(h0: f64, h1: f64, base_len: f64) -> (bool, String) {
+    const SLIVER_LINE: f64 = 0.01;
+    if base_len <= 1e-30 {
+        return (false, "degenerate-edge".to_string());
+    }
+    let line = SLIVER_LINE * base_len;
+    if h0 < line && h1 < line {
+        (true, "degenerate-pair".to_string())
+    } else {
+        (
+            false,
+            format!(
+                "h/base ({:.2}%,{:.2}%) not both under 1%",
+                100.0 * h0 / base_len,
+                100.0 * h1 / base_len
+            ),
+        )
+    }
+}
+
+mod degenerate_pair_tests {
+    use super::degenerate_pair;
+
+    /// The #31357 f(18,18) witness (DEGEN_RECON measured): base
+    /// 6.39e-2, h (4.49e-4, 5.38e-4) — both sides under the 1% line.
+    #[test]
+    fn accepts_the_31357_witness() {
+        let (ok, why) = degenerate_pair(4.4910e-4, 5.3766e-4, 6.3880e-2);
+        assert!(ok, "should accept: {}", why);
+        assert!(why.contains("degenerate"), "reason: {}", why);
+    }
+
+    /// The s162-frozen razor #10211 f(127,127) (measured): base
+    /// 3.10e-3, h (1.98e-3, 3.15e-5) — the real side is 64% of the
+    /// base: a razor fold over a degenerate side stays REAL.
+    #[test]
+    fn rejects_the_10211_razor() {
+        let (ok, why) = degenerate_pair(1.9835e-3, 3.1489e-5, 3.0986e-3);
+        assert!(!ok, "the census anchor must not move: {}", why);
+    }
+
+    /// The #10203 hinge-sliver class (measured): base 5.50e-1,
+    /// h (1.70e-2, 1.57e-2) — both sides at ~3% stay REAL.
+    #[test]
+    fn rejects_hinge_slivers() {
+        let (ok, why) = degenerate_pair(1.6983e-2, 1.5726e-2, 5.4964e-1);
+        assert!(!ok, "must reject: {}", why);
+    }
+
+    /// The #27977 wall-pair needles: h to 0.75 over base 0.005 —
+    /// thousands of percent, far above the line.
+    #[test]
+    fn rejects_macro_needles() {
+        let (ok, _) = degenerate_pair(0.75, 0.16, 5.0e-3);
+        assert!(!ok, "macro needles must reject");
+    }
+
+    /// ONE degenerate side is not the class (the razor shape).
+    #[test]
+    fn requires_both_sides_sliver() {
+        let (ok, _) = degenerate_pair(5.0e-4, 2.0e-3, 6.4e-2);
+        assert!(!ok, "one-sided must reject");
+        let (ok, _) = degenerate_pair(2.0e-3, 5.0e-4, 6.4e-2);
+        assert!(!ok, "one-sided must reject (mirrored)");
+    }
+
+    /// The 1% line itself: 0.9% both sides accepts, 1.1% rejects.
+    #[test]
+    fn line_boundary() {
+        let (ok, _) = degenerate_pair(0.009, 0.009, 1.0);
+        assert!(ok, "0.9% both sides accepts");
+        let (ok, _) = degenerate_pair(0.011, 0.009, 1.0);
+        assert!(!ok, "1.1% on one side rejects");
+    }
+
+    /// Degenerate shared edge: no claim (no scale to measure against).
+    #[test]
+    fn degenerate_edge_rejects() {
+        let (ok, why) = degenerate_pair(1e-9, 1e-9, 0.0);
+        assert!(!ok, "zero base must reject");
+        assert!(why.contains("edge"), "reason: {}", why);
+    }
+}

@@ -308,6 +308,7 @@ fn main() {
         let mut brep_coil = 0usize;
         let mut brep_junction = 0usize;
         let mut brep_thinface = 0usize;
+        let mut brep_degen = 0usize; // s170 degenerate-pair census
         let mut brep_seamrim = 0usize;
         let mut brep_phantom = 0usize;
         // session-121: per-(instance, face) cache of the rim polyline
@@ -847,6 +848,52 @@ fn main() {
             // plane deviations) is computed for cross-face REAL pairs
             // past the coil cascade, or whenever the recon dump asks
             // for it. Kill-switch: DRAPPER_JUNCTION_SLIDER=0. Not debt.
+            // session-170: DEGENERATE-PAIR exemption — a same-face
+            // >170° pair where BOTH apex heights sit under the 1%
+            // sliver line of the shared edge (the probe's own SLIVER
+            // metric, conjunctive) is a symmetric needle-pair: no
+            // fold geometry on either side. Measured separator
+            // (DEGEN_RECON): the witness 31357 f(18,18) — h/base
+            // 0.70%/0.84% both under 1% (ruler-invariant SUBTOL in
+            // OFF, reclassified REAL by the s169 ruler cascade);
+            // the s162-frozen razor 10211 — 64%/1% (one side carries
+            // the real fold height — stays REAL); the 10203 hinges
+            // — 3.1%/2.9% (stay REAL). Kill-switch:
+            // DRAPPER_DEGEN_PAIR_EXEMPT=0. Not debt.
+            let (degen, degen_why) = if !tangent_exempt
+                && !subtol
+                && !knife
+                && !coil
+                && fid0 == fid1
+                && std::env::var("DRAPPER_DEGEN_PAIR_EXEMPT").as_deref() != Ok("0")
+            {
+                // s170 recon (read-only, env-gated): the raw witness
+                // facts for every same-face non-subtol pair — the
+                // razor-vs-needle-pair separator calibration (the
+                // s121 lesson-1 method: measure BEFORE thresholds).
+                if std::env::var("DRAPPER_DUMP_DEGEN").is_ok() {
+                    eprintln!(
+                        "DEGEN_RECON BREP#{} fid=({},{}) ang={:.2} areas=({:.4e},{:.4e}) h=({:.4e},{:.4e}) base={:.4e} tol={:.4e}",
+                        inst.brep_id,
+                        fid0,
+                        fid1,
+                        ang,
+                        area0,
+                        area1,
+                        h0,
+                        h1,
+                        base_len,
+                        eff_tol.unwrap_or(0.0)
+                    );
+                }
+                surf_exempt::degenerate_pair(h0, h1, base_len)
+            } else {
+                (false, String::new())
+            };
+            if degen {
+                brep_degen += 1;
+            }
+            let degen_str = if degen { " DEGEN-PAIR" } else { "" };
             let junction_candidate = !tangent_exempt
                 && !subtol
                 && !knife
@@ -994,6 +1041,7 @@ fn main() {
                 && !knife
                 && !coil
                 && !junction
+                && !degen
                 && fid0 == fid1
                 && std::env::var("DRAPPER_THIN_FACE_EXEMPT").as_deref() != Ok("0");
             // session-124 recon (read-only, env-gated): dump the face
@@ -1126,6 +1174,7 @@ fn main() {
                 && !coil
                 && !junction
                 && !thinface
+                && !degen
                 && fid0 == fid1
                 && std::env::var("DRAPPER_SEAM_RIM_EXEMPT").as_deref() != Ok("0");
             let (seamrim, seamrim_why) = if seamrim_candidate {
@@ -1271,6 +1320,7 @@ fn main() {
                 && !junction
                 && !thinface
                 && !seamrim
+                && !degen
                 && class == "FOLD-OVER"
                 && std::env::var("DRAPPER_PHANTOM_FOLD").as_deref() != Ok("0");
             let (phantom, phantom_why) = if phantom_candidate {
@@ -1379,14 +1429,14 @@ fn main() {
                 );
             }
             println!(
-                "[{}{}{}{}{}{}{}]{} brep_idx={} {} BREP#{} ang={:.2} faces=({},{}) types=({},{}) step=({},{}) tris=({:?},{:?}) areas=({:.4},{:.4}) h=({:.4},{:.4}) {} {}{}{}{}{}{}{}{}{} mid=({:.2},{:.2},{:.2})",
+                "[{}{}{}{}{}{}{}]{} brep_idx={} {} BREP#{} ang={:.2} faces=({},{}) types=({},{}) step=({},{}) tris=({:?},{:?}) areas=({:.4},{:.4}) h=({:.4},{:.4}) {} {}{}{}{}{}{}{}{}{}{} mid=({:.2},{:.2},{:.2})",
                 class,
                 sliver_class,
                 subtol_str,
                 knife_str,
                 coil_str,
                 junction_str,
-                format!("{}{}{}", thinface_str, seamrim_str, phantom_str),
+                format!("{}{}{}{}", thinface_str, seamrim_str, phantom_str, degen_str),
                 exempt_str,
                 i,
                 inst.name,
@@ -1413,6 +1463,7 @@ fn main() {
                 if thinface { &thinface_why } else { "" },
                 if seamrim { &seamrim_why } else { "" },
                 if phantom { &phantom_why } else { "" },
+                if degen { &degen_why } else { "" },
                 params_note,
                 (a.x + b.x) / 2.0,
                 (a.y + b.y) / 2.0,
@@ -1421,12 +1472,13 @@ fn main() {
 
             *hist
                 .entry(format!(
-                    "{}{}{}{}{}{} | {} | {}",
+                    "{}{}{}{}{}{}{} | {} | {}",
                     if tangent_exempt { "EXEMPT+" } else { "" },
                     if subtol { "SUBTOL+" } else { "" },
                     if knife { "KNIFE-FIN+" } else { "" },
                     if coil { "COIL-TURN+" } else { "" },
                     if junction { "JUNCTION-SLIDER+" } else { "" },
+                    if degen { "DEGEN-PAIR+" } else { "" },
                     sliver_class,
                     st0,
                     st1
@@ -1513,7 +1565,7 @@ fn main() {
             //   would need a per-feature tolerance contract (the
             //   s134-п.3/s135 edge-cache program), not a mesh patch.
             println!(
-                "--- brep_idx={} {} BREP#{}: {} pairs >170° ({} tangent-exempt, {} sub-tol weld-noise, {} knife-fin pinch, {} coil-turn weld, {} junction-sliver, {} thin-face, {} seam-rim microfold, {} phantom-fold, {} real){}",
+                "--- brep_idx={} {} BREP#{}: {} pairs >170° ({} tangent-exempt, {} sub-tol weld-noise, {} knife-fin pinch, {} coil-turn weld, {} degen-pair, {} junction-sliver, {} thin-face, {} seam-rim microfold, {} phantom-fold, {} real){}",
                 i,
                 inst.name,
                 inst.brep_id,
@@ -1522,6 +1574,7 @@ fn main() {
                 brep_subtol,
                 brep_knife,
                 brep_coil,
+                brep_degen,
                 brep_junction,
                 brep_thinface,
                 brep_seamrim,
@@ -1531,6 +1584,7 @@ fn main() {
                     - brep_subtol
                     - brep_knife
                     - brep_coil
+                    - brep_degen
                     - brep_junction
                     - brep_thinface
                     - brep_seamrim
