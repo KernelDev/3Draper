@@ -51,6 +51,15 @@ run_ids () {
   done
 }
 
+run_carvelog () {
+  # which faces of the BREP got carved (DRAPPER_CDT_DEBUG census)
+  DRAPPER_CDT_DEBUG=1 \
+    DRAPPER_CDT_NEEDLE_CARVE=1 DRAPPER_CDT_POST_FLIP=1 \
+    "$PROBE" "$FILE" 14 > /dev/null 2>"$OUT/carvelog.err"
+  echo "--- carved faces (needle_carve>0):"
+  grep "CDT_DEBUG" "$OUT/carvelog.err" | grep -v "needle_carve=0"
+}
+
 run_trace () {
   # args: internal face ids (from run_ids)
   for fid in "$@"; do
@@ -64,9 +73,10 @@ run_trace () {
 }
 
 case "$phase" in
-  census) run_census ;;
-  stages) run_stages ;;
-  ids)    run_ids ;;
-  trace)  shift; run_trace "$@" ;;
-  all)    run_census; run_stages; run_ids ;;
+  census)  run_census ;;
+  stages)  run_stages ;;
+  ids)     run_ids ;;
+  carvelog) run_carvelog ;;
+  trace)   shift; run_trace "$@" ;;
+  all)     run_census; run_stages; run_ids; run_carvelog ;;
 esac
