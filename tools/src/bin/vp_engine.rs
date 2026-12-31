@@ -15,13 +15,16 @@
 //!
 //! Всего: ~30 VP-нод, ~25 соединений.
 
+#[cfg(feature = "viewer")]
 use draper_viewer::app::vp_evaluate_graph;
+#[cfg(feature = "viewer")]
 use draper_viewer::ui::workspaces::{NodeType, VpGraph};
 use draper_mesh::{stl, triangulate_solid, TriangulationParams};
 use draper_step::exporter::{export_step, write_step_file};
 use std::fs;
 
-fn main() {
+#[cfg(feature = "viewer")]
+fn vp_main() {
     env_logger::init();
     println!("=== VP → Engine (Internal Combustion) ===\n");
 
@@ -287,4 +290,9 @@ fn main() {
             std::process::exit(1);
         }
     }
+}
+
+#[cfg(not(feature = "viewer"))]
+fn main() {
+    eprintln!("vp_engine: requires `cargo build -p draper-diag --features viewer --bin vp_engine` (the draper-viewer GUI stack is opt-in since s171)");
 }

@@ -3,12 +3,17 @@ name = "draper-diag"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+# s171 chore: the GUI viewer (winit/wayland stack) is opt-in — only the
+# vp_engine/vp_export bins need it; every forensics probe builds without.
+viewer = ["dep:draper-viewer"]
+
 [dependencies]
 draper-step = { path = "../crates/draper-step" }
 draper-geometry = { path = "../crates/draper-geometry" }
 draper-mesh = { path = "../crates/draper-mesh" }
 earcutr = { workspace = true }
 draper-topology = { path = "../crates/draper-topology" }
-draper-viewer = { path = "../crates/draper-viewer" }
+draper-viewer = { path = "../crates/draper-viewer", optional = true }
 env_logger = "0.11"
 log = "0.4"

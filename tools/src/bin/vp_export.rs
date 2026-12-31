@@ -19,12 +19,15 @@
 //!
 //! Результат: кронштейн с отверстием, ребром жесткости и филе на рёбрах.
 
+#[cfg(feature = "viewer")]
 use draper_viewer::app::vp_evaluate_graph;
+#[cfg(feature = "viewer")]
 use draper_viewer::ui::workspaces::{NodeType, VpGraph};
 use draper_mesh::{stl, triangulate_solid, TriangulationParams};
 use draper_step::exporter::{export_step, write_step_file};
 
-fn main() {
+#[cfg(feature = "viewer")]
+fn vp_main() {
     env_logger::init();
     println!("=== VP → STL + STEP Export ===\n");
 
@@ -148,4 +151,9 @@ fn main() {
             std::process::exit(1);
         }
     }
+}
+
+#[cfg(not(feature = "viewer"))]
+fn main() {
+    eprintln!("vp_export: requires `cargo build -p draper-diag --features viewer --bin vp_export` (the draper-viewer GUI stack is opt-in since s171)");
 }
