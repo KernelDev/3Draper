@@ -1,13 +1,17 @@
 #!/bin/bash
 # s171 forensics runner — Vulcan 10203 f1418/f1420 hinge-cascade bisection.
 # Literal paths, separate steps, <=2 heavy procs at once (s170 lesson-4).
-# Usage: scripts/s171_vulcan_bisect.sh <phase>   (census | stages | trace | all)
+# Usage: scripts/s171_vulcan_bisect.sh <phase> [args]
+#   phases: census | stages | ids | trace <fid> [...] | all
+# NOTE: DRAPPER_TRACE_MERGE_FID / DRAPPER_DUMP_MERGE_FID compare against
+# the INTERNAL face_id (triangle_face_ids), NOT the STEP face id — get
+# the mapping from the `ids` phase (.facemap) first.
 set -u
 cd /home/z/my-project/3Draper
 PROBE=target/release/fold_face_probe
 FILE=test/8500-02_Vulcan.STEP
 OUT=/tmp/s171
-mkdir -p "$OUT/off" "$OUT/carve"
+mkdir -p "$OUT/off" "$OUT/carve" "$OUT/objs"
 
 phase="${1:-all}"
 
@@ -33,29 +37,36 @@ run_stages () {
   echo "--- carve stage files: $(ls "$OUT/carve" | wc -l)"
 }
 
+run_ids () {
+  # internal face_id -> step_face_id map (both legs; carve may differ)
+  DRAPPER_DUMP_FINAL_OBJS="$OUT/objs" \
+    "$PROBE" "$FILE" 14 > /dev/null 2>&1
+  DRAPPER_DUMP_FINAL_OBJS="$OUT/objs" \
+    DRAPPER_CDT_NEEDLE_CARVE=1 DRAPPER_CDT_POST_FLIP=1 \
+    "$PROBE" "$FILE" 14 > /dev/null 2>&1
+  echo "--- facemap lines for step faces 1418/1420/1083:"
+  for f in "$OUT/objs"/*.facemap; do
+    echo "[$f]"
+    awk '$4==1418 || $4==1420 || $4==1083' "$f"
+  done
+}
+
 run_trace () {
-  # MERGETRACE of the plane faces' incoming vertices, both legs
-  DRAPPER_SCAN_FACE_FOLDS=1 DRAPPER_TRACE_MERGE_FID=1418 \
-    DRAPPER_DUMP_MERGE_FID=1418 \
-    "$PROBE" "$FILE" 14 > /dev/null 2>"$OUT/off_trace1418.err"
-  DRAPPER_SCAN_FACE_FOLDS=1 DRAPPER_TRACE_MERGE_FID=1418 \
-    DRAPPER_DUMP_MERGE_FID=1418 \
-    DRAPPER_CDT_NEEDLE_CARVE=1 DRAPPER_CDT_POST_FLIP=1 \
-    "$PROBE" "$FILE" 14 > /dev/null 2>"$OUT/carve_trace1418.err"
-  DRAPPER_SCAN_FACE_FOLDS=1 DRAPPER_TRACE_MERGE_FID=1420 \
-    DRAPPER_DUMP_MERGE_FID=1420 \
-    "$PROBE" "$FILE" 14 > /dev/null 2>"$OUT/off_trace1420.err"
-  DRAPPER_SCAN_FACE_FOLDS=1 DRAPPER_TRACE_MERGE_FID=1420 \
-    DRAPPER_DUMP_MERGE_FID=1420 \
-    DRAPPER_CDT_NEEDLE_CARVE=1 DRAPPER_CDT_POST_FLIP=1 \
-    "$PROBE" "$FILE" 14 > /dev/null 2>"$OUT/carve_trace1420.err"
-  echo "traces done:"
-  wc -l "$OUT"/*_trace*.err
+  # args: internal face ids (from run_ids)
+  for fid in "$@"; do
+    DRAPPER_TRACE_MERGE_FID="$fid" \
+      "$PROBE" "$FILE" 14 > /dev/null 2>"$OUT/off_trace${fid}.err"
+    DRAPPER_TRACE_MERGE_FID="$fid" \
+      DRAPPER_CDT_NEEDLE_CARVE=1 DRAPPER_CDT_POST_FLIP=1 \
+      "$PROBE" "$FILE" 14 > /dev/null 2>"$OUT/carve_trace${fid}.err"
+  done
+  wc -l "$OUT"/off_trace*.err "$OUT"/carve_trace*.err
 }
 
 case "$phase" in
   census) run_census ;;
   stages) run_stages ;;
-  trace)  run_trace ;;
-  all)    run_census; run_stages; run_trace ;;
+  ids)    run_ids ;;
+  trace)  shift; run_trace "$@" ;;
+  all)    run_census; run_stages; run_ids ;;
 esac
