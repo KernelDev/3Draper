@@ -6311,6 +6311,54 @@ impl<'a> StepConverter<'a> {
         bbox: &Option<(Point3d, Point3d)>,
     ) -> Option<(TriangleMesh, Vec<FaceInfo>)> {
         let result = self.triangulate_brep_detailed_gated_core(brep_id, params, bbox);
+        // ─── s172: v5-BLOCKED fan carve-out — POST-§1.2-PICK ────────────
+        // Runs HERE, on the shipped mesh only. Measured s172: running
+        // the split inside each attempt fed its intentional unwelds
+        // (+4 bnd per split) into the §1.2 defect metric — 13 splits on
+        // Spit #27977's retry attempt made the BETTER retry look worse
+        // (200 vs 162 defects) and flipped the pick to the first mesh
+        // (−2423 tris shipped). Post-pick, the metric judges the raw
+        // attempts and the split lands only on the winner. The
+        // blocked-set indices are the PICKED attempt's own export
+        // (each attempt carries its set out; the core threads the
+        // winner's). Opt-in DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=1
+        // (default OFF = bit-exact legacy). res_tol = the picked
+        // ruler (the s107 discipline guarantees the Cell matches the
+        // shipped mesh); planar_fids rebuilt from the shipped faces.
+        let result = match result {
+            Some((mut mesh, faces, blocked)) => {
+                if !blocked.is_empty()
+                    && std::env::var("DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT")
+                        .map(|v| v == "1")
+                        .unwrap_or(false)
+                {
+                    let planar_fids: std::collections::HashSet<u64> = faces
+                        .iter()
+                        .filter(|fi| fi.surface_type == "Plane")
+                        .map(|fi| fi.face_id)
+                        .collect();
+                    let hs: std::collections::HashSet<usize> =
+                        blocked.iter().copied().collect();
+                    let n = draper_mesh::seam_bornfold_split(
+                        &mut mesh,
+                        self.last_brep_eff_tol.get(),
+                        &[],
+                        &planar_fids,
+                        0.0,
+                        Some(&hs),
+                    );
+                    if n > 0 {
+                        log::info!(
+                            "BREP #{}: v5-blocked fan carve-out unwelded {} blocked bowtie edge(s) (post-§1.2-pick)",
+                            brep_id, n
+                        );
+                        draper_mesh::scan_fold_pairs_stage(&mesh, "d-after-v5blocked-split");
+                    }
+                }
+                Some((mesh, faces))
+            }
+            None => None,
+        };
         if crate::bait_file_gate::session_is_open() {
             if let Some((mesh, _faces)) = &result {
                 crate::bait_file_gate::session_record_shipped(brep_id, mesh);
@@ -6327,7 +6375,7 @@ impl<'a> StepConverter<'a> {
         brep_id: i64,
         params: &TriangulationParams,
         bbox: &Option<(Point3d, Point3d)>,
-    ) -> Option<(TriangleMesh, Vec<FaceInfo>)> {
+    ) -> Option<(TriangleMesh, Vec<FaceInfo>, std::collections::BTreeSet<usize>)> {
         let first = self.triangulate_brep_detailed(brep_id, params, bbox)?;
         // session-107: capture the FIRST pass's effective resolution
         // BEFORE the retry overwrites the converter Cell. The gated
@@ -6690,12 +6738,18 @@ impl<'a> StepConverter<'a> {
     }
 
     /// Triangulate a BREP with per-face ID tracking and FaceInfo generation.
+    /// s172: returns the v5 audit's POISONED vote-BAD set as a third tuple
+    /// element — the caller (the §1.2 gated wrapper) runs the blocked-fan
+    /// carve-out on the PICKED mesh only, so the split's intentional
+    /// unwelds never feed the attempt-comparison defect metric (measured:
+    /// 13 in-pipeline splits on Spit #27977's retry attempt flipped the
+    /// §1.2 pick, −2423 tris on the shipped mesh).
     fn triangulate_brep_detailed(
         &self,
         brep_id: i64,
         params: &TriangulationParams,
         bbox: &Option<(Point3d, Point3d)>,
-    ) -> Option<(TriangleMesh, Vec<FaceInfo>)> {
+    ) -> Option<(TriangleMesh, Vec<FaceInfo>, std::collections::BTreeSet<usize>)> {
         log::debug!("triangulate_brep_detailed: enter BREP #{}", brep_id);
         // P7: Use find_all_shell_refs to support BREP_WITH_VOIDS.
         // The outer shell provides the main solid; each void shell provides
@@ -7906,6 +7960,14 @@ impl<'a> StepConverter<'a> {
         // Kill-switch: DRAPPER_POSTWELD_PLANAR_WIND=0 (bit-exact legacy;
         // name kept for continuity with the planar-only prototype).
         // Diagnostics: DRAPPER_PLANAR_CCW_DEBUG=1 prints the flip count.
+        // s172: the v5 audit's POISONED vote-BAD set (blocked fan
+        // blades) — declared BEFORE the audit block: the blocked-layer
+        // split runs POST-DEFLIP (the s100 placement lesson: a pre-deflip
+        // placement fires on pairs the deflip stage resolves by winding
+        // flip — measured s172 on Vulcan #10203 fid=1155; the split takes
+        // only the residue NEITHER v5 NOR deflip can repair).
+        let mut v5_blocked_tris: std::collections::BTreeSet<usize> =
+            Default::default();
         {
             let enabled = std::env::var("DRAPPER_POSTWELD_PLANAR_WIND")
                 .map(|v| v != "0")
@@ -7920,16 +7982,17 @@ impl<'a> StepConverter<'a> {
                     // The BREP's effective vertex resolution (merge + all
                     // weld passes, s74) — the thickness gate reference.
                     let res_tol_audit = self.last_brep_eff_tol.get();
-                    postweld_component_winding_audit(
-                        &mut mesh,
-                        &fids,
-                        &face_surf,
-                        res_tol_audit,
-                        brep_id,
-                    );
+                    let (_n_flipped, blocked) =
+                        postweld_component_winding_audit_with_blocked(
+                            &mut mesh,
+                            &fids,
+                            &face_surf,
+                            res_tol_audit,
+                            brep_id,
+                        );
+                    v5_blocked_tris = blocked;
                 }
             }
-        }
 
         // ─── Session-100 PHASE 2: split the SURVIVING born-fold seams ────
         // Assembly-level cross-face fold census, gated on the phase-1
@@ -7944,7 +8007,12 @@ impl<'a> StepConverter<'a> {
         // stays geometrically sealed as a zero-gap double ply but the
         // census pair disappears. BFS-manufactured pairs are not in the
         // phase-1 record and stay untouched.
-        {
+        //
+        // s172: the v5-BLOCKED layer does NOT run here — it runs
+        // POST-DEFLIP (see the second seam_bornfold_split call after
+        // the s115 block): this placement fired on pairs the deflip
+        // stage resolves by winding flip (measured s172: Vulcan #10203
+        // fid=1155), the exact s100 mistake pre-v5 placement made.
             let res_tol = self.last_brep_eff_tol.get();
             let n_bfs = draper_mesh::seam_bornfold_split(
                 &mut mesh,
@@ -7952,6 +8020,7 @@ impl<'a> StepConverter<'a> {
                 &bornfold_record,
                 &bornfold_planar_fids,
                 merge_tol,
+                None,
             );
             if n_bfs > 0 {
                 log::info!(
@@ -8000,6 +8069,21 @@ impl<'a> StepConverter<'a> {
                 draper_mesh::scan_fold_pairs_stage(&mesh, "d-after-deflip");
             }
         }
+
+        // ─── s172: v5-BLOCKED fan carve-out — EXPORT ONLY ────────────────
+        // The POISONED vote-BAD set flows out with the mesh; the split
+        // itself runs in triangulate_brep_detailed_gated, AFTER the §1.2
+        // pick, on the shipped mesh only (see the wrapper doc). Opt-in
+        // DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=1 (default OFF = bit-exact
+        // legacy). Same-face PLANAR pairs with a v5-BLOCKED side — bad
+        // blades the never-worsen fixpoint refused to flip (the s171
+        // Vulcan f1418/f1420 +2 and the chronic f1258/f1260, one unified
+        // class) — get unwelded there: the bowtie disappears without
+        // exposing the cross-face rim pair the refused flip would have
+        // created (double plane ply, zero gap). Never-worsen: unwelding
+        // cannot create a shared edge. Triangle indices are stable from
+        // the audit to the return (post-audit stages are winding/normals
+        // only — no add/remove).
 
         s135_dump_stage(&mesh, brep_id, "09_after_v5");
         let adaptive_tol = edge_cache.adaptive_tolerance().merge_tolerance();
@@ -8130,7 +8214,11 @@ impl<'a> StepConverter<'a> {
             }
         }
 
-        Some((mesh, face_infos))
+        // s172: the blocked-set export rides with the mesh (see the
+        // EXPORT ONLY block above; the set is the audit-time POISONED
+        // vote-BAD residue, indices stable through the winding-only
+        // tail stages).
+        Some((mesh, face_infos, v5_blocked_tris))
     }
 
     /// Prepare a BREP triangulation session — extracts faces, heals, builds
@@ -18041,13 +18129,18 @@ impl NurbsNormalOracle {
 /// Kill-switch at the CALL SITE: DRAPPER_POSTWELD_PLANAR_WIND=0.
 /// Diagnostics: DRAPPER_POSTWELD_DEBUG=1 (component census),
 /// DRAPPER_PLANAR_CCW_DEBUG=1 (flip summary).
-pub fn postweld_component_winding_audit(
+///
+/// s172 `_with_blocked`: additionally returns the POISONED vote-BAD set
+/// (blocked fan blades the never-worsen fixpoint refused to flip) for
+/// the bornfold v5-blocked carve-out. The legacy name keeps the
+/// historical usize return.
+pub fn postweld_component_winding_audit_with_blocked(
     mesh: &mut TriangleMesh,
     fids: &[u64],
     face_surf: &std::collections::HashMap<u64, (&Surface, bool, &str)>,
     res_tol_audit: f64,
     brep_id: i64,
-) -> usize {
+) -> (usize, std::collections::BTreeSet<usize>) {
     let nv = mesh.vertices.len();
     use std::collections::HashMap as SDHashMap;
     let mut edge_map: SDHashMap<(u32, u32), Vec<(usize, u32, u32)>> =
@@ -18577,7 +18670,48 @@ pub fn postweld_component_winding_audit(
             brep_id, n_comps, n_thin_skipped, n_absorbed, n_blocked
         );
     }
-    n_flipped
+    // s172 blocked-set export: the POISONED vote-BAD blades — bad
+    // triangles the never-worsen fixpoint REFUSED to flip (a boundary
+    // edge against a vote-good neighbour sits at as-wound <10°; the
+    // flip would expose a NEW cross-face census pair, the s171 Vulcan
+    // f1418/f1420 + chronic f1258/f1260 class). These stay as
+    // census-counted same-face WINDING-FLIP bowties on PLANAR faces;
+    // the s172 bornfold carve-out
+    // (DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=1, default OFF) unwelds them
+    // in seam_bornfold_split instead. vote-None members (absorbed
+    // slivers later poisoned) are NOT exported: without an analytic
+    // BAD vote the bowtie is not proven — the narrowest handoff wins.
+    let blocked_set: std::collections::BTreeSet<usize> = poisoned
+        .into_iter()
+        .filter(|&t| vote.get(t).copied().flatten() == Some(true))
+        .collect();
+    if std::env::var("DRAPPER_POSTWELD_DEBUG").is_ok() && !blocked_set.is_empty() {
+        eprintln!(
+            "POSTWELD_V5 brep#{}: exported {} blocked vote-BAD tris: {:?}",
+            brep_id,
+            blocked_set.len(),
+            blocked_set.iter().copied().collect::<Vec<usize>>()
+        );
+    }
+    (n_flipped, blocked_set)
+}
+
+/// Legacy entry (s91): the flip count alone.
+pub fn postweld_component_winding_audit(
+    mesh: &mut TriangleMesh,
+    fids: &[u64],
+    face_surf: &std::collections::HashMap<u64, (&Surface, bool, &str)>,
+    res_tol_audit: f64,
+    brep_id: i64,
+) -> usize {
+    postweld_component_winding_audit_with_blocked(
+        mesh,
+        fids,
+        face_surf,
+        res_tol_audit,
+        brep_id,
+    )
+    .0
 }
 
 

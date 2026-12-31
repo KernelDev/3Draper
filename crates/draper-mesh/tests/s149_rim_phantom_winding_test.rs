@@ -140,7 +140,7 @@ fn s149_bornfold_containment_exempts_phantom_rim_pair() {
         "phantom rim pair must not be recorded for split (got {} fingerprints)",
         record.len()
     );
-    let n_split = seam_bornfold_split(&mut mesh, 0.005, &record, &planar, 1e-9);
+    let n_split = seam_bornfold_split(&mut mesh, 0.005, &record, &planar, 1e-9, None);
     assert_eq!(n_split, 0);
     assert_eq!(mesh.triangles.len(), 2, "both triangles must survive");
     assert_eq!(mesh.vertices.len(), 4, "no clone vertex may be created");
@@ -174,7 +174,7 @@ fn s149_bornfold_containment_keeps_genuine_overlap() {
         !record.is_empty(),
         "the genuine in-wedge overlap must stay splittable"
     );
-    let n_split = seam_bornfold_split(&mut mesh, 0.01, &record, &planar, 1e-9);
+    let n_split = seam_bornfold_split(&mut mesh, 0.01, &record, &planar, 1e-9, None);
     assert_eq!(n_split, 1, "the split must fire exactly once");
 }
 

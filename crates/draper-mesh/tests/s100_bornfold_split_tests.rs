@@ -81,7 +81,7 @@ fn s100_tangent_strip_fold_splits() {
     let n_tris_before = m.triangles.len();
     let n_verts_before = m.vertices.len();
     let n_shared_before = shared_edges(&m);
-    let n = seam_bornfold_split(&mut m, 0.1, &rec, &no_planar(), 0.1);
+    let n = seam_bornfold_split(&mut m, 0.1, &rec, &no_planar(), 0.1, None);
     assert_eq!(n, 1, "exactly one split");
     assert_eq!(m.triangles.len(), n_tris_before, "no triangle added/removed");
     assert_eq!(m.vertices.len(), n_verts_before + 1, "one cloned vertex");
@@ -125,7 +125,7 @@ fn s100_same_traversal_degenerate_ear_splits() {
         "same-traversal degenerate-ear pair must be recorded"
     );
     let mut m = mesh.clone();
-    let n = seam_bornfold_split(&mut m, 0.1, &rec, &no_planar(), 0.1);
+    let n = seam_bornfold_split(&mut m, 0.1, &rec, &no_planar(), 0.1, None);
     assert_eq!(n, 1);
     assert_eq!(m.vertices.len(), mesh.vertices.len() + 1);
 }
@@ -149,7 +149,7 @@ fn s100_same_face_curved_merge_deform_splits() {
 
     let mut m = mesh.clone();
     let n_shared_before = shared_edges(&m);
-    let n = seam_bornfold_split(&mut m, 0.1, &rec, &no_planar(), 0.1);
+    let n = seam_bornfold_split(&mut m, 0.1, &rec, &no_planar(), 0.1, None);
     assert_eq!(n, 1, "exactly one split");
     assert_eq!(m.vertices.len(), mesh.vertices.len() + 1, "one cloned vertex");
     assert_eq!(m.triangles.len(), 2, "no triangle added/removed");
@@ -242,7 +242,7 @@ fn s100_killswitch_disables_both_phases() {
     let rec = seam_bornfold_record(&mesh, 0.1, &no_planar(), 0.1);
     assert!(rec.is_empty(), "kill-switch: record must be empty");
     let mut m = mesh.clone();
-    let n = seam_bornfold_split(&mut m, 0.1, &[[1, 2, 0, 3]], &no_planar(), 0.1);
+    let n = seam_bornfold_split(&mut m, 0.1, &[[1, 2, 0, 3]], &no_planar(), 0.1, None);
     assert_eq!(n, 0, "kill-switch: split must be a no-op");
     assert_eq!(m.vertices.len(), mesh.vertices.len());
     std::env::remove_var("DRAPPER_SEAM_FOLD_SPLIT");

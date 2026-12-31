@@ -2055,11 +2055,25 @@ fn bornfold_guards_ok(mesh: &TriangleMesh, res_tol: f64) -> bool {
 ///   - s89 deferral: opposite-traversal pairs that the s89 flapclean
 ///     would remove (sub-resolution ear, or coincident duplicate) are
 ///     skipped so the s89 stage stays bit-exact.
+///   - s172 carve-out (v5_blocked): the PLANAR-SAME-FACE exclusion is
+///     LIFTED for pairs with a v5-BLOCKED side (a bad blade the
+///     postweld_component_winding_audit fixpoint POISONED — the flip
+///     was refused by never-worsen because a rim boundary sits at
+///     as-wound <10° against the fillet neighbour, s171). The fold
+///     proof for the carve-out class is the traversal signature
+///     (same_trav) + the analytic vote itself: one side was proven
+///     inverted (3/3 vertex disagreement against the plane normal)
+///     and the repair was refused — the pair is a census-counted
+///     WINDING-FLIP bowtie, not a geometric fold. The razor anchor
+///     (#10211, FOLD-OVER class = OPPOSITE traversal) is excluded BY
+///     DESIGN: the s162-frozen emission-intrinsic folds never take
+///     the carve-out.
 fn bornfold_scan(
     mesh: &TriangleMesh,
     res_tol: f64,
     planar_fids: &std::collections::HashSet<u64>,
     _same_face_tol: f64,
+    v5_blocked: Option<&std::collections::HashSet<usize>>,
 ) -> Option<(
     Vec<BornFoldPair>,
     std::collections::HashMap<(u32, u32), Vec<(usize, u32, u32)>>,
@@ -2208,7 +2222,21 @@ fn bornfold_scan(
         // (206,206) Torus) where the snap bends blades out of the surface.
         // A 180° fold is coplanar BY DEFINITION, so coplanarity measures
         // cannot discriminate — the face's surface kind does.
-        if same_face && planar_fids.contains(&fid0) {
+        //
+        // s172 carve-out: the exclusion's rationale inverts when the
+        // winding debt is UNREPAIRABLE — a v5-BLOCKED bad blade (the
+        // audit's never-worsen fixpoint refused the flip because a rim
+        // boundary against the fillet neighbour sits at as-wound <10°;
+        // flipping would EXPOSE a new cross-face 180° pair, s171 Vulcan
+        // f1418/f1420 + the chronic f1258/f1260). The split is then the
+        // only census-visible repair: it unwelds the bowtie (double
+        // plane ply, zero gap) without touching any cross-face seam.
+        let blocked_pair = same_face
+            && planar_fids.contains(&fid0)
+            && v5_blocked
+                .map(|s| s.contains(&t0) || s.contains(&t1))
+                .unwrap_or(false);
+        if same_face && planar_fids.contains(&fid0) && !blocked_pair {
             continue;
         }
         let (pa, pb, q0, q1) = (p(ea), p(eb), p(ap0), p(ap1));
@@ -2299,7 +2327,39 @@ fn bornfold_scan(
         // |s| = |e| · dist(apex, edge line): an apex is "solid" when its
         // distance to the line exceeds 2% of the edge length.
         let solid_floor = 0.02 * edge_len * edge_len;
-        let fold_proof = if mag0 > solid_floor && mag1 > solid_floor {
+        let fold_proof = if blocked_pair {
+            // s172 carve-out proof: the analytic vote IS the proof. One
+            // side was measured 3/3 inverted against the plane normal by
+            // the v5 audit and the never-worsen fixpoint REFUSED the
+            // flip (a rim boundary at as-wound <10° would become a new
+            // cross-face census pair). The generic tests both fail on
+            // the measured class: the s171 rim-fan bowties carry
+            // tol-level apex heights over LONG shared edges (the solid
+            // branch fails) on SOLID blades (thickness 0.23-0.51 vs tol
+            // 0.0158 — the ear signature fails by design). What remains
+            // is the traversal signature: in-plane >170° is SAME-trav
+            // (WINDING-FLIP bowtie); the opposite-traversal FOLD-OVER
+            // razor anchor (#10211, s162-frozen) never takes this
+            // branch.
+            //
+            // TWO measured exclusions keep the carve-out on the
+            // census-REAL class (s172 Vulcan #10203 measurement):
+            //   · !ear_like — the blade+degenerate-strip signature;
+            //   · h0.min(h1) ≥ 0.5·res_tol — the CORNER-SLIVER
+            //     signature that defeats the thickness axis (the s170
+            //     lesson-1 echo: a sliver apexed at the edge END has a
+            //     tiny shortest side, thickness 2·area/shortest ≈ 0.17
+            //     ≫ tol, yet its apex height over the fold line is
+            //     0.0012 = tol/13 — the probe's OWN h measure is the
+            //     only discriminator). Without the h floor the
+            //     carve-out took 14 THIN-FACE-exempt collateral pairs
+            //     (h_max 0.016-0.036 passes the anchor via the SOLID
+            //     side; h_min 0.0006-0.0014); the REAL targets are
+            //     two-blade bowties: f1418 h=(0.0159,0.0127),
+            //     f1420/f1258/f1260 (0.0170,0.0157) — h_min/tol
+            //     0.80-0.99, a 1.6× margin over the floor.
+            same_trav && !ear_like && h0.min(h1) >= 0.5 * res_tol
+        } else if mag0 > solid_floor && mag1 > solid_floor {
             dot_ss > 0.0 // same-side apexes: genuine overlap flap
         } else {
             // Degenerate apex (on the edge line): the same-traversal
@@ -2498,7 +2558,10 @@ pub fn seam_bornfold_record(
     if !bornfold_guards_ok(mesh, res_tol) {
         return Vec::new();
     }
-    match bornfold_scan(mesh, res_tol, planar_fids, _same_face_tol) {
+    // Phase 1 records with the LEGACY scan (v5_blocked = None): the audit
+    // has not run yet, and the s172 carve-out must not leak into the
+    // record layers (emission-fold + BFS-manufactured stay as measured).
+    match bornfold_scan(mesh, res_tol, planar_fids, _same_face_tol, None) {
         Some((pairs, _)) => pairs.iter().map(|p| p.fingerprint()).collect(),
         None => Vec::new(),
     }
@@ -2539,16 +2602,32 @@ pub fn seam_bornfold_record(
 /// split: pairs manufactured BY the winding stage (the s99 BFS class) and
 /// pairs resolved by it (the transients) are not ours to touch.
 ///
-/// Kill-switch: DRAPPER_SEAM_FOLD_SPLIT=0 (gates both phases).
-/// Diagnostics: DRAPPER_BORNFOLD_DEBUG=1.
+/// s172 THIRD acceptance layer (v5_blocked): same-face PLANAR pairs with
+/// a v5-BLOCKED side — bad blades the postweld_component_winding_audit
+/// never-worsen fixpoint POISONED (the flip refused: a rim boundary
+/// against the fillet neighbour sits at as-wound <10°, s171 Vulcan
+/// f1418/f1420 + chronic f1258/f1260) — are split WITHOUT record
+/// membership: the blocked set is born at the audit itself, immediately
+/// before this call, so the 2-phase survivor discipline is trivially
+/// satisfied. The split action is the same-face per-tri flap clone
+/// (double plane ply, zero gap); for this class the clone vert prefers
+/// breaking INTRA-plane welds over healthy cross-face seams (the legacy
+/// tiebreak is content-blind and picks the fillet-torus rim vert on the
+/// measured s171 fans). Opt-in: the converter passes Some(..) only
+/// under DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=1 (default OFF = bit-exact
+/// legacy).
+///
+/// Kill-switch: DRAPPER_SEAM_FOLD_SPLIT=0 (gates both phases + the s172
+/// layer). Diagnostics: DRAPPER_BORNFOLD_DEBUG=1.
 pub fn seam_bornfold_split(
     mesh: &mut TriangleMesh,
     res_tol: f64,
     record: &[[u32; 4]],
     planar_fids: &std::collections::HashSet<u64>,
     _same_face_tol: f64,
+    v5_blocked: Option<&std::collections::HashSet<usize>>,
 ) -> usize {
-    if !bornfold_guards_ok(mesh, res_tol) || record.is_empty() {
+    if !bornfold_guards_ok(mesh, res_tol) || (record.is_empty() && v5_blocked.is_none()) {
         return 0;
     }
     let debug = std::env::var("DRAPPER_BORNFOLD_DEBUG").is_ok();
@@ -2563,14 +2642,41 @@ pub fn seam_bornfold_split(
         // ── Detection phase (immutable borrows) ──────────────────────
         let plan = {
             let Some((pairs, edge_map)) =
-                bornfold_scan(mesh, res_tol, planar_fids, _same_face_tol)
+                bornfold_scan(mesh, res_tol, planar_fids, _same_face_tol, v5_blocked)
             else {
                 break;
             };
-            let Some(pair) = pairs.iter().find(|p| record.contains(&p.fingerprint())) else {
+            // s172 blocked-set acceptance: a same-face planar pair with a
+            // v5-blocked side enters WITHOUT record membership (the set
+            // was measured on this exact mesh moments ago, at the audit).
+            let fids_ref = mesh.triangle_face_ids.as_ref();
+            let blocked_ok = |p: &BornFoldPair| -> bool {
+                match (v5_blocked, fids_ref) {
+                    (Some(set), Some(fids)) => {
+                        fids[p.t0] == fids[p.t1]
+                            && planar_fids.contains(&fids[p.t0])
+                            && (set.contains(&p.t0) || set.contains(&p.t1))
+                    }
+                    _ => false,
+                }
+            };
+            let Some(pair) = pairs.iter().find(|p| {
+                record.contains(&p.fingerprint()) || blocked_ok(p)
+            }) else {
                 break;
             };
+            let pair_blocked = blocked_ok(pair) && !record.contains(&pair.fingerprint());
             let (ea, eb, t0, t1) = (pair.ea, pair.eb, pair.t0, pair.t1);
+            if debug && pair_blocked {
+                eprintln!(
+                    "BORNFOLD_V5_BLOCKED: accepting blocked-fan pair T{}/T{} fid={} edge=({},{})",
+                    t0,
+                    t1,
+                    fids_ref.map(|f| f[t0]).unwrap_or(0),
+                    ea,
+                    eb
+                );
+            }
 
             // ── Choose the (vertex, face-side) clone with least collateral ──
             // candidate (v, F): collateral = Σ |v−w| over edges (v,w) ≠ the
@@ -2622,7 +2728,48 @@ pub fn seam_bornfold_split(
                     c
                 };
                 let (c_ea, c_eb) = (collateral_of(ea), collateral_of(eb));
-                let v = if (c_ea, ea) <= (c_eb, eb) { ea } else { eb };
+                // s172: for the v5-BLOCKED class prefer the vert whose
+                // broken non-fold weld is INTRA-plane over one that breaks
+                // a healthy CROSS-FACE seam. Measured on the s171 fans the
+                // legacy tiebreak (collateral count, then smaller index)
+                // picks the fillet-torus rim vert — unwelding the 0°/91°
+                // rim seam against the fillet TORUS and growing the bnd
+                // debt in the fillet band, when the bad-bad intra-component
+                // weld carries zero information. Content-blind legacy
+                // choice is kept for every non-blocked same-face pair
+                // (the s100 merge-deform hairs were measured with it).
+                let v = if pair_blocked {
+                    let cross_face_of = |vv: u32| -> usize {
+                        let mut x = 0usize;
+                        for (u, w, owners) in edge_map
+                            .iter()
+                            .map(|((u, w), o)| (*u, *w, o))
+                        {
+                            if (u, w) == fold_key {
+                                continue;
+                            }
+                            if (u == vv && w == third) || (w == vv && u == third) {
+                                if owners.len() >= 2 {
+                                    let f_first = fids[owners[0].0];
+                                    if owners.iter().any(|&(ti, _, _)| fids[ti] != f_first) {
+                                        x += 1;
+                                    }
+                                }
+                            }
+                        }
+                        x
+                    };
+                    let (x_ea, x_eb) = (cross_face_of(ea), cross_face_of(eb));
+                    if (x_ea, c_ea, ea) <= (x_eb, c_eb, eb) {
+                        ea
+                    } else {
+                        eb
+                    }
+                } else if (c_ea, ea) <= (c_eb, eb) {
+                    ea
+                } else {
+                    eb
+                };
                 Some((v, u64::MAX, (ea, eb), t0, t1, Some(flap)))
             } else {
             let mut best: Option<(f64, usize, u32, u64)> = None; // (collateral, remap, v, F)
