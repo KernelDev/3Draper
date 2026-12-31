@@ -1,0 +1,40 @@
+=== CHRONIC planes (census REAL in BOTH legs) (off leg, stage 06b input to the v5 audit)
+    vote-bad in target fids [1258, 1260]: [20238, 20239, 20240, 20282, 20283, 20284]
+  component t20238: 3 tris fids=[1258]
+    boundary v7266,v7269: t11015(fid519) vs t20238(fid1258) as_wound=91.47 after_flip=88.53
+    boundary v7269,v7272: t11019(fid519) vs t20239(fid1258) as_wound=0.00 after_flip=180.00  *** <10deg v5-BLOCKER (never-worsen fixpoint refuses the flip)
+    boundary v7272,v7273: t11019(fid519) vs t20240(fid1258) as_wound=0.00 after_flip=180.00  *** <10deg v5-BLOCKER (never-worsen fixpoint refuses the flip)
+    boundary v7266,v7294: t20237(fid1258) vs t20238(fid1258) as_wound=180.00 after_flip=0.00
+    boundary v7273,v7294: t20240(fid1258) vs t20250(fid1258) as_wound=180.00 after_flip=0.00
+  component t20282: 3 tris fids=[1260]
+    boundary v7324,v7327: t11089(fid526) vs t20282(fid1260) as_wound=91.47 after_flip=88.53
+    boundary v7327,v7330: t11093(fid526) vs t20283(fid1260) as_wound=0.00 after_flip=180.00  *** <10deg v5-BLOCKER (never-worsen fixpoint refuses the flip)
+    boundary v7330,v7331: t11093(fid526) vs t20284(fid1260) as_wound=0.00 after_flip=180.00  *** <10deg v5-BLOCKER (never-worsen fixpoint refuses the flip)
+    boundary v7324,v7352: t20281(fid1260) vs t20282(fid1260) as_wound=180.00 after_flip=0.00
+    boundary v7331,v7352: t20284(fid1260) vs t20294(fid1260) as_wound=180.00 after_flip=0.00
+
+=== NEW planes (census-clean in OFF: v5 FLIPPED them) (off leg, stage 06b input to the v5 audit)
+    vote-bad in target fids [1418, 1420]: [23754, 23755, 23798, 23799]
+  component t23754: 2 tris fids=[1418]
+    boundary v12110,v12113: t16750(fid1079) vs t23754(fid1418) as_wound=91.47 after_flip=88.53
+    boundary v12110,v12138: t23753(fid1418) vs t23754(fid1418) as_wound=180.00 after_flip=0.00
+    boundary v12116,v12138: t23755(fid1418) vs t23756(fid1418) as_wound=180.00 after_flip=0.00
+  component t23798: 2 tris fids=[1420]
+    boundary v12168,v12171: t16822(fid1086) vs t23798(fid1420) as_wound=91.47 after_flip=88.53
+    boundary v12168,v12196: t23797(fid1420) vs t23798(fid1420) as_wound=180.00 after_flip=0.00
+    boundary v12174,v12196: t23799(fid1420) vs t23800(fid1420) as_wound=180.00 after_flip=0.00
+
+=== NEW planes (census +2 in carve: v5 BLOCKED) (carve leg, stage 06b input to the v5 audit)
+    vote-bad in target fids [1418, 1420]: [23817, 23818, 23860, 23861, 23862]
+  component t23817: 2 tris fids=[1418]
+    boundary v12142,v12145: t16813(fid1079) vs t23817(fid1418) as_wound=0.00 after_flip=180.00  *** <10deg v5-BLOCKER (never-worsen fixpoint refuses the flip)
+    boundary v12145,v12146: t16813(fid1079) vs t23818(fid1418) as_wound=0.00 after_flip=180.00  *** <10deg v5-BLOCKER (never-worsen fixpoint refuses the flip)
+    boundary v12142,v12167: t23816(fid1418) vs t23817(fid1418) as_wound=180.00 after_flip=0.00
+    boundary v12146,v12167: t23818(fid1418) vs t23828(fid1418) as_wound=180.00 after_flip=0.00
+  component t23860: 3 tris fids=[1420]
+    boundary v12197,v12200: t16882(fid1086) vs t23860(fid1420) as_wound=91.47 after_flip=88.53
+    boundary v12200,v12203: t16886(fid1086) vs t23861(fid1420) as_wound=0.00 after_flip=180.00  *** <10deg v5-BLOCKER (never-worsen fixpoint refuses the flip)
+    boundary v12203,v12204: t16886(fid1086) vs t23862(fid1420) as_wound=0.00 after_flip=180.00  *** <10deg v5-BLOCKER (never-worsen fixpoint refuses the flip)
+    boundary v12197,v12225: t23859(fid1420) vs t23860(fid1420) as_wound=180.00 after_flip=0.00
+    boundary v12204,v12225: t23862(fid1420) vs t23872(fid1420) as_wound=180.00 after_flip=0.00
+

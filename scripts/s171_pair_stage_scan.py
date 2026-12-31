@@ -145,22 +145,28 @@ def main():
     ap.add_argument("--fid", default="", help="comma list of face ids")
     ap.add_argument("--min-h", type=float, default=0.001)
     ap.add_argument("--all-classes", action="store_true")
+    ap.add_argument("--attempt", choices=["first", "last"], default="last",
+                    help="the gated-retry pass to analyze: 10203 runs the "
+                    "detailed pipeline TWICE (halved-deviation retry); the "
+                    "FINAL mesh is the LAST pass")
     args = ap.parse_args()
 
     fids = set(int(x) for x in args.fid.split(",") if x.strip())
 
     for d in args.dirs:
         files = sorted(f for f in os.listdir(d) if f.endswith(".tsv"))
-        # group by stage label, keep the FIRST attempt (lowest n) per label
+        # group by stage label; pick the requested gated-retry attempt
         by_label = {}
         for f in files:
             stem = f[:-4]
             label = stem.split("_n")[-2] if "_n" in stem else stem
             n = int(stem.rsplit("_n", 1)[1]) if "_n" in stem else 0
             by_label.setdefault(label, []).append((n, f))
-        print(f"=== {d}: {len(files)} files, {len(by_label)} stages ===")
+        print(f"=== {d}: {len(files)} files, {len(by_label)} stages "
+              f"(attempt={args.attempt}) ===")
         for label in sorted(by_label, key=lambda l: by_label[l][0][0]):
-            n, f = by_label[label][0]
+            picks = sorted(by_label[label])
+            n, f = picks[-1] if args.attempt == "last" else picks[0]
             path = os.path.join(d, f)
             verts, pairs = scan_stage(path, fids or None, args.min_h)
             wf = [p for p in pairs
