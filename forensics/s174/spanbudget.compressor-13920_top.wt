@@ -1,0 +1,30 @@
+Loading STEP file: test/compressor-13920_top.stp
+STEP file parsed: 2950 entities
+Structure parsed: 2 BRep instances (lazy: 526.0µs)
+
+--------------------------------------------------------------------------------
+   #                           Name    Verts     Tris   Boundary    NonManf Degenerate   Watertight
+--------------------------------------------------------------------------------
+   1         COMP-13920 (BREP#1889)      985     2869        102        637          0           NO  (1.3s)
+      Face #19: 247 tris, 20 boundary edges
+      Face #14: 251 tris, 20 boundary edges
+      Face #26: 468 tris, 17 boundary edges
+      Face #27: 258 tris, 14 boundary edges
+      Face #7: 64 tris, 12 boundary edges
+      ... and 9 more faces with boundary edges
+   2    COLLECTOR-13920 (BREP#2860)     2357     4738        183        162          0           NO  (3.2s)
+      Face #1: 101 tris, 51 boundary edges
+      Face #17: 101 tris, 51 boundary edges
+      Face #8: 1397 tris, 22 boundary edges
+      Face #27: 347 tris, 16 boundary edges
+      Face #20: 349 tris, 14 boundary edges
+      ... and 7 more faces with boundary edges
+--------------------------------------------------------------------------------
+
+Summary:
+  Total BReps:    2
+  Watertight:     0 (0%)
+  Not watertight: 2
+  Failed:         0
+  Total vertices: 3342
+  Total triangles: 7607

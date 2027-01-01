@@ -1897,7 +1897,63 @@ impl EdgeDiscretizationCache {
                 (n_from_tol.max(hint_floor), 'T')
             };
             // Final clamp to max_samples
-            let n = n.min(self.max_samples).max(2);
+            let mut n = n.min(self.max_samples).max(2);
+            // ── s174 SPAN BUDGET (opt-in; unset/0 = OFF = bit-exact legacy) ──
+            // The s168 density cliff (Spit #27977 f44: ~473 wall boundary
+            // points against 4 on the far side) is born HERE, in the n
+            // resolution: every source is SPAN-BLIND. Measured (s174
+            // DRAPPER_EDGE_N_TRACE): ALL 514 Spit circles resolve via the
+            // axis pre-compute (the axis max of OTHER circles on the same
+            // axis line), the wall micro-joint #23971 (span=1.3e-3 rad)
+            // inherits n=76 (~1000× its own chord-tol need), the 14 r=2.25
+            // wall arcs inherit 36/48 (need 2-9), and the hint floor (32)
+            // is per-TYPE, not per-length. The budget caps n by the arc's
+            // OWN angular span at the SAME chord tolerance the full-circle
+            // formula uses:
+            //   δ = 2·acos(1 − chord_tol/r)  — angular step, sagitta = tol
+            //       (chord_tol ≥ 2r → δ = π: any chord satisfies)
+            //   n_span = ceil(span/δ) + 1   — segments + endpoints, ≥ 2
+            // The cap only ever REDUCES n (never below what the tolerance
+            // demands), so quality is preserved by construction.
+            //
+            // EXEMPTIONS (alignment contracts that are span-blind BY DESIGN):
+            //  * full circles (span ≥ 2π − 1e-9): the axis/group ring
+            //    contracts require equal n AND equal angular positions for
+            //    welding rings of DIFFERENT radii (cone R=30.36 bottom +
+            //    R=35.22 top) — a per-radius span cap would desync them;
+            //  * the C5 face-group source ('G'): tube rings keep the group
+            //    count for the tube grid, whatever their span.
+            // Partial arcs on the axis path ('A') carry no weld-count
+            // contract (interior points live inside one boundary chain;
+            // the chain welds endpoint-to-endpoint) — the corpus gates
+            // measure this claim.
+            let span_budget_on = matches!(
+                std::env::var("DRAPPER_EDGE_SPAN_BUDGET").as_deref(),
+                Ok("1")
+            );
+            let mut n_span_reported = 0usize;
+            if span_budget_on && n_src != 'G' {
+                let span = (t_max - t_min).abs();
+                let two_pi = 2.0 * std::f64::consts::PI;
+                if span < two_pi - 1e-9
+                    && circle.radius.is_finite()
+                    && circle.radius > 0.0
+                {
+                    let chord_tol = self.effective_chord_tolerance();
+                    if chord_tol.is_finite() && chord_tol > 0.0 {
+                        let dtheta = if chord_tol >= 2.0 * circle.radius {
+                            std::f64::consts::PI
+                        } else {
+                            2.0 * (1.0 - chord_tol / circle.radius).clamp(-1.0, 1.0).acos()
+                        };
+                        let n_span = ((span / dtheta).ceil() as usize).saturating_add(1).max(2);
+                        n_span_reported = n_span;
+                        if n > n_span {
+                            n = n_span;
+                        }
+                    }
+                }
+            }
             if n_trace {
                 // Angular span (rad) — the circle parameter IS the angle
                 // (curve.rs: point_at(t) = center + r·(cos t·x̂ + sin t·ŷ)).
@@ -1905,9 +1961,10 @@ impl EdgeDiscretizationCache {
                 let chord_len = 2.0 * circle.radius * (span * 0.5).sin();
                 eprintln!(
                     "[EDGE_N trace] step_id={:?} r={:.6} span={:.6e}rad chord={:.6e} \
-                     hint={} hint_floor={} src={} n={}",
+                     hint={} hint_floor={} src={} n={} span_budget={} n_span={}",
                     edge.step_entity_id, circle.radius, span, chord_len,
-                    n_samples_hint, hint_floor, n_src, n
+                    n_samples_hint, hint_floor, n_src, n,
+                    if span_budget_on { "on" } else { "off" }, n_span_reported
                 );
             }
             let mut points: Vec<Point3d> = Vec::with_capacity(n);

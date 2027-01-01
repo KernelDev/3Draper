@@ -1,0 +1,1062 @@
+[EDGE_N trace] step_id=Some(23798) type=N span=2.499823e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24059) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23996) type=N span=2.498750e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24086) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26709) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26746) type=N span=2.500177e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24147) type=N span=2.499441e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24218) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26661) type=N span=2.500168e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23696) type=N span=2.499832e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24261) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24029) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23871) type=N span=2.500495e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24210) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26728) type=N span=2.500100e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24038) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23859) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24250) type=N span=2.499505e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26620) type=N span=2.500100e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23792) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23751) type=N span=2.500495e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24070) type=N span=2.499505e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23999) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23934) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24109) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24101) r=0.437500 span=5.880933e-1rad chord=2.535991e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23814) r=0.437500 span=5.880933e-1rad chord=2.535991e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24236) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24073) type=N span=2.499578e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26651) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23807) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31278) type=N span=2.499233e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31191) r=0.547000 span=3.141593e0rad chord=1.094000e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(24192) type=N span=2.499620e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31293) r=0.547000 span=3.141593e0rad chord=1.094000e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(31153) type=N span=2.499620e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17843) r=0.125000 span=1.570796e0rad chord=1.767767e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(31150) r=0.422000 span=3.141593e0rad chord=8.440000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31284) r=0.125000 span=1.570796e0rad chord=1.767767e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(17841) r=0.422000 span=3.141593e0rad chord=8.440000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31202) r=0.125000 span=1.570796e0rad chord=1.767767e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(17893) r=0.125000 span=1.570796e0rad chord=1.767767e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(17872) r=0.422000 span=3.141593e0rad chord=8.440000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(17903) r=0.422000 span=3.141593e0rad chord=8.440000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(17863) r=0.547000 span=3.141593e0rad chord=1.094000e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(17879) r=0.547000 span=3.141593e0rad chord=1.094000e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(17902) type=N span=2.500380e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17882) type=N span=2.500380e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17878) type=N span=2.499900e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17887) type=N span=2.499900e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17839) type=N span=2.500767e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17869) type=N span=2.500422e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17860) type=N span=2.500559e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17890) type=N span=2.501250e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17848) r=0.437500 span=5.880933e-1rad chord=2.535991e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(17870) r=0.437500 span=5.880933e-1rad chord=2.535991e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[2027-01-01T11:53:40Z ERROR draper_step::converter] BUG: BREP #31356 detailed not watertight: 2034 boundary edges (11.27%), 0 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:40Z ERROR draper_step::converter]   Dedup stats: 8644 face vertices → 6677 unique (1967 shared), dedup_rate=22.8%, exact_hits=1988, tolerance_hits=546, misses=7290
+[2027-01-01T11:53:40Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-01T11:53:40Z ERROR draper_step::converter] Edge consistency: 16008/16008 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[EDGE_N trace] step_id=Some(23798) type=N span=2.499823e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24059) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23996) type=N span=2.498750e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24086) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26709) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26746) type=N span=2.500177e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24147) type=N span=2.499441e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24218) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26661) type=N span=2.500168e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23696) type=N span=2.499832e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24261) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24029) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23871) type=N span=2.500495e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24210) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26728) type=N span=2.500100e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24038) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23859) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24250) type=N span=2.499505e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26620) type=N span=2.500100e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23792) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23751) type=N span=2.500495e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24070) type=N span=2.499505e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23999) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23934) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24109) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24101) r=0.437500 span=5.880933e-1rad chord=2.535991e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23814) r=0.437500 span=5.880933e-1rad chord=2.535991e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24236) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24073) type=N span=2.499578e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26651) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23807) type=N span=2.500000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31278) type=N span=2.499233e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31191) r=0.547000 span=3.141593e0rad chord=1.094000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(24192) type=N span=2.499620e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31293) r=0.547000 span=3.141593e0rad chord=1.094000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(31153) type=N span=2.499620e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17843) r=0.125000 span=1.570796e0rad chord=1.767767e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(31150) r=0.422000 span=3.141593e0rad chord=8.440000e-1 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(31284) r=0.125000 span=1.570796e0rad chord=1.767767e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(17841) r=0.422000 span=3.141593e0rad chord=8.440000e-1 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(31202) r=0.125000 span=1.570796e0rad chord=1.767767e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(17893) r=0.125000 span=1.570796e0rad chord=1.767767e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(17872) r=0.422000 span=3.141593e0rad chord=8.440000e-1 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(17903) r=0.422000 span=3.141593e0rad chord=8.440000e-1 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(17863) r=0.547000 span=3.141593e0rad chord=1.094000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(17879) r=0.547000 span=3.141593e0rad chord=1.094000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(17902) type=N span=2.500380e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17882) type=N span=2.500380e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17878) type=N span=2.499900e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17887) type=N span=2.499900e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17839) type=N span=2.500767e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17869) type=N span=2.500422e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17860) type=N span=2.500559e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17890) type=N span=2.501250e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(17848) r=0.437500 span=5.880933e-1rad chord=2.535991e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(17870) r=0.437500 span=5.880933e-1rad chord=2.535991e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[2027-01-01T11:53:43Z ERROR draper_step::converter] BUG: BREP #31356 detailed not watertight: 2046 boundary edges (10.47%), 0 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:43Z ERROR draper_step::converter]   Dedup stats: 9231 face vertices → 7175 unique (2056 shared), dedup_rate=22.3%, exact_hits=2042, tolerance_hits=644, misses=7785
+[2027-01-01T11:53:43Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-01T11:53:43Z ERROR draper_step::converter] Edge consistency: 17487/17487 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[EDGE_N trace] step_id=Some(31319) r=2.984500 span=1.509710e0rad chord=4.089857e0 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(31185) r=2.984500 span=1.509710e0rad chord=4.089857e0 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(31343) r=3.009500 span=1.509710e0rad chord=4.124116e0 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(31147) r=3.009500 span=1.509710e0rad chord=4.124116e0 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(31286) r=0.219000 span=3.141593e0rad chord=4.380000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(31254) r=0.234625 span=3.141593e0rad chord=4.692500e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(31333) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(31168) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(31331) r=0.219000 span=3.141593e0rad chord=4.380000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(31295) type=N span=2.790496e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31264) r=0.234625 span=3.141593e0rad chord=4.692500e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(31277) type=N span=2.985810e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31210) type=N span=2.986858e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31245) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(31228) type=N span=3.393084e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31196) type=N span=8.973820e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31166) type=N span=5.308479e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31311) r=0.374250 span=7.847196e-1rad chord=2.862039e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(31208) type=N span=1.390314e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31280) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(31300) type=N span=2.795031e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31192) r=0.234625 span=3.141593e0rad chord=4.692500e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(31323) type=N span=1.570028e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31244) type=N span=8.241142e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31324) type=N span=1.459873e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31204) type=N span=1.499230e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31162) type=N span=2.985810e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31335) type=N span=2.985810e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31229) type=N span=2.986858e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31310) type=N span=6.735330e2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31188) type=N span=2.745579e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31313) type=N span=1.475828e2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31232) type=N span=8.988331e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31193) type=N span=2.985810e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31329) type=N span=2.986858e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31221) type=N span=2.986858e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31148) type=N span=7.516305e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31236) type=N span=5.302377e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31187) r=0.219000 span=3.141593e0rad chord=4.380000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(31252) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(31199) r=0.374250 span=7.848577e-1rad chord=2.862517e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(31176) r=0.219000 span=3.141593e0rad chord=4.380000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(31149) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31224) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31275) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31247) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31219) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31327) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31267) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31179) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31273) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31294) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31159) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31231) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31342) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31186) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31218) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31266) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31223) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31325) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31303) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(31255) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(31227) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(31334) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(31249) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(31180) r=0.234625 span=3.141593e0rad chord=4.692500e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(31184) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31173) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31339) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23714) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23898) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24128) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24257) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23879) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[2027-01-01T11:53:45Z ERROR draper_step::converter] BUG: BREP #31359 detailed not watertight: 373 boundary edges (5.62%), 20 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Dedup stats: 4320 face vertices → 2245 unique (2075 shared), dedup_rate=48.0%, exact_hits=3826, tolerance_hits=114, misses=2350
+[2027-01-01T11:53:45Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-01T11:53:45Z ERROR draper_step::converter] Edge consistency: 6265/6307 consistent, 42 inconsistent (0.67%), max_dist=3.84e-3
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (446, 446), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (446, 447), dist=2.43e-3, faces=[13, 7]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (444, 444), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (444, 445), dist=2.43e-3, faces=[13, 7]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (442, 442), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (442, 443), dist=2.43e-3, faces=[13, 7]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (440, 440), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (440, 441), dist=2.43e-3, faces=[13, 7]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (437, 437), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:45Z ERROR draper_step::converter]   Inconsistent edge: vertices (437, 439), dist=2.43e-3, faces=[13, 7]
+[EDGE_N trace] step_id=Some(31286) r=0.219000 span=3.141593e0rad chord=4.380000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31254) r=0.234625 span=3.141593e0rad chord=4.692500e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31333) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(31168) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(31331) r=0.219000 span=3.141593e0rad chord=4.380000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31295) type=N span=2.790496e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31264) r=0.234625 span=3.141593e0rad chord=4.692500e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31277) type=N span=2.985810e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31210) type=N span=2.986858e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31245) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(31228) type=N span=3.393084e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31196) type=N span=8.973820e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31166) type=N span=5.308479e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31311) r=0.374250 span=7.847196e-1rad chord=2.862039e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(31208) type=N span=1.390314e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31280) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(31300) type=N span=2.795031e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31192) r=0.234625 span=3.141593e0rad chord=4.692500e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31323) type=N span=1.570028e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31244) type=N span=8.241142e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31324) type=N span=1.459873e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31204) type=N span=1.499230e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31162) type=N span=2.985810e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31335) type=N span=2.985810e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31229) type=N span=2.986858e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31310) type=N span=6.735330e2 hint=56 n_initial=56 refined_passes=2 final_n=111 max_samples=256
+[EDGE_N trace] step_id=Some(31188) type=N span=2.745579e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31313) type=N span=1.475828e2 hint=56 n_initial=56 refined_passes=2 final_n=111 max_samples=256
+[EDGE_N trace] step_id=Some(31232) type=N span=8.988331e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31193) type=N span=2.985810e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31329) type=N span=2.986858e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31221) type=N span=2.986858e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31148) type=N span=7.516305e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31236) type=N span=5.302377e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31187) r=0.219000 span=3.141593e0rad chord=4.380000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31252) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(31199) r=0.374250 span=7.848577e-1rad chord=2.862517e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(31176) r=0.219000 span=3.141593e0rad chord=4.380000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31149) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31224) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31275) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31247) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31219) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31327) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31267) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31179) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31273) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31294) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31159) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31231) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31342) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31186) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31218) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31266) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(31223) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31325) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31303) r=0.327000 span=3.141593e0rad chord=6.540000e-1 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(31255) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(31227) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(31334) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(31249) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(31180) r=0.234625 span=3.141593e0rad chord=4.692500e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(31184) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31173) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(31339) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23714) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23898) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(24128) r=0.406250 span=2.576153e-1rad chord=1.043671e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24257) r=0.375000 span=1.047198e0rad chord=3.750000e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23879) type=N span=3.995121e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[2027-01-01T11:53:47Z ERROR draper_step::converter] BUG: BREP #31359 detailed not watertight: 363 boundary edges (5.00%), 20 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Dedup stats: 4677 face vertices → 2454 unique (2223 shared), dedup_rate=47.5%, exact_hits=4098, tolerance_hits=132, misses=2562
+[2027-01-01T11:53:47Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-01T11:53:47Z ERROR draper_step::converter] Edge consistency: 6897/6941 consistent, 44 inconsistent (0.63%), max_dist=3.84e-3
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (461, 461), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (461, 462), dist=2.43e-3, faces=[13, 7]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (459, 459), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (459, 460), dist=2.43e-3, faces=[13, 7]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (457, 457), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (457, 458), dist=2.43e-3, faces=[13, 7]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (455, 455), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (455, 456), dist=2.43e-3, faces=[13, 7]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (453, 453), dist=2.43e-3, faces=[7, 13]
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Inconsistent edge: vertices (453, 454), dist=2.43e-3, faces=[13, 7]
+[EDGE_N trace] step_id=Some(24120) r=0.187000 span=3.141593e0rad chord=3.740000e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(23948) r=0.217000 span=3.141593e0rad chord=4.340000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24201) r=0.217000 span=3.141593e0rad chord=4.340000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24213) r=0.312500 span=3.141593e0rad chord=6.250000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23777) r=0.312500 span=3.141593e0rad chord=6.250000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23945) r=0.250000 span=3.141593e0rad chord=5.000000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23770) r=0.250000 span=3.141593e0rad chord=5.000000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23891) r=0.250000 span=3.141593e0rad chord=5.000000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23813) r=0.250000 span=3.141593e0rad chord=5.000000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(26707) r=0.312500 span=3.141593e0rad chord=6.250000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23972) r=0.312500 span=3.141593e0rad chord=6.250000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24080) r=0.217000 span=3.141593e0rad chord=4.340000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24017) r=0.217000 span=3.141593e0rad chord=4.340000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23705) r=0.187000 span=3.141593e0rad chord=3.740000e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(24226) r=2.984500 span=3.141593e0rad chord=5.969000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(24132) r=2.984500 span=3.141593e0rad chord=5.969000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(23783) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24156) r=0.062000 span=1.449532e0rad chord=8.220706e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23771) r=2.984500 span=3.141593e0rad chord=5.969000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(24118) r=0.062000 span=1.449532e0rad chord=8.220706e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24163) r=2.984500 span=3.141593e0rad chord=5.969000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(23923) r=0.062000 span=1.570796e0rad chord=8.768124e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23743) r=3.046500 span=3.141593e0rad chord=6.093000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(23855) r=0.062000 span=1.570796e0rad chord=8.768124e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23692) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23719) r=0.131000 span=2.927443e0rad chord=2.604995e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23900) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23789) r=0.131000 span=2.927443e0rad chord=2.604995e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(24001) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23834) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23911) r=0.131000 span=2.927443e0rad chord=2.604995e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23703) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23856) r=0.131000 span=2.927443e0rad chord=2.604995e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(24188) r=2.486000 span=1.570796e0rad chord=3.515735e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(23710) r=2.486000 span=1.570796e0rad chord=3.515735e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(24180) r=3.093500 span=2.154783e-1rad chord=6.652933e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24050) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24232) r=3.093500 span=2.774251e0rad chord=6.082934e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23733) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24039) r=3.062500 span=3.141593e0rad chord=6.125000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(23867) r=3.062500 span=3.141593e0rad chord=6.125000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(24223) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23736) r=2.486000 span=3.141593e0rad chord=4.972000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23957) r=2.486000 span=1.570796e0rad chord=3.515735e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(23768) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24033) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23896) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23774) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23876) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24243) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23829) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(26723) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24057) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23724) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24199) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24157) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23864) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23684) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24032) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24058) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(26760) r=4.500000 span=3.141593e0rad chord=9.000000e0 hint=32 hint_floor=32 src=A n=25 span_budget=on n_span=25
+[EDGE_N trace] step_id=Some(23782) r=4.500000 span=3.141593e0rad chord=9.000000e0 hint=32 hint_floor=32 src=A n=25 span_budget=on n_span=25
+[EDGE_N trace] step_id=Some(24081) r=2.000000 span=3.141593e0rad chord=4.000000e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[EDGE_N trace] step_id=Some(24014) r=2.000000 span=3.141593e0rad chord=4.000000e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[EDGE_N trace] step_id=Some(23949) r=4.500000 span=3.141593e0rad chord=9.000000e0 hint=32 hint_floor=32 src=A n=25 span_budget=on n_span=25
+[EDGE_N trace] step_id=Some(24152) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24206) r=2.000000 span=3.141593e0rad chord=4.000000e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[EDGE_N trace] step_id=Some(23941) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(26812) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24247) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23874) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24239) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24030) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23875) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24166) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23753) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24108) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24087) r=0.750000 span=2.337314e0rad chord=1.380339e0 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(24122) r=2.000000 span=3.141593e0rad chord=4.000000e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[EDGE_N trace] step_id=Some(26624) r=4.500000 span=3.141593e0rad chord=9.000000e0 hint=32 hint_floor=32 src=A n=25 span_budget=on n_span=25
+[EDGE_N trace] step_id=Some(24200) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24093) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23730) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23741) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24214) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23734) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23910) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24031) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23868) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23809) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23779) r=0.750000 span=1.931839e-1rad chord=1.446627e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24227) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24217) r=3.187500 span=4.309566e-1rad chord=1.363069e0 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23773) r=0.750000 span=1.931839e-1rad chord=1.446627e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23869) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23740) r=0.750000 span=2.337314e0rad chord=1.380339e0 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(24183) r=2.486000 span=3.141593e0rad chord=4.972000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(24151) r=3.062500 span=3.141593e0rad chord=6.125000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(24204) r=0.750000 span=8.013151e-1rad chord=5.850358e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(26792) r=0.750000 span=8.013151e-1rad chord=5.850358e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24024) r=3.093500 span=2.774251e0rad chord=6.082934e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23830) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(24203) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24208) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24255) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23888) r=3.093500 span=2.154783e-1rad chord=6.652933e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26775) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26730) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24187) r=2.486000 span=1.570796e0rad chord=3.515735e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(24009) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23727) r=3.062500 span=3.141593e0rad chord=6.125000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(23704) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24062) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23966) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(24051) r=3.046500 span=3.141593e0rad chord=6.093000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(26831) r=0.062000 span=1.449532e0rad chord=8.220706e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26787) r=0.062000 span=1.449532e0rad chord=8.220706e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23857) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24189) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23764) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[2027-01-01T11:53:47Z ERROR draper_step::converter] BUG: BREP #31361 detailed not watertight: 40 boundary edges (0.33%), 0 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:47Z ERROR draper_step::converter]   Dedup stats: 5960 face vertices → 4020 unique (1940 shared), dedup_rate=32.6%, exact_hits=3322, tolerance_hits=416, misses=4010
+[2027-01-01T11:53:47Z ERROR draper_step::converter] Edge consistency: 12058/12058 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[EDGE_N trace] step_id=Some(24226) r=2.984500 span=3.141593e0rad chord=5.969000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(24132) r=2.984500 span=3.141593e0rad chord=5.969000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(23783) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24156) r=0.062000 span=1.449532e0rad chord=8.220706e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23771) r=2.984500 span=3.141593e0rad chord=5.969000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(24118) r=0.062000 span=1.449532e0rad chord=8.220706e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24163) r=2.984500 span=3.141593e0rad chord=5.969000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(23923) r=0.062000 span=1.570796e0rad chord=8.768124e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23743) r=3.046500 span=3.141593e0rad chord=6.093000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(23855) r=0.062000 span=1.570796e0rad chord=8.768124e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23692) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23719) r=0.131000 span=2.927443e0rad chord=2.604995e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23900) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23789) r=0.131000 span=2.927443e0rad chord=2.604995e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24001) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23834) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23911) r=0.131000 span=2.927443e0rad chord=2.604995e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23703) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23856) r=0.131000 span=2.927443e0rad chord=2.604995e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24188) r=2.486000 span=1.570796e0rad chord=3.515735e0 hint=32 hint_floor=32 src=A n=14 span_budget=on n_span=14
+[EDGE_N trace] step_id=Some(23710) r=2.486000 span=1.570796e0rad chord=3.515735e0 hint=32 hint_floor=32 src=A n=14 span_budget=on n_span=14
+[EDGE_N trace] step_id=Some(24180) r=3.093500 span=2.154783e-1rad chord=6.652933e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24050) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24232) r=3.093500 span=2.774251e0rad chord=6.082934e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23733) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24039) r=3.062500 span=3.141593e0rad chord=6.125000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(23867) r=3.062500 span=3.141593e0rad chord=6.125000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(24223) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23736) r=2.486000 span=3.141593e0rad chord=4.972000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23957) r=2.486000 span=1.570796e0rad chord=3.515735e0 hint=32 hint_floor=32 src=A n=14 span_budget=on n_span=14
+[EDGE_N trace] step_id=Some(23768) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24033) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23896) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23774) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23876) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24243) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23829) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(26723) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24057) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23724) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24199) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24157) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23864) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23684) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24032) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24058) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(26760) r=4.500000 span=3.141593e0rad chord=9.000000e0 hint=32 hint_floor=32 src=A n=35 span_budget=on n_span=35
+[EDGE_N trace] step_id=Some(23782) r=4.500000 span=3.141593e0rad chord=9.000000e0 hint=32 hint_floor=32 src=A n=35 span_budget=on n_span=35
+[EDGE_N trace] step_id=Some(24081) r=2.000000 span=3.141593e0rad chord=4.000000e0 hint=32 hint_floor=32 src=A n=24 span_budget=on n_span=24
+[EDGE_N trace] step_id=Some(24014) r=2.000000 span=3.141593e0rad chord=4.000000e0 hint=32 hint_floor=32 src=A n=24 span_budget=on n_span=24
+[EDGE_N trace] step_id=Some(23949) r=4.500000 span=3.141593e0rad chord=9.000000e0 hint=32 hint_floor=32 src=A n=35 span_budget=on n_span=35
+[EDGE_N trace] step_id=Some(24152) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24206) r=2.000000 span=3.141593e0rad chord=4.000000e0 hint=32 hint_floor=32 src=A n=24 span_budget=on n_span=24
+[EDGE_N trace] step_id=Some(23941) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(26812) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24247) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23874) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24239) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24030) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23875) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24166) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23753) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24108) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24087) r=0.750000 span=2.337314e0rad chord=1.380339e0 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(24122) r=2.000000 span=3.141593e0rad chord=4.000000e0 hint=32 hint_floor=32 src=A n=24 span_budget=on n_span=24
+[EDGE_N trace] step_id=Some(26624) r=4.500000 span=3.141593e0rad chord=9.000000e0 hint=32 hint_floor=32 src=A n=35 span_budget=on n_span=35
+[EDGE_N trace] step_id=Some(24200) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24093) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23730) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23741) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24214) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23734) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23910) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24031) r=0.375000 span=3.141593e0rad chord=7.500000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23868) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23809) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23779) r=0.750000 span=1.931839e-1rad chord=1.446627e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24227) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24217) r=3.187500 span=4.309566e-1rad chord=1.363069e0 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23773) r=0.750000 span=1.931839e-1rad chord=1.446627e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23869) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23740) r=0.750000 span=2.337314e0rad chord=1.380339e0 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(24183) r=2.486000 span=3.141593e0rad chord=4.972000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(24151) r=3.062500 span=3.141593e0rad chord=6.125000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(24204) r=0.750000 span=8.013151e-1rad chord=5.850358e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(26792) r=0.750000 span=8.013151e-1rad chord=5.850358e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(24024) r=3.093500 span=2.774251e0rad chord=6.082934e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23830) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(24203) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24208) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24255) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23888) r=3.093500 span=2.154783e-1rad chord=6.652933e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26775) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26730) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24187) r=2.486000 span=1.570796e0rad chord=3.515735e0 hint=32 hint_floor=32 src=A n=14 span_budget=on n_span=14
+[EDGE_N trace] step_id=Some(24009) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23727) r=3.062500 span=3.141593e0rad chord=6.125000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(23704) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24062) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23966) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(24051) r=3.046500 span=3.141593e0rad chord=6.093000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(26831) r=0.062000 span=1.449532e0rad chord=8.220706e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26787) r=0.062000 span=1.449532e0rad chord=8.220706e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23857) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24189) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23764) r=2.512000 span=3.141593e0rad chord=5.024000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[2027-01-01T11:53:49Z ERROR draper_step::converter] BUG: BREP #31361 detailed not watertight: 30 boundary edges (0.17%), 0 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:49Z ERROR draper_step::converter]   Dedup stats: 8410 face vertices → 5944 unique (2466 shared), dedup_rate=29.3%, exact_hits=4000, tolerance_hits=655, misses=5936
+[2027-01-01T11:53:49Z ERROR draper_step::converter] Edge consistency: 17841/17841 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[EDGE_N trace] step_id=Some(26629) r=2.953000 span=3.141593e0rad chord=5.906000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(24028) r=2.953000 span=3.141593e0rad chord=5.906000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(26674) r=2.953000 span=3.141593e0rad chord=5.906000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(26741) r=0.062000 span=1.236668e0rad chord=7.188014e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23921) type=N span=5.000040e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23979) type=N span=4.999638e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24022) r=0.062000 span=1.236549e0rad chord=7.187409e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26743) r=0.375000 span=1.525342e0rad chord=5.181414e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(26739) type=N span=5.944662e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23800) r=2.578000 span=2.826470e0rad chord=5.092132e0 hint=32 hint_floor=32 src=A n=18 span_budget=on n_span=18
+[EDGE_N trace] step_id=Some(23787) type=N span=1.369792e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23930) r=0.375000 span=1.525238e0rad chord=5.181131e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23854) r=2.250000 span=1.276841e-1rad chord=2.870941e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24205) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23980) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23758) r=3.015500 span=3.141593e0rad chord=6.031000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(24063) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24035) r=2.375000 span=3.141593e0rad chord=4.750000e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(26663) r=0.500000 span=1.570796e0rad chord=7.071068e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(24244) r=2.875000 span=1.464365e0rad chord=3.843842e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(24246) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23877) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26670) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24184) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24161) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23796) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23836) r=2.875000 span=1.464365e0rad chord=3.843842e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(24117) r=0.500000 span=1.570796e0rad chord=7.071068e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23728) r=2.375000 span=9.480489e-1rad chord=2.168236e0 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23826) r=2.875000 span=1.369370e0rad chord=3.636466e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(24131) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23917) type=N span=3.715309e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24052) type=N span=3.166352e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23731) r=2.875000 span=3.141593e0rad chord=5.750000e0 hint=32 hint_floor=32 src=A n=20 span_budget=on n_span=20
+[EDGE_N trace] step_id=Some(24186) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24145) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23907) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23963) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23991) r=2.875000 span=1.369370e0rad chord=3.636466e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(24007) r=2.875000 span=1.369370e0rad chord=3.636466e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(23843) r=2.875000 span=1.369370e0rad chord=3.636466e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(24089) r=0.062000 span=1.544616e0rad chord=8.652602e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24229) r=0.062000 span=1.544670e0rad chord=8.652840e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24078) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24076) r=0.062000 span=1.464365e0rad chord=8.289329e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24060) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26786) r=0.062000 span=1.464365e0rad chord=8.289329e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26793) r=2.375000 span=8.014593e-1rad chord=1.852929e0 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(23701) type=N span=2.051705e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23790) type=N span=1.812502e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23904) type=N span=3.715291e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23839) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23947) r=0.094000 span=6.122366e-1rad chord=5.665562e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(26754) r=0.094000 span=1.369370e0rad chord=1.188966e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24149) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24137) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24055) r=0.094000 span=1.369370e0rad chord=1.188966e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24082) r=0.094000 span=6.122366e-1rad chord=5.665562e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23818) r=0.062000 span=1.464365e0rad chord=8.289329e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23977) r=0.062000 span=1.464365e0rad chord=8.289329e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23754) r=0.062000 span=1.544670e0rad chord=8.652840e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26745) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23791) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23987) type=N span=1.570796e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24237) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24228) r=0.062000 span=1.466127e0rad chord=8.297453e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26819) r=0.062000 span=1.108211e0rad chord=6.524667e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24048) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23685) r=0.062000 span=1.108474e0rad chord=6.526053e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24036) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23846) type=N span=2.248517e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24037) type=N span=5.369120e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24127) r=2.250000 span=1.266358e0rad chord=2.662698e0 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24008) type=N span=8.868428e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23960) type=N span=1.773638e-4 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26714) r=2.250000 span=2.099758e0rad chord=3.903134e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(23752) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24010) r=2.250000 span=2.099758e0rad chord=3.903134e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(23883) type=N span=1.749676e-4 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26774) r=2.250000 span=2.191607e-1rad chord=4.921253e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24116) r=2.250000 span=4.188790e0rad chord=3.897114e0 hint=32 hint_floor=32 src=A n=24 span_budget=on n_span=24
+[EDGE_N trace] step_id=Some(23729) type=N span=2.357154e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24111) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23695) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23849) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[2027-01-01T11:53:50Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8605404316897562, y: -1.8334088748856807, z: 0.5134439897394518 }, error=1.01e-4, brute_force_error=1.01e-4
+[2027-01-01T11:53:50Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8757910948028353, y: -1.7939417575568797, z: 0.506051465382928 }, error=1.08e-4, brute_force_error=1.08e-4
+[2027-01-01T11:53:50Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8765823611906214, y: -1.791877532205568, z: 0.5057569582140999 }, error=1.04e-4, brute_force_error=1.04e-4
+[EDGE_N trace] step_id=Some(24099) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23892) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24225) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23908) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24004) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[2027-01-01T11:53:51Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.877060687201265, y: -1.7907038172575405, z: -0.5055828704744858 }, error=1.18e-4, brute_force_error=1.18e-4
+[2027-01-01T11:53:51Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8679854246225958, y: -1.8142543925613595, z: -0.509406836401121 }, error=1.45e-4, brute_force_error=1.45e-4
+[2027-01-01T11:53:51Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.86423604346934, y: -1.8239204905249125, z: -0.5113284565836089 }, error=1.34e-4, brute_force_error=1.34e-4
+[EDGE_N trace] step_id=Some(24265) type=N span=2.359528e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24173) r=0.062000 span=1.108211e0rad chord=6.524667e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23702) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23872) r=0.062000 span=1.466127e0rad chord=8.297453e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23913) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23803) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23886) type=N span=1.570796e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24126) type=N span=1.570796e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23844) type=N span=1.570796e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23862) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26740) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24083) r=2.250000 span=1.276841e-1rad chord=2.870941e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23940) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23845) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23971) r=5.676556 span=1.303771e-3rad chord=7.400929e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23884) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23958) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24198) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23982) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23711) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23865) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24240) r=0.094000 span=1.247488e0rad chord=1.098067e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23878) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24143) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23914) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23955) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24084) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24107) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23975) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23825) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23697) r=3.015500 span=3.141593e0rad chord=6.031000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(23915) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24046) r=0.094000 span=1.247488e0rad chord=1.098067e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24262) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26742) r=0.375000 span=1.498780e0rad chord=5.108941e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(26794) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26771) r=0.375000 span=1.498780e0rad chord=5.108941e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(26638) r=0.375000 span=1.489970e0rad chord=5.084706e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23953) type=N span=4.055338e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24023) r=0.375000 span=1.488722e0rad chord=5.081265e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(24172) r=0.375000 span=1.489970e0rad chord=5.084706e-1 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23967) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24064) type=N span=8.630208e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23715) r=0.094000 span=8.431572e-1rad chord=7.692985e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24000) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24088) r=0.094000 span=8.431572e-1rad chord=7.692986e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24170) r=0.031000 span=1.236656e0rad chord=3.593976e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23778) r=0.031000 span=1.236656e0rad chord=3.593976e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24090) type=N span=4.999960e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24079) type=N span=5.000362e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23847) r=2.953000 span=3.141593e0rad chord=5.906000e0 hint=32 hint_floor=32 src=A n=21 span_budget=on n_span=21
+[EDGE_N trace] step_id=Some(23944) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24115) type=N span=4.895735e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[2027-01-01T11:53:54Z ERROR draper_step::converter] BUG: BREP #27977 detailed not watertight: 88 boundary edges (0.32%), 6 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Dedup stats: 14658 face vertices → 9251 unique (5407 shared), dedup_rate=36.9%, exact_hits=9832, tolerance_hits=894, misses=9238
+[2027-01-01T11:53:54Z ERROR draper_step::converter] Edge consistency: 27641/27660 consistent, 19 inconsistent (0.07%), max_dist=2.60e-3
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (5333, 5333), dist=2.60e-3, faces=[44, 53]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (5333, 5339), dist=2.54e-3, faces=[53, 44]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (6844, 6844), dist=1.67e-3, faces=[51, 53]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (6844, 6846), dist=1.53e-3, faces=[53, 51]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (6844, 6846), dist=1.40e-3, faces=[53, 51]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (1518, 3776), dist=2.54e-4, faces=[29, 28]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (1518, 1518), dist=2.54e-4, faces=[29, 28]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (1518, 3777), dist=1.80e-4, faces=[29, 28]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (3877, 3878), dist=1.25e-4, faces=[38, 28]
+[2027-01-01T11:53:54Z ERROR draper_step::converter]   Inconsistent edge: vertices (3877, 3877), dist=1.25e-4, faces=[28, 38]
+[EDGE_N trace] step_id=Some(26629) r=2.953000 span=3.141593e0rad chord=5.906000e0 hint=32 hint_floor=32 src=A n=28 span_budget=on n_span=28
+[EDGE_N trace] step_id=Some(24028) r=2.953000 span=3.141593e0rad chord=5.906000e0 hint=32 hint_floor=32 src=A n=28 span_budget=on n_span=28
+[EDGE_N trace] step_id=Some(26674) r=2.953000 span=3.141593e0rad chord=5.906000e0 hint=32 hint_floor=32 src=A n=28 span_budget=on n_span=28
+[EDGE_N trace] step_id=Some(26741) r=0.062000 span=1.236668e0rad chord=7.188014e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23921) type=N span=5.000040e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23979) type=N span=4.999638e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24022) r=0.062000 span=1.236549e0rad chord=7.187409e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26743) r=0.375000 span=1.525342e0rad chord=5.181414e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(26739) type=N span=5.944662e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23800) r=2.578000 span=2.826470e0rad chord=5.092132e0 hint=32 hint_floor=32 src=A n=24 span_budget=on n_span=24
+[EDGE_N trace] step_id=Some(23787) type=N span=1.369792e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23930) r=0.375000 span=1.525238e0rad chord=5.181131e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(23854) r=2.250000 span=1.276841e-1rad chord=2.870941e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(24205) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23980) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23758) r=3.015500 span=3.141593e0rad chord=6.031000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(24063) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24035) r=2.375000 span=3.141593e0rad chord=4.750000e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(26663) r=0.500000 span=1.570796e0rad chord=7.071068e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24244) r=2.875000 span=1.464365e0rad chord=3.843842e0 hint=32 hint_floor=32 src=A n=14 span_budget=on n_span=14
+[EDGE_N trace] step_id=Some(24246) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23877) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26670) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24184) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24161) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23796) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23836) r=2.875000 span=1.464365e0rad chord=3.843842e0 hint=32 hint_floor=32 src=A n=14 span_budget=on n_span=14
+[EDGE_N trace] step_id=Some(24117) r=0.500000 span=1.570796e0rad chord=7.071068e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23728) r=2.375000 span=9.480489e-1rad chord=2.168236e0 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23826) r=2.875000 span=1.369370e0rad chord=3.636466e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(24131) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23917) type=N span=3.715309e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24052) type=N span=3.166352e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23731) r=2.875000 span=3.141593e0rad chord=5.750000e0 hint=32 hint_floor=32 src=A n=28 span_budget=on n_span=28
+[EDGE_N trace] step_id=Some(24186) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24145) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23907) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23963) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23991) r=2.875000 span=1.369370e0rad chord=3.636466e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(24007) r=2.875000 span=1.369370e0rad chord=3.636466e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(23843) r=2.875000 span=1.369370e0rad chord=3.636466e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(24089) r=0.062000 span=1.544616e0rad chord=8.652602e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24229) r=0.062000 span=1.544670e0rad chord=8.652840e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24078) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24076) r=0.062000 span=1.464365e0rad chord=8.289329e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24060) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26786) r=0.062000 span=1.464365e0rad chord=8.289329e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26793) r=2.375000 span=8.014593e-1rad chord=1.852929e0 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23701) type=N span=2.051705e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23790) type=N span=1.812502e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23904) type=N span=3.715291e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23839) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23947) r=0.094000 span=6.122366e-1rad chord=5.665562e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(26754) r=0.094000 span=1.369370e0rad chord=1.188966e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24149) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24137) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24055) r=0.094000 span=1.369370e0rad chord=1.188966e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24082) r=0.094000 span=6.122366e-1rad chord=5.665562e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23818) r=0.062000 span=1.464365e0rad chord=8.289329e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23977) r=0.062000 span=1.464365e0rad chord=8.289329e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23754) r=0.062000 span=1.544670e0rad chord=8.652840e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26745) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23791) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23987) type=N span=1.570796e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24237) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24228) r=0.062000 span=1.466127e0rad chord=8.297453e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(26819) r=0.062000 span=1.108211e0rad chord=6.524667e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24048) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23685) r=0.062000 span=1.108474e0rad chord=6.526053e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24036) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23846) type=N span=2.248517e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24037) type=N span=5.369120e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24127) r=2.250000 span=1.266358e0rad chord=2.662698e0 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24008) type=N span=8.868428e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23960) type=N span=1.773638e-4 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26714) r=2.250000 span=2.099758e0rad chord=3.903134e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[EDGE_N trace] step_id=Some(23752) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24010) r=2.250000 span=2.099758e0rad chord=3.903134e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[EDGE_N trace] step_id=Some(23883) type=N span=1.749676e-4 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26774) r=2.250000 span=2.191607e-1rad chord=4.921253e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24116) r=2.250000 span=4.188790e0rad chord=3.897114e0 hint=32 hint_floor=32 src=A n=33 span_budget=on n_span=33
+[EDGE_N trace] step_id=Some(23729) type=N span=2.357154e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24111) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23695) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23849) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[2027-01-01T11:53:55Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8605404316897562, y: -1.8334088748856807, z: 0.5134439897394518 }, error=1.01e-4, brute_force_error=1.01e-4
+[2027-01-01T11:53:55Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8757910948028353, y: -1.7939417575568797, z: 0.506051465382928 }, error=1.08e-4, brute_force_error=1.08e-4
+[2027-01-01T11:53:55Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8765823611906214, y: -1.791877532205568, z: 0.5057569582140999 }, error=1.04e-4, brute_force_error=1.04e-4
+[EDGE_N trace] step_id=Some(24099) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23892) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24225) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23908) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24004) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[2027-01-01T11:53:55Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.877060687201265, y: -1.7907038172575405, z: -0.5055828704744858 }, error=1.18e-4, brute_force_error=1.18e-4
+[2027-01-01T11:53:55Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8679854246225958, y: -1.8142543925613595, z: -0.509406836401121 }, error=1.45e-4, brute_force_error=1.45e-4
+[2027-01-01T11:53:55Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.86423604346934, y: -1.8239204905249125, z: -0.5113284565836089 }, error=1.34e-4, brute_force_error=1.34e-4
+[EDGE_N trace] step_id=Some(24265) type=N span=2.359528e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24173) r=0.062000 span=1.108211e0rad chord=6.524667e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23702) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23872) r=0.062000 span=1.466127e0rad chord=8.297453e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23913) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23803) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23886) type=N span=1.570796e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24126) type=N span=1.570796e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23844) type=N span=1.570796e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23862) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26740) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24083) r=2.250000 span=1.276841e-1rad chord=2.870941e-1 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23940) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23845) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23971) r=5.676556 span=1.303771e-3rad chord=7.400929e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23884) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23958) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24198) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23982) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23711) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23865) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24240) r=0.094000 span=1.247488e0rad chord=1.098067e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23878) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24143) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23914) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23955) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24084) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24107) r=0.094000 span=1.570796e0rad chord=1.329361e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23975) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23825) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23697) r=3.015500 span=3.141593e0rad chord=6.031000e0 hint=32 hint_floor=32 src=A n=29 span_budget=on n_span=29
+[EDGE_N trace] step_id=Some(23915) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24046) r=0.094000 span=1.247488e0rad chord=1.098067e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24262) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26742) r=0.375000 span=1.498780e0rad chord=5.108941e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(26794) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(26771) r=0.375000 span=1.498780e0rad chord=5.108941e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(26638) r=0.375000 span=1.489970e0rad chord=5.084706e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(23953) type=N span=4.055338e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24023) r=0.375000 span=1.488722e0rad chord=5.081265e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(24172) r=0.375000 span=1.489970e0rad chord=5.084706e-1 hint=32 hint_floor=32 src=A n=6 span_budget=on n_span=6
+[EDGE_N trace] step_id=Some(23967) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24064) type=N span=8.630208e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23715) r=0.094000 span=8.431572e-1rad chord=7.692985e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24000) type=N span=5.000000e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24088) r=0.094000 span=8.431572e-1rad chord=7.692986e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24170) r=0.031000 span=1.236656e0rad chord=3.593976e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23778) r=0.031000 span=1.236656e0rad chord=3.593976e-2 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24090) type=N span=4.999960e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24079) type=N span=5.000362e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23847) r=2.953000 span=3.141593e0rad chord=5.906000e0 hint=32 hint_floor=32 src=A n=28 span_budget=on n_span=28
+[EDGE_N trace] step_id=Some(23944) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24115) type=N span=4.895735e-1 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[2027-01-01T11:53:59Z ERROR draper_step::converter] BUG: BREP #27977 detailed not watertight: 198 boundary edges (0.68%), 5 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Dedup stats: 15219 face vertices → 9658 unique (5561 shared), dedup_rate=36.5%, exact_hits=10106, tolerance_hits=761, misses=9649
+[2027-01-01T11:53:59Z ERROR draper_step::converter] Edge consistency: 28708/29665 consistent, 957 inconsistent (3.23%), max_dist=3.91e-3
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4021), dist=3.68e-3, faces=[29, 28]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4017), dist=2.96e-3, faces=[29, 28]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4013), dist=2.25e-3, faces=[29, 28]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4009), dist=1.53e-3, faces=[29, 28]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4007), dist=8.52e-4, faces=[28, 29]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4005), dist=8.13e-4, faces=[29, 28]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4006), dist=6.84e-4, faces=[28, 29]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4005), dist=5.24e-4, faces=[28, 29]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 4004), dist=3.81e-4, faces=[28, 29]
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Inconsistent edge: vertices (1313, 1313), dist=1.27e-4, faces=[29, 28]
+[EDGE_N trace] step_id=Some(24094) r=3.484000 span=3.123653e0rad chord=6.967720e0 hint=32 hint_floor=32 src=A n=22 span_budget=on n_span=22
+[EDGE_N trace] step_id=Some(26659) r=3.484000 span=3.123653e0rad chord=6.967720e0 hint=32 hint_floor=32 src=A n=22 span_budget=on n_span=22
+[EDGE_N trace] step_id=Some(24021) r=2.503000 span=3.116620e0rad chord=5.005610e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23823) r=2.503000 span=3.116620e0rad chord=5.005610e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(24222) r=3.356186 span=2.378276e0rad chord=6.229406e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[EDGE_N trace] step_id=Some(24074) r=0.375000 span=8.510910e-1rad chord=3.096133e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(24174) r=3.484000 span=2.340662e0rad chord=6.416690e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[EDGE_N trace] step_id=Some(24241) type=N span=8.867294e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24141) r=0.343500 span=3.141593e0rad chord=6.870000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(24158) r=0.343500 span=3.141593e0rad chord=6.870000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23721) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23755) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24027) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23788) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24119) r=0.226500 span=3.141593e0rad chord=4.530000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24266) r=0.226500 span=3.141593e0rad chord=4.530000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23709) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23786) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23998) r=0.226500 span=3.141593e0rad chord=4.530000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24165) r=0.226500 span=3.141593e0rad chord=4.530000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23827) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23766) r=0.343500 span=3.141593e0rad chord=6.870000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(23759) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(24148) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(23824) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=7 span_budget=on n_span=7
+[EDGE_N trace] step_id=Some(26751) r=3.484000 span=3.490237e-1rad chord=1.209836e0 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24065) type=N span=8.056870e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24182) r=3.356186 span=3.630127e-1rad chord=1.211660e0 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23726) type=N span=8.183236e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24123) r=0.343500 span=3.141593e0rad chord=6.870000e-1 hint=32 hint_floor=32 src=A n=8 span_budget=on n_span=8
+[EDGE_N trace] step_id=Some(26623) r=2.503000 span=3.116620e0rad chord=5.005610e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(23956) r=3.356186 span=3.122969e0rad chord=6.712081e0 hint=32 hint_floor=32 src=A n=22 span_budget=on n_span=22
+[EDGE_N trace] step_id=Some(24091) type=N span=8.056131e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23863) r=2.503000 span=3.116620e0rad chord=5.005610e0 hint=32 hint_floor=32 src=A n=19 span_budget=on n_span=19
+[EDGE_N trace] step_id=Some(24135) r=3.484000 span=3.490237e-1rad chord=1.209836e0 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23732) r=3.484000 span=2.340662e0rad chord=6.416690e0 hint=32 hint_floor=32 src=A n=17 span_budget=on n_span=17
+[2027-01-01T11:53:59Z ERROR draper_step::converter] BUG: BREP #31357 detailed not watertight: 3 boundary edges (0.10%), 0 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Dedup stats: 1698 face vertices → 997 unique (701 shared), dedup_rate=41.3%, exact_hits=1252, tolerance_hits=119, misses=997
+[2027-01-01T11:53:59Z ERROR draper_step::converter] Edge consistency: 2988/2988 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[EDGE_N trace] step_id=Some(24094) r=3.484000 span=3.123653e0rad chord=6.967720e0 hint=32 hint_floor=32 src=A n=31 span_budget=on n_span=31
+[EDGE_N trace] step_id=Some(26659) r=3.484000 span=3.123653e0rad chord=6.967720e0 hint=32 hint_floor=32 src=A n=31 span_budget=on n_span=31
+[EDGE_N trace] step_id=Some(24021) r=2.503000 span=3.116620e0rad chord=5.005610e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23823) r=2.503000 span=3.116620e0rad chord=5.005610e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(24222) r=3.356186 span=2.378276e0rad chord=6.229406e0 hint=32 hint_floor=32 src=A n=23 span_budget=on n_span=23
+[EDGE_N trace] step_id=Some(24074) r=0.375000 span=8.510910e-1rad chord=3.096133e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(24174) r=3.484000 span=2.340662e0rad chord=6.416690e0 hint=32 hint_floor=32 src=A n=23 span_budget=on n_span=23
+[EDGE_N trace] step_id=Some(24241) type=N span=8.867294e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24141) r=0.343500 span=3.141593e0rad chord=6.870000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(24158) r=0.343500 span=3.141593e0rad chord=6.870000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23721) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23755) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(24027) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23788) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(24119) r=0.226500 span=3.141593e0rad chord=4.530000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(24266) r=0.226500 span=3.141593e0rad chord=4.530000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23709) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23786) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23998) r=0.226500 span=3.141593e0rad chord=4.530000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(24165) r=0.226500 span=3.141593e0rad chord=4.530000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23827) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23766) r=0.343500 span=3.141593e0rad chord=6.870000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(23759) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(24148) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23824) r=0.257500 span=3.141593e0rad chord=5.150000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(26751) r=3.484000 span=3.490237e-1rad chord=1.209836e0 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(24065) type=N span=8.056870e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24182) r=3.356186 span=3.630127e-1rad chord=1.211660e0 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23726) type=N span=8.183236e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24123) r=0.343500 span=3.141593e0rad chord=6.870000e-1 hint=32 hint_floor=32 src=A n=11 span_budget=on n_span=11
+[EDGE_N trace] step_id=Some(26623) r=2.503000 span=3.116620e0rad chord=5.005610e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(23956) r=3.356186 span=3.122969e0rad chord=6.712081e0 hint=32 hint_floor=32 src=A n=30 span_budget=on n_span=30
+[EDGE_N trace] step_id=Some(24091) type=N span=8.056131e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23863) r=2.503000 span=3.116620e0rad chord=5.005610e0 hint=32 hint_floor=32 src=A n=26 span_budget=on n_span=26
+[EDGE_N trace] step_id=Some(24135) r=3.484000 span=3.490237e-1rad chord=1.209836e0 hint=32 hint_floor=32 src=A n=5 span_budget=on n_span=5
+[EDGE_N trace] step_id=Some(23732) r=3.484000 span=2.340662e0rad chord=6.416690e0 hint=32 hint_floor=32 src=A n=23 span_budget=on n_span=23
+[2027-01-01T11:53:59Z ERROR draper_step::converter] BUG: BREP #31357 detailed not watertight: 6 boundary edges (0.13%), 0 non-manifold (tol=3.92e-5)
+[2027-01-01T11:53:59Z ERROR draper_step::converter]   Dedup stats: 2433 face vertices → 1554 unique (879 shared), dedup_rate=36.1%, exact_hits=1476, tolerance_hits=215, misses=1554
+[2027-01-01T11:53:59Z ERROR draper_step::converter] Edge consistency: 4662/4662 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[EDGE_N trace] step_id=Some(23918) r=0.500500 span=3.141593e0rad chord=1.001000e0 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23756) r=0.562500 span=3.141593e0rad chord=1.125000e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(23969) r=0.562500 span=3.141593e0rad chord=1.125000e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(23952) r=0.453000 span=3.141593e0rad chord=9.060000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(24249) r=0.453000 span=3.141593e0rad chord=9.060000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23925) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24026) type=N span=4.139935e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23772) r=0.517650 span=6.597383e-2rad chord=3.414516e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23866) type=N span=8.627607e-4 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23899) type=N span=4.140580e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23837) type=N span=4.139024e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23919) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23700) type=N span=4.138326e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23994) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24112) type=N span=4.141035e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23981) type=N span=4.139024e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24130) type=N span=4.139855e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23974) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24069) type=N span=4.141131e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23959) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24234) type=N span=4.140555e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24054) type=N span=4.139024e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23691) type=N span=4.140327e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24167) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24002) type=N span=4.141183e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23811) r=0.517650 span=7.195725e-1rad chord=3.645024e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23873) type=N span=3.190650e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24020) type=N span=4.139558e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23718) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24013) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23835) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23804) type=N span=4.139879e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24139) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23861) type=N span=4.140987e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24005) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23895) type=N span=4.140834e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24034) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23713) type=N span=4.140006e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24231) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23693) type=N span=4.141196e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23761) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24019) type=N span=4.140201e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24235) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24085) type=N span=4.140658e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23716) type=N span=2.962247e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23838) type=N span=9.434984e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23986) type=N span=2.965337e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23924) r=0.517650 span=7.849575e-1rad chord=3.959814e-1 hint=32 hint_floor=32 src=A n=3 span_budget=on n_span=3
+[EDGE_N trace] step_id=Some(23943) type=N span=3.088985e3 hint=56 n_initial=56 refined_passes=3 final_n=221 max_samples=256
+[EDGE_N trace] step_id=Some(23785) type=N span=2.964822e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24103) type=N span=1.552203e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24155) type=N span=4.735810e2 hint=56 n_initial=56 refined_passes=3 final_n=221 max_samples=256
+[2027-01-01T11:54:01Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.18027431363492585, y: 0.43540029588338314, z: -2.351683600014694e-16 }, error=6.25e-2, brute_force_error=6.25e-2
+[2027-01-01T11:54:01Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.287155286908896, y: 0.37364980398760306, z: 0.002986363636362302 }, error=6.25e-2, brute_force_error=1.43e-1
+[2027-01-01T11:54:01Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.37433738204930744, y: 0.2862646407389766, z: 0.005972727272726561 }, error=6.25e-2, brute_force_error=7.14e-2
+[2027-01-01T11:54:01Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.43583831353221214, y: 0.17923649318353307, z: 0.008959090909089945 }, error=6.25e-2, brute_force_error=7.14e-2
+[EDGE_N trace] step_id=Some(26679) type=N span=9.452430e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24193) type=N span=2.961332e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24042) type=N span=2.586236e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24040) r=0.453000 span=3.141593e0rad chord=9.060000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(26634) r=0.453000 span=3.141593e0rad chord=9.060000e-1 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[EDGE_N trace] step_id=Some(23815) r=0.562500 span=3.141593e0rad chord=1.125000e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(26665) r=0.562500 span=3.141593e0rad chord=1.125000e0 hint=32 hint_floor=32 src=A n=10 span_budget=on n_span=10
+[EDGE_N trace] step_id=Some(23690) r=0.500500 span=3.141593e0rad chord=1.001000e0 hint=32 hint_floor=32 src=A n=9 span_budget=on n_span=9
+[2027-01-01T11:54:01Z ERROR draper_step::converter] BUG: BREP #31360 detailed not watertight: 573 boundary edges (6.21%), 2 non-manifold (tol=3.92e-5)
+[2027-01-01T11:54:01Z ERROR draper_step::converter]   Dedup stats: 6076 face vertices → 3259 unique (2817 shared), dedup_rate=46.4%, exact_hits=4912, tolerance_hits=36, misses=3600
+[2027-01-01T11:54:01Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-01T11:54:01Z ERROR draper_step::converter] Edge consistency: 8648/8648 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[EDGE_N trace] step_id=Some(23918) r=0.500500 span=3.141593e0rad chord=1.001000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(23756) r=0.562500 span=3.141593e0rad chord=1.125000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(23969) r=0.562500 span=3.141593e0rad chord=1.125000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(23952) r=0.453000 span=3.141593e0rad chord=9.060000e-1 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(24249) r=0.453000 span=3.141593e0rad chord=9.060000e-1 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(23925) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24026) type=N span=4.139935e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23772) r=0.517650 span=6.597383e-2rad chord=3.414516e-2 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(23866) type=N span=8.627607e-4 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23899) type=N span=4.140580e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23837) type=N span=4.139024e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23919) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23700) type=N span=4.138326e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23994) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24112) type=N span=4.141035e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23981) type=N span=4.139024e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24130) type=N span=4.139855e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23974) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24069) type=N span=4.141131e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23959) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24234) type=N span=4.140555e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24054) type=N span=4.139024e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23691) type=N span=4.140327e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24167) type=N span=4.139025e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24002) type=N span=4.141183e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23811) r=0.517650 span=7.195725e-1rad chord=3.645024e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23873) type=N span=3.190650e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24020) type=N span=4.139558e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23718) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24013) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23835) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23804) type=N span=4.139879e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24139) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23861) type=N span=4.140987e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24005) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23895) type=N span=4.140834e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24034) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23713) type=N span=4.140006e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24231) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23693) type=N span=4.141196e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23761) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24019) type=N span=4.140201e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24235) type=N span=4.139986e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24085) type=N span=4.140658e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23716) type=N span=2.962247e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23838) type=N span=9.434984e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23986) type=N span=2.965337e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(23924) r=0.517650 span=7.849575e-1rad chord=3.959814e-1 hint=32 hint_floor=32 src=A n=4 span_budget=on n_span=4
+[EDGE_N trace] step_id=Some(23943) type=N span=3.088985e3 hint=56 n_initial=56 refined_passes=3 final_n=221 max_samples=256
+[EDGE_N trace] step_id=Some(23785) type=N span=2.964822e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24103) type=N span=1.552203e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24155) type=N span=4.735810e2 hint=56 n_initial=56 refined_passes=3 final_n=221 max_samples=256
+[2027-01-01T11:54:02Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.18027431363492585, y: 0.43540029588338314, z: -2.351683600014694e-16 }, error=6.25e-2, brute_force_error=6.25e-2
+[2027-01-01T11:54:02Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.287155286908896, y: 0.37364980398760306, z: 0.002986363636362302 }, error=6.25e-2, brute_force_error=1.43e-1
+[2027-01-01T11:54:02Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.37433738204930744, y: 0.2862646407389766, z: 0.005972727272726561 }, error=6.25e-2, brute_force_error=7.14e-2
+[2027-01-01T11:54:02Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.43583831353221214, y: 0.17923649318353307, z: 0.008959090909089945 }, error=6.25e-2, brute_force_error=7.14e-2
+[EDGE_N trace] step_id=Some(26679) type=N span=9.452430e-3 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24193) type=N span=2.961332e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24042) type=N span=2.586236e-2 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(24040) r=0.453000 span=3.141593e0rad chord=9.060000e-1 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(26634) r=0.453000 span=3.141593e0rad chord=9.060000e-1 hint=32 hint_floor=32 src=A n=12 span_budget=on n_span=12
+[EDGE_N trace] step_id=Some(23815) r=0.562500 span=3.141593e0rad chord=1.125000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(26665) r=0.562500 span=3.141593e0rad chord=1.125000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[EDGE_N trace] step_id=Some(23690) r=0.500500 span=3.141593e0rad chord=1.001000e0 hint=32 hint_floor=32 src=A n=13 span_budget=on n_span=13
+[2027-01-01T11:54:03Z ERROR draper_step::converter] BUG: BREP #31360 detailed not watertight: 569 boundary edges (6.27%), 2 non-manifold (tol=3.92e-5)
+[2027-01-01T11:54:03Z ERROR draper_step::converter]   Dedup stats: 6063 face vertices → 3212 unique (2851 shared), dedup_rate=47.0%, exact_hits=4980, tolerance_hits=36, misses=3553
+[2027-01-01T11:54:03Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-01T11:54:03Z ERROR draper_step::converter] Edge consistency: 8509/8509 consistent, 0 inconsistent (0.00%), max_dist=0.00e0

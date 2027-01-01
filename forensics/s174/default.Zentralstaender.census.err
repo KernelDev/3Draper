@@ -1,0 +1,159 @@
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 3 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 15 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 30 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 2 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 2 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (55.039041), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (55.039041), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (55.039041), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (55.039041), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_step::converter] EARCUTR_DIAG: outer=4pts, holes=4 (124 total hole pts), total_tris=134, degenerate=0, forward=true
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   outer uv bbox: [-88.0000,12.0000] x [-40.0000,10.0000]
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 0 uv bbox: [-4.2000,4.1785] x [-4.1946,4.1946] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 1 uv bbox: [-4.2000,4.1785] x [-34.1946,-25.8054] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 2 uv bbox: [-80.2000,-71.8215] x [-34.1946,-25.8054] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 3 uv bbox: [-80.2000,-71.8215] x [-4.1946,4.1946] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] EARCUTR_DIAG: outer=4pts, holes=4 (124 total hole pts), total_tris=134, degenerate=0, forward=false
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   outer uv bbox: [-88.0000,12.0000] x [-40.0000,10.0000]
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 0 uv bbox: [-4.2000,4.1785] x [-4.1946,4.1946] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 1 uv bbox: [-4.2000,4.1785] x [-34.1946,-25.8054] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 2 uv bbox: [-80.2000,-71.8215] x [-34.1946,-25.8054] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 3 uv bbox: [-80.2000,-71.8215] x [-4.1946,4.1946] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 152 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (56.357295), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_step::converter] EARCUTR_DIAG: outer=8pts, holes=3 (159 total hole pts), total_tris=171, degenerate=0, forward=false
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   outer uv bbox: [-25.0000,25.0000] x [-80.0000,100.0000]
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 0 uv bbox: [-5.5000,5.5000] x [-5.4929,25.4929] (64 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 1 uv bbox: [-4.2500,4.2282] x [81.7555,90.2445] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 2 uv bbox: [-4.2500,4.2500] x [-74.2445,-49.7555] (64 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] EARCUTR_DIAG: outer=8pts, holes=3 (159 total hole pts), total_tris=171, degenerate=0, forward=true
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   outer uv bbox: [-25.0000,25.0000] x [-80.0000,100.0000]
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 0 uv bbox: [-5.5000,5.5000] x [-5.4929,25.4929] (64 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 1 uv bbox: [-4.2500,4.2282] x [81.7555,90.2445] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 2 uv bbox: [-4.2500,4.2500] x [-74.2445,-49.7555] (64 pts)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (35.015626), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (112.324574), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (63.182573), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 8 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (702.028589), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (702.028589), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (281.591467), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (568.643157), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (63.182573), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (702.028589), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1081 validation: 1 errors, 0 warnings — triangulation may produce non-watertight mesh
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   [error] odd Euler characteristic chi=1 (V=53, E=71, F=37, H=18 inner loops) — non-manifold or duplicated entities
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 37 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] EARCUTR_DIAG: outer=31pts, holes=1 (198 total hole pts), total_tris=229, degenerate=0, forward=true
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   outer uv bbox: [-7.6605,7.7000] x [-7.6901,7.6901]
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 0 uv bbox: [-2.8868,2.8868] x [-2.5250,2.5250] (198 pts)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (19.892760), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (199.688132), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (74.914251), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,3.1416] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (34.236082), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,3.1416] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (184.992333), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (184.992333), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1082 validation: 1 errors, 0 warnings — triangulation may produce non-watertight mesh
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   [error] odd Euler characteristic chi=1 (V=53, E=71, F=37, H=18 inner loops) — non-manifold or duplicated entities
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 37 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] EARCUTR_DIAG: outer=31pts, holes=1 (198 total hole pts), total_tris=229, degenerate=0, forward=true
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   outer uv bbox: [-7.6605,7.7000] x [-7.6901,7.6901]
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 0 uv bbox: [-2.8868,2.8868] x [-2.5250,2.5250] (198 pts)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (19.892760), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (199.688132), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (74.914251), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,3.1416] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (34.236082), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,3.1416] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (184.992333), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (184.992333), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (225.429180), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (377.535374), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.9270,4.7124] (span 0.7854), wrap=v — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.9270,4.7124] (span 0.7854), wrap=v — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (225.429180), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (377.535374), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,2.3562] (span 0.7854), wrap=v — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,2.3562] (span 0.7854), wrap=v — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (377.535374), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (225.429180), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (175.507147), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (52.449336), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (35.015626), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (252.730292), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (152.886226), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (90.142421), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (90.142421), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1086 validation: 1 errors, 0 warnings — triangulation may produce non-watertight mesh
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   [error] odd Euler characteristic chi=1 (V=19, E=31, F=21, H=8 inner loops) — non-manifold or duplicated entities
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 3 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4860, 4861) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4860, 4865) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4861, 4862) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4862, 4863) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4863, 4864) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4864, 4865) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (131.825368), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,-0.0000] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1086_f9_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1086_f10_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1086_f11_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1086_f12_Cone] region-drop rescue: two-chain monotone strip accepted (28 non-rim bnd edges → 0, rim edges 85 → 86, 111 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1086_f13_Cone] region-drop rescue: two-chain monotone strip accepted (13 non-rim bnd edges → 0, rim edges 85 → 86, 92 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1086_f14_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1088 validation: 1 errors, 0 warnings — triangulation may produce non-watertight mesh
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   [error] odd Euler characteristic chi=1 (V=19, E=31, F=21, H=8 inner loops) — non-manifold or duplicated entities
+[2027-01-01T12:25:00Z WARN  draper_topology::healing] healing: 4 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4885, 4886) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4885, 4890) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4886, 4887) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4887, 4888) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4888, 4889) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4889, 4890) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (199.688132), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [0.0000,1.5708] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1088_f9_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1088_f10_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1088_f11_Cone] region-drop rescue: two-chain monotone strip accepted (28 non-rim bnd edges → 0, rim edges 85 → 86, 111 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1088_f12_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1088_f13_Cone] region-drop rescue: two-chain monotone strip accepted (13 non-rim bnd edges → 0, rim edges 85 → 86, 92 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1088_f14_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (131.825368), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_step::converter] EARCUTR_DIAG: outer=166pts, holes=1 (31 total hole pts), total_tris=197, degenerate=0, forward=false
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   outer uv bbox: [-3.9957,55.0000] x [-2.0000,38.0000]
+[2027-01-01T12:25:00Z WARN  draper_step::converter]   hole 0 uv bbox: [10.0257,20.0000] x [13.0064,22.9936] (31 pts)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (1126.365869), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T12:25:00Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [0.0000,1.5708] (span 1.5708), wrap=u — ring grid
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1092_f29_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 134 → 0, rim edges 63 → 96, 173 → 94 tris, interior Steiners dropped)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] [fbrep1092_f32_Cylinder] unused-ring-vertex/region-drop rescue: 56 ring verts unused, 137 non-rim bnd edges — re-routing through per-face CDT (ring edges 37 → 96, extra bnd 137 → 0, 114 → 108 tris, emission folds 0 → 0)
+[2027-01-01T12:25:00Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch

@@ -1,0 +1,3 @@
+--- brep_idx=151 SPEEDOMETER (BREP#63306) BREP#63306: 69 pairs >170° (0 tangent-exempt, 0 sub-tol weld-noise, 0 knife-fin pinch, 0 coil-turn weld, 0 degen-pair, 0 junction-sliver, 0 thin-face, 0 seam-rim microfold, 69 phantom-fold, 0 real) eff_tol=0.0043
+--- brep_idx=19 TRANS_HOUSING (BREP#34620) BREP#34620: 6 pairs >170° (0 tangent-exempt, 6 sub-tol weld-noise, 0 knife-fin pinch, 0 coil-turn weld, 0 degen-pair, 0 junction-sliver, 0 thin-face, 0 seam-rim microfold, 0 phantom-fold, 0 real) eff_tol=0.0087
+--- brep_idx=6 SPRING (BREP#6387) BREP#6387: 4 pairs >170° (0 tangent-exempt, 0 sub-tol weld-noise, 4 knife-fin pinch, 0 coil-turn weld, 0 degen-pair, 0 junction-sliver, 0 thin-face, 0 seam-rim microfold, 0 phantom-fold, 0 real) eff_tol=0.0043

@@ -1,0 +1,39 @@
+s174 GATES SUMMARY (default OFF line = the shipped line)
+========================================================
+
+OFF leg (env unset) vs s173 default base — FORMAL BIT-IDENTITY:
+  allfiles default LOD : 27 ok / 0 leaky / 0 BAD   — IDENTICAL to s173 base
+  allfiles LOD 0.50    : 26 ok / 1 leaky / 0 BAD   — IDENTICAL (Spit leaky register pre-existing)
+  allfiles LOD 0.25    : 26 ok / 1 leaky / 0 BAD   — IDENTICAL
+  census 10 files      : pairs md5 IDENTICAL on 10/10 (Spit 31, Vulcan 10, drill 1, others 0)
+  wt 6 files           : per-BREP tables IDENTICAL on 6/6
+                         (face listings at tied top-K cutoffs = the documented
+                          s128-p.0b/s135 tie class; timing lines excluded)
+  Spit single-file     : 109421 tris / 5915 bnd — bit-exact the s173 base
+
+ON leg (DRAPPER_EDGE_SPAN_BUDGET=1) — MEASURED, REFUTED, NOT a flip candidate:
+  census REAL          : 42 -> 167 (transmission 0->90, Vulcan 10->40,
+                         compressor 0->5, drill 1->2, Spit 31->30)
+  razor #10211         : 2 REAL/inst -> 0 REAL/inst — s162 anchor DESTROYED
+  allfiles default LOD : brick_thin BAD, brick_thin_hole BAD, brick_thin_round leaky
+                         (24 ok / 1 leaky / 2 BAD vs base 27/0/0)
+  Spit #27977          : 25 -> 7 REAL (the 15-session needle class: FIRST
+                         input-level mechanism to move it); Spit tris -28%
+  #31361 wire-torus    : 0 -> 19 REAL (r=0.062 rims capped 32->3, pi-rims 48->21)
+
+Unit tests: s174_edge_span_budget_tests 7/7
+  (witness cap math pinned to measured numbers: micro-joint 56->2, wall arc 36->2,
+   axis-max inheritance 164 -> capped 2; full-circle exemption; unset/0 bit-exact;
+   ON determinism; cylinder/sphere/torus builder solids = NO-OP bit-identical)
+
+Suites (default OFF line, Rust 1.101.0):
+  draper-mesh  : 533/0 (526 base + 7 s174)
+  draper-step  : 283/0 (the s173 line)
+  draper-diag  : 94/0
+  determinism  : 2x679 byte-identical PASSED
+  clippy       : 0 new diagnostics on the s174 line ranges
+                 (edge_cache.rs 1877-1999 lib + s174 test file)
+
+Environment: sandbox restored from backup pre-session (HEAD e354d6c2 fetched,
+toolchain reinstalled 1.101.0); DEBUGINFO=0 + CARGO_INCREMENTAL=0 throughout
+(disk 27% -> 40% peak, no SIGBUS — serial-free with 5.6G headroom).
