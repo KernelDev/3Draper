@@ -1,0 +1,65 @@
+s173 GATE SUMMARY — v5-BLOCKED carve-out DEFAULT-ON flip (2027-01-01)
+=====================================================================
+
+Flip: DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT — DEFAULT ON since s173
+(the s145 pattern). unset and "=1" = the carve-out fires;
+"=0" = the bit-exact s172-legacy line (opt-out, A/B forensics).
+
+Quick 3-leg verify (fold_face_probe, Vulcan whole file):
+  default (unset) = 10 REAL   (chronic f1258/f1260 closed)
+  =1 (explicit)   = 10 REAL
+  =0 (legacy)     = 12 REAL   (bit-exact s172 OFF line)
+
+CORPUS RE-FIXATION (both legs, strict env hygiene — scripts/s173_corpus_measure.sh)
+allfiles statuses (27 files, per-file isolated):
+                 default(ON)   legacy(=0)
+  default LOD    27/0/0        27/0/0
+  LOD 0.50       26/1/0        26/1/0   (Spit 5.4% leaky — pre-existing register)
+  LOD 0.25       26/1/0        26/1/0   (Spit 5.0% leaky — pre-existing register)
+
+Per-file deltas (default LOD, tris identical everywhere):
+  Spit   109421/5915  vs 109421/5863  -> +52 bnd (13 splits)
+  Vulcan 251425/4497  vs 251425/4485  -> +12 bnd ( 3 splits)
+  drill   88580/1411  vs  88580/1403  ->  +8 bnd ( 2 splits, BREP#47598)
+  ALL OTHER 24 FILES: bit-identical (tris AND bnd AND status)
+LOD sweeps: LOD 0.50 only drill +4 bnd (1 split); LOD 0.25 only
+Spit +4 bnd (1 split); statuses unchanged everywhere.
+
+Census (fold_face_probe, 10 files, REAL totals + sorted-pairs md5):
+  Vulcan:  default 10  vs legacy 12  — the chronic f1258/f1260 class
+           (REAL since s91) CLOSED in the default line; #10203 = 0 REAL.
+  Razor anchor #10211: 2 REAL/instance in ALL legs (s162 contract).
+  Spit 31=31, drill 1=1, other 7 files 0=0 — pairs md5 IDENTICAL
+  between legs (zero drift, zero new pairs).
+
+WT-BREP (watertight_check, 6 files): IDENTICAL between legs —
+  trans 152/0, Spit 4/9, Vulcan 10/13, drill 0/5, compr 0/2, Zent 34/0.
+
+GATES
+  draper-mesh   526/0   (the s172 line, zero new mesh tests)
+  draper-step   283/0   (280 s172 line + 3 new s173 tests)
+  draper-diag    94/0   (the s172 line)
+  determinism   2x679 byte-identical PASSED — BOTH legs (default + legacy)
+  clippy        0 new diagnostics on the s173 production lines
+                (converter.rs env-check + comments, watertight.rs doc);
+                the 6 lints in the new test file = the accepted
+                test-file unwrap class (identical to the s144 pattern)
+
+NEW TESTS (crates/draper-step/tests/s173_v5_blocked_default_tests.rs, 3/3):
+  1. default (unset): drill #47598 — tris 38776 bit-identical,
+     bnd 312 = legacy 304 + 8 (the 2 accepted blocked bowties unweld)
+  2. =0 opt-out: bit-exact legacy — bnd 304
+  3. negative control: drill #62542 exports 632 blocked tris, 0
+     accepted pairs — both legs identical 39596/316 (a blocked set
+     alone never splits); also the drill census-REAL holder of the
+     default leg — untouched by the carve-out
+
+ENVIRONMENT NOTE (the s171/s172 disk-protocol echo): the default
+debug test tree (rlibs + 34 binaries with full debuginfo) does NOT
+fit the 9.9G rootfs together with the 708M committed forensics; the
+linker died with SIGBUS (signal 7) through the pfs storage layer at
+93-100% full. The suite was rebuilt with CARGO_PROFILE_DEV_DEBUG=0
+/ CARGO_PROFILE_TEST_DEBUG=0 + CARGO_INCREMENTAL=0 and serial
+(-j 1) final links: gate outcomes are pass/fail and do not depend
+on debuginfo. target/debug purged post-gates per the s171 protocol
+(disk back to 26%).

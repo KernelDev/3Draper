@@ -6321,16 +6321,23 @@ impl<'a> StepConverter<'a> {
         // attempts and the split lands only on the winner. The
         // blocked-set indices are the PICKED attempt's own export
         // (each attempt carries its set out; the core threads the
-        // winner's). Opt-in DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=1
-        // (default OFF = bit-exact legacy). res_tol = the picked
+        // winner's). DEFAULT ON since s173 (the s145 flip pattern:
+        // the full-corpus measurement landed in s172 — only Vulcan
+        // moves in the probe path, chronic f1258/f1260 12→10, razor
+        // anchor #10211 2 REAL/inst preserved in all 4 legs, allfiles
+        // 27/0/0 both legs, determinism 2×679 both legs — so the
+        // corpus re-freezes under the carve-out). Opt-OUT
+        // DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=0 keeps the bit-exact
+        // s162-line legacy (the committed s172 OFF baselines
+        // reproduce under it). res_tol = the picked
         // ruler (the s107 discipline guarantees the Cell matches the
         // shipped mesh); planar_fids rebuilt from the shipped faces.
         let result = match result {
             Some((mut mesh, faces, blocked)) => {
                 if !blocked.is_empty()
                     && std::env::var("DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT")
-                        .map(|v| v == "1")
-                        .unwrap_or(false)
+                        .as_deref()
+                        != Ok("0")
                 {
                     let planar_fids: std::collections::HashSet<u64> = faces
                         .iter()
@@ -8073,9 +8080,9 @@ impl<'a> StepConverter<'a> {
         // ─── s172: v5-BLOCKED fan carve-out — EXPORT ONLY ────────────────
         // The POISONED vote-BAD set flows out with the mesh; the split
         // itself runs in triangulate_brep_detailed_gated, AFTER the §1.2
-        // pick, on the shipped mesh only (see the wrapper doc). Opt-in
-        // DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=1 (default OFF = bit-exact
-        // legacy). Same-face PLANAR pairs with a v5-BLOCKED side — bad
+        // pick, on the shipped mesh only (see the wrapper doc). DEFAULT
+        // ON since s173; opt-out DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=0 =
+        // bit-exact legacy. Same-face PLANAR pairs with a v5-BLOCKED side — bad
         // blades the never-worsen fixpoint refused to flip (the s171
         // Vulcan f1418/f1420 +2 and the chronic f1258/f1260, one unified
         // class) — get unwelded there: the bowtie disappears without
@@ -18676,8 +18683,8 @@ pub fn postweld_component_winding_audit_with_blocked(
     // flip would expose a NEW cross-face census pair, the s171 Vulcan
     // f1418/f1420 + chronic f1258/f1260 class). These stay as
     // census-counted same-face WINDING-FLIP bowties on PLANAR faces;
-    // the s172 bornfold carve-out
-    // (DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=1, default OFF) unwelds them
+    // the s172 bornfold carve-out (DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT —
+    // DEFAULT ON since s173, opt-out =0 = bit-exact legacy) unwelds them
     // in seam_bornfold_split instead. vote-None members (absorbed
     // slivers later poisoned) are NOT exported: without an analytic
     // BAD vote the bowtie is not proven — the narrowest handoff wins.

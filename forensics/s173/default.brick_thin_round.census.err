@@ -1,0 +1,34 @@
+[2027-01-01T08:10:58Z WARN  draper_topology::healing] healing: 112 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (557, 558) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (561, 562) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (565, 566) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (569, 570) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (593, 594) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (597, 598) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (601, 602) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (605, 606) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (641, 642) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (649, 650) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (653, 654) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (657, 658) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (661, 662) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (665, 666) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (701, 702) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (705, 706) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (710, 714) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T08:10:58Z WARN  draper_mesh::parametric_domain] [fbrep1498_f6_Cylinder] unused-ring-vertex/region-drop rescue: 60 ring verts unused, 32 non-rim bnd edges — re-routing through per-face CDT (ring edges 193 → 256, extra bnd 32 → 0, 223 → 258 tris, emission folds 0 → 0)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] EARCUTR_DIAG: outer=310pts, holes=1 (132 total hole pts), total_tris=442, degenerate=0, forward=true
+[2027-01-01T08:10:58Z WARN  draper_step::converter]   outer uv bbox: [-0.0156,0.0000] x [0.0000,0.0156]
+[2027-01-01T08:10:58Z WARN  draper_step::converter]   hole 0 uv bbox: [-0.0104,-0.0052] x [0.0052,0.0104] (132 pts)
+[2027-01-01T08:10:58Z WARN  draper_mesh::parametric_domain] [fbrep1498_f11_Cylinder] unused-ring-vertex/region-drop rescue: 168 ring verts unused, 22 non-rim bnd edges — re-routing through per-face CDT (ring edges 144 → 320, extra bnd 22 → 0, 160 → 360 tris, emission folds 0 → 0)
+[2027-01-01T08:10:58Z WARN  draper_step::converter] EARCUTR_DIAG: outer=128pts, holes=5 (310 total hole pts), total_tris=446, degenerate=0, forward=false
+[2027-01-01T08:10:58Z WARN  draper_step::converter]   outer uv bbox: [-0.0141,-0.0014] x [0.0014,0.0141]
+[2027-01-01T08:10:58Z WARN  draper_step::converter]   hole 0 uv bbox: [-0.0108,-0.0047] x [0.0048,0.0108] (62 pts)
+[2027-01-01T08:10:58Z WARN  draper_step::converter]   hole 1 uv bbox: [-0.0051,-0.0027] x [0.0027,0.0051] (62 pts)
+[2027-01-01T08:10:58Z WARN  draper_step::converter]   hole 2 uv bbox: [-0.0129,-0.0105] x [0.0027,0.0051] (62 pts)
+[2027-01-01T08:10:58Z WARN  draper_step::converter]   hole 3 uv bbox: [-0.0051,-0.0027] x [0.0105,0.0129] (62 pts)
+[2027-01-01T08:10:58Z WARN  draper_step::converter]   hole 4 uv bbox: [-0.0129,-0.0105] x [0.0105,0.0129] (62 pts)
+[2027-01-01T08:10:58Z WARN  draper_mesh::parametric_domain] [fbrep1498_f32_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 12 non-rim bnd edges — re-routing through per-face CDT (ring edges 319 → 320, extra bnd 12 → 0, 329 → 334 tris, emission folds 0 → 0)
+[2027-01-01T08:10:58Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 6 boundary vertices (tol=0.0000mm) — welding
+[2027-01-01T08:10:58Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-01T08:10:58Z WARN  draper_mesh::watertight] WELD: no vertices welded

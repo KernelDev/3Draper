@@ -2613,9 +2613,10 @@ pub fn seam_bornfold_record(
 /// (double plane ply, zero gap); for this class the clone vert prefers
 /// breaking INTRA-plane welds over healthy cross-face seams (the legacy
 /// tiebreak is content-blind and picks the fillet-torus rim vert on the
-/// measured s171 fans). Opt-in: the converter passes Some(..) only
-/// under DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT=1 (default OFF = bit-exact
-/// legacy).
+/// measured s171 fans). The converter passes Some(..) under
+/// DRAPPER_BORNFOLD_V5_BLOCKED_SPLIT — DEFAULT ON since s173 (the s145
+/// flip pattern); opt-out =0 keeps the bit-exact s172-legacy line
+/// (no blocked set is ever threaded).
 ///
 /// Kill-switch: DRAPPER_SEAM_FOLD_SPLIT=0 (gates both phases + the s172
 /// layer). Diagnostics: DRAPPER_BORNFOLD_DEBUG=1.
