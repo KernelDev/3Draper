@@ -1,0 +1,13 @@
+  BREP[0] 'NAUO_3874 (BREP#31356)' tris=9464 internal bnd=2030/15211 (13.35%)
+  BREP[2] 'NAUO_15973 (BREP#31359)' tris=6328 internal bnd=236/9604 (2.46%)
+  BREP[4] 'NAUO_15981 (BREP#31359)' tris=6328 internal bnd=236/9604 (2.46%)
+  BREP[5] 'NAUO_15987 (BREP#31356)' tris=9464 internal bnd=2030/15211 (13.35%)
+  BREP[6] 'NAUO_15991 (BREP#31361)' tris=22004 internal bnd=16/33014 (0.05%)
+  BREP[7] 'NAUO_28747 (BREP#27977)' tris=33271 internal bnd=193/49997 (0.39%)
+  BREP[8] 'NAUO_15998 (BREP#31357)' tris=3916 internal bnd=10/5878 (0.17%)
+  BREP[9] 'NAUO_28750 (BREP#31360)' tris=6343 internal bnd=577/9801 (5.89%)
+  BREP[10] 'NAUO_16007 (BREP#31357)' tris=3916 internal bnd=10/5878 (0.17%)
+  BREP[12] 'NAUO_28744 (BREP#31360)' tris=6343 internal bnd=577/9801 (5.89%)
+test/8394-121_Spit-Fire.STEP                         13 BREP   109421 tris   5915/167065 (3.54%) ok in 32.24s
+  boundary split: intra-BREP=5915 (10 dirty BREP(s)), inter-BREP merge seams=0
+  boundary edge lengths: n=5915 min=1.252e-4 p10=3.590e-3 p50=1.336e-2 p90=1.082e-1 max=1.910e0 | <1e-6: 0 (0.0%)

@@ -1874,23 +1874,42 @@ impl EdgeDiscretizationCache {
             // then the legacy per-axis value, else compute from chord tolerance
             // and this circle's radius.
             let hint_floor = n_samples_hint.max(8).min(self.max_samples);
-            let n = if let Some(n_group) = self.circle_group_n_for(edge) {
+            // s174 trace: per-circle-edge n attribution (DRAPPER_EDGE_N_TRACE;
+            // forensics only — zero behavior change when unset). Measured
+            // motivation: the f44 wall of Spit #27977 carries ~473 boundary
+            // points against 4 on the ~4.7-long far side (the s168 density
+            // cliff) — WHICH of the three n sources inflates it is a
+            // measurement question, not a code-reading question.
+            let n_trace = std::env::var("DRAPPER_EDGE_N_TRACE").is_ok();
+            let (n, n_src) = if let Some(n_group) = self.circle_group_n_for(edge) {
                 // C5: aligned with the other rings of this tube face.
                 // NOT scaled (see comment above).
-                n_group.max(hint_floor)
+                (n_group.max(hint_floor), 'G')
             } else if let Some(n_pre) = self.circle_n_for(circle) {
                 // Use the pre-computed (axis-group max) n. Also enforce a
                 // minimum based on the hint so we don't UNDER-tessellate when
                 // the pre-compute was done with a stale tolerance.
-                n_pre.max(hint_floor)
+                (n_pre.max(hint_floor), 'A')
             } else {
                 // Fallback: per-circle n from chord tolerance
                 let chord_tol = self.effective_chord_tolerance();
                 let n_from_tol = compute_circle_n(circle.radius, chord_tol, self.max_samples);
-                n_from_tol.max(hint_floor)
+                (n_from_tol.max(hint_floor), 'T')
             };
             // Final clamp to max_samples
             let n = n.min(self.max_samples).max(2);
+            if n_trace {
+                // Angular span (rad) — the circle parameter IS the angle
+                // (curve.rs: point_at(t) = center + r·(cos t·x̂ + sin t·ŷ)).
+                let span = (t_max - t_min).abs();
+                let chord_len = 2.0 * circle.radius * (span * 0.5).sin();
+                eprintln!(
+                    "[EDGE_N trace] step_id={:?} r={:.6} span={:.6e}rad chord={:.6e} \
+                     hint={} hint_floor={} src={} n={}",
+                    edge.step_entity_id, circle.radius, span, chord_len,
+                    n_samples_hint, hint_floor, n_src, n
+                );
+            }
             let mut points: Vec<Point3d> = Vec::with_capacity(n);
             let mut t_params: Vec<f64> = Vec::with_capacity(n);
             for i in 0..n {
@@ -1957,6 +1976,26 @@ impl EdgeDiscretizationCache {
                     i += 1;
                 }
             }
+        }
+
+        // s174 trace: the non-circle adaptive path result (initial grid +
+        // chord-deviation refinement). The f44 wall B-splines route here;
+        // their final density vs the far side is the second half of the
+        // s168 density-cliff attribution.
+        if std::env::var("DRAPPER_EDGE_N_TRACE").is_ok() {
+            let span = (t_max - t_min).abs();
+            let curve_tag = match curve {
+                Curve3d::Nurbs(_) => 'N',
+                Curve3d::Ellipse(_) => 'E',
+                Curve3d::Composite { .. } => 'C',
+                _ => '?',
+            };
+            eprintln!(
+                "[EDGE_N trace] step_id={:?} type={} span={:.6e} hint={} n_initial={} \
+                 refined_passes={} final_n={} max_samples={}",
+                edge.step_entity_id, curve_tag, span, n_samples_hint, n_initial,
+                refinement_passes, points.len(), self.max_samples
+            );
         }
 
         (points, t_params)
