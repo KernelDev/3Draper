@@ -5510,6 +5510,81 @@ impl<'a> StepConverter<'a> {
             edge_cache.pre_compute_circle_axis_n(all_edges);
         }
 
+        // ── 2b. s175 consumer-map trace (DRAPPER_EDGE_CONSUMER_TRACE) ────
+        // Forensics ONLY — zero behavior change when unset. For every
+        // CIRCLE edge of every face, emit the consuming face's surface
+        // type and loop role. This is the measurement the v2 consumer-
+        // aware span budget is designed FROM: v1 (s174) capped partial
+        // arcs by their own chord-tol span-need and the corpus refuted
+        // it — grid-class consumers (torus fillet fold-overs at 2-point
+        // corners, tube ring-count sync, micro-hole rims) eat rim
+        // density as a STRUCTURAL input, not a tolerance one. WHICH
+        // arcs are safe to cap is a measurement question, not a
+        // code-reading question (s174 lesson 1: the trace answered the
+        // n-source question in one run where three hypotheses had
+        // competed for weeks).
+        if std::env::var("DRAPPER_EDGE_CONSUMER_TRACE").is_ok() {
+            let surf_tag = |s: &draper_geometry::Surface| match s {
+                draper_geometry::Surface::Plane(_) => "Plane",
+                draper_geometry::Surface::Cylinder(_) => "Cylinder",
+                draper_geometry::Surface::Cone(_) => "Cone",
+                draper_geometry::Surface::Torus(_) => "Torus",
+                draper_geometry::Surface::Sphere(_) => "Sphere",
+                draper_geometry::Surface::Revolution(_) => "Revolution",
+                draper_geometry::Surface::Extrusion(_) => "Extrusion",
+                draper_geometry::Surface::Nurbs(_) => "Nurbs",
+                draper_geometry::Surface::Offset(_) => "Offset",
+                draper_geometry::Surface::Ruled(_) => "Ruled",
+            };
+            for fd in face_data_list {
+                let tag = surf_tag(&fd.surface);
+                let emit = |e: &TopoEdge, role: &str| {
+                    if e.degenerate {
+                        return;
+                    }
+                    if let Some(draper_geometry::Curve3d::Circle(c)) = &e.curve {
+                        let span = (e.param_range.1 - e.param_range.0).abs();
+                        let full = span >= 2.0 * std::f64::consts::PI - 1e-9;
+                        eprintln!(
+                            "[EDGE_CONSUMER trace] brep={} step_id={:?} r={:.6} span={:.6e} \
+                             full={} face={} surf={} role={}",
+                            brep_id, e.step_entity_id, c.radius, span, full as u8,
+                            fd.step_face_id, tag, role
+                        );
+                    }
+                };
+                for e in &fd.outer_edges {
+                    emit(e, "outer");
+                }
+                for loop_edges in &fd.inner_edges {
+                    for e in loop_edges {
+                        emit(e, "inner");
+                    }
+                }
+            }
+        }
+
+        // ── 2c. s175 v2 consumer-aware span budget (env-gated) ───────────
+        // DRAPPER_EDGE_SPAN_BUDGET=2: per-key caps for partial circle arcs
+        // = max(own span-need, 32, tube-component sync-max), full circles
+        // and full-circle-containing components exempt (sync trumps
+        // reduction). Runs on the face list — the union-find needs the
+        // per-face surface types (C5 linking rules; see
+        // EdgeDiscretizationCache::pre_compute_span_budget_v2). The method
+        // replaces its map wholesale per BREP (cache keys are STEP-id-
+        // scoped) and is a no-op without the env, so the default line is
+        // bit-exact legacy.
+        if matches!(
+            std::env::var("DRAPPER_EDGE_SPAN_BUDGET").as_deref(),
+            Ok("2")
+        ) {
+            let faces: Vec<(&draper_geometry::Surface, &[TopoEdge])> = face_data_list
+                .iter()
+                .map(|fd| (fd.surface(), fd.edges.as_slice()))
+                .collect();
+            edge_cache.pre_compute_span_budget_v2(faces);
+        }
+
         // ── 3. Pre-compute shared NURBS refinement grids (MS-2) ─────────
         // For each unique NURBS surface in this BREP, generate a
         // chord-error-compliant interior UV grid. All faces sharing the same

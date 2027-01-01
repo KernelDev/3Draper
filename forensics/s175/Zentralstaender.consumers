@@ -1,0 +1,537 @@
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 3 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5096) r=6.000000 span=3.141593e0 full=0 face=1488 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5102) r=6.000000 span=3.141593e0 full=0 face=1489 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5117) r=4.000000 span=6.283185e0 full=1 face=1491 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5120) r=4.000000 span=6.283185e0 full=1 face=1492 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5123) r=4.000000 span=6.283185e0 full=1 face=1493 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5126) r=4.000000 span=6.283185e0 full=1 face=1494 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5127) r=10.000000 span=3.141593e0 full=0 face=1495 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5132) r=10.000000 span=3.141593e0 full=0 face=1496 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5120) r=4.000000 span=6.283185e0 full=1 face=1498 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5126) r=4.000000 span=6.283185e0 full=1 face=1498 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5123) r=4.000000 span=6.283185e0 full=1 face=1499 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5117) r=4.000000 span=6.283185e0 full=1 face=1499 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5096) r=6.000000 span=3.141593e0 full=0 face=1500 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5102) r=6.000000 span=3.141593e0 full=0 face=1500 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5132) r=10.000000 span=3.141593e0 full=0 face=1503 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1070 step_id=Some(5127) r=10.000000 span=3.141593e0 full=0 face=1503 surf=Cylinder role=outer
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 15 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1072 step_id=Some(5178) r=4.050000 span=6.283185e0 full=1 face=1520 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1072 step_id=Some(5179) r=4.050000 span=6.283185e0 full=1 face=1520 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1072 step_id=Some(5178) r=4.050000 span=6.283185e0 full=1 face=1521 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1072 step_id=Some(5179) r=4.050000 span=6.283185e0 full=1 face=1522 surf=Plane role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 30 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1073 step_id=Some(5198) r=4.050000 span=6.283185e0 full=1 face=1529 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1073 step_id=Some(5199) r=4.050000 span=6.283185e0 full=1 face=1529 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1073 step_id=Some(5204) r=4.050000 span=6.283185e0 full=1 face=1531 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1073 step_id=Some(5205) r=4.050000 span=6.283185e0 full=1 face=1531 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1073 step_id=Some(5198) r=4.050000 span=6.283185e0 full=1 face=1532 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1073 step_id=Some(5204) r=4.050000 span=6.283185e0 full=1 face=1532 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1073 step_id=Some(5199) r=4.050000 span=6.283185e0 full=1 face=1533 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1073 step_id=Some(5205) r=4.050000 span=6.283185e0 full=1 face=1533 surf=Plane role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 2 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1074 step_id=Some(5228) r=4.050000 span=6.283185e0 full=1 face=1542 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1074 step_id=Some(5229) r=4.050000 span=6.283185e0 full=1 face=1542 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1074 step_id=Some(5228) r=4.050000 span=6.283185e0 full=1 face=1543 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1074 step_id=Some(5229) r=4.050000 span=6.283185e0 full=1 face=1544 surf=Plane role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 2 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1075 step_id=Some(5248) r=4.050000 span=6.283185e0 full=1 face=1551 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1075 step_id=Some(5249) r=4.050000 span=6.283185e0 full=1 face=1551 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1075 step_id=Some(5248) r=4.050000 span=6.283185e0 full=1 face=1552 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1075 step_id=Some(5249) r=4.050000 span=6.283185e0 full=1 face=1553 surf=Plane role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (51.177884), ratio=0.000000 — re-projecting UVs from scratch
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5264) r=4.200000 span=6.283185e0 full=1 face=1559 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5265) r=4.200000 span=6.283185e0 full=1 face=1559 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5266) r=4.200000 span=6.283185e0 full=1 face=1560 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5267) r=4.200000 span=6.283185e0 full=1 face=1560 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5268) r=4.200000 span=6.283185e0 full=1 face=1561 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5269) r=4.200000 span=6.283185e0 full=1 face=1561 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5272) r=4.200000 span=6.283185e0 full=1 face=1563 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5273) r=4.200000 span=6.283185e0 full=1 face=1563 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5268) r=4.200000 span=6.283185e0 full=1 face=1564 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5266) r=4.200000 span=6.283185e0 full=1 face=1564 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5264) r=4.200000 span=6.283185e0 full=1 face=1564 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5272) r=4.200000 span=6.283185e0 full=1 face=1564 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5269) r=4.200000 span=6.283185e0 full=1 face=1565 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5267) r=4.200000 span=6.283185e0 full=1 face=1565 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5265) r=4.200000 span=6.283185e0 full=1 face=1565 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1076 step_id=Some(5273) r=4.200000 span=6.283185e0 full=1 face=1565 surf=Plane role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (55.039041), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (55.039041), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (55.039041), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (55.039041), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_step::converter] EARCUTR_DIAG: outer=4pts, holes=4 (124 total hole pts), total_tris=134, degenerate=0, forward=true
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   outer uv bbox: [-88.0000,12.0000] x [-40.0000,10.0000]
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 0 uv bbox: [-4.2000,4.1785] x [-4.1946,4.1946] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 1 uv bbox: [-4.2000,4.1785] x [-34.1946,-25.8054] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 2 uv bbox: [-80.2000,-71.8215] x [-34.1946,-25.8054] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 3 uv bbox: [-80.2000,-71.8215] x [-4.1946,4.1946] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] EARCUTR_DIAG: outer=4pts, holes=4 (124 total hole pts), total_tris=134, degenerate=0, forward=false
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   outer uv bbox: [-88.0000,12.0000] x [-40.0000,10.0000]
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 0 uv bbox: [-4.2000,4.1785] x [-4.1946,4.1946] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 1 uv bbox: [-4.2000,4.1785] x [-34.1946,-25.8054] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 2 uv bbox: [-80.2000,-71.8215] x [-34.1946,-25.8054] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 3 uv bbox: [-80.2000,-71.8215] x [-4.1946,4.1946] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 152 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5278) r=4.250000 span=3.141593e0 full=0 face=1567 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5279) r=4.250000 span=3.141593e0 full=0 face=1567 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5288) r=5.500000 span=3.141593e0 full=0 face=1570 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5289) r=5.500000 span=3.141593e0 full=0 face=1570 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5306) r=4.250000 span=6.283185e0 full=1 face=1575 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5307) r=4.250000 span=6.283185e0 full=1 face=1575 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5308) r=5.500000 span=3.141593e0 full=0 face=1576 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5309) r=5.500000 span=3.141593e0 full=0 face=1576 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5314) r=4.250000 span=3.141593e0 full=0 face=1578 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5315) r=4.250000 span=3.141593e0 full=0 face=1578 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5309) r=5.500000 span=3.141593e0 full=0 face=1579 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5289) r=5.500000 span=3.141593e0 full=0 face=1579 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5306) r=4.250000 span=6.283185e0 full=1 face=1579 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5315) r=4.250000 span=3.141593e0 full=0 face=1579 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5279) r=4.250000 span=3.141593e0 full=0 face=1579 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5288) r=5.500000 span=3.141593e0 full=0 face=1580 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5308) r=5.500000 span=3.141593e0 full=0 face=1580 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5307) r=4.250000 span=6.283185e0 full=1 face=1580 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5278) r=4.250000 span=3.141593e0 full=0 face=1580 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1077 step_id=Some(5314) r=4.250000 span=3.141593e0 full=0 face=1580 surf=Plane role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (56.357295), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_step::converter] EARCUTR_DIAG: outer=8pts, holes=3 (159 total hole pts), total_tris=171, degenerate=0, forward=false
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   outer uv bbox: [-25.0000,25.0000] x [-80.0000,100.0000]
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 0 uv bbox: [-5.5000,5.5000] x [-5.4929,25.4929] (64 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 1 uv bbox: [-4.2500,4.2282] x [81.7555,90.2445] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 2 uv bbox: [-4.2500,4.2500] x [-74.2445,-49.7555] (64 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] EARCUTR_DIAG: outer=8pts, holes=3 (159 total hole pts), total_tris=171, degenerate=0, forward=true
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   outer uv bbox: [-25.0000,25.0000] x [-80.0000,100.0000]
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 0 uv bbox: [-5.5000,5.5000] x [-5.4929,25.4929] (64 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 1 uv bbox: [-4.2500,4.2282] x [81.7555,90.2445] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 2 uv bbox: [-4.2500,4.2500] x [-74.2445,-49.7555] (64 pts)
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5342) r=6.500000 span=6.283185e0 full=1 face=1591 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5343) r=3.350000 span=6.283185e0 full=1 face=1592 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5344) r=3.350000 span=6.283185e0 full=1 face=1593 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5343) r=3.350000 span=6.283185e0 full=1 face=1593 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5344) r=3.350000 span=6.283185e0 full=1 face=1594 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5345) r=6.000000 span=6.283185e0 full=1 face=1595 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5346) r=6.000000 span=6.283185e0 full=1 face=1595 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5347) r=4.500000 span=6.283185e0 full=1 face=1596 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5347) r=4.500000 span=6.283185e0 full=1 face=1597 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5346) r=6.000000 span=6.283185e0 full=1 face=1597 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5342) r=6.500000 span=6.283185e0 full=1 face=1598 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1078 step_id=Some(5345) r=6.000000 span=6.283185e0 full=1 face=1598 surf=Torus role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (35.015626), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (112.324574), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (63.182573), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 8 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5348) r=15.000000 span=6.283185e0 full=1 face=1599 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5349) r=13.500000 span=6.283185e0 full=1 face=1599 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5350) r=15.000000 span=6.283185e0 full=1 face=1600 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5348) r=15.000000 span=6.283185e0 full=1 face=1600 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5351) r=14.000000 span=6.283185e0 full=1 face=1601 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5352) r=4.500000 span=6.283185e0 full=1 face=1601 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5353) r=4.500000 span=6.283185e0 full=1 face=1602 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5354) r=9.500000 span=6.283185e0 full=1 face=1602 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5355) r=9.500000 span=6.283185e0 full=1 face=1603 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5354) r=9.500000 span=6.283185e0 full=1 face=1603 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5356) r=13.500000 span=6.283185e0 full=1 face=1604 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5355) r=9.500000 span=6.283185e0 full=1 face=1604 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5349) r=13.500000 span=6.283185e0 full=1 face=1605 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5356) r=13.500000 span=6.283185e0 full=1 face=1605 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5352) r=4.500000 span=6.283185e0 full=1 face=1606 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5353) r=4.500000 span=6.283185e0 full=1 face=1606 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5350) r=15.000000 span=6.283185e0 full=1 face=1607 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1079 step_id=Some(5351) r=14.000000 span=6.283185e0 full=1 face=1607 surf=Cone role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (702.028589), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (702.028589), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (281.591467), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (568.643157), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (63.182573), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (702.028589), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1081 validation: 1 errors, 0 warnings — triangulation may produce non-watertight mesh
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   [error] odd Euler characteristic chi=1 (V=53, E=71, F=37, H=18 inner loops) — non-manifold or duplicated entities
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 37 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5381) r=7.700000 span=6.283185e0 full=1 face=1618 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5382) r=2.525000 span=2.816717e-1 full=0 face=1618 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5385) r=2.525000 span=2.816717e-1 full=0 face=1618 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5388) r=2.525000 span=2.816717e-1 full=0 face=1618 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5391) r=2.525000 span=2.816717e-1 full=0 face=1618 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5394) r=2.525000 span=2.816717e-1 full=0 face=1618 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5397) r=2.525000 span=2.816717e-1 full=0 face=1618 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5400) r=2.525000 span=6.283185e0 full=1 face=1619 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5385) r=2.525000 span=2.816717e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5403) r=2.525000 span=7.655258e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5382) r=2.525000 span=2.816717e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5406) r=2.525000 span=7.655258e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5397) r=2.525000 span=2.816717e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5409) r=2.525000 span=7.655258e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5394) r=2.525000 span=2.816717e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5412) r=2.525000 span=7.655258e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5391) r=2.525000 span=2.816717e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5415) r=2.525000 span=7.655258e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5388) r=2.525000 span=2.816717e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5418) r=2.525000 span=7.655258e-1 full=0 face=1619 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5419) r=7.700000 span=6.283185e0 full=1 face=1620 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5420) r=5.000000 span=6.283185e0 full=1 face=1620 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5421) r=8.000000 span=6.283185e0 full=1 face=1621 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5422) r=8.000000 span=6.283185e0 full=1 face=1621 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5400) r=2.525000 span=6.283185e0 full=1 face=1622 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5415) r=2.525000 span=7.655258e-1 full=0 face=1623 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5412) r=2.525000 span=7.655258e-1 full=0 face=1626 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5409) r=2.525000 span=7.655258e-1 full=0 face=1629 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5406) r=2.525000 span=7.655258e-1 full=0 face=1632 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5403) r=2.525000 span=7.655258e-1 full=0 face=1635 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5418) r=2.525000 span=7.655258e-1 full=0 face=1640 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5441) r=4.900000 span=6.283185e0 full=1 face=1641 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5442) r=4.900000 span=6.283185e0 full=1 face=1641 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5420) r=5.000000 span=6.283185e0 full=1 face=1642 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5442) r=4.900000 span=6.283185e0 full=1 face=1642 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5443) r=5.000000 span=6.283185e0 full=1 face=1643 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5441) r=4.900000 span=6.283185e0 full=1 face=1643 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5444) r=5.000000 span=6.283185e0 full=1 face=1644 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5445) r=3.612500 span=6.283185e0 full=1 face=1644 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5443) r=5.000000 span=6.283185e0 full=1 face=1645 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5444) r=5.000000 span=6.283185e0 full=1 face=1645 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5446) r=3.312500 span=6.283185e0 full=1 face=1646 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5447) r=3.312500 span=6.283185e0 full=1 face=1646 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5445) r=3.612500 span=6.283185e0 full=1 face=1647 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5447) r=3.312500 span=6.283185e0 full=1 face=1647 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5448) r=4.000000 span=6.283185e0 full=1 face=1648 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5449) r=3.612500 span=6.283185e0 full=1 face=1648 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5449) r=3.612500 span=6.283185e0 full=1 face=1649 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5446) r=3.312500 span=6.283185e0 full=1 face=1649 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5450) r=3.500000 span=6.283185e0 full=1 face=1650 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5451) r=4.000000 span=6.283185e0 full=1 face=1651 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5448) r=4.000000 span=6.283185e0 full=1 face=1651 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5451) r=4.000000 span=6.283185e0 full=1 face=1652 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5450) r=3.500000 span=6.283185e0 full=1 face=1652 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5381) r=7.700000 span=6.283185e0 full=1 face=1653 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5421) r=8.000000 span=6.283185e0 full=1 face=1653 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5419) r=7.700000 span=6.283185e0 full=1 face=1654 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1081 step_id=Some(5422) r=8.000000 span=6.283185e0 full=1 face=1654 surf=Cone role=inner
+[2027-01-01T14:48:55Z WARN  draper_step::converter] EARCUTR_DIAG: outer=31pts, holes=1 (198 total hole pts), total_tris=229, degenerate=0, forward=true
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   outer uv bbox: [-7.6605,7.7000] x [-7.6901,7.6901]
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 0 uv bbox: [-2.8868,2.8868] x [-2.5250,2.5250] (198 pts)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (19.892760), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (199.688132), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (74.914251), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,3.1416] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (34.236082), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,3.1416] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (184.992333), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (184.992333), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1082 validation: 1 errors, 0 warnings — triangulation may produce non-watertight mesh
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   [error] odd Euler characteristic chi=1 (V=53, E=71, F=37, H=18 inner loops) — non-manifold or duplicated entities
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 37 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5452) r=7.700000 span=6.283185e0 full=1 face=1655 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5453) r=2.525000 span=2.816717e-1 full=0 face=1655 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5456) r=2.525000 span=2.816717e-1 full=0 face=1655 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5459) r=2.525000 span=2.816717e-1 full=0 face=1655 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5462) r=2.525000 span=2.816717e-1 full=0 face=1655 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5465) r=2.525000 span=2.816717e-1 full=0 face=1655 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5468) r=2.525000 span=2.816717e-1 full=0 face=1655 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5471) r=2.525000 span=6.283185e0 full=1 face=1656 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5456) r=2.525000 span=2.816717e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5474) r=2.525000 span=7.655258e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5453) r=2.525000 span=2.816717e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5477) r=2.525000 span=7.655258e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5468) r=2.525000 span=2.816717e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5480) r=2.525000 span=7.655258e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5465) r=2.525000 span=2.816717e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5483) r=2.525000 span=7.655258e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5462) r=2.525000 span=2.816717e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5486) r=2.525000 span=7.655258e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5459) r=2.525000 span=2.816717e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5489) r=2.525000 span=7.655258e-1 full=0 face=1656 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5490) r=7.700000 span=6.283185e0 full=1 face=1657 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5491) r=5.000000 span=6.283185e0 full=1 face=1657 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5492) r=8.000000 span=6.283185e0 full=1 face=1658 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5493) r=8.000000 span=6.283185e0 full=1 face=1658 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5471) r=2.525000 span=6.283185e0 full=1 face=1659 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5486) r=2.525000 span=7.655258e-1 full=0 face=1660 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5483) r=2.525000 span=7.655258e-1 full=0 face=1663 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5480) r=2.525000 span=7.655258e-1 full=0 face=1666 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5477) r=2.525000 span=7.655258e-1 full=0 face=1669 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5474) r=2.525000 span=7.655258e-1 full=0 face=1672 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5489) r=2.525000 span=7.655258e-1 full=0 face=1677 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5512) r=4.900000 span=6.283185e0 full=1 face=1678 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5513) r=4.900000 span=6.283185e0 full=1 face=1678 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5491) r=5.000000 span=6.283185e0 full=1 face=1679 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5513) r=4.900000 span=6.283185e0 full=1 face=1679 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5514) r=5.000000 span=6.283185e0 full=1 face=1680 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5512) r=4.900000 span=6.283185e0 full=1 face=1680 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5515) r=5.000000 span=6.283185e0 full=1 face=1681 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5516) r=3.612500 span=6.283185e0 full=1 face=1681 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5514) r=5.000000 span=6.283185e0 full=1 face=1682 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5515) r=5.000000 span=6.283185e0 full=1 face=1682 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5517) r=3.312500 span=6.283185e0 full=1 face=1683 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5518) r=3.312500 span=6.283185e0 full=1 face=1683 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5516) r=3.612500 span=6.283185e0 full=1 face=1684 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5518) r=3.312500 span=6.283185e0 full=1 face=1684 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5519) r=4.000000 span=6.283185e0 full=1 face=1685 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5520) r=3.612500 span=6.283185e0 full=1 face=1685 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5520) r=3.612500 span=6.283185e0 full=1 face=1686 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5517) r=3.312500 span=6.283185e0 full=1 face=1686 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5521) r=3.500000 span=6.283185e0 full=1 face=1687 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5522) r=4.000000 span=6.283185e0 full=1 face=1688 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5519) r=4.000000 span=6.283185e0 full=1 face=1688 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5522) r=4.000000 span=6.283185e0 full=1 face=1689 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5521) r=3.500000 span=6.283185e0 full=1 face=1689 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5452) r=7.700000 span=6.283185e0 full=1 face=1690 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5492) r=8.000000 span=6.283185e0 full=1 face=1690 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5490) r=7.700000 span=6.283185e0 full=1 face=1691 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1082 step_id=Some(5493) r=8.000000 span=6.283185e0 full=1 face=1691 surf=Cone role=inner
+[2027-01-01T14:48:55Z WARN  draper_step::converter] EARCUTR_DIAG: outer=31pts, holes=1 (198 total hole pts), total_tris=229, degenerate=0, forward=true
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   outer uv bbox: [-7.6605,7.7000] x [-7.6901,7.6901]
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 0 uv bbox: [-2.8868,2.8868] x [-2.5250,2.5250] (198 pts)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (19.892760), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (199.688132), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (74.914251), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,3.1416] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (34.236082), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,3.1416] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (184.992333), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (184.992333), ratio=0.000000 — re-projecting UVs from scratch
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5523) r=8.500000 span=6.283185e0 full=1 face=1692 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5524) r=8.500000 span=6.283185e0 full=1 face=1692 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5525) r=11.000000 span=6.283185e0 full=1 face=1693 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5526) r=11.000000 span=6.283185e0 full=1 face=1693 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5527) r=8.500000 span=6.283185e0 full=1 face=1694 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5523) r=8.500000 span=6.283185e0 full=1 face=1694 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5528) r=11.000000 span=6.283185e0 full=1 face=1695 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5525) r=11.000000 span=6.283185e0 full=1 face=1695 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5529) r=8.500000 span=6.283185e0 full=1 face=1696 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5527) r=8.500000 span=6.283185e0 full=1 face=1696 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5530) r=11.000000 span=6.283185e0 full=1 face=1697 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5528) r=11.000000 span=6.283185e0 full=1 face=1697 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5531) r=8.500000 span=6.283185e0 full=1 face=1698 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5529) r=8.500000 span=6.283185e0 full=1 face=1698 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5532) r=11.000000 span=6.283185e0 full=1 face=1699 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5530) r=11.000000 span=6.283185e0 full=1 face=1699 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5532) r=11.000000 span=6.283185e0 full=1 face=1700 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5533) r=11.000000 span=6.283185e0 full=1 face=1700 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5531) r=8.500000 span=6.283185e0 full=1 face=1701 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5534) r=8.500000 span=6.283185e0 full=1 face=1701 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5526) r=11.000000 span=6.283185e0 full=1 face=1702 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5524) r=8.500000 span=6.283185e0 full=1 face=1702 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5533) r=11.000000 span=6.283185e0 full=1 face=1703 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1083 step_id=Some(5534) r=8.500000 span=6.283185e0 full=1 face=1703 surf=Plane role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (225.429180), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (377.535374), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.9270,4.7124] (span 0.7854), wrap=v — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.9270,4.7124] (span 0.7854), wrap=v — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (225.429180), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (377.535374), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,2.3562] (span 0.7854), wrap=v — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,2.3562] (span 0.7854), wrap=v — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (377.535374), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (225.429180), ratio=0.000000 — re-projecting UVs from scratch
+[EDGE_CONSUMER trace] brep=1084 step_id=Some(5535) r=7.500000 span=6.283185e0 full=1 face=1704 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1084 step_id=Some(5536) r=7.500000 span=6.283185e0 full=1 face=1704 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1084 step_id=Some(5537) r=4.100000 span=6.283185e0 full=1 face=1705 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1084 step_id=Some(5538) r=4.100000 span=6.283185e0 full=1 face=1705 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1084 step_id=Some(5535) r=7.500000 span=6.283185e0 full=1 face=1706 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1084 step_id=Some(5537) r=4.100000 span=6.283185e0 full=1 face=1706 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1084 step_id=Some(5536) r=7.500000 span=6.283185e0 full=1 face=1707 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1084 step_id=Some(5538) r=4.100000 span=6.283185e0 full=1 face=1707 surf=Plane role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (175.507147), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (52.449336), ratio=0.000000 — re-projecting UVs from scratch
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5539) r=7.000000 span=6.283185e0 full=1 face=1708 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5540) r=3.350000 span=6.283185e0 full=1 face=1708 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5541) r=3.350000 span=6.283185e0 full=1 face=1709 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5540) r=3.350000 span=6.283185e0 full=1 face=1709 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5542) r=9.000000 span=6.283185e0 full=1 face=1710 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5549) r=9.000000 span=6.283185e0 full=1 face=1711 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5542) r=9.000000 span=6.283185e0 full=1 face=1711 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5550) r=5.375000 span=6.283185e0 full=1 face=1712 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5539) r=7.000000 span=6.283185e0 full=1 face=1719 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5549) r=9.000000 span=6.283185e0 full=1 face=1719 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5563) r=5.375000 span=6.283185e0 full=1 face=1720 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5541) r=3.350000 span=6.283185e0 full=1 face=1720 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5563) r=5.375000 span=6.283185e0 full=1 face=1721 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1085 step_id=Some(5550) r=5.375000 span=6.283185e0 full=1 face=1721 surf=Cylinder role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (35.015626), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (252.730292), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (152.886226), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (90.142421), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (90.142421), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1086 validation: 1 errors, 0 warnings — triangulation may produce non-watertight mesh
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   [error] odd Euler characteristic chi=1 (V=19, E=31, F=21, H=8 inner loops) — non-manifold or duplicated entities
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 3 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5564) r=2.886751 span=1.047198e0 full=0 face=1722 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5565) r=2.886751 span=1.047198e0 full=0 face=1722 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5566) r=2.886751 span=1.047198e0 full=0 face=1722 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5567) r=2.886751 span=1.047198e0 full=0 face=1722 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5568) r=2.886751 span=1.047198e0 full=0 face=1722 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5569) r=2.886751 span=1.047198e0 full=0 face=1722 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5570) r=5.700000 span=6.283185e0 full=1 face=1722 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5571) r=4.400000 span=6.283185e0 full=1 face=1723 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5572) r=6.500000 span=6.283185e0 full=1 face=1723 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5573) r=6.500000 span=6.283185e0 full=1 face=1724 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5572) r=6.500000 span=6.283185e0 full=1 face=1724 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5574) r=2.000000 span=6.283185e0 full=1 face=1725 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5575) r=4.000000 span=6.283185e0 full=1 face=1726 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5576) r=4.000000 span=6.283185e0 full=1 face=1726 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5576) r=4.000000 span=6.283185e0 full=1 face=1727 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5574) r=2.000000 span=6.283185e0 full=1 face=1727 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5571) r=4.400000 span=6.283185e0 full=1 face=1728 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5575) r=4.000000 span=6.283185e0 full=1 face=1728 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5570) r=5.700000 span=6.283185e0 full=1 face=1729 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5573) r=6.500000 span=6.283185e0 full=1 face=1729 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5564) r=2.886751 span=1.047198e0 full=0 face=1730 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5569) r=2.886751 span=1.047198e0 full=0 face=1731 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5568) r=2.886751 span=1.047198e0 full=0 face=1732 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5565) r=2.886751 span=1.047198e0 full=0 face=1733 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5566) r=2.886751 span=1.047198e0 full=0 face=1734 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1086 step_id=Some(5567) r=2.886751 span=1.047198e0 full=0 face=1735 surf=Cone role=outer
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4860, 4861) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4860, 4865) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4861, 4862) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4862, 4863) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4863, 4864) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1086: skipped 2 step_ids at vertex_pair (4864, 4865) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (131.825368), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [1.5708,-0.0000] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1086_f9_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1086_f10_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1086_f11_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1086_f12_Cone] region-drop rescue: two-chain monotone strip accepted (28 non-rim bnd edges → 0, rim edges 85 → 86, 111 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1086_f13_Cone] region-drop rescue: two-chain monotone strip accepted (13 non-rim bnd edges → 0, rim edges 85 → 86, 92 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1086_f14_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1088 validation: 1 errors, 0 warnings — triangulation may produce non-watertight mesh
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   [error] odd Euler characteristic chi=1 (V=19, E=31, F=21, H=8 inner loops) — non-manifold or duplicated entities
+[2027-01-01T14:48:55Z WARN  draper_topology::healing] healing: 4 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5600) r=4.041452 span=1.047198e0 full=0 face=1749 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5601) r=4.041452 span=1.047198e0 full=0 face=1749 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5602) r=4.041452 span=1.047198e0 full=0 face=1749 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5603) r=4.041452 span=1.047198e0 full=0 face=1749 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5604) r=4.041452 span=1.047198e0 full=0 face=1749 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5605) r=4.041452 span=1.047198e0 full=0 face=1749 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5606) r=7.000000 span=6.283185e0 full=1 face=1749 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5607) r=5.400000 span=6.283185e0 full=1 face=1750 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5608) r=8.000000 span=6.283185e0 full=1 face=1750 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5609) r=8.000000 span=6.283185e0 full=1 face=1751 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5608) r=8.000000 span=6.283185e0 full=1 face=1751 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5610) r=2.500000 span=6.283185e0 full=1 face=1752 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5611) r=5.000000 span=6.283185e0 full=1 face=1753 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5612) r=5.000000 span=6.283185e0 full=1 face=1753 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5612) r=5.000000 span=6.283185e0 full=1 face=1754 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5610) r=2.500000 span=6.283185e0 full=1 face=1754 surf=Cone role=inner
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5607) r=5.400000 span=6.283185e0 full=1 face=1755 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5611) r=5.000000 span=6.283185e0 full=1 face=1755 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5606) r=7.000000 span=6.283185e0 full=1 face=1756 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5609) r=8.000000 span=6.283185e0 full=1 face=1756 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5600) r=4.041452 span=1.047198e0 full=0 face=1757 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5605) r=4.041452 span=1.047198e0 full=0 face=1758 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5604) r=4.041452 span=1.047198e0 full=0 face=1759 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5601) r=4.041452 span=1.047198e0 full=0 face=1760 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5602) r=4.041452 span=1.047198e0 full=0 face=1761 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1088 step_id=Some(5603) r=4.041452 span=1.047198e0 full=0 face=1762 surf=Cone role=outer
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4885, 4886) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4885, 4890) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4886, 4887) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4887, 4888) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4888, 4889) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_step::converter] BREP #1088: skipped 2 step_ids at vertex_pair (4889, 4890) — 2 shape groups (shape_tol=0.0004)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (199.688132), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [3.1416,4.7124] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [0.0000,1.5708] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1088_f9_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1088_f10_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1088_f11_Cone] region-drop rescue: two-chain monotone strip accepted (28 non-rim bnd edges → 0, rim edges 85 → 86, 111 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1088_f12_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1088_f13_Cone] region-drop rescue: two-chain monotone strip accepted (13 non-rim bnd edges → 0, rim edges 85 → 86, 92 → 84 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1088_f14_Cone] region-drop rescue: two-chain monotone strip accepted (31 non-rim bnd edges → 0, rim edges 85 → 86, 110 → 84 tris, interior Steiners dropped)
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5636) r=6.500000 span=6.283185e0 full=1 face=1776 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5637) r=4.000000 span=6.283185e0 full=1 face=1777 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5638) r=6.500000 span=6.283185e0 full=1 face=1777 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5636) r=6.500000 span=6.283185e0 full=1 face=1778 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5638) r=6.500000 span=6.283185e0 full=1 face=1778 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5639) r=2.000000 span=6.283185e0 full=1 face=1779 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5640) r=4.000000 span=6.283185e0 full=1 face=1780 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5637) r=4.000000 span=6.283185e0 full=1 face=1780 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5640) r=4.000000 span=6.283185e0 full=1 face=1781 surf=Cone role=outer
+[EDGE_CONSUMER trace] brep=1090 step_id=Some(5639) r=2.000000 span=6.283185e0 full=1 face=1781 surf=Cone role=inner
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (131.825368), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5684) r=3.000000 span=1.570796e0 full=0 face=1805 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5686) r=3.000000 span=1.570796e0 full=0 face=1805 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5688) r=3.000000 span=1.570796e0 full=0 face=1805 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5690) r=3.000000 span=1.570796e0 full=0 face=1805 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5691) r=19.000000 span=4.961495e0 full=0 face=1805 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5692) r=4.000000 span=6.283185e0 full=1 face=1806 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5696) r=8.000000 span=7.853982e-1 full=0 face=1806 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5698) r=8.000000 span=1.570796e0 full=0 face=1806 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5704) r=4.000000 span=6.283185e0 full=1 face=1808 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5706) r=8.000000 span=1.570796e0 full=0 face=1808 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5707) r=8.000000 span=7.853982e-1 full=0 face=1808 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5711) r=4.000000 span=6.283185e0 full=1 face=1809 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5713) r=8.000000 span=1.570796e0 full=0 face=1809 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5718) r=8.000000 span=7.853982e-1 full=0 face=1809 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5722) r=4.000000 span=6.283185e0 full=1 face=1811 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5728) r=8.000000 span=1.570796e0 full=0 face=1811 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5729) r=8.000000 span=7.853982e-1 full=0 face=1811 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5736) r=5.000000 span=6.283185e0 full=1 face=1814 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5737) r=3.000000 span=1.230959e0 full=0 face=1814 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5739) r=19.000000 span=1.321691e0 full=0 face=1814 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5741) r=3.000000 span=1.230959e0 full=0 face=1814 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5743) r=3.000000 span=1.570796e0 full=0 face=1814 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5744) r=3.000000 span=1.570796e0 full=0 face=1814 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5711) r=4.000000 span=6.283185e0 full=1 face=1816 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5722) r=4.000000 span=6.283185e0 full=1 face=1816 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5692) r=4.000000 span=6.283185e0 full=1 face=1817 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5704) r=4.000000 span=6.283185e0 full=1 face=1817 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5713) r=8.000000 span=1.570796e0 full=0 face=1824 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5728) r=8.000000 span=1.570796e0 full=0 face=1824 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5698) r=8.000000 span=1.570796e0 full=0 face=1825 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5706) r=8.000000 span=1.570796e0 full=0 face=1825 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5696) r=8.000000 span=7.853982e-1 full=0 face=1826 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5707) r=8.000000 span=7.853982e-1 full=0 face=1826 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5718) r=8.000000 span=7.853982e-1 full=0 face=1827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5729) r=8.000000 span=7.853982e-1 full=0 face=1827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5755) r=19.000000 span=6.283185e0 full=1 face=1828 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5739) r=19.000000 span=1.321691e0 full=0 face=1828 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5691) r=19.000000 span=4.961495e0 full=0 face=1828 surf=Cylinder role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5756) r=5.000000 span=6.283185e0 full=1 face=1829 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5757) r=14.000000 span=6.283185e0 full=1 face=1829 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5755) r=19.000000 span=6.283185e0 full=1 face=1830 surf=Torus role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5757) r=14.000000 span=6.283185e0 full=1 face=1830 surf=Torus role=inner
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5684) r=3.000000 span=1.570796e0 full=0 face=1831 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5737) r=3.000000 span=1.230959e0 full=0 face=1831 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5686) r=3.000000 span=1.570796e0 full=0 face=1832 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5744) r=3.000000 span=1.570796e0 full=0 face=1832 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5743) r=3.000000 span=1.570796e0 full=0 face=1833 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5688) r=3.000000 span=1.570796e0 full=0 face=1833 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5690) r=3.000000 span=1.570796e0 full=0 face=1834 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5741) r=3.000000 span=1.230959e0 full=0 face=1834 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5736) r=5.000000 span=6.283185e0 full=1 face=1835 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1092 step_id=Some(5756) r=5.000000 span=6.283185e0 full=1 face=1835 surf=Cylinder role=inner
+[2027-01-01T14:48:55Z WARN  draper_step::converter] EARCUTR_DIAG: outer=166pts, holes=1 (31 total hole pts), total_tris=197, degenerate=0, forward=false
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   outer uv bbox: [-3.9957,55.0000] x [-2.0000,38.0000]
+[2027-01-01T14:48:55Z WARN  draper_step::converter]   hole 0 uv bbox: [10.0257,20.0000] x [13.0064,22.9936] (31 pts)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (49.922033), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (1126.365869), ratio=0.000000 — re-projecting UVs from scratch
+[2027-01-01T14:48:55Z WARN  draper_mesh::triangulate] TORUS_STRIP(UV): meridian-strip (bend) class — 31+31 cached ring pts, stack [0.0000,1.5708] (span 1.5708), wrap=u — ring grid
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1092_f29_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 134 → 0, rim edges 63 → 96, 173 → 94 tris, interior Steiners dropped)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] [fbrep1092_f32_Cylinder] unused-ring-vertex/region-drop rescue: 56 ring verts unused, 137 non-rim bnd edges — re-routing through per-face CDT (ring edges 37 → 96, extra bnd 137 → 0, 114 → 108 tris, emission folds 0 → 0)
+[2027-01-01T14:48:55Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: UV polygon area (0.000000) much smaller than 3D area (78.003177), ratio=0.000000 — re-projecting UVs from scratch

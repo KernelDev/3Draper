@@ -1,0 +1,150 @@
+[2027-01-01T14:47:23Z WARN  draper_topology::healing] healing: 112 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(726) r=0.007800 span=6.196142e-1 full=0 face=732 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(728) r=0.007800 span=6.196142e-1 full=0 face=732 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(740) r=0.007800 span=1.239228e0 full=0 face=744 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(752) r=0.007800 span=6.196142e-1 full=0 face=758 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(754) r=0.007800 span=6.196142e-1 full=0 face=758 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(766) r=0.007800 span=1.239228e0 full=0 face=770 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(776) r=0.003050 span=3.141593e0 full=0 face=788 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(778) r=0.003050 span=3.141593e0 full=0 face=788 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(782) r=0.002600 span=5.563936e0 full=0 face=788 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(784) r=0.002600 span=7.192496e-1 full=0 face=788 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(782) r=0.002600 span=5.563936e0 full=0 face=827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(797) r=0.002600 span=8.515467e-1 full=0 face=827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(801) r=0.002600 span=7.192496e-1 full=0 face=827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(805) r=0.002600 span=8.515467e-1 full=0 face=827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(809) r=0.002600 span=7.192496e-1 full=0 face=827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(813) r=0.002600 span=8.515467e-1 full=0 face=827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(817) r=0.002600 span=7.192496e-1 full=0 face=827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(821) r=0.002600 span=8.515467e-1 full=0 face=827 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(784) r=0.002600 span=7.192496e-1 full=0 face=844 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(840) r=0.002600 span=7.192496e-1 full=0 face=844 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(865) r=0.002451 span=5.394482e0 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(867) r=0.007800 span=1.299799e0 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(869) r=0.002451 span=5.394482e0 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(871) r=0.007800 span=6.498993e-1 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(873) r=0.007800 span=6.498993e-1 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(875) r=0.002451 span=5.394482e0 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(877) r=0.007800 span=1.299799e0 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(879) r=0.002451 span=5.394482e0 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(881) r=0.007800 span=6.498993e-1 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(883) r=0.007800 span=6.498993e-1 full=0 face=908 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(801) r=0.002600 span=7.192496e-1 full=0 face=908 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(840) r=0.002600 span=7.192496e-1 full=0 face=908 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(817) r=0.002600 span=7.192496e-1 full=0 face=908 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(809) r=0.002600 span=7.192496e-1 full=0 face=908 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(865) r=0.002451 span=5.394482e0 full=0 face=923 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(917) r=0.002451 span=5.394482e0 full=0 face=923 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(929) r=0.007800 span=3.315679e-1 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(740) r=0.007800 span=1.239228e0 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(936) r=0.007800 span=3.315679e-1 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(728) r=0.007800 span=6.196142e-1 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(871) r=0.007800 span=6.498993e-1 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(946) r=0.007800 span=2.709978e-1 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(867) r=0.007800 span=1.299799e0 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(952) r=0.007800 span=2.709978e-1 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(883) r=0.007800 span=6.498993e-1 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(752) r=0.007800 span=6.196142e-1 full=0 face=963 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(929) r=0.007800 span=3.315679e-1 full=0 face=1015 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(972) r=0.007800 span=3.315679e-1 full=0 face=1015 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(976) r=0.007800 span=3.315679e-1 full=0 face=1015 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(936) r=0.007800 span=3.315679e-1 full=0 face=1015 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(985) r=0.003050 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(987) r=0.003050 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(991) r=0.001194 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(993) r=0.001194 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(997) r=0.001194 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(999) r=0.001194 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1003) r=0.001194 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1005) r=0.001194 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1009) r=0.001194 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1011) r=0.001194 span=3.141593e0 full=0 face=1015 surf=Plane role=inner
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(797) r=0.002600 span=8.515467e-1 full=0 face=1027 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(821) r=0.002600 span=8.515467e-1 full=0 face=1040 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(813) r=0.002600 span=8.515467e-1 full=0 face=1053 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(805) r=0.002600 span=8.515467e-1 full=0 face=1066 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(776) r=0.003050 span=3.141593e0 full=0 face=1080 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(985) r=0.003050 span=3.141593e0 full=0 face=1080 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(778) r=0.003050 span=3.141593e0 full=0 face=1092 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(987) r=0.003050 span=3.141593e0 full=0 face=1092 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(991) r=0.001194 span=3.141593e0 full=0 face=1107 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1101) r=0.001194 span=3.141593e0 full=0 face=1107 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(993) r=0.001194 span=3.141593e0 full=0 face=1120 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1115) r=0.001194 span=3.141593e0 full=0 face=1120 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1101) r=0.001194 span=3.141593e0 full=0 face=1130 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1115) r=0.001194 span=3.141593e0 full=0 face=1130 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(997) r=0.001194 span=3.141593e0 full=0 face=1145 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1139) r=0.001194 span=3.141593e0 full=0 face=1145 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(999) r=0.001194 span=3.141593e0 full=0 face=1158 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1153) r=0.001194 span=3.141593e0 full=0 face=1158 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1139) r=0.001194 span=3.141593e0 full=0 face=1168 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1153) r=0.001194 span=3.141593e0 full=0 face=1168 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1003) r=0.001194 span=3.141593e0 full=0 face=1183 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1177) r=0.001194 span=3.141593e0 full=0 face=1183 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1005) r=0.001194 span=3.141593e0 full=0 face=1196 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1191) r=0.001194 span=3.141593e0 full=0 face=1196 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1177) r=0.001194 span=3.141593e0 full=0 face=1206 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1191) r=0.001194 span=3.141593e0 full=0 face=1206 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1009) r=0.001194 span=3.141593e0 full=0 face=1221 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1215) r=0.001194 span=3.141593e0 full=0 face=1221 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1011) r=0.001194 span=3.141593e0 full=0 face=1234 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1229) r=0.001194 span=3.141593e0 full=0 face=1234 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1215) r=0.001194 span=3.141593e0 full=0 face=1244 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1229) r=0.001194 span=3.141593e0 full=0 face=1244 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(976) r=0.007800 span=3.315679e-1 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(766) r=0.007800 span=1.239228e0 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(972) r=0.007800 span=3.315679e-1 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(754) r=0.007800 span=6.196142e-1 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(881) r=0.007800 span=6.498993e-1 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1276) r=0.007800 span=2.709978e-1 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(877) r=0.007800 span=1.299799e0 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1283) r=0.007800 span=2.709978e-1 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(873) r=0.007800 span=6.498993e-1 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(726) r=0.007800 span=6.196142e-1 full=0 face=1294 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(879) r=0.002451 span=5.394482e0 full=0 face=1319 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1314) r=0.002451 span=5.394482e0 full=0 face=1319 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1314) r=0.002451 span=5.394482e0 full=0 face=1329 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1276) r=0.007800 span=2.709978e-1 full=0 face=1329 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(875) r=0.002451 span=5.394482e0 full=0 face=1342 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1337) r=0.002451 span=5.394482e0 full=0 face=1342 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1337) r=0.002451 span=5.394482e0 full=0 face=1352 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1283) r=0.007800 span=2.709978e-1 full=0 face=1352 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(869) r=0.002451 span=5.394482e0 full=0 face=1476 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1471) r=0.002451 span=5.394482e0 full=0 face=1476 surf=Cylinder role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(1471) r=0.002451 span=5.394482e0 full=0 face=1486 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(946) r=0.007800 span=2.709978e-1 full=0 face=1486 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(917) r=0.002451 span=5.394482e0 full=0 face=1496 surf=Plane role=outer
+[EDGE_CONSUMER trace] brep=1498 step_id=Some(952) r=0.007800 span=2.709978e-1 full=0 face=1496 surf=Plane role=outer
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (557, 558) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (561, 562) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (565, 566) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (569, 570) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (593, 594) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (597, 598) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (601, 602) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (605, 606) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (641, 642) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (649, 650) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (653, 654) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (657, 658) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (661, 662) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (665, 666) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (701, 702) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (705, 706) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (710, 714) — 2 shape groups (shape_tol=0.0000)
+[2027-01-01T14:47:23Z WARN  draper_mesh::parametric_domain] [fbrep1498_f6_Cylinder] unused-ring-vertex/region-drop rescue: 60 ring verts unused, 32 non-rim bnd edges — re-routing through per-face CDT (ring edges 193 → 256, extra bnd 32 → 0, 223 → 258 tris, emission folds 0 → 0)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] EARCUTR_DIAG: outer=310pts, holes=1 (132 total hole pts), total_tris=442, degenerate=0, forward=true
+[2027-01-01T14:47:23Z WARN  draper_step::converter]   outer uv bbox: [-0.0156,0.0000] x [0.0000,0.0156]
+[2027-01-01T14:47:23Z WARN  draper_step::converter]   hole 0 uv bbox: [-0.0104,-0.0052] x [0.0052,0.0104] (132 pts)
+[2027-01-01T14:47:23Z WARN  draper_mesh::parametric_domain] [fbrep1498_f11_Cylinder] unused-ring-vertex/region-drop rescue: 168 ring verts unused, 22 non-rim bnd edges — re-routing through per-face CDT (ring edges 144 → 320, extra bnd 22 → 0, 160 → 360 tris, emission folds 0 → 0)
+[2027-01-01T14:47:23Z WARN  draper_step::converter] EARCUTR_DIAG: outer=128pts, holes=5 (310 total hole pts), total_tris=446, degenerate=0, forward=false
+[2027-01-01T14:47:23Z WARN  draper_step::converter]   outer uv bbox: [-0.0141,-0.0014] x [0.0014,0.0141]
+[2027-01-01T14:47:23Z WARN  draper_step::converter]   hole 0 uv bbox: [-0.0108,-0.0047] x [0.0048,0.0108] (62 pts)
+[2027-01-01T14:47:23Z WARN  draper_step::converter]   hole 1 uv bbox: [-0.0051,-0.0027] x [0.0027,0.0051] (62 pts)
+[2027-01-01T14:47:23Z WARN  draper_step::converter]   hole 2 uv bbox: [-0.0129,-0.0105] x [0.0027,0.0051] (62 pts)
+[2027-01-01T14:47:23Z WARN  draper_step::converter]   hole 3 uv bbox: [-0.0051,-0.0027] x [0.0105,0.0129] (62 pts)
+[2027-01-01T14:47:23Z WARN  draper_step::converter]   hole 4 uv bbox: [-0.0129,-0.0105] x [0.0105,0.0129] (62 pts)
+[2027-01-01T14:47:23Z WARN  draper_mesh::parametric_domain] [fbrep1498_f32_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 12 non-rim bnd edges — re-routing through per-face CDT (ring edges 319 → 320, extra bnd 12 → 0, 329 → 334 tris, emission folds 0 → 0)
+[2027-01-01T14:47:23Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 6 boundary vertices (tol=0.0000mm) — welding
+[2027-01-01T14:47:23Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-01T14:47:23Z WARN  draper_mesh::watertight] WELD: no vertices welded

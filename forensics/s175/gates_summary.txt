@@ -1,0 +1,72 @@
+s175 GATES SUMMARY (all on the FINAL binary, post-clippy-fix re-validated)
+===========================================================================
+
+Switch: DRAPPER_EDGE_SPAN_BUDGET — unset/0 = OFF (bit-exact legacy),
+         1 = v1 (s174, unchanged, pure span cap), 2 = v2 (s175,
+         consumer-aware: cap = max(own span-need, 32, tube-component
+         sync-max); full circles and full-circle-containing components
+         exempt).
+
+RAZOR (run FIRST, s174 lesson 4):
+  Vulcan census =2:  BREP#10211 = 2 REAL/inst x5 instances, 20 pairs
+                     each — LEGACY-IDENTICAL (v1 destroyed: 106 pairs,
+                     0 real). ANCHOR PRESERVED.
+
+CORPUS REAL (10-file census):
+                      OFF   v1(s174)  v2(s175)
+  Spit                31      30        24   (#27977 25->18 witness,
+                                              #31361 0 (v1:19), #31359 3)
+  Vulcan              10      40        10   (razor 2/inst, #10203 0)
+  transmission         0      90         0
+  drill                1       2         1
+  compressor           0       5         0
+  Zent/bricks/as1      0       0         0
+  TOTAL               42     167        36   — ZERO regressions.
+
+ALLFILES (3 LOD, v2 leg): statuses IDENTICAL to OFF at all 3 LODs
+  (27/0/0, 26/1/0, 26/1/0 — Spit leaky register pre-existing).
+  Tri reductions: 3.05.078 2884->1400 (-51%), Spit 109421->101552
+  (-7.2%), trans 405380->394414 (-2.7%), compr 9279->8396 (-9.5%),
+  drill 88580->88308 (-0.3%); Vulcan +436 (+0.2%, CDT re-rolls,
+  statuses/REAL unmoved).
+
+WT (v2 leg vs OFF leg): per-BREP YES/NO columns identical; boundary
+  same-or-better (#10203 1765->1763, drill 398->394, compr 59->58).
+
+OFF-LEG BIT-EXACTNESS vs COMMITTED s174 BASE (formal):
+  allfiles 3 LOD:  IDENTICAL
+  census pairs md5: 10/10 IDENTICAL
+  wt per-BREP tables: 6/6 IDENTICAL (timings + top-K face listings
+  with ties = documented s128 noise class)
+  Re-verified with the final (post-clippy) binary: full allfiles
+  IDENTICAL (offfinal.allfiles), Vulcan+Spit =2 censuses identical
+  (v2final.*).
+
+DETERMINISM: 2 x 679 digest lines byte-identical in BOTH legs
+  (unset and =2); =2 engagement proven by cross-leg digest md5
+  divergence (b5f56202... vs 9007a3c9...).
+
+UNIT:
+  s175_span_budget_v2_tests: 8/8 (micro-joint 56->32; brick fillet
+    class bit-exact NO-OP at the floor; tube sync 52->36 both rings;
+    full-circle component uncapped; full-circle exempt; unset/0
+    bit-exact; v2 determinism; builder solids NO-OP)
+  s174_edge_span_budget_tests: 7/7 (v1 branch untouched)
+
+SUITES (dev profile, DEBUGINFO=0):
+  mesh: 541/0  (533 s174 base + 8 s175)
+  step: 283/0
+  diag: 94/0
+
+CLIPPY: 0 new warnings on s175 lines (edge_cache.rs 16xx-18xx,
+  converter.rs 55xx, s175 test file) — Entry-API + enumerate-loop +
+  Copy-clone fixes applied and re-gated.
+
+SWITCH POSITION: v2 = measurement instrument, DEFAULT OFF, NOT a
+  flip candidate (corpus win modest: -6 REAL total, -7 on the
+  witness vs v1's -18; the sub-32 territory where the full v1 win
+  lives is locked behind consumer-side interior refinement — the
+  s176 class).
+
+DISK PROTOCOL: target/debug purged after green gates (final state
+  ~36% rootfs); release kept for artifact reproduction.

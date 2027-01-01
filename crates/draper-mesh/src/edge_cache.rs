@@ -492,6 +492,39 @@ pub struct EdgeDiscretizationCache {
     /// before triangulation starts.
     circle_group_n: HashMap<EdgeCacheKey, usize>,
 
+    /// s175: per-key CAP for partial circle arcs under the v2 consumer-
+    /// aware span budget (`DRAPPER_EDGE_SPAN_BUDGET=2`).
+    ///
+    /// Measured design (s174 refutation + s175 consumer map):
+    ///  * v1 (=1) capped partial arcs by their own chord-tol span-need
+    ///    with NO floor and was refuted corpus-wide (REAL 42→167): every
+    ///    refutation class had caps BELOW the corpus-validated hint floor
+    ///    32 — BOOT fillet bands folded at n=5/6, brick fillet walls fell
+    ///    to the <3-point ring guard and leaked 44% boundary analytically,
+    ///    the #31361 wire-torus lost strip detection at n=3, the razor
+    ///    #10211 blade died at n=2-11 vs legacy 32 (s162 anchor).
+    ///  * v2 keeps the span budget but never caps below 32 (the hint
+    ///    floor every corpus status was validated at) and syncs tube
+    ///    components: cap = max(own span-need, 32, component max need).
+    ///    It therefore only removes the measured s174 root cause — the
+    ///    axis-max inflation ABOVE 32 (foreign circles on a shared axis,
+    ///    e.g. the Spit f44 wall arcs at 36/48 vs need ≤24, the micro-
+    ///    joint #23971 at 76 vs need 2, 140 sub-0.3-chord edges carrying
+    ///    4588 points vs ~400 needed).
+    ///  * Components (C5 linking rules on Cylinder/Cone faces + shared
+    ///    edges) that contain a FULL circle get NO entries: the full
+    ///    circle keeps its legacy ring-contract n and the partial
+    ///    partners must stay at the same n or the tube's `use_cached_top`
+    ///    count check fails → analytic top row → leak (the v1 desync
+    ///    class). Sync trumps reduction.
+    ///  * Full circles themselves are NEVER entered (ring-contract
+    ///    exemption, as v1).
+    ///
+    /// Empty map (native/builder path, single-face local caches) = v2 is
+    /// a no-op there. Replaced wholesale by
+    /// `pre_compute_span_budget_v2()` per BREP.
+    span_budget_v2_caps: HashMap<EdgeCacheKey, usize>,
+
     /// Per-NURBS-surface shared interior refinement grid.
     ///
     /// Key: `nurbs_surface_hash()` of the surface. Value: a list of UV
@@ -621,6 +654,7 @@ impl EdgeDiscretizationCache {
             chord_tolerance_override: None,
             circle_axis_n: HashMap::new(),
             circle_group_n: HashMap::new(),
+            span_budget_v2_caps: HashMap::new(),
             nurbs_refinement_grids: HashMap::new(),
             canonical_surface_cdts: HashMap::new(),
             cache_hits: 0,
@@ -642,6 +676,7 @@ impl EdgeDiscretizationCache {
             chord_tolerance_override: None,
             circle_axis_n: HashMap::new(),
             circle_group_n: HashMap::new(),
+            span_budget_v2_caps: HashMap::new(),
             nurbs_refinement_grids: HashMap::new(),
             canonical_surface_cdts: HashMap::new(),
             cache_hits: 0,
@@ -663,6 +698,7 @@ impl EdgeDiscretizationCache {
             chord_tolerance_override: None,
             circle_axis_n: HashMap::new(),
             circle_group_n: HashMap::new(),
+            span_budget_v2_caps: HashMap::new(),
             nurbs_refinement_grids: HashMap::new(),
             canonical_surface_cdts: HashMap::new(),
             cache_hits: 0,
@@ -1548,6 +1584,216 @@ impl EdgeDiscretizationCache {
         self.circle_group_n.get(&key).copied()
     }
 
+    /// s175: pre-compute the per-key CAPS for the v2 consumer-aware span
+    /// budget (`DRAPPER_EDGE_SPAN_BUDGET=2`). Replaces the whole map on
+    /// every call (one call per BREP — cache keys are STEP-id-scoped, so
+    /// cross-BREP collisions cannot occur; the replace is the reset).
+    ///
+    /// Input: one `(surface, edges)` pair per face of the BREP (the
+    /// converter's `face_data_list`). Rules, all MEASURED (s174 refutation
+    /// legs + s175 consumer map, forensics/s175):
+    ///
+    /// 1. **Full circles are exempt** (span ≥ 2π − 1e-9): the axis/group
+    ///    ring contracts are span-blind BY DESIGN (cone desync R=30.36/
+    ///    35.22, s134-1a) — as in v1.
+    /// 2. **Every partial arc gets cap = max(own span-need, 32)** where
+    ///    span-need is the v1 formula at the LOD chord tolerance
+    ///    (ceil(span/δ)+1, δ = 2·acos(1−tol/r), tol ≥ 2r → δ = π) and 32
+    ///    is the corpus-validated hint floor (hint=32 on every circle
+    ///    edge of the corpus, both legs of s174). The v1 refutation caps
+    ///    were ALL below this floor (BOOT 5/6, bricks 2, wire-torus 3,
+    ///    razor blade 2-11) — v2 cannot reproduce them by construction.
+    /// 3. **Tube components sync** (C5 linking, STEP-path port): co-
+    ///    facial same-axis circles on Cylinder/Cone faces + transitivity
+    ///    through shared edges form components; all partial members share
+    ///    cap = max(32, max member span-need). Without this, a cone's two
+    ///    rims (different radii → different needs > 32) would desync,
+    ///    fail `use_cached_top`'s count check, and leak through the
+    ///    analytic top-row fallback.
+    /// 4. **A component containing a full circle gets NO caps**: the full
+    ///    member keeps its legacy (axis/group) n; capping only the partial
+    ///    partners would desync the same `use_cached_top` count check.
+    ///    Sync trumps reduction.
+    ///
+    /// Determinism: node order = face/edge iteration order (the caller's
+    /// deterministic `face_data_list`); component maxima are computed by
+    /// index loops, never by HashMap iteration.
+    pub fn pre_compute_span_budget_v2<'a, I>(&mut self, faces: I)
+    where
+        I: IntoIterator<Item = (&'a Surface, &'a [Edge])>,
+    {
+        // Env gate here as well as at consume time: a plain unset run must
+        // not pay the union-find cost, and the converter calls this only
+        // under the same env check (belt and suspenders).
+        if !matches!(
+            std::env::var("DRAPPER_EDGE_SPAN_BUDGET").as_deref(),
+            Ok("2")
+        ) {
+            return;
+        }
+        let chord_tol = self.effective_chord_tolerance();
+        let two_pi = 2.0 * std::f64::consts::PI;
+
+        // v1's span-need formula (edge_cache s174), factored out so v2 and
+        // v1 can never drift apart mathematically.
+        let span_need = |radius: f64, span: f64| -> usize {
+            if !radius.is_finite() || radius <= 0.0 || !chord_tol.is_finite() || chord_tol <= 0.0
+            {
+                return 0; // no tolerance signal → no cap from need (floor still applies)
+            }
+            let dtheta = if chord_tol >= 2.0 * radius {
+                std::f64::consts::PI
+            } else {
+                2.0 * (1.0 - chord_tol / radius).clamp(-1.0, 1.0).acos()
+            };
+            ((span / dtheta).ceil() as usize).saturating_add(1).max(2)
+        };
+
+        // ── Collect circle nodes (dedup by cache key, insertion order) ──
+        let mut node_index: HashMap<EdgeCacheKey, usize> = HashMap::new();
+        let mut node_meta: Vec<(EdgeCacheKey, f64, AxisKey, f64, bool)> = Vec::new();
+        // (radius, axis, span, is_full)
+        let faces: Vec<_> = faces.into_iter().collect();
+        for (surface, edges) in faces.iter().map(|(s, e)| (*s, *e)) {
+            let _ = surface; // rule 3 needs the face type — collected below
+            for edge in edges {
+                if edge.degenerate {
+                    continue;
+                }
+                let circle = match &edge.curve {
+                    Some(Curve3d::Circle(c)) => c,
+                    _ => continue,
+                };
+                let key = EdgeCacheKey::from_edge(edge);
+                if let std::collections::hash_map::Entry::Vacant(e) = node_index.entry(key) {
+                    let span = (edge.param_range.1 - edge.param_range.0).abs();
+                    let is_full = span >= two_pi - 1e-9;
+                    e.insert(node_meta.len());
+                    node_meta.push((
+                        key,
+                        circle.radius,
+                        AxisKey::from_circle(circle),
+                        span,
+                        is_full,
+                    ));
+                }
+            }
+        }
+        if node_meta.is_empty() {
+            self.span_budget_v2_caps.clear();
+            return;
+        }
+
+        // ── Union-find: C5 rules, STEP-path port ─────────────────────────
+        struct Dsu {
+            parent: Vec<usize>,
+        }
+        impl Dsu {
+            fn new(n: usize) -> Self {
+                Self { parent: (0..n).collect() }
+            }
+            fn find(&mut self, x: usize) -> usize {
+                let mut root = x;
+                while self.parent[root] != root {
+                    root = self.parent[root];
+                }
+                let mut cur = x;
+                while self.parent[cur] != root {
+                    let next = self.parent[cur];
+                    self.parent[cur] = root;
+                    cur = next;
+                }
+                root
+            }
+            fn union(&mut self, a: usize, b: usize) {
+                let ra = self.find(a);
+                let rb = self.find(b);
+                if ra != rb {
+                    self.parent[rb] = ra;
+                }
+            }
+        }
+        let mut dsu = Dsu::new(node_meta.len());
+
+        // Rule 3: co-facial same-axis circles on Cylinder/Cone faces (the
+        // tube-grid ring-count consumers — split_boundary_into_rings_with_u
+        // + use_cached_top). Torus/Sphere faces are NOT linked (their grids
+        // are count-agnostic: zipper bands / merged partitions); a full
+        // circle inside a Torus-consumed component does not force partner
+        // caps off unless the component is ALSO a Cylinder/Cone component.
+        for (surface, edges) in faces.iter().map(|(s, e)| (*s, *e)) {
+            let is_tube_surface = matches!(
+                surface,
+                Surface::Cylinder(_) | Surface::Cone(_)
+            );
+            if !is_tube_surface {
+                continue;
+            }
+            // (axis_key, node ids in this face on that axis)
+            let mut face_axis_members: HashMap<AxisKey, Vec<usize>> = HashMap::new();
+            for edge in edges {
+                if edge.degenerate {
+                    continue;
+                }
+                let circle = match &edge.curve {
+                    Some(Curve3d::Circle(c)) => c,
+                    _ => continue,
+                };
+                let key = EdgeCacheKey::from_edge(edge);
+                if let Some(&idx) = node_index.get(&key) {
+                    face_axis_members
+                        .entry(AxisKey::from_circle(circle))
+                        .or_default()
+                        .push(idx);
+                }
+            }
+            for (_, members) in face_axis_members {
+                if members.len() >= 2 {
+                    for w in members.windows(2) {
+                        dsu.union(w[0], w[1]);
+                    }
+                }
+            }
+        }
+        // (Shared-edge transitivity is structural: a shared circle IS one
+        // node — the C5 rule-2 link is already encoded in the key dedup.)
+
+        // ── Per-component caps (index loops — deterministic) ────────────
+        let n_nodes = node_meta.len();
+        let mut comp_cap: Vec<Option<usize>> = vec![None; n_nodes];
+        let mut comp_has_full: Vec<bool> = vec![false; n_nodes]; // indexed by ROOT
+        for (idx, (_, radius, _, span, is_full)) in node_meta.iter().enumerate() {
+            let root = dsu.find(idx);
+            if *is_full {
+                comp_has_full[root] = true;
+            }
+            let need = span_need(*radius, *span);
+            let slot = &mut comp_cap[root];
+            *slot = Some(match *slot {
+                None => need,
+                Some(c) => c.max(need),
+            });
+        }
+
+        const HINT_FLOOR: usize = 32; // corpus-validated (hint=32 on every
+        // corpus circle edge; the floor every s173 status was measured at)
+
+        // ── Fill the per-key map ─────────────────────────────────────────
+        let mut caps: HashMap<EdgeCacheKey, usize> = HashMap::new();
+        for (idx, (key, _, _, _, is_full)) in node_meta.iter().enumerate() {
+            if *is_full {
+                continue; // rule 1: full circles exempt
+            }
+            let root = dsu.find(idx);
+            if comp_has_full[root] {
+                continue; // rule 4: sync trumps reduction
+            }
+            let need = comp_cap[root].unwrap_or(0);
+            caps.insert(*key, need.max(HINT_FLOOR));
+        }
+        self.span_budget_v2_caps = caps;
+    }
+
     /// Pre-compute a shared interior refinement grid for a single NURBS surface.
     ///
     /// The grid covers the FULL surface parameter range (u_min..u_max,
@@ -1898,7 +2144,8 @@ impl EdgeDiscretizationCache {
             };
             // Final clamp to max_samples
             let mut n = n.min(self.max_samples).max(2);
-            // ── s174 SPAN BUDGET (opt-in; unset/0 = OFF = bit-exact legacy) ──
+            // ── s174 SPAN BUDGET v1 / s175 v2 (opt-in; unset/0 = OFF =
+            //    bit-exact legacy) ──────────────────────────────────────
             // The s168 density cliff (Spit #27977 f44: ~473 wall boundary
             // points against 4 on the far side) is born HERE, in the n
             // resolution: every source is SPAN-BLIND. Measured (s174
@@ -1906,10 +2153,11 @@ impl EdgeDiscretizationCache {
             // axis pre-compute (the axis max of OTHER circles on the same
             // axis line), the wall micro-joint #23971 (span=1.3e-3 rad)
             // inherits n=76 (~1000× its own chord-tol need), the 14 r=2.25
-            // wall arcs inherit 36/48 (need 2-9), and the hint floor (32)
-            // is per-TYPE, not per-length. The budget caps n by the arc's
-            // OWN angular span at the SAME chord tolerance the full-circle
-            // formula uses:
+            // wall arcs inherit 36/48 (need 2-24), and the hint floor (32)
+            // is per-TYPE, not per-length.
+            //
+            // v1 (=1) caps n by the arc's OWN angular span at the SAME
+            // chord tolerance the full-circle formula uses:
             //   δ = 2·acos(1 − chord_tol/r)  — angular step, sagitta = tol
             //       (chord_tol ≥ 2r → δ = π: any chord satisfies)
             //   n_span = ceil(span/δ) + 1   — segments + endpoints, ≥ 2
@@ -1927,12 +2175,32 @@ impl EdgeDiscretizationCache {
             // contract (interior points live inside one boundary chain;
             // the chain welds endpoint-to-endpoint) — the corpus gates
             // measure this claim.
-            let span_budget_on = matches!(
-                std::env::var("DRAPPER_EDGE_SPAN_BUDGET").as_deref(),
-                Ok("1")
-            );
+            //
+            // v1 was REFUTED corpus-wide (s174: REAL 42→167 — BOOT fillet
+            // bands folded at n=5/6, brick fillet walls hit the <3-point
+            // ring guard and leaked 44% boundary, the #31361 wire-torus
+            // lost strip detection at n=3, razor #10211's blade died at
+            // n=2-11 vs legacy 32 = the s162 anchor). Every refutation cap
+            // was BELOW the hint floor 32.
+            //
+            // v2 (=2, s175 consumer-aware) keeps the budget but makes the
+            // structural contracts explicit (measured, forensics/s175):
+            //   cap = max(own span-need, 32, tube-component sync-max)
+            // with full circles exempt and full-circle-containing
+            // components exempt (sync trumps reduction — see
+            // `pre_compute_span_budget_v2`). v2 therefore only removes
+            // the axis-max inflation ABOVE the corpus-validated hint
+            // floor; it cannot reproduce any v1 refutation by
+            // construction. The per-key caps live in
+            // `span_budget_v2_caps` (empty map = no-op: builder/native
+            // paths, single-face local caches).
+            let span_budget_mode = match std::env::var("DRAPPER_EDGE_SPAN_BUDGET").as_deref() {
+                Ok("1") => 1,
+                Ok("2") => 2,
+                _ => 0,
+            };
             let mut n_span_reported = 0usize;
-            if span_budget_on && n_src != 'G' {
+            if span_budget_mode == 1 && n_src != 'G' {
                 let span = (t_max - t_min).abs();
                 let two_pi = 2.0 * std::f64::consts::PI;
                 if span < two_pi - 1e-9
@@ -1953,6 +2221,21 @@ impl EdgeDiscretizationCache {
                         }
                     }
                 }
+            } else if span_budget_mode == 2 && n_src != 'G' {
+                // Full circles carry no entry in the caps map (rule 1), so
+                // the span guard below is belt-and-suspenders, not the
+                // exemption itself.
+                let span = (t_max - t_min).abs();
+                let two_pi = 2.0 * std::f64::consts::PI;
+                if span < two_pi - 1e-9 {
+                    let key = EdgeCacheKey::from_edge(edge);
+                    if let Some(&cap) = self.span_budget_v2_caps.get(&key) {
+                        n_span_reported = cap;
+                        if n > cap {
+                            n = cap;
+                        }
+                    }
+                }
             }
             if n_trace {
                 // Angular span (rad) — the circle parameter IS the angle
@@ -1964,7 +2247,7 @@ impl EdgeDiscretizationCache {
                      hint={} hint_floor={} src={} n={} span_budget={} n_span={}",
                     edge.step_entity_id, circle.radius, span, chord_len,
                     n_samples_hint, hint_floor, n_src, n,
-                    if span_budget_on { "on" } else { "off" }, n_span_reported
+                    span_budget_mode, n_span_reported
                 );
             }
             let mut points: Vec<Point3d> = Vec::with_capacity(n);

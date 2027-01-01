@@ -1,0 +1,446 @@
+[2027-01-01T14:52:09Z WARN  draper_topology::healing] healing: 57 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (747, 748) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (751, 752) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (755, 756) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (759, 760) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (763, 764) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (767, 768) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (771, 772) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (775, 776) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (779, 780) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (783, 784) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (787, 788) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (791, 792) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (795, 796) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (799, 800) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (803, 804) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (807, 808) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (811, 812) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (815, 816) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (819, 820) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (823, 824) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (827, 828) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (831, 832) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (835, 836) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (839, 840) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (843, 844) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (847, 848) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (851, 852) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (855, 856) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (859, 860) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (863, 864) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (867, 868) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (871, 872) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (875, 876) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (879, 880) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (883, 884) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (887, 888) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (891, 892) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (895, 896) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (899, 900) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (903, 904) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (907, 908) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (911, 912) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (915, 916) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (919, 920) — 2 shape groups (shape_tol=0.0001)
+[EDGE_N trace] step_id=Some(1014) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1016) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1020) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1022) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1026) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1028) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1032) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1034) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1038) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1040) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1044) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1046) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1050) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1052) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1056) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1058) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1062) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1064) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1068) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1070) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1074) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1076) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1089) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1103) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #8 (STEP #1108, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #9 (STEP #1118, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1127) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1141) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #11 (STEP #1146, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #12 (STEP #1156, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1165) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1179) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #14 (STEP #1184, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #15 (STEP #1194, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1203) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1217) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #17 (STEP #1222, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #18 (STEP #1232, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1241) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1255) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #20 (STEP #1260, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #21 (STEP #1270, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1279) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1293) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #23 (STEP #1298, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #24 (STEP #1308, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1317) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1331) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #26 (STEP #1336, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #27 (STEP #1346, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1355) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1369) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #29 (STEP #1374, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #30 (STEP #1384, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1393) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1407) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #32 (STEP #1412, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1418) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1420) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_step::converter] earcutr failed for planar face with holes (cached), falling back to bridge-edge ear-clip
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #33 (STEP #1428, type=Plane): produced 0 triangles — triangulation may have failed
+[EDGE_N trace] step_id=Some(1434) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1459) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1461) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1465) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1467) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1471) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1473) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1477) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1479) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1483) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1485) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1489) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1491) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1495) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1497) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1501) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1503) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1508) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1512) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1514) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1518) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1520) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1585) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1599) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #41 (STEP #1604, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #42 (STEP #1614, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1623) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1637) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #44 (STEP #1642, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #45 (STEP #1652, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1661) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1675) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #47 (STEP #1680, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #48 (STEP #1690, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1699) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1713) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #50 (STEP #1718, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #51 (STEP #1728, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1737) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1751) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #53 (STEP #1756, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #54 (STEP #1766, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1775) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1789) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #56 (STEP #1794, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #57 (STEP #1804, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1813) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1827) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #59 (STEP #1832, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #60 (STEP #1842, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1851) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1865) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #62 (STEP #1870, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #63 (STEP #1880, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #64 (STEP #1892, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1901) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1915) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #66 (STEP #1920, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1930) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1932) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_step::converter] earcutr failed for planar face with holes (cached), falling back to bridge-edge ear-clip
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #67 (STEP #1936, type=Plane): produced 0 triangles — triangulation may have failed
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #69 (STEP #1962, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1971) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1985) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #71 (STEP #1990, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(2000) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(2002) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_step::converter] earcutr failed for planar face with holes (cached), falling back to bridge-edge ear-clip
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #72 (STEP #2006, type=Plane): produced 0 triangles — triangulation may have failed
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #74 (STEP #2032, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 88 boundary vertices (tol=0.0001mm) — welding
+[2027-01-01T14:52:09Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-01T14:52:09Z ERROR draper_step::converter] BUG: BREP #2034 detailed not watertight: 96 boundary edges (42.67%), 0 non-manifold (tol=3.82e-8)
+[2027-01-01T14:52:09Z ERROR draper_step::converter]   Dedup stats: 290 face vertices → 120 unique (170 shared), dedup_rate=58.6%, exact_hits=337, tolerance_hits=0, misses=120
+[2027-01-01T14:52:09Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-01T14:52:09Z ERROR draper_step::converter] Edge consistency: 129/129 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 detailed: NOT watertight — 96 boundary edges, 0 non-manifold edges, χ=13
+[2027-01-01T14:52:09Z WARN  draper_topology::healing] healing: 57 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (747, 748) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (751, 752) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (755, 756) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (759, 760) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (763, 764) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (767, 768) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (771, 772) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (775, 776) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (779, 780) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (783, 784) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (787, 788) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (791, 792) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (795, 796) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (799, 800) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (803, 804) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (807, 808) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (811, 812) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (815, 816) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (819, 820) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (823, 824) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (827, 828) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (831, 832) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (835, 836) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (839, 840) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (843, 844) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (847, 848) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (851, 852) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (855, 856) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (859, 860) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (863, 864) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (867, 868) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (871, 872) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (875, 876) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (879, 880) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (883, 884) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (887, 888) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (891, 892) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (895, 896) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (899, 900) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (903, 904) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (907, 908) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (911, 912) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (915, 916) — 2 shape groups (shape_tol=0.0001)
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034: skipped 2 step_ids at vertex_pair (919, 920) — 2 shape groups (shape_tol=0.0001)
+[EDGE_N trace] step_id=Some(1014) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1016) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1020) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1022) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1026) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1028) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1032) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1034) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1038) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1040) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1044) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1046) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1050) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1052) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1056) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1058) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1062) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1064) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1068) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1070) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1074) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1076) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1089) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1103) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #8 (STEP #1108, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #9 (STEP #1118, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1127) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1141) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #11 (STEP #1146, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #12 (STEP #1156, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1165) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1179) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #14 (STEP #1184, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #15 (STEP #1194, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1203) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1217) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #17 (STEP #1222, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #18 (STEP #1232, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1241) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1255) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #20 (STEP #1260, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #21 (STEP #1270, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1279) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1293) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #23 (STEP #1298, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #24 (STEP #1308, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1317) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1331) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #26 (STEP #1336, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #27 (STEP #1346, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1355) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1369) r=0.002451 span=3.141593e0rad chord=4.902200e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #29 (STEP #1374, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #30 (STEP #1384, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1393) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1407) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #32 (STEP #1412, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1418) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1420) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_step::converter] earcutr failed for planar face with holes (cached), falling back to bridge-edge ear-clip
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #33 (STEP #1428, type=Plane): produced 0 triangles — triangulation may have failed
+[EDGE_N trace] step_id=Some(1434) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1459) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1461) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1465) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1467) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1471) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1473) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1477) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1479) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1483) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1485) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1489) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1491) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1495) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1497) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1501) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1503) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1508) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1512) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1514) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1518) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1520) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1585) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1599) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #41 (STEP #1604, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #42 (STEP #1614, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1623) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1637) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #44 (STEP #1642, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #45 (STEP #1652, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1661) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1675) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #47 (STEP #1680, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #48 (STEP #1690, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1699) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1713) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #50 (STEP #1718, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #51 (STEP #1728, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1737) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1751) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #53 (STEP #1756, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #54 (STEP #1766, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1775) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1789) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #56 (STEP #1794, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #57 (STEP #1804, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1813) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1827) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #59 (STEP #1832, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #60 (STEP #1842, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1851) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1865) r=0.001194 span=3.141593e0rad chord=2.387600e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #62 (STEP #1870, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #63 (STEP #1880, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #64 (STEP #1892, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1901) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1915) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #66 (STEP #1920, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1930) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1932) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_step::converter] earcutr failed for planar face with holes (cached), falling back to bridge-edge ear-clip
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #67 (STEP #1936, type=Plane): produced 0 triangles — triangulation may have failed
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #69 (STEP #1962, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(1971) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(1985) r=0.003239 span=3.141593e0rad chord=6.477000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #71 (STEP #1990, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[EDGE_N trace] step_id=Some(2000) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[EDGE_N trace] step_id=Some(2002) r=0.002375 span=3.141593e0rad chord=4.750000e-3 hint=32 hint_floor=32 src=A n=2 span_budget=on n_span=2
+[2027-01-01T14:52:09Z WARN  draper_step::converter] earcutr failed for planar face with holes (cached), falling back to bridge-edge ear-clip
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #72 (STEP #2006, type=Plane): produced 0 triangles — triangulation may have failed
+[2027-01-01T14:52:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 face #74 (STEP #2032, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 88 boundary vertices (tol=0.0001mm) — welding
+[2027-01-01T14:52:09Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-01T14:52:09Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-01T14:52:09Z ERROR draper_step::converter] BUG: BREP #2034 detailed not watertight: 96 boundary edges (42.67%), 0 non-manifold (tol=3.82e-8)
+[2027-01-01T14:52:09Z ERROR draper_step::converter]   Dedup stats: 290 face vertices → 120 unique (170 shared), dedup_rate=58.6%, exact_hits=337, tolerance_hits=0, misses=120
+[2027-01-01T14:52:09Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-01T14:52:09Z ERROR draper_step::converter] Edge consistency: 129/129 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-01T14:52:09Z WARN  draper_step::converter] BREP #2034 detailed: NOT watertight — 96 boundary edges, 0 non-manifold edges, χ=13
