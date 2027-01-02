@@ -1,0 +1,62 @@
+Loading STEP file: test/Zentralstaender.stp
+STEP file parsed: 11320 entities
+Structure parsed: 34 BRep instances (lazy: 2.1ms)
+
+--------------------------------------------------------------------------------
+   #                           Name    Verts     Tris   Boundary    NonManf Degenerate   Watertight
+--------------------------------------------------------------------------------
+   1 BEVORRICHTUNG_WWK-017847-KON_A (BREP#1068)       16       32          0          0          0          YES  (1.8ms)
+   2 BEVORRICHTUNG_WWK-017847-KON_A (BREP#1068)       16       32          0          0          0          YES  (6.5µs)
+   3 BEVORRICHTUNG_WWK-017848-KON_A (BREP#1069)       20       40          0          0          0          YES  (1.9ms)
+   4 B_PROFILROHR_WWK-017849-KON-A (BREP#1070)      254      516          0          0          0          YES  (35.3ms)
+   5 BEVORRICHTUNG_WWK-017850-KON_A (BREP#1071)       16       32          0          0          0          YES  (1.7ms)
+   6 B_EINHAENGUNG_WWK-017851-KON-A (BREP#1072)      108      216          0          0          0          YES  (3.2ms)
+   7 B_LASCHE_WWK-017852-KON-A (BREP#1073)      204      412          0          0          0          YES  (5.8ms)
+   8 B_LASCHE_WWK-017853-KON-A (BREP#1074)      106      212          0          0          0          YES  (3.1ms)
+   9 B_HEBEL_WWK-017854-KON-A (BREP#1075)      106      212          0          0          0          YES  (3.1ms)
+  10 CHWEISSPLATTE_WWK-017855-KON-A (BREP#1076)      384      780          0          0          0          YES  (7.2ms)
+  11 DAPPTERPLATTE_WWK-017856-KON-A (BREP#1077)      154      316          0          0          0          YES  (6.3ms)
+  12 B_WELLE_WWK-017857-KON-A (BREP#1078)      477      950          0          0          0          YES  (8.9ms)
+  13 ENTRIERSTUECK_WWK-017858-KON-A (BREP#1079)      530     1060          0          0          0          YES  (8.6ms)
+  14 TEIFUNGSBLECH_WWK-017860-KON-A (BREP#1080)       16       32          0          0          0          YES  (1.7ms)
+  15 TEIFUNGSBLECH_WWK-017860-KON-A (BREP#1080)       16       32          0          0          0          YES  (8.0µs)
+  16 TEIFUNGSBLECH_WWK-017860-KON-A (BREP#1080)       16       32          0          0          0          YES  (5.1µs)
+  17 BEVORRICHTUNG_BNO-003589-STD_A (BREP#1081)     1598     3192          0          0          0          YES  (53.3ms)
+  18 BEVORRICHTUNG_BNO-003584-STD_A (BREP#1082)     1598     3192          0          0          0          YES  (30.0ms)
+  19 BEVORRICHTUNG_BNO-003584-STD_A (BREP#1082)     1598     3192          0          0          0          YES  (82.3µs)
+  20 ELBETAETIGUNG_WWK-017863-KON-A (BREP#1083)     1059     2118          0          0          0          YES  (21.1ms)
+  21 DISTANZBUCHSE_WWK-017864-KON-A (BREP#1084)      188      376          0          0          0          YES  (3.4ms)
+  22 DISTANZBUCHSE_WWK-017864-KON-A (BREP#1084)      188      376          0          0          0          YES  (18.4µs)
+  23 SPEZIALMUTTER_WWK-017873-KON-A (BREP#1085)      542     1084          0          0          0          YES  (9.4ms)
+  24 BEVORRICHTUNG_BNO-002402-STD_A (BREP#1086)     3873     7599        168          5          0           NO  (344.5ms)
+      Face #14: 82 tris, 32 boundary edges
+      Face #11: 82 tris, 32 boundary edges
+      Face #10: 82 tris, 32 boundary edges
+      Face #9: 82 tris, 32 boundary edges
+      Face #12: 83 tris, 29 boundary edges
+      ... and 2 more faces with boundary edges
+  25 BEVORRICHTUNG_BNO-002407-STD_A (BREP#1088)     3874     7600        169          5          0           NO  (385.3ms)
+      Face #10: 81 tris, 33 boundary edges
+      Face #9: 82 tris, 32 boundary edges
+      Face #14: 82 tris, 32 boundary edges
+      Face #12: 82 tris, 32 boundary edges
+      Face #11: 83 tris, 29 boundary edges
+      ... and 2 more faces with boundary edges
+  26 BEVORRICHTUNG_BNO-002399-STD_A (BREP#1090)      345      686          0          0          0          YES  (6.1ms)
+  27     TRANSPORTROLLE (BREP#1092)      796     1600          0          0          0          YES  (21.6ms)
+  28             WINKEL (BREP#1094)       32       64          0          0          0          YES  (2.8ms)
+  29             WINKEL (BREP#1094)       32       64          0          0          0          YES  (11.1µs)
+  30             WINKEL (BREP#1094)       32       64          0          0          0          YES  (8.5µs)
+  31     TRANSPORTROLLE (BREP#1092)      796     1600          0          0          0          YES  (56.2µs)
+  32     TRANSPORTROLLE (BREP#1092)      796     1600          0          0          0          YES  (43.2µs)
+  33             WINKEL (BREP#1094)       32       64          0          0          0          YES  (16.5µs)
+  34     TRANSPORTROLLE (BREP#1092)      796     1600          0          0          0          YES  (34.7µs)
+--------------------------------------------------------------------------------
+
+Summary:
+  Total BReps:    34
+  Watertight:     32 (94%)
+  Not watertight: 2
+  Failed:         0
+  Total vertices: 20614
+  Total triangles: 40977

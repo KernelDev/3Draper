@@ -7022,24 +7022,70 @@ fn cylinder_ruled_band_strip(
 /// rejects anything else).
 ///
 /// Returns (triangle indices over [ring | new interior points],
-/// the new interior UV points); empty triangles = reject.
-/// Debug: DRAPPER_TFB_DEBUG=1 prints the reject reason.
+/// the new interior UV points, the s176 starved-rim flag); empty
+/// triangles = reject. Debug: DRAPPER_TFB_DEBUG=1 prints the reject
+/// reason.
+///
+/// s176: the STARVE floor and mode knobs. The starved flag is the
+/// measured 32-contract (see [`TORUS_BAND_STARVE_FLOOR`]); the s69
+/// rescue call passes [`TorusBandOpts::rescue`] (frozen bit-exact:
+/// K cap 8, chord guards at the conservative outer radius R+r), the
+/// s176 STARVED_BAND path passes [`TorusBandOpts::starved_grid`]
+/// (K cap 64 — under cap-at-own-need rims want_k = ceil(vspan/dv_max)
+/// never exceeds the wall segment count by construction — and the
+/// u-chord guards evaluated at the band's OWN max radius over its
+/// actual v-range: the measured fix for the 52 u-chord-sag v1-leg
+/// rejections on inner-half BOOT bands whose R+r the band never
+/// reaches, forensics/s176/recon_v1_tfb.err).
+pub struct TorusBandOpts {
+    /// Cap on the connector level count K (the s69 rescue froze 8).
+    pub k_max: usize,
+    /// Evaluate the u-chord guards at the band's own max radius
+    /// (over its actual unwrapped v-range) instead of R+r.
+    pub exact_guards: bool,
+}
+
+impl TorusBandOpts {
+    /// The frozen s69 rescue configuration (the default line).
+    pub fn rescue() -> Self {
+        Self { k_max: 8, exact_guards: false }
+    }
+
+    /// The s176 starved-band configuration (DRAPPER_TORUS_STARVED_BAND=1).
+    pub fn starved_grid() -> Self {
+        Self { k_max: 64, exact_guards: true }
+    }
+}
+
+/// s176: the STARVED-RIM floor — the corpus-validated circle hint
+/// (32, measured UNIVERSAL on every corpus circle edge, both s174
+/// legs; forensics/s175 consumer map). A band run whose CACHED point
+/// count drops below it sits in territory earcutr was never validated
+/// at — every s174 v1 refutation cap sat below 32. NOT a tolerance
+/// metric: v1 caps sit AT the edges' own chord-tol need (steps ≤ δ by
+/// construction), so a need-based trigger can never fire; the 32
+/// contract is the only measured separator between the validated
+/// default and the folded v1 regime.
+const TORUS_BAND_STARVE_FLOOR: usize = 32;
+
 pub fn torus_fillet_band_strip(
     torus: &TorusSurface,
     boundary_2d: &[[f64; 2]],
     max_dev: f64,
-) -> (Vec<usize>, Vec<[f64; 2]>) {
+    opts: TorusBandOpts,
+) -> (Vec<usize>, Vec<[f64; 2]>, bool) {
     macro_rules! tfb_fail {
         ($reason:expr) => {{
             if std::env::var("DRAPPER_TFB_DEBUG").is_ok() {
-                eprintln!("[TFB reject] {}", $reason);
+                eprintln!("[TFB reject f{}] {}", current_face_label(), $reason);
             }
-            return (Vec::new(), Vec::new());
+            return (Vec::new(), Vec::new(), false);
         }};
     }
     let n = boundary_2d.len();
     let minor = torus.minor_radius;
     let major = torus.major_radius;
+    let _ = &opts; // used below (k_max / exact_guards)
     if n < 6 || !(minor > 0.0) || !(major > 0.0) {
         tfb_fail!("tiny ring or bad radii");
     }
@@ -7077,6 +7123,26 @@ pub fn torus_fillet_band_strip(
     if !(vspan > 1e-9) || vspan > PI * 1.05 || !(uspan > 0.0) || uspan > P * 1.05 {
         tfb_fail!("v/u span out of class");
     }
+    // ── s176: the band's OWN max around-axis radius ──────────────
+    // max of R + r·cos(v) over the band's unwrapped v-range: the
+    // endpoints, plus R + r if the range contains a 2π-multiple
+    // (cos = 1 there). exact_guards evaluates every u-chord bound
+    // here instead of the global R + r — for inner-half bands (the
+    // BOOT class: flat runs at radius 2.25 on a R=2.5/r=1.0 torus)
+    // the conservative R + r = 3.5 doubles the sag estimate and
+    // rejects chords that are legal at every radius the band
+    // actually reaches.
+    let band_max_rad = if opts.exact_guards {
+        let cand = |v: f64| major + minor * v.cos();
+        let mut m = cand(vmin).max(cand(vmax));
+        let k = (vmin / P).ceil();
+        if k * P <= vmax {
+            m = m.max(major + minor);
+        }
+        m
+    } else {
+        major + minor
+    };
     // ── v-extremes + the two chains (both walk vmin→vmax) ─────────
     let mut vmin_i = 0usize;
     let mut vmax_i = 0usize;
@@ -7118,7 +7184,19 @@ pub fn torus_fillet_band_strip(
     // the corpus — measured spread 0.0; sag arcs at ~1% of the
     // v-span stay in the wall). pre/mid share the boundary point,
     // mid/suf share theirs, so the ring-edge partition is exact.
-    let flat_eps = 1e-7 * vspan.max(1e-6);
+    // s176 starved mode: NOISE-TOLERANT flat eps. The bit-constant
+    // drill-class eps (1e-7·vspan) misclassifies seam-split flats whose
+    // v carries atan2 projection noise (~1e-4·vspan): the ENTIRE flat
+    // falls into the rising wall (measured, forensics/s176: wire-torus
+    // f2/f60 — bottom=1, walls 58/3, the u-refinement then explodes
+    // K to 18-19 and the new_pts cap rejects). 1e-3·vspan absorbs the
+    // noise while real sag arcs (~1e-2·vspan, the s69 wiggly class)
+    // stay in the wall. The rescue mode keeps the frozen 1e-7 line.
+    let flat_eps = if opts.exact_guards {
+        1e-3 * vspan.max(1e-6)
+    } else {
+        1e-7 * vspan.max(1e-6)
+    };
     let decompose = |chain: &[usize]| -> Option<(Vec<usize>, Vec<usize>, Vec<usize>)> {
         let m = chain.len();
         let mut e1 = 0usize;
@@ -7248,6 +7326,17 @@ pub fn torus_fillet_band_strip(
     if !(u_max_r - u_min_l > 1e-9) {
         tfb_fail!("corridor has no width");
     }
+    // ── s176: starved-rim flag (the 32 contract) ─────────────────
+    // Degenerate single-point flat runs (the LUNE pinch corners) are
+    // not rims and never starve; a TWO-POINT WALL is a straight side
+    // LINE (the drill s69 QUAD flavor) — its density is tolerance-
+    // true at every budget setting (the budget caps CIRCLE edges
+    // only) and must never starve. Circle walls carry ≥ 3 points.
+    // Computed on the EMITTED chains (post wall extension).
+    let starved = (bottom.len() >= 2 && bottom.len() < TORUS_BAND_STARVE_FLOOR)
+        || (top.len() >= 2 && top.len() < TORUS_BAND_STARVE_FLOOR)
+        || (w_l.len() >= 3 && w_l.len() < TORUS_BAND_STARVE_FLOOR)
+        || (w_r.len() >= 3 && w_r.len() < TORUS_BAND_STARVE_FLOOR);
     // ── v-chord budget: dv_max from the tube tolerance ────────────
     let dv_max = if max_dev > 0.0 && max_dev < 2.0 * minor {
         let c = (1.0 - max_dev / minor).clamp(-1.0, 1.0);
@@ -7260,9 +7349,11 @@ pub fn torus_fillet_band_strip(
     let mut grid: Vec<f64> = us.clone();
     grid.sort_by(|x, y| x.partial_cmp(y).unwrap_or(std::cmp::Ordering::Equal));
     grid.dedup_by(|a, &mut b| (*a - b).abs() <= dedup_tol);
-    // u-chord bound for NEW edges (conservative outer radius R+r)
+    // u-chord bound for NEW edges (conservative outer radius R+r in
+    // the s69 rescue mode; the band's own max radius in the s176
+    // exact-guards mode — see band_max_rad above)
     let du_ok = if max_dev > 0.0 {
-        let rad = major + minor;
+        let rad = band_max_rad;
         let c = (1.0 - (max_dev / rad).min(1.0)).clamp(-1.0, 1.0);
         (2.0 * c.acos()).max(0.02)
     } else {
@@ -7271,6 +7362,29 @@ pub fn torus_fillet_band_strip(
     // ── choose connectors: anchors on BOTH walls per level ────────
     let p = w_l.len();
     let q = w_r.len();
+    // s176 starved mode: the per-band v-gap bound and the K cap are
+    // bounded by the WALLS' OWN steps and point counts — the v1 budget
+    // only caps n DOWN, so arcs whose legacy axis-n sat BELOW their
+    // chord-tol need (measured: walls 13 vs need 18, flats 34 vs 37,
+    // forensics/s176) keep steps ABOVE dv_max; a band containing one
+    // such step is the finest achievable partition and carries no
+    // deviation beyond the input contract (the sag guards below use
+    // the same input-bounded bound). The rescue mode keeps the frozen
+    // dv_max·1.05 / k_max semantics.
+    let max_wall_step = (1..p)
+        .map(|i| vs[w_l[i]] - vs[w_l[i - 1]])
+        .fold(0.0f64, f64::max)
+        .max((1..q).map(|i| vs[w_r[i]] - vs[w_r[i - 1]]).fold(0.0f64, f64::max));
+    let gap_bound = if opts.exact_guards {
+        (dv_max * 1.05).max(max_wall_step)
+    } else {
+        dv_max * 1.05
+    };
+    let k_cap = if opts.exact_guards {
+        opts.k_max.min(p).min(q)
+    } else {
+        opts.k_max
+    };
     let pick_anchors = |k_bands: usize| -> Option<(Vec<usize>, Vec<usize>)> {
         let mut av = vec![0usize; k_bands + 1];
         let mut bv = vec![0usize; k_bands + 1];
@@ -7301,21 +7415,30 @@ pub fn torus_fillet_band_strip(
         for j in 0..k_bands {
             let hi = vs[w_l[av[j + 1]]].max(vs[w_r[bv[j + 1]]]);
             let lo = vs[w_l[av[j]]].min(vs[w_r[bv[j]]]);
-            if hi - lo > dv_max * 1.05 {
+            if hi - lo > gap_bound {
                 return None;
             }
         }
         Some((av, bv))
     };
-    let want_k = ((vspan / dv_max).ceil() as usize).clamp(1, 8);
+    let want_k = ((vspan / dv_max).ceil() as usize).clamp(1, k_cap);
     let (mut anchors_l, mut anchors_r) = {
         let mut kk = want_k;
         loop {
             if let Some((av, bv)) = pick_anchors(kk) {
                 break (av, bv);
             }
-            if kk >= 8 {
-                tfb_fail!("no anchor set satisfies the v-gap bound (K=8)");
+            if kk >= k_cap {
+                tfb_fail!(format!(
+                    "no anchor set satisfies the v-gap bound (K=k_max): want_k={} p={} q={} vspan={:.4} dv_max={:.4} max_wall_step_l={:.4} max_wall_step_r={:.4}",
+                    want_k,
+                    p,
+                    q,
+                    vspan,
+                    dv_max,
+                    (1..p).map(|i| vs[w_l[i]] - vs[w_l[i - 1]]).fold(0.0f64, f64::max),
+                    (1..q).map(|i| vs[w_r[i]] - vs[w_r[i - 1]]).fold(0.0f64, f64::max),
+                ));
             }
             kk += 1;
         }
@@ -7485,10 +7608,20 @@ pub fn torus_fillet_band_strip(
     let cone_fan = std::env::var("DRAPPER_TFB_CONE_FAN").as_deref() != Ok("0");
     if std::env::var("DRAPPER_TFB_DEBUG").is_ok() {
         eprintln!(
-            "[TFB cone] walls: w_l={} w_r={} k_bands={}",
+            "[TFB cone f{}] walls: w_l={} w_r={} k_bands={} bottom={} top={} n={} vmin={:.4} vmax={:.4} uspan={:.4} band_max_rad={:.4} du_ok={:.4} starved={}",
+            current_face_label(),
             w_l.len(),
             w_r.len(),
-            k_bands
+            k_bands,
+            bottom.len(),
+            top.len(),
+            n,
+            vmin,
+            vmax,
+            uspan,
+            band_max_rad,
+            du_ok,
+            starved
         );
     }
     for j in 0..k_bands {
@@ -7626,8 +7759,15 @@ pub fn torus_fillet_band_strip(
             }
         }
     }
-    if tris.len() < 3 || new_pts.len() > 8 * n {
-        tfb_fail!("empty strip or too many new points");
+    let new_pts_cap = if opts.exact_guards { 64 * n } else { 8 * n };
+    if tris.len() < 3 || new_pts.len() > new_pts_cap {
+        tfb_fail!(format!(
+            "empty strip or too many new points: tris={} new_pts={} cap={} n={}",
+            tris.len() / 3,
+            new_pts.len(),
+            new_pts_cap,
+            n
+        ));
     }
     // ── edge-accounting audit: ring edges 1×, everything else 2× ─
     {
@@ -7663,7 +7803,7 @@ pub fn torus_fillet_band_strip(
                     missing, bad_nonrim
                 );
             }
-            return (Vec::new(), Vec::new());
+            return (Vec::new(), Vec::new(), false);
         }
     }
     // ── area guard (metric-exact, Green's theorem per region) ─────
@@ -7720,7 +7860,7 @@ pub fn torus_fillet_band_strip(
         if std::env::var("DRAPPER_TFB_DEBUG").is_ok() {
             eprintln!("[TFB reject] area ratio {} out of [0.995, 1.005]", ratio);
         }
-        return (Vec::new(), Vec::new());
+        return (Vec::new(), Vec::new(), false);
     }
     // ── sliver policy ─────────────────────────────────────────────
     // NO s68-style u-shear sliver guard here: the pinch-corner fans
@@ -7733,6 +7873,40 @@ pub fn torus_fillet_band_strip(
     // and tolerance nets.
     // ── chord guards on NEW edges (rim edges are contract-fixed) ──
     if max_dev > 0.0 {
+        // s176 starved mode: the INPUT-CONTRACT bound — a NEW edge may
+        // not deviate more than the RIM's own worst chord. The starved
+        // rims can sit ABOVE max_dev: the v1 budget only caps n DOWN,
+        // so arcs whose legacy axis-n was below their chord-tol need
+        // (measured forensics/s176: BOOT walls 13 vs need 18 → sag
+        // 1.8×, flats 34 vs need 37 → 1.18×) keep contract-fixed steps
+        // whose sag exceeds max_dev, and every corner/zipper diagonal
+        // adjacent to them inherits exactly one such step. Holding new
+        // edges to max_dev alone would reject every starved band whose
+        // INPUT already violates it; the input-bounded bound keeps the
+        // guard honest (never worse than the contract it welds to)
+        // while the rescue mode keeps the frozen max_dev·1.05 line.
+        let (u_bound, v_bound) = if opts.exact_guards {
+            let mut max_rim_u = 0.0f64;
+            let mut max_rim_v = 0.0f64;
+            for k in 0..n {
+                let j = (k + 1) % n;
+                let du = (us[k] - us[j]).abs();
+                if du > 1e-12 {
+                    max_rim_u =
+                        max_rim_u.max(band_max_rad * (1.0 - (du * 0.5).min(PI).cos()));
+                }
+                let dv = (vs[k] - vs[j]).abs();
+                if dv > 1e-12 {
+                    max_rim_v = max_rim_v.max(minor * (1.0 - (dv * 0.5).min(PI).cos()));
+                }
+            }
+            (
+                (max_dev * 1.05).max(max_rim_u) + 1e-12,
+                (max_dev * 1.05).max(max_rim_v) + 1e-12,
+            )
+        } else {
+            (max_dev * 1.05 + 1e-12, max_dev * 1.05 + 1e-12)
+        };
         let rim = |x: usize, y: usize| -> bool { (x + 1) % n == y || (y + 1) % n == x };
         for c in tris.chunks_exact(3) {
             for k in 0..3 {
@@ -7743,26 +7917,40 @@ pub fn torus_fillet_band_strip(
                 }
                 let du = (u_of(x) - u_of(y)).abs();
                 let dv = (v_of(x) - v_of(y)).abs();
-                // u chord at the conservative outer radius R+r (du is
-                // an ANGLE — the sagitta is R·(1 − cos(Δu/2)))
+                // u chord (du is an ANGLE — the sagitta is
+                // rad·(1 − cos(Δu/2)); rad = the conservative outer
+                // R+r in the s69 rescue mode, the band's own max
+                // radius in the s176 exact-guards mode)
                 if du > 1e-12 {
-                    let rad = major + minor;
+                    let rad = band_max_rad;
                     let sag = rad * (1.0 - (du * 0.5).min(PI).cos());
-                    if sag > max_dev * 1.05 + 1e-12 {
+                    if sag > u_bound {
                         if std::env::var("DRAPPER_TFB_DEBUG").is_ok() {
-                            eprintln!("[TFB reject] u-chord sag {:.5} > tol (du {:.4})", sag, du);
+                            eprintln!(
+                                "[TFB reject] u-chord sag {:.5} > tol (du {:.4}) rad={:.4} edge uv=({:.4},{:.4})-({:.4},{:.4}) idx=({},{}) rim_l={}",
+                                sag,
+                                du,
+                                rad,
+                                u_of(x),
+                                v_of(x),
+                                u_of(y),
+                                v_of(y),
+                                x,
+                                y,
+                                rim(x, y)
+                            );
                         }
-                        return (Vec::new(), Vec::new());
+                        return (Vec::new(), Vec::new(), false);
                     }
                 }
                 // v chord on the tube (dv is an angle)
                 if dv > 1e-12 {
                     let sag = minor * (1.0 - (dv * 0.5).min(PI).cos());
-                    if sag > max_dev * 1.05 + 1e-12 {
+                    if sag > v_bound {
                         if std::env::var("DRAPPER_TFB_DEBUG").is_ok() {
                             eprintln!("[TFB reject] v-chord sag {:.5} > tol (dv {:.4})", sag, dv);
                         }
-                        return (Vec::new(), Vec::new());
+                        return (Vec::new(), Vec::new(), false);
                     }
                 }
             }
@@ -7821,7 +8009,7 @@ pub fn torus_fillet_band_strip(
             if std::env::var("DRAPPER_TFB_DEBUG").is_ok() {
                 eprintln!("[TFB reject] {} same-face fold pairs", folds);
             }
-            return (Vec::new(), Vec::new());
+            return (Vec::new(), Vec::new(), false);
         }
     }
     // ── winding: match the polygon's UV signed area ───────────────
@@ -7853,7 +8041,7 @@ pub fn torus_fillet_band_strip(
             }
         }
     }
-    (tris, new_pts)
+    (tris, new_pts, starved)
 }
 
 /// s148: the near-iso pass flag — set by the rescue dispatcher around
@@ -14541,18 +14729,23 @@ pub fn triangulate_surface_consistent(
                             );
                         }
                     }
-                    let torus_band_strip: (Vec<usize>, Vec<[f64; 2]>) = if holes_2d.is_empty()
+                    let torus_band_strip: (Vec<usize>, Vec<[f64; 2]>, bool) = if holes_2d.is_empty()
                         && (n_unused > 0 || legacy_extra_bnd > 0)
                         && std::env::var("DRAPPER_TORUS_FILLET_BAND").as_deref() != Ok("0")
                     {
                         match surface {
                             Surface::Torus(t) if t.minor_radius > 0.0 && t.major_radius > 0.0 => {
-                                torus_fillet_band_strip(t, &boundary_2d, params.max_deviation)
+                                torus_fillet_band_strip(
+                                    t,
+                                    &boundary_2d,
+                                    params.max_deviation,
+                                    TorusBandOpts::rescue(),
+                                )
                             }
-                            _ => (Vec::new(), Vec::new()),
+                            _ => (Vec::new(), Vec::new(), false),
                         }
                     } else {
-                        (Vec::new(), Vec::new())
+                        (Vec::new(), Vec::new(), false)
                     };
                     // session-70: NURBS_FILLET_BAND candidate — the Nurbs
                     // fillet class (the post-s69 HOUSING debt: 97 faces,
@@ -15213,6 +15406,283 @@ pub fn triangulate_surface_consistent(
                                     strip_extra,
                                     legacy_extra_bnd
                                 );
+                            }
+                        }
+                        // session-176: STARVED-RIM BAND GRID — the
+                        // consumer-side interior refinement for the
+                        // torus band class (the s176 plan item: the
+                        // sub-32 territory needs the CONSUMER to
+                        // refine its interior itself; rims stay
+                        // cached, interiors self-refine). Fires ONLY
+                        // where the s69 rescue never did (a starved
+                        // face is not necessarily debt-bearing, and
+                        // the folded-earcutr debt faces above were
+                        // already tried at the frozen k_max=8 /
+                        // conservative guards and rejected).
+                        //
+                        // Trigger (all measured, forensics/s176):
+                        //  * env DRAPPER_TORUS_STARVED_BAND=1 (unset/0
+                        //    = OFF = the bit-exact default line);
+                        //  * the CAPS ACTIVE: DRAPPER_EDGE_SPAN_BUDGET
+                        //    = 1 or 2 — the mechanism REPAIRS what
+                        //    the budget caps coarsened; without the
+                        //    budget the corpus is validated as-is and
+                        //    the mechanism has no business firing
+                        //    (measured: at default rims the < 32 flag
+                        //    still catches tolerance-true small arcs
+                        //    (axis-n < 32 at small radii) and 2-point
+                        //    side LINES, and preempting the s64 CDT
+                        //    rescue on the debt faces moved drill +29
+                        //    bnd — the tsb_default leg must be
+                        //    BIT-IDENTICAL to off, so the budget
+                        //    coupling is a hard gate);
+                        //  * hole-free torus face in the s69 band
+                        //    class (the strip re-validates everything
+                        //    itself);
+                        //  * the STARVED flag: any non-degenerate
+                        //    flat run or ≥ 3-point wall below the
+                        //    corpus hint floor 32 — v1-leg rims sit
+                        //    at 3..15, default rims at 32.
+                        //
+                        // Acceptance = never-worse on the bnd axes
+                        // (NON-strict: rim ≥ legacy, extra ≤ legacy)
+                        // AND the legacy mesh carries DEBT (extra
+                        // non-rim bnd edges, incomplete ring
+                        // coverage, or unused ring vertices — every
+                        // measured starved witness under caps is
+                        // debt-bearing; the > 170° fold axis was
+                        // DROPPED: the per-face fold metric counts
+                        // sub-tol weld-noise pairs that the census
+                        // itself exempts, and replacing those faces
+                        // moved drill + 453 tris at default rims).
+                        // A debt-free legacy is NEVER replaced; a
+                        // debt-bearing legacy is replaced by the
+                        // fold-free, edge-audited structural grid —
+                        // the s176 witness: the BOOT fillet bands
+                        // (90 → 7 REAL) and the #31361 wire-torus
+                        // (19 → 8), both under v1 + this switch.
+                        if !strip_accepted
+                            && holes_2d.is_empty()
+                            && std::env::var("DRAPPER_TORUS_STARVED_BAND").as_deref() == Ok("1")
+                            && matches!(
+                                std::env::var("DRAPPER_EDGE_SPAN_BUDGET").as_deref(),
+                                Ok("1") | Ok("2")
+                            )
+                        {
+                            let (cand, cand_new, cand_starved): (
+                                Vec<usize>,
+                                Vec<[f64; 2]>,
+                                bool,
+                            ) = match surface {
+                                Surface::Torus(t)
+                                    if t.minor_radius > 0.0 && t.major_radius > 0.0 =>
+                                {
+                                    torus_fillet_band_strip(
+                                        t,
+                                        &boundary_2d,
+                                        params.max_deviation,
+                                        TorusBandOpts::starved_grid(),
+                                    )
+                                }
+                                _ => (Vec::new(), Vec::new(), false),
+                            };
+                            if !cand.is_empty() {
+                                if std::env::var("DRAPPER_TSB_DEBUG").is_ok() {
+                                    eprintln!(
+                                        "[TSB hook] face reached: starved={} nb={} tris={}",
+                                        cand_starved,
+                                        boundary_2d.len(),
+                                        tris.len() / 3
+                                    );
+                                }
+                                if !cand_starved {
+                                    if std::env::var("DRAPPER_TSB_DEBUG").is_ok() {
+                                        eprintln!("[TSB reject] not starved (all runs >= 32)");
+                                    }
+                                } else {
+                                    let strip_rim = {
+                                        let mut edges: std::collections::HashSet<(
+                                            usize,
+                                            usize,
+                                        )> = std::collections::HashSet::new();
+                                        for c in cand.as_chunks::<3>().0 {
+                                            for k in 0..3 {
+                                                let a = c[k];
+                                                let b = c[(k + 1) % 3];
+                                                edges.insert((a.min(b), a.max(b)));
+                                            }
+                                        }
+                                        let mut cnt = 0usize;
+                                        for i in 0..n_boundary {
+                                            let j = (i + 1) % n_boundary;
+                                            if edges.contains(&(i.min(j), i.max(j))) {
+                                                cnt += 1;
+                                            }
+                                        }
+                                        cnt
+                                    };
+                                    let legacy_rim_count = {
+                                        let mut edges: std::collections::HashSet<(
+                                            usize,
+                                            usize,
+                                        )> = std::collections::HashSet::new();
+                                        for c in tris.as_chunks::<3>().0 {
+                                            for k in 0..3 {
+                                                let a = c[k];
+                                                let b = c[(k + 1) % 3];
+                                                edges.insert((a.min(b), a.max(b)));
+                                            }
+                                        }
+                                        let mut cnt = 0usize;
+                                        for i in 0..n_boundary {
+                                            let j = (i + 1) % n_boundary;
+                                            if edges.contains(&(i.min(j), i.max(j))) {
+                                                cnt += 1;
+                                            }
+                                        }
+                                        cnt
+                                    };
+                                    let strip_extra = extra_boundary_edges(&cand);
+                                    // legacy same-face fold pairs (>170°),
+                                    // the census metric — the honest
+                                    // "the legacy is actually folded"
+                                    // signal (indices resolve through
+                                    // all_uv → point_at; the starved
+                                    // candidate is Torus-only).
+                                    let legacy_folds = {
+                                        let p3 = |idx: usize| -> Option<Point3d> {
+                                            let uv = all_uv.get(idx)?;
+                                            match surface {
+                                                Surface::Torus(t) => {
+                                                    Some(t.point_at(uv.u, uv.v))
+                                                }
+                                                _ => None,
+                                            }
+                                        };
+                                        let tri_normal = |c: &[usize]| -> Option<[f64; 3]> {
+                                            let a = p3(c[0])?;
+                                            let b = p3(c[1])?;
+                                            let d = p3(c[2])?;
+                                            let ab = [
+                                                b.x - a.x,
+                                                b.y - a.y,
+                                                b.z - a.z,
+                                            ];
+                                            let ad = [
+                                                d.x - a.x,
+                                                d.y - a.y,
+                                                d.z - a.z,
+                                            ];
+                                            let nn = [
+                                                ab[1] * ad[2] - ab[2] * ad[1],
+                                                ab[2] * ad[0] - ab[0] * ad[2],
+                                                ab[0] * ad[1] - ab[1] * ad[0],
+                                            ];
+                                            let l = (nn[0] * nn[0]
+                                                + nn[1] * nn[1]
+                                                + nn[2] * nn[2])
+                                                .sqrt();
+                                            if l > 1e-18 {
+                                                Some([nn[0] / l, nn[1] / l, nn[2] / l])
+                                            } else {
+                                                None
+                                            }
+                                        };
+                                        let mut edge_tris: std::collections::HashMap<(
+                                            usize,
+                                            usize,
+                                        ), Vec<usize>> = std::collections::HashMap::new();
+                                        for (ti, c) in tris.as_chunks::<3>().0.iter().enumerate() {
+                                            for k in 0..3 {
+                                                let x = c[k];
+                                                let y = c[(k + 1) % 3];
+                                                if x != y {
+                                                    edge_tris
+                                                        .entry((x.min(y), x.max(y)))
+                                                        .or_default()
+                                                        .push(ti);
+                                                }
+                                            }
+                                        }
+                                        let mut folds = 0usize;
+                                        for ts in edge_tris.values() {
+                                            if ts.len() != 2 {
+                                                continue;
+                                            }
+                                            let n1 =
+                                                tri_normal(&tris[ts[0] * 3..ts[0] * 3 + 3]);
+                                            let n2 =
+                                                tri_normal(&tris[ts[1] * 3..ts[1] * 3 + 3]);
+                                            if let (Some(n1), Some(n2)) = (n1, n2) {
+                                                let dot = (n1[0] * n2[0]
+                                                    + n1[1] * n2[1]
+                                                    + n1[2] * n2[2])
+                                                    .clamp(-1.0, 1.0);
+                                                if dot.acos().to_degrees() > 170.0 {
+                                                    folds += 1;
+                                                }
+                                            }
+                                        }
+                                        folds
+                                    };
+                                    let never_worse_bnd = strip_rim >= legacy_rim_count
+                                        && strip_extra <= legacy_extra_bnd;
+                                    // The legacy is IMPERFECT on the
+                                    // DEBT axes: non-rim boundary edges,
+                                    // incomplete ring coverage, or unused
+                                    // ring vertices (every measured starved
+                                    // witness under caps is debt-bearing —
+                                    // the > 170° fold axis was DROPPED: it
+                                    // counts sub-tol weld-noise pairs the
+                                    // census itself exempts). A legacy
+                                    // perfect on ALL axes is never
+                                    // replaced (bit-exactness).
+                                    let legacy_imperfect = legacy_extra_bnd > 0
+                                        || legacy_rim_count < n_boundary
+                                        || n_unused > 0;
+                                    if never_worse_bnd && legacy_imperfect {
+                                        // remap [ring 0..n | new n..n+m] →
+                                        // [ring | …all_uv tail… | appended]
+                                        let mut strip = cand;
+                                        let base = all_uv.len();
+                                        for p in cand_new.iter() {
+                                            all_uv.push(Point2d::new(p[0], p[1]));
+                                        }
+                                        for idx in strip.iter_mut() {
+                                            if *idx >= n_boundary {
+                                                *idx = base + (*idx - n_boundary);
+                                            }
+                                        }
+                                        log::warn!(
+                                            "[f{}] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy {} same-face fold pairs; non-rim bnd edges {} → {}, rim edges {} → {}, {} → {} tris, {} analytic level pts, interior Steiners dropped)",
+                                            current_face_label(),
+                                            legacy_folds,
+                                            legacy_extra_bnd,
+                                            strip_extra,
+                                            legacy_rim_count,
+                                            strip_rim,
+                                            tris.len() / 3,
+                                            strip.len() / 3,
+                                            cand_new.len(),
+                                        );
+                                        tris = strip;
+                                        rescued_by_cdt = true;
+                                        strip_accepted = true;
+                                    } else if std::env::var("DRAPPER_TSB_DEBUG").is_ok() {
+                                        eprintln!(
+                                            "[TSB reject] gate: never_worse_bnd={} (rim {} vs {}, extra {} vs {}) legacy_folds={} legacy_imperfect={}",
+                                            never_worse_bnd,
+                                            strip_rim,
+                                            legacy_rim_count,
+                                            strip_extra,
+                                            legacy_extra_bnd,
+                                            legacy_folds,
+                                            legacy_imperfect
+                                        );
+                                    }
+                                }
+                            } else if std::env::var("DRAPPER_TSB_DEBUG").is_ok() {
+                                eprintln!("[TSB reject] strip rejected internally (class/guards)");
                             }
                         }
                         // session-70: NURBS_FILLET_BAND acceptance (after
@@ -26159,7 +26629,7 @@ mod tests {
         for k in (1..31).rev() {
             ring.push([u0, v0 + (v1 - v0) * k as f64 / 31.0]);
         }
-        let (tris, new_pts) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris, new_pts, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         assert!(!tris.is_empty(), "quad fillet must qualify");
         assert_torus_band_invariants(&torus, &ring, &tris, &new_pts);
         // v-span π/2 > dv_max 0.734 → interior levels expected
@@ -26185,7 +26655,7 @@ mod tests {
         for k in 1..62 {
             ring.push([u_m, av - 2.0 * av * k as f64 / 62.0]);
         }
-        let (tris, new_pts) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris, new_pts, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         assert!(!tris.is_empty(), "lune fillet must qualify");
         assert_torus_band_invariants(&torus, &ring, &tris, &new_pts);
         assert!(!new_pts.is_empty(), "interior level points expected");
@@ -26221,7 +26691,7 @@ mod tests {
             let t = k as f64 / 55.0;
             ring.push([u_l + (u_r - u_l) * t, -v_sag + (va + v_sag) * t]);
         }
-        let (tris, new_pts) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris, new_pts, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         assert!(!tris.is_empty(), "wiggly-wall fillet must qualify");
         assert_torus_band_invariants(&torus, &ring, &tris, &new_pts);
     }
@@ -26249,7 +26719,7 @@ mod tests {
         for k in (1..31).rev() {
             ring.push([wrap(u_start), v0 + (v1 - v0) * k as f64 / 31.0]);
         }
-        let (tris, new_pts) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris, new_pts, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         assert!(!tris.is_empty(), "seam-crossing quad must qualify");
         assert_torus_band_invariants(&torus, &ring, &tris, &new_pts);
     }
@@ -26274,7 +26744,7 @@ mod tests {
         for k in (1..15).rev() {
             ring.push([u0, v0 + (v1 - v0) * k as f64 / 15.0]);
         }
-        let (tris, _new) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris, _new, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         assert!(tris.is_empty(), "deep v-wrap must be rejected");
     }
 
@@ -26300,7 +26770,7 @@ mod tests {
         for k in (1..15).rev() {
             ring.push([u0, v0 + (v1 - v0) * k as f64 / 15.0]);
         }
-        let (tris, _new) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris, _new, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         assert!(tris.is_empty(), "notched bottom arc must be rejected");
     }
 
@@ -26355,8 +26825,8 @@ mod tests {
         let torus = TorusSurface::new_z(Point3d::new(0.0, 0.0, 0.0), 4.0, 0.15);
         let ring_a = s142_quad_ring(0.30, 24);
         let ring_b = s142_quad_ring(0.45, 33);
-        let (tris_a, new_a) = torus_fillet_band_strip(&torus, &ring_a, 0.01);
-        let (tris_b, new_b) = torus_fillet_band_strip(&torus, &ring_b, 0.01);
+        let (tris_a, new_a, _) = torus_fillet_band_strip(&torus, &ring_a, 0.01, TorusBandOpts::rescue());
+        let (tris_b, new_b, _) = torus_fillet_band_strip(&torus, &ring_b, 0.01, TorusBandOpts::rescue());
         assert!(!tris_a.is_empty() && !tris_b.is_empty(), "both must qualify");
         assert_torus_band_invariants(&torus, &ring_a, &tris_a, &new_a);
         assert_torus_band_invariants(&torus, &ring_b, &tris_b, &new_b);
@@ -26415,9 +26885,9 @@ mod tests {
         let _g = S142_ENV_LOCK.lock().unwrap();
         let torus = TorusSurface::new_z(Point3d::new(0.0, 0.0, 0.0), 4.0, 0.15);
         let ring = s142_quad_ring(0.30, 24);
-        let (tris_cone, new_cone) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris_cone, new_cone, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         std::env::set_var("DRAPPER_TFB_CONE_FAN", "0");
-        let (tris_flat, new_flat) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris_flat, new_flat, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         std::env::remove_var("DRAPPER_TFB_CONE_FAN");
         assert!(!tris_cone.is_empty() && !tris_flat.is_empty());
         let ring_edges = |tris: &[usize]| -> std::collections::HashSet<(usize, usize)> {
@@ -26478,7 +26948,7 @@ mod tests {
         let ring = s142_quad_ring(0.30, 24);
         let u_wall = ring[0][0];
         std::env::set_var("DRAPPER_TFB_CONE_FAN", "0");
-        let (tris_flat, new_flat) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris_flat, new_flat, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         std::env::remove_var("DRAPPER_TFB_CONE_FAN");
         assert!(!tris_flat.is_empty());
         let uv_of = |idx: usize| -> [f64; 2] {
@@ -26502,7 +26972,7 @@ mod tests {
         );
         // cone: the same ring emits NO all-on-wall fan triangles
         // (each wall fan triangle now carries the off-wall apex)
-        let (tris_cone, new_cone) = torus_fillet_band_strip(&torus, &ring, 0.01);
+        let (tris_cone, new_cone, _) = torus_fillet_band_strip(&torus, &ring, 0.01, TorusBandOpts::rescue());
         assert!(!tris_cone.is_empty());
         let uv_of_c = |idx: usize| -> [f64; 2] {
             if idx < ring.len() {

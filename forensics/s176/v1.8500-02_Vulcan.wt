@@ -1,0 +1,109 @@
+Loading STEP file: test/8500-02_Vulcan.STEP
+STEP file parsed: 153455 entities
+Structure parsed: 23 BRep instances (lazy: 46.8ms)
+
+--------------------------------------------------------------------------------
+   #                           Name    Verts     Tris   Boundary    NonManf Degenerate   Watertight
+--------------------------------------------------------------------------------
+   1        NAUO_29425 (BREP#10218)       44       84          0          0          0          YES  (117.8ms)
+   2        NAUO_29437 (BREP#10221)      156      310          4          6          0           NO  (66.7ms)
+      Face #4: 21 tris, 4 boundary edges
+   3        NAUO_29446 (BREP#10219)      488      931         50          1          0           NO  (115.5ms)
+      Face #10: 213 tris, 38 boundary edges
+      Face #6: 132 tris, 12 boundary edges
+   4        NAUO_29625 (BREP#10216)       45      127         19         31          0           NO  (802.5ms)
+      Face #34: 26 tris, 9 boundary edges
+      Face #22: 15 tris, 6 boundary edges
+      Face #15: 12 tris, 2 boundary edges
+      Face #18: 14 tris, 1 boundary edges
+      Face #21: 4 tris, 1 boundary edges
+   5        NAUO_29636 (BREP#10210)     2484     4958         20          0          0           NO  (312.0ms)
+      Face #2: 856 tris, 12 boundary edges
+      Face #33: 856 tris, 4 boundary edges
+      Face #8: 547 tris, 4 boundary edges
+   6        NAUO_29645 (BREP#10204)      474      939         12          1          0           NO  (130.8ms)
+      Face #23: 19 tris, 11 boundary edges
+      Face #22: 77 tris, 1 boundary edges
+   7        NAUO_29467 (BREP#10211)    16724    33392        105         16          0           NO  (11.3s)
+      Face #183: 926 tris, 58 boundary edges
+      Face #12: 36 tris, 18 boundary edges
+      Face #132: 510 tris, 6 boundary edges
+      Face #171: 1024 tris, 5 boundary edges
+      Face #32: 124 tris, 4 boundary edges
+      ... and 4 more faces with boundary edges
+   8        NAUO_29477 (BREP#10220)     2359     3481       2603        347          0           NO  (5.3s)
+      Face #27: 976 tris, 790 boundary edges
+      Face #25: 791 tris, 637 boundary edges
+      Face #28: 251 tris, 284 boundary edges
+      Face #12: 180 tris, 99 boundary edges
+      Face #2: 122 tris, 73 boundary edges
+      ... and 20 more faces with boundary edges
+   9        NAUO_29625 (BREP#10216)       45      127         19         31          0           NO  (100.9µs)
+      Face #34: 26 tris, 9 boundary edges
+      Face #22: 15 tris, 6 boundary edges
+      Face #15: 12 tris, 2 boundary edges
+      Face #21: 4 tris, 1 boundary edges
+      Face #18: 14 tris, 1 boundary edges
+  10        NAUO_29636 (BREP#10210)     2484     4958         20          0          0           NO  (161.2µs)
+      Face #2: 856 tris, 12 boundary edges
+      Face #33: 856 tris, 4 boundary edges
+      Face #8: 547 tris, 4 boundary edges
+  11        NAUO_29645 (BREP#10204)      474      939         12          1          0           NO  (77.5µs)
+      Face #23: 19 tris, 11 boundary edges
+      Face #22: 77 tris, 1 boundary edges
+  12        NAUO_29498 (BREP#10217)     9207    18389         83          3          0           NO  (2.2s)
+      Face #7: 629 tris, 26 boundary edges
+      Face #21: 60 tris, 26 boundary edges
+      Face #58: 627 tris, 26 boundary edges
+      Face #17: 666 tris, 3 boundary edges
+      Face #38: 12 tris, 2 boundary edges
+  13        NAUO_29509 (BREP#10218)       44       84          0          0          0          YES  (36.8µs)
+  14        NAUO_29519 (BREP#10211)    16724    33392        105         16          0           NO  (1.1ms)
+      Face #183: 926 tris, 58 boundary edges
+      Face #12: 36 tris, 18 boundary edges
+      Face #132: 510 tris, 6 boundary edges
+      Face #171: 1024 tris, 5 boundary edges
+      Face #32: 124 tris, 4 boundary edges
+      ... and 4 more faces with boundary edges
+  15        NAUO_29530 (BREP#10203)    11131    21308       2889        441          0           NO  (10.5s)
+      Face #3: 1136 tris, 368 boundary edges
+      Face #1425: 1048 tris, 345 boundary edges
+      Face #25: 1251 tris, 26 boundary edges
+      Face #230: 1259 tris, 22 boundary edges
+      Face #2: 112 tris, 18 boundary edges
+      ... and 680 more faces with boundary edges
+  16        NAUO_29541 (BREP#10218)       44       84          0          0          0          YES  (200.7µs)
+  17        NAUO_29553 (BREP#10205)      370      740          0          0          0          YES  (27.3ms)
+  18        NAUO_29562 (BREP#10218)       44       84          0          0          0          YES  (28.2µs)
+  19        NAUO_29571 (BREP#10206)      232      464          0          0          0          YES  (23.7ms)
+  20        NAUO_29583 (BREP#10211)    16724    33392        105         16          0           NO  (1.4ms)
+      Face #183: 926 tris, 58 boundary edges
+      Face #12: 36 tris, 18 boundary edges
+      Face #132: 510 tris, 6 boundary edges
+      Face #171: 1024 tris, 5 boundary edges
+      Face #23: 124 tris, 4 boundary edges
+      ... and 4 more faces with boundary edges
+  21        NAUO_29592 (BREP#10212)     1725     3462          0          0          0          YES  (130.9ms)
+  22        NAUO_29604 (BREP#10211)    16724    33392        105         16          0           NO  (1.3ms)
+      Face #183: 926 tris, 58 boundary edges
+      Face #12: 36 tris, 18 boundary edges
+      Face #132: 510 tris, 6 boundary edges
+      Face #171: 1024 tris, 5 boundary edges
+      Face #99: 124 tris, 4 boundary edges
+      ... and 4 more faces with boundary edges
+  23        NAUO_29614 (BREP#10211)    16724    33392        105         16          0           NO  (1.2ms)
+      Face #183: 926 tris, 58 boundary edges
+      Face #12: 36 tris, 18 boundary edges
+      Face #132: 510 tris, 6 boundary edges
+      Face #171: 1024 tris, 5 boundary edges
+      Face #99: 124 tris, 4 boundary edges
+      ... and 4 more faces with boundary edges
+--------------------------------------------------------------------------------
+
+Summary:
+  Total BReps:    23
+  Watertight:     7 (30%)
+  Not watertight: 16
+  Failed:         0
+  Total vertices: 115470
+  Total triangles: 228429

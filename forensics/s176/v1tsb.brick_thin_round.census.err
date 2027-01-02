@@ -1,0 +1,108 @@
+[2027-01-02T08:25:47Z WARN  draper_topology::healing] healing: 112 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (557, 558) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (561, 562) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (565, 566) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (569, 570) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (593, 594) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (597, 598) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (601, 602) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (605, 606) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (641, 642) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (649, 650) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (653, 654) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (657, 658) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (661, 662) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (665, 666) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (701, 702) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (705, 706) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (710, 714) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (3 new, 0 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #2 (STEP #744, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (3 new, 0 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #4 (STEP #770, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] earcutr failed for planar face with holes (cached), falling back to bridge-edge ear-clip
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #5 (STEP #788, type=Plane): produced 0 triangles — triangulation may have failed
+[2027-01-02T08:25:47Z WARN  draper_mesh::parametric_domain] [fbrep1498_f6_Cylinder] unused-ring-vertex/region-drop rescue: 1 ring verts unused, 5 non-rim bnd edges, CDT re-route did not improve (ring edges 15 → 14, extra bnd 5 → 1, overlap 7.960076 → 6.265508) — keeping legacy spike-chain result
+[2027-01-02T08:25:47Z WARN  draper_mesh::parametric_domain] [fbrep1498_f7_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 264 → 0, rim edges 3 → 6, 225 → 4 tris, interior Steiners dropped)
+[2027-01-02T08:25:47Z WARN  draper_mesh::parametric_domain] [fbrep1498_f11_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 18 non-rim bnd edges — re-routing through per-face CDT (ring edges 16 → 20, extra bnd 18 → 0, 28 → 18 tris, emission folds 0 → 0)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #18 (STEP #1092, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #20 (STEP #1120, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #21 (STEP #1130, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #23 (STEP #1158, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #24 (STEP #1168, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #26 (STEP #1196, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #27 (STEP #1206, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #29 (STEP #1234, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #30 (STEP #1244, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::parametric_domain] [fbrep1498_f32_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 12 non-rim bnd edges — re-routing through per-face CDT (ring edges 19 → 20, extra bnd 12 → 0, 29 → 18 tris, emission folds 0 → 0)
+[2027-01-02T08:25:47Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 46 boundary vertices (tol=0.0000mm) — welding
+[2027-01-02T08:25:47Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T08:25:47Z ERROR draper_step::converter] BUG: BREP #1498 detailed not watertight: 28 boundary edges (10.41%), 15 non-manifold (tol=2.49e-8)
+[2027-01-02T08:25:47Z ERROR draper_step::converter]   Dedup stats: 266 face vertices → 104 unique (162 shared), dedup_rate=60.9%, exact_hits=330, tolerance_hits=0, misses=100
+[2027-01-02T08:25:47Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-02T08:25:47Z ERROR draper_step::converter] Edge consistency: 241/241 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 detailed: NOT watertight — 28 boundary edges, 15 non-manifold edges, χ=11
+[2027-01-02T08:25:47Z WARN  draper_topology::healing] healing: 112 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (557, 558) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (561, 562) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (565, 566) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (569, 570) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (593, 594) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (597, 598) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (601, 602) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (605, 606) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (641, 642) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (649, 650) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (653, 654) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (657, 658) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (661, 662) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (665, 666) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (701, 702) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (705, 706) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498: skipped 2 step_ids at vertex_pair (710, 714) — 2 shape groups (shape_tol=0.0000)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (3 new, 0 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #2 (STEP #744, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (3 new, 0 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #4 (STEP #770, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_step::converter] earcutr failed for planar face with holes (cached), falling back to bridge-edge ear-clip
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #5 (STEP #788, type=Plane): produced 0 triangles — triangulation may have failed
+[2027-01-02T08:25:47Z WARN  draper_mesh::parametric_domain] [fbrep1498_f6_Cylinder] unused-ring-vertex/region-drop rescue: 1 ring verts unused, 5 non-rim bnd edges, CDT re-route did not improve (ring edges 15 → 14, extra bnd 5 → 1, overlap 7.960076 → 6.265508) — keeping legacy spike-chain result
+[2027-01-02T08:25:47Z WARN  draper_mesh::parametric_domain] [fbrep1498_f7_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 264 → 0, rim edges 3 → 6, 225 → 4 tris, interior Steiners dropped)
+[2027-01-02T08:25:47Z WARN  draper_mesh::parametric_domain] [fbrep1498_f11_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 18 non-rim bnd edges — re-routing through per-face CDT (ring edges 16 → 20, extra bnd 18 → 0, 28 → 18 tris, emission folds 0 → 0)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #18 (STEP #1092, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #20 (STEP #1120, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #21 (STEP #1130, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #23 (STEP #1158, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #24 (STEP #1168, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #26 (STEP #1196, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #27 (STEP #1206, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 4 verts (0 new, 4 reused), 2 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #29 (STEP #1234, Cylinder): 2 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 3 verts (1 new, 2 reused), 2 tris — 0 degenerate, 1 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 face #30 (STEP #1244, Plane): 1 of 2 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::parametric_domain] [fbrep1498_f32_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 12 non-rim bnd edges — re-routing through per-face CDT (ring edges 19 → 20, extra bnd 12 → 0, 29 → 18 tris, emission folds 0 → 0)
+[2027-01-02T08:25:47Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 46 boundary vertices (tol=0.0000mm) — welding
+[2027-01-02T08:25:47Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T08:25:47Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T08:25:47Z ERROR draper_step::converter] BUG: BREP #1498 detailed not watertight: 28 boundary edges (10.41%), 15 non-manifold (tol=2.49e-8)
+[2027-01-02T08:25:47Z ERROR draper_step::converter]   Dedup stats: 266 face vertices → 104 unique (162 shared), dedup_rate=60.9%, exact_hits=330, tolerance_hits=0, misses=100
+[2027-01-02T08:25:47Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-02T08:25:47Z ERROR draper_step::converter] Edge consistency: 241/241 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T08:25:47Z WARN  draper_step::converter] BREP #1498 detailed: NOT watertight — 28 boundary edges, 15 non-manifold edges, χ=11
