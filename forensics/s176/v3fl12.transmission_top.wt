@@ -1,0 +1,197 @@
+Loading STEP file: test/transmission_top.stp
+STEP file parsed: 63403 entities
+Structure parsed: 152 BRep instances (lazy: 13.6ms)
+
+--------------------------------------------------------------------------------
+   #                           Name    Verts     Tris   Boundary    NonManf Degenerate   Watertight
+--------------------------------------------------------------------------------
+   1      GEAR_SKELETON (BREP#8818)     2685     5336         60          0          0           NO  (1.7s)
+      Face #14: 768 tris, 16 boundary edges
+      Face #36: 768 tris, 16 boundary edges
+      Face #38: 768 tris, 16 boundary edges
+      Face #39: 752 tris, 4 boundary edges
+      Face #37: 752 tris, 4 boundary edges
+      ... and 1 more faces with boundary edges
+   2           SHIFTER2 (BREP#3183)      736     1468          0          0          0          YES  (29.1ms)
+   3         GEAR_LEVER (BREP#3556)     1176     2346          4          0          0           NO  (111.1ms)
+      Face #13: 840 tris, 4 boundary edges
+   4               KNOB (BREP#3863)     1875     3728         36          0          0           NO  (173.6ms)
+      Face #3: 777 tris, 12 boundary edges
+      Face #6: 995 tris, 8 boundary edges
+      Face #7: 995 tris, 8 boundary edges
+      Face #2: 777 tris, 8 boundary edges
+   5       SPRING_COVER (BREP#4240)      418      836          0          0          0          YES  (17.6ms)
+   6      SPRING_SEAT_2 (BREP#4517)      474      948          0          0          0          YES  (16.2ms)
+   7             SPRING (BREP#6387)      582     1160          0          0          0          YES  (1.6s)
+   8               BOOT (BREP#7617)    17137    33732       1096         12          0           NO  (29.0s)
+      Face #17: 2456 tris, 201 boundary edges
+      Face #18: 3016 tris, 153 boundary edges
+      Face #33: 2378 tris, 122 boundary edges
+      Face #8: 701 tris, 86 boundary edges
+      Face #9: 701 tris, 82 boundary edges
+      ... and 14 more faces with boundary edges
+   9      SHIFT_ROD_END (BREP#8818)     2685     5336         60          0          0           NO  (156.3µs)
+      Face #38: 768 tris, 16 boundary edges
+      Face #36: 768 tris, 16 boundary edges
+      Face #14: 768 tris, 16 boundary edges
+      Face #13: 752 tris, 4 boundary edges
+      Face #37: 752 tris, 4 boundary edges
+      ... and 1 more faces with boundary edges
+  10           FORK_2_H (BREP#9147)      154      304          0          0          0          YES  (7.1ms)
+  11     SHIFT_ROD_R_L (BREP#10888)     1428     2852          0          0          0          YES  (63.7ms)
+  12      COUNTERSHAFT (BREP#11107)       88      172          0          0          0          YES  (4.7ms)
+  13 CLUSTER_COUNTERSHAFT (BREP#11620)      276      552          0          0          0          YES  (8.2ms)
+  14         REV_SHAFT (BREP#11839)       88      172          0          0          0          YES  (4.1ms)
+  15           CS_GEAR (BREP#17222)     5064    10128          0          0          0          YES  (948.8ms)
+  16          SEC_GEAR (BREP#21353)     3812     7624          0          0          0          YES  (692.2ms)
+  17          LOW_GEAR (BREP#24538)     2852     5704          0          0          0          YES  (485.5ms)
+  18        REV_GEAR_C (BREP#26907)     1934     3868          0          0          0          YES  (319.3ms)
+  19        REV_GEAR_B (BREP#30722)     3498     6996          0          0          0          YES  (560.9ms)
+  20     TRANS_HOUSING (BREP#34620)     3435     6936          4          2          0           NO  (587.4ms)
+      Face #91: 654 tris, 2 boundary edges
+      Face #89: 734 tris, 2 boundary edges
+  21         TOP_COVER (BREP#35889)      587     1194          0          0          0          YES  (27.1ms)
+  22      PINION_SHAFT (BREP#38878)     1878     3752          0          0          0          YES  (85.3ms)
+  23        MAIN_SHAFT (BREP#41034)     1300     2596          0          0          0          YES  (51.8ms)
+  24          PIN_GEAR (BREP#44840)     3495     6990          0          0          0          YES  (597.8ms)
+  25          LARGE_IB (BREP#45252)     1369     2736          4          0          0           NO  (115.2ms)
+      Face #8: 824 tris, 4 boundary edges
+  26             LARGE (BREP#45328)      107      210          0          0          0          YES  (4.7ms)
+  27             LARGE (BREP#45328)      107      210          0          0          0          YES  (10.0µs)
+  28             LARGE (BREP#45328)      107      210          0          0          0          YES  (9.5µs)
+  29             LARGE (BREP#45328)      107      210          0          0          0          YES  (8.9µs)
+  30             LARGE (BREP#45328)      107      210          0          0          0          YES  (9.8µs)
+  31             LARGE (BREP#45328)      107      210          0          0          0          YES  (8.5µs)
+  32          LARGE_OB (BREP#45792)      802     1602          4          2          0           NO  (139.0ms)
+      Face #10: 559 tris, 4 boundary edges
+  33          LARGE_IB (BREP#45252)     1369     2736          4          0          0           NO  (75.7µs)
+      Face #8: 824 tris, 4 boundary edges
+  34             LARGE (BREP#45328)      107      210          0          0          0          YES  (16.1µs)
+  35             LARGE (BREP#45328)      107      210          0          0          0          YES  (10.0µs)
+  36             LARGE (BREP#45328)      107      210          0          0          0          YES  (10.2µs)
+  37             LARGE (BREP#45328)      107      210          0          0          0          YES  (8.8µs)
+  38             LARGE (BREP#45328)      107      210          0          0          0          YES  (8.6µs)
+  39             LARGE (BREP#45328)      107      210          0          0          0          YES  (8.7µs)
+  40          LARGE_OB (BREP#45792)      802     1602          4          2          0           NO  (39.3µs)
+      Face #10: 559 tris, 4 boundary edges
+  41       MS_SEC_GEAR (BREP#50977)     4773     9546          0          0          0          YES  (897.5ms)
+  42      LOW_REV_GEAR (BREP#57002)     5664    11328          0          0          0          YES  (1.2s)
+  43            WASHER (BREP#57208)       88      176          0          0          0          YES  (5.4ms)
+  44            WASHER (BREP#57208)       88      176          0          0          0          YES  (12.7µs)
+  45            WASHER (BREP#57208)       88      176          0          0          0          YES  (11.1µs)
+  46            WASHER (BREP#57208)       88      176          0          0          0          YES  (10.4µs)
+  47            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.8µs)
+  48            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.7µs)
+  49            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+  50            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+  51     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (38.0ms)
+  52     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (48.4µs)
+  53     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (36.4µs)
+  54     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (33.0µs)
+  55     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (35.5µs)
+  56     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (33.8µs)
+  57     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (31.9µs)
+  58     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (33.1µs)
+  59            WASHER (BREP#57208)       88      176          0          0          0          YES  (15.5µs)
+  60            WASHER (BREP#57208)       88      176          0          0          0          YES  (10.8µs)
+  61     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (33.7µs)
+  62     HEX_CAP_SCREW (BREP#57938)      884     1764          0          0          0          YES  (36.6µs)
+  63            WASHER (BREP#57208)       88      176          0          0          0          YES  (18.4µs)
+  64            WASHER (BREP#57208)       88      176          0          0          0          YES  (11.0µs)
+  65            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.9µs)
+  66            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+  67            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+  68            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+  69            WASHER (BREP#57208)       88      176          0          0          0          YES  (10.8µs)
+  70            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.7µs)
+  71            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.4µs)
+  72            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+  73            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+  74            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+  75            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.4µs)
+  76            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.2µs)
+  77            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.4µs)
+  78            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.3µs)
+  79            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+  80            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.2µs)
+  81            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.3µs)
+  82            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.4µs)
+  83            WASHER (BREP#57208)       88      176          0          0          0          YES  (10.5µs)
+  84            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.2µs)
+  85            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.4µs)
+  86            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.3µs)
+  87            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+  88            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.3µs)
+  89            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.3µs)
+  90            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.1µs)
+  91            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+  92            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.2µs)
+  93            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+  94            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.2µs)
+  95           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (37.9ms)
+  96           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (51.4µs)
+  97           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (45.2µs)
+  98           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (34.9µs)
+  99           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (35.5µs)
+ 100           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (34.0µs)
+ 101           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (35.3µs)
+ 102           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (34.1µs)
+ 103           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (47.1µs)
+ 104           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (88.7µs)
+ 105           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (33.1µs)
+ 106           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (60.0µs)
+ 107           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (34.0µs)
+ 108           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (33.8µs)
+ 109           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (43.0µs)
+ 110           10_MHCS (BREP#58984)      884     1764          0          0          0          YES  (41.0µs)
+ 111           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (72.2ms)
+ 112           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (90.4µs)
+ 113           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (82.2µs)
+ 114           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (78.7µs)
+ 115           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (77.7µs)
+ 116           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (77.0µs)
+ 117           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (80.0µs)
+ 118           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (77.6µs)
+ 119           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (76.1µs)
+ 120           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (75.7µs)
+ 121           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (77.1µs)
+ 122           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (76.5µs)
+ 123           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (76.0µs)
+ 124           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (76.1µs)
+ 125           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (82.0µs)
+ 126           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (77.5µs)
+ 127            WASHER (BREP#57208)       88      176          0          0          0          YES  (22.8µs)
+ 128            WASHER (BREP#57208)       88      176          0          0          0          YES  (11.3µs)
+ 129            WASHER (BREP#57208)       88      176          0          0          0          YES  (10.1µs)
+ 130            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+ 131            WASHER (BREP#57208)       88      176          0          0          0          YES  (11.3µs)
+ 132            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.7µs)
+ 133            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+ 134            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+ 135            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+ 136            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.3µs)
+ 137            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.5µs)
+ 138            WASHER (BREP#57208)       88      176          0          0          0          YES  (9.6µs)
+ 139          4_5_MHCS (BREP#60858)      884     1764          0          0          0          YES  (37.6ms)
+ 140          4_5_MHCS (BREP#60858)      884     1764          0          0          0          YES  (46.4µs)
+ 141          4_5_MHCS (BREP#60858)      884     1764          0          0          0          YES  (37.6µs)
+ 142          4_5_MHCS (BREP#60858)      884     1764          0          0          0          YES  (35.8µs)
+ 143          4_5_MHCS (BREP#60858)      884     1764          0          0          0          YES  (32.6µs)
+ 144          4_5_MHCS (BREP#60858)      884     1764          0          0          0          YES  (34.6µs)
+ 145           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (73.8µs)
+ 146           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (83.1µs)
+ 147           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (81.2µs)
+ 148           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (98.8µs)
+ 149           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (87.0µs)
+ 150           HEX_NUT (BREP#59948)     1636     3272          0          0          0          YES  (79.9µs)
+ 151        SHIFT_FORK (BREP#61422)      216      432          0          0          0          YES  (9.9ms)
+ 152       SPEEDOMETER (BREP#63306)     5358    10716          0          0          0          YES  (4.2s)
+--------------------------------------------------------------------------------
+
+Summary:
+  Total BReps:    152
+  Watertight:     142 (93%)
+  Not watertight: 10
+  Failed:         0
+  Total vertices: 148326
+  Total triangles: 295884

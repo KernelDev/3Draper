@@ -1,0 +1,1467 @@
+warning: unused workspace dependency `anyhow`
+  --> Cargo.toml:84:1
+   |
+84 | anyhow = "1"
+   | ^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `anyhow`
+warning: unused workspace dependency `cbindgen`
+  --> Cargo.toml:95:1
+   |
+95 | cbindgen = "0.27"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `cbindgen`
+warning: unused workspace dependency `draper-compute`
+  --> Cargo.toml:61:1
+   |
+61 | draper-compute = { path = "crates/draper-compute" }
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `draper-compute`
+warning: unused workspace dependency `draper-testing`
+  --> Cargo.toml:68:1
+   |
+68 | draper-testing = { path = "crates/draper-testing" }
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `draper-testing`
+warning: unused workspace dependency `eframe`
+  --> Cargo.toml:89:1
+   |
+89 | eframe = { version = "0.31", features = ["wgpu", "default_fonts"] }
+   | ^^^^^^
+   |
+help: consider removing the workspace dependency `eframe`
+warning: workspace (manifest) generated 5 warnings
+warning: variable does not need to be mutable
+    --> crates/draper-geometry/src/surface.rs:1765:17
+     |
+1765 |         let mut cps: Vec<Vec<Point3d>> = (0..n_u_final)
+     |             ----^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-geometry` (lib) generated 1 warning (run `cargo fix --lib -p draper-geometry` to apply 1 suggestion)
+warning: unused import: `NurbsCurve`
+  --> crates/draper-topology/src/healing.rs:50:61
+   |
+50 |     SphereSurface, ConeSurface, TorusSurface, NurbsSurface, NurbsCurve, Curve3d,
+   |                                                             ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: ambiguous glob re-exports
+  --> crates/draper-topology/src/lib.rs:40:9
+   |
+40 | pub use boolean::*;
+   |         ^^^^^^^^^^ the name `split_face` in the value namespace is first re-exported here
+...
+46 | pub use operations::*;
+   |         ------------- but the name `split_face` in the value namespace is also re-exported here
+   |
+   = note: `#[warn(ambiguous_glob_reexports)]` on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-topology/src/boolean.rs:2751:21
+     |
+2751 |             let mut f = face.clone();
+     |                 ----^
+     |                 |
+     |                 help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-topology/src/boolean.rs:2786:17
+     |
+2786 |         let mut f = face.clone();
+     |             ----^
+     |             |
+     |             help: remove this `mut`
+
+warning: `draper-topology` (lib) generated 4 warnings (run `cargo fix --lib -p draper-topology` to apply 3 suggestions)
+warning: unnecessary parentheses around pattern
+    --> crates/draper-mesh/src/mesh.rs:1129:17
+     |
+1129 |             for ((&(a, b), &u)) in edge_use.iter() {
+     |                 ^             ^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+1129 -             for ((&(a, b), &u)) in edge_use.iter() {
+1129 +             for (&(a, b), &u) in edge_use.iter() {
+     |
+
+warning: unused doc comment
+    --> crates/draper-mesh/src/parametric_domain.rs:5769:1
+     |
+5769 | / /// Triangulate a curved surface with **consistent** boundary vertices.
+5770 | | ///
+5771 | | /// This function produces watertight meshes where shared edges between
+5772 | | /// adjacent faces have **bit-identical** 3D vertex positions.
+...    |
+5787 | | /// * `forward` — Whether face normal matches surface normal.
+5788 | | /// * `params` — Triangulation parameters (for grid resolution).
+     | |_---------------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+    --> crates/draper-mesh/src/parametric_domain.rs:8047:1
+     |
+8047 | / /// s148: the near-iso pass flag — set by the rescue dispatcher around
+8048 | | /// the 4th-candidate call (NFB → sail → lune → NEAR-ISO), so the
+8049 | | /// wiggle retry and its weld-cluster filter only ever run for faces
+8050 | | /// that every earlier band rejected (bit-stability for all
+8051 | | /// currently-rescued faces). Tests force the same modes via
+8052 | | /// DRAPPER_NFB_NEAR_ISO=1 / DRAPPER_NFB_CLUSTER_FILTER=1.
+     | |_---------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unnecessary parentheses around type
+    --> crates/draper-mesh/src/surface_canonical.rs:1433:32
+     |
+1433 |     let mut face_loops_uv: Vec<(Vec<Vec<[f64; 2]>>)> = Vec::with_capacity(faces.len());
+     |                                ^                  ^
+     |
+help: remove these parentheses
+     |
+1433 -     let mut face_loops_uv: Vec<(Vec<Vec<[f64; 2]>>)> = Vec::with_capacity(faces.len());
+1433 +     let mut face_loops_uv: Vec<Vec<Vec<[f64; 2]>>> = Vec::with_capacity(faces.len());
+     |
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:5813:13
+     |
+5813 |     let mut emit = |mesh: &mut TriangleMesh, x: u32, y: u32, z: u32| {
+     |         ----^^^^
+     |         |
+     |         help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:7349:18
+     |
+7349 |         let (mut x, mut y, mut z) = (ta, tb, tc);
+     |              ----^
+     |              |
+     |              help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:9581:13
+     |
+9581 |     let mut arch_interior: Vec<usize> = (0..arch_len).map(|k| (arch_start + k) % n).collect();
+     |         ----^^^^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: unused variable: `ux`
+    --> crates/draper-mesh/src/triangulate.rs:9516:13
+     |
+9516 |         let ux = b.x - a.x;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_ux`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `uy`
+    --> crates/draper-mesh/src/triangulate.rs:9517:13
+     |
+9517 |         let uy = b.y - a.y;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_uy`
+
+warning: unused variable: `uz`
+    --> crates/draper-mesh/src/triangulate.rs:9518:13
+     |
+9518 |         let uz = b.z - a.z;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_uz`
+
+warning: unused variable: `sendx`
+    --> crates/draper-mesh/src/parametric_domain.rs:3200:15
+     |
+3200 |     let (s0x, sendx) = if runs_along_v {
+     |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_sendx`
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/parametric_domain.rs:9451:31
+     |
+9451 |     let (_al, _ar, _conn, mut new_pts, mut tris) = match accepted {
+     |                           ----^^^^^^^
+     |                           |
+     |                           help: remove this `mut`
+
+warning: unused variable: `k_bands`
+    --> crates/draper-mesh/src/parametric_domain.rs:8806:13
+     |
+8806 |         let k_bands = anchors_l.len() - 1;
+     |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_k_bands`
+
+warning: value assigned to `a_pre` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8458:29
+     |
+8458 | ...                   a_pre = a[0..=e1a].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `a_suf` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8460:29
+     |
+8460 | ...                   a_suf = a[e2a..].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `b_pre` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8461:29
+     |
+8461 | ...                   b_pre = b[0..=e1b].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `b_suf` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8463:29
+     |
+8463 | ...                   b_suf = b[e2b..].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:10478:17
+      |
+10478 |         let mut new_pt = |u: f64, v: f64, new_pts: &mut Vec<[f64; 2]>| -> usize {
+      |             ----^^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:10749:17
+      |
+10749 |         let mut push3 = |x: usize, y: usize, z: usize, band: usize, tris: &mut Vec<usize>, tb: &mut Vec<usize>| {
+      |             ----^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: value assigned to `anchors_l` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:10337:37
+      |
+10337 |     let mut anchors_l: Vec<usize> = Vec::new();
+      |                                     ^^^^^^^^^^ this value is reassigned later and never used
+...
+10408 |         anchors_l = pick(&w_l, &targets);
+      |         --------- `anchors_l` is overwritten here before the previous value is read
+
+warning: value assigned to `anchors_r` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:10338:37
+      |
+10338 |     let mut anchors_r: Vec<usize> = Vec::new();
+      |                                     ^^^^^^^^^^ this value is reassigned later and never used
+...
+10409 |         anchors_r = pick(&w_r, &targets);
+      |         --------- `anchors_r` is overwritten here before the previous value is read
+
+warning: value assigned to `chain_len_3d` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:17517:40
+      |
+17517 |                 let mut chain_len_3d = 0.0f64;
+      |                                        ^^^^^^ this value is reassigned later and never used
+...
+17540 |                     chain_len_3d = steps.iter().sum();
+      |                     --------------------------------- `chain_len_3d` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:14154:25
+      |
+14154 |                 let mut b_chain: Vec<usize> = b_walk.into_iter().rev().collect();
+      |                     ----^^^^^^^
+      |                     |
+      |                     help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:19060:13
+      |
+19060 |     let mut h_strip = |l: &[usize], u: &[usize], tris: &mut Vec<(usize, usize, usize)>| {
+      |         ----^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:19081:13
+      |
+19081 |     let mut v_strip = |a: &[usize], b: &[usize], tris: &mut Vec<(usize, usize, usize)>| {
+      |         ----^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: unused variable: `rect_area`
+     --> crates/draper-mesh/src/parametric_domain.rs:20133:9
+      |
+20133 |     let rect_area = (us[n_u - 1] - us[0]) * (vs[n_v - 1] - vs[0]);
+      |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rect_area`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:20855:17
+      |
+20855 | ...   let mut new_edges: HashMap<(u32, u32), u32> = HashMap::new();        let mut new_edges: HashMap<(u32, u32), u32> = HashMap:...
+      |           ----^^^^^^^^^
+      |           |
+      |           help: remove this `mut`
+
+warning: unused variable: `new_edges`
+     --> crates/draper-mesh/src/parametric_domain.rs:20855:13
+      |
+20855 | ...   let mut new_edges: HashMap<(u32, u32), u32> = HashMap::new();        let mut new_edges: HashMap<(u32, u32), u32> = HashMap:...
+      |           ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_edges`
+
+warning: value assigned to `contour` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:22224:35
+      |
+22224 |     let mut contour: Vec<usize> = Vec::new();
+      |                                   ^^^^^^^^^^ this value is reassigned later and never used
+...
+22238 |         contour = items.into_iter().map(|x| x.1).collect();
+      |         ------- `contour` is overwritten here before the previous value is read
+
+warning: unused variable: `t`
+   --> crates/draper-mesh/src/watertight.rs:867:22
+    |
+867 |             for (ti, t) in mesh.triangles.iter().enumerate() {
+    |                      ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `tri`
+    --> crates/draper-mesh/src/watertight.rs:2460:27
+     |
+2460 |             let q_repr = |tri: &[u32; 3], apex: u32| -> [f64; 3] {
+     |                           ^^^ help: if this is intentional, prefix it with an underscore: `_tri`
+
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/src/custom_cdt.rs:729:13
+    |
+729 |     let mut is_rim = |a: usize, b: usize| -> bool {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: function `insert_point_in_triangle` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3035:4
+     |
+3035 | fn insert_point_in_triangle(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `insert_point_on_edge` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3115:4
+     |
+3115 | fn insert_point_on_edge(
+     |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `find_triangle_with_edge` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3272:4
+     |
+3272 | fn find_triangle_with_edge(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `weld_vertices` is never used
+   --> crates/draper-mesh/src/decimate.rs:470:4
+    |
+470 | fn weld_vertices(mesh: &mut TriangleMesh) {
+    |    ^^^^^^^^^^^^^
+
+warning: function `weld_vertices_face_aware` is never used
+   --> crates/draper-mesh/src/decimate.rs:521:4
+    |
+521 | fn weld_vertices_face_aware(mesh: &mut TriangleMesh) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `point_in_mesh` is never used
+   --> crates/draper-mesh/src/mesh_boolean.rs:763:4
+    |
+763 | fn point_in_mesh(point: &Point3d, mesh: &TriangleMesh) -> bool {
+    |    ^^^^^^^^^^^^^
+
+warning: variable `BX` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:22
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                      ^^ help: convert the identifier to snake case: `bx`
+      |
+      = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `BY` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:30
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                              ^^ help: convert the identifier to snake case: `by`
+
+warning: variable `BZ` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:38
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                                      ^^ help: convert the identifier to snake case: `bz`
+
+warning: `draper-mesh` (lib) generated 41 warnings (run `cargo fix --lib -p draper-mesh` to apply 22 suggestions)
+   Compiling draper-mesh v0.1.0 (/home/z/my-project/3Draper/crates/draper-mesh)
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/tests/s153_gapfill_ring_pairs_test.rs:299:13
+    |
+299 |     let mut push_pt = |uv: &[f64; 2], pos_index: &mut HashMap<_, usize>, poly_to_mesh: &mut Vec<usize>| {
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `H_P0` is never used
+  --> crates/draper-mesh/tests/s147_ring_separation_test.rs:48:7
+   |
+48 | const H_P0: [f64; 3] = [0.0, 0.0, 0.0];
+   |       ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `H_PA1` is never used
+  --> crates/draper-mesh/tests/s147_ring_separation_test.rs:49:7
+   |
+49 | const H_PA1: [f64; 3] = [0.0, 0.09, 0.0];
+   |       ^^^^^
+
+warning: constant `H_PA2` is never used
+  --> crates/draper-mesh/tests/s147_ring_separation_test.rs:50:7
+   |
+50 | const H_PA2: [f64; 3] = [0.0, 0.18, 0.0];
+   |       ^^^^^
+
+warning: constant `G_PA2` is never used
+  --> crates/draper-mesh/tests/s147_ring_separation_test.rs:66:7
+   |
+66 | const G_PA2: [f64; 3] = [0.0, 0.18, 0.0];
+   |       ^^^^^
+
+warning: `draper-mesh` (test "s153_gapfill_ring_pairs_test") generated 1 warning (run `cargo fix --test "s153_gapfill_ring_pairs_test" -p draper-mesh` to apply 1 suggestion)
+warning: `draper-mesh` (test "s147_ring_separation_test") generated 4 warnings
+warning: unused import: `ShapeBuilder`
+  --> crates/draper-mesh/tests/s177_span_floor_tests.rs:47:29
+   |
+47 | use draper_topology::{Edge, ShapeBuilder};
+   |                             ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-mesh` (test "s177_span_floor_tests") generated 1 warning (run `cargo fix --test "s177_span_floor_tests" -p draper-mesh` to apply 1 suggestion)
+warning: unused variable: `tris_off`
+   --> crates/draper-mesh/tests/s148_near_iso_retry_test.rs:262:10
+    |
+262 |     let (tris_off, new_pts_off) = nurbs_fillet_band_strip(&nurbs, &ring, 0.05);
+    |          ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tris_off`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-mesh` (test "s148_near_iso_retry_test") generated 1 warning (run `cargo fix --test "s148_near_iso_retry_test" -p draper-mesh` to apply 1 suggestion)
+warning: unused import: `Direction3d`
+  --> crates/draper-mesh/tests/nurbs_fallback_test.rs:10:32
+   |
+10 | use draper_geometry::{Point3d, Direction3d, Surface, NurbsSurface};
+   |                                ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-mesh` (test "nurbs_fallback_test") generated 1 warning (run `cargo fix --test "nurbs_fallback_test" -p draper-mesh` to apply 1 suggestion)
+warning: variable `plane_face_with_hole_123` is assigned to, but never used
+  --> crates/draper-mesh/tests/edge_cache_test.rs:20:9
+   |
+20 |     let mut plane_face_with_hole_123 = None;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider using `_plane_face_with_hole_123` instead
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `plane_face_with_hole_124` is assigned to, but never used
+  --> crates/draper-mesh/tests/edge_cache_test.rs:21:9
+   |
+21 |     let mut plane_face_with_hole_124 = None;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider using `_plane_face_with_hole_124` instead
+
+warning: value assigned to `plane_face_with_hole_123` is never read
+  --> crates/draper-mesh/tests/edge_cache_test.rs:33:36
+   |
+33 |                 else if is_plane { plane_face_with_hole_123 = Some(face); }
+   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `plane_face_with_hole_124` is never read
+  --> crates/draper-mesh/tests/edge_cache_test.rs:36:31
+   |
+36 |                 if is_plane { plane_face_with_hole_124 = Some(face); }
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: `draper-mesh` (test "edge_cache_test") generated 4 warnings
+warning: duplicated attribute
+   --> crates/draper-mesh/tests/s150_sphere_lune_band_test.rs:502:1
+    |
+502 | #[test]
+    | ^^^^^^^
+    |
+    = note: `#[warn(duplicate_macro_attributes)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/tests/s150_sphere_lune_band_test.rs:165:13
+    |
+165 |     let mut push = |arc: Vec<Point3d>, pts: &mut Vec<Point3d>| {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/tests/s150_sphere_lune_band_test.rs:337:13
+    |
+337 |     let mut ring = |v: f64, pts: &mut Vec<Point3d>, uvs: &mut Vec<Point2d>| {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/tests/s150_sphere_lune_band_test.rs:407:13
+    |
+407 |     let mut push = |arc: Vec<Point3d>, pts: &mut Vec<Point3d>| {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: `draper-mesh` (test "s150_sphere_lune_band_test") generated 4 warnings (run `cargo fix --test "s150_sphere_lune_band_test" -p draper-mesh` to apply 3 suggestions)
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/tests/s151_sphere_sector_fan_test.rs:129:13
+    |
+129 |     let mut push = |arc: Vec<Point3d>, pts: &mut Vec<Point3d>| {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/tests/s151_sphere_sector_fan_test.rs:400:13
+    |
+400 |     let mut push = |arc: Vec<Point3d>, pts: &mut Vec<Point3d>| {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: `draper-mesh` (test "s151_sphere_sector_fan_test") generated 2 warnings (run `cargo fix --test "s151_sphere_sector_fan_test" -p draper-mesh` to apply 2 suggestions)
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/triangulate.rs:15069:17
+      |
+15069 |         let mut push = |bnd3d: &mut Vec<Point3d>, bnduv: &mut Vec<Point2d>, u: f64, v: f64| {
+      |             ----^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: unused variable: `nlo`
+     --> crates/draper-mesh/src/parametric_domain.rs:22968:22
+      |
+22968 |                 let [nlo, nhi] = floors_u[k + 1];
+      |                      ^^^ help: if this is intentional, prefix it with an underscore: `_nlo`
+
+warning: unused variable: `new_pts`
+     --> crates/draper-mesh/src/parametric_domain.rs:23454:20
+      |
+23454 |         let (tris, new_pts) = castellation_row_lattice(&cone, &bnd);
+      |                    ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_pts`
+
+warning: unused variable: `v_min`
+     --> crates/draper-mesh/src/parametric_domain.rs:25660:13
+      |
+25660 |         let v_min = 0.0;
+      |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_v_min`
+
+warning: unused variable: `n_degenerate`
+     --> crates/draper-mesh/src/parametric_domain.rs:25682:13
+      |
+25682 |         let n_degenerate = outer_uv
+      |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_n_degenerate`
+
+warning: unused variable: `boundary_pct`
+     --> crates/draper-mesh/src/parametric_domain.rs:26195:13
+      |
+26195 |         let boundary_pct = if report.edge_count > 0 {
+      |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_boundary_pct`
+
+warning: unused variable: `m`
+     --> crates/draper-mesh/src/parametric_domain.rs:27377:17
+      |
+27377 |             let m = dedup.len();
+      |                 ^
+      |
+help: you might have meant to pattern match on the similarly named constant `M`
+      |
+27377 -             let m = dedup.len();
+27377 +             let parametric_domain::nurbs_fillet_band_strip::M = dedup.len();
+      |
+help: if this is intentional, prefix it with an underscore
+      |
+27377 |             let _m = dedup.len();
+      |                 +
+
+warning: `draper-mesh` (lib test) generated 47 warnings (40 duplicates) (run `cargo fix --lib -p draper-mesh --tests` to apply 7 suggestions)
+    Finished `release` profile [optimized] target(s) in 1m 16s
+     Running unittests src/lib.rs (target/release/build/draper-mesh/b0a05932ba6cd18b/out/draper_mesh-b0a05932ba6cd18b)
+
+running 385 tests
+test adaptive::tests::test_detail_level_scales_samples ... ok
+test adaptive::tests::test_cylinder_adaptive_samples ... ok
+test adaptive::tests::test_plane_requires_minimum_samples ... ok
+test adaptive::tests::test_sphere_adaptive_samples ... ok
+test adaptive::tests::test_sphere_area_accuracy ... ok
+test band_stitch::tests::test_band_stitch_cylinder_phase_aligned ... ok
+test band_stitch::tests::test_band_stitch_castellation_high_slits ... ok
+test band_stitch::tests::test_band_stitch_rejects_non_pattern ... ok
+test band_stitch::tests::test_band_stitch_meander_hole ... ok
+test band_stitch::tests::test_band_stitch_seam_wrap_consistency ... ok
+test band_stitch::tests::test_band_stitch_torus_quarter_tube_wrap ... ok
+test band_stitch::tests::test_band_stitch_torus_on_surface ... ok
+test band_stitch::tests::test_degenerate_v_ring_detector ... ok
+test band_stitch::tests::test_degenerate_ring_no_hole_yields_empty ... ok
+test certification::tests::test_aspect_ratio_equilateral ... ok
+test certification::tests::test_certify_watertight_cube ... ok
+test certification::tests::test_certify_watertight_open_mesh ... ok
+test certification::tests::test_closest_point_on_triangle ... ok
+test certification::tests::test_duplicate_vertices ... ok
+test certification::tests::test_empty_mesh_certification ... ok
+test certification::tests::test_mesh_quality_cube ... ok
+test certification::tests::test_mesh_quality_custom_params ... ok
+test certification::tests::test_mesh_quality_degenerate_triangle ... ok
+test certification::tests::test_certify_additive_manufacturing_cube ... ok
+test certification::tests::test_self_intersection_no_intersections ... ok
+test certification::tests::test_triangle_angles ... ok
+test certification::tests::test_self_intersection_with_penetration ... ok
+test certification::tests::test_wall_thickness_thin_shell ... ok
+test custom_cdt::s82_tests::test_lawson_nm_edge_never_flipped ... ok
+test certification::tests::test_wall_thickness_cube ... ok
+test custom_cdt::s82_tests::test_lawson_stale_state_no_overlap_on_collinear_band ... ok
+test custom_cdt::s82_tests::test_s132_flat_cap_band_lattice ... ok
+test custom_cdt::s82_tests::test_s133_notch_band_lattice ... ok
+test custom_cdt::s82_tests::test_s133_valley_band_lattice ... ok
+test custom_cdt::s82_tests::test_s134_coarse_narrow_valley_lattice ... ok
+test custom_cdt::s82_tests::test_structural_lattice_rescue_legacy_f49_class ... ok
+test custom_cdt::s82_tests::test_torus_windmill_band_cdt_no_folds ... ok
+test custom_cdt::tests::test_cdt_with_hole_and_grid_no_gaps ... ok
+test custom_cdt::tests::test_constraint_edges_preserved ... ok
+test custom_cdt::tests::test_point_in_polygon ... ok
+test custom_cdt::tests::test_polygon_with_hole ... ok
+test custom_cdt::tests::test_polygon_with_interior_point ... ok
+test custom_cdt::tests::test_square_triangulation ... ok
+test custom_cdt::tests::test_steiner_insertion_no_interior_gaps_vs_legacy_earcutr ... ok
+test custom_cdt::tests::test_triangle_triangulation ... ok
+test decimate::tests::test_decimate_grid_4x4 ... ok
+test decimate::tests::test_decimate_no_op_for_keep_ratio_1 ... ok
+test custom_cdt::s82_tests::test_structural_lattice_rescue_f26_class ... ok
+test decimate::tests::test_decimate_preserves_boundary ... ok
+test decimate::tests::test_decimate_preserves_topology ... ok
+test decimate::tests::test_decimate_progressive_ratio ... ok
+test earcut_adapter::zero_ear_flip_tests::test_flip_chained_ears ... ok
+test earcut_adapter::zero_ear_flip_tests::test_flip_kill_switch ... ok
+test earcut_adapter::zero_ear_flip_tests::test_flip_noop_on_clean ... ok
+test earcut_adapter::zero_ear_flip_tests::test_flip_zero_area_ear_square ... ok
+test earcut_adapter::zero_ear_flip_tests::test_strip_repair_overlapping_flaps ... ok
+test earcut_adapter::zero_ear_flip_tests::test_triangulate_collinear_run_no_zero_ears ... ok
+test edge_cache::tests::test_adaptive_crease_angle ... ok
+test edge_cache::tests::test_adaptive_tolerance ... ok
+test edge_cache::tests::test_curve2d_analytical_uv ... ok
+test edge_cache::tests::test_curve2d_inconsistent_pcurve_falls_back_to_projection ... ok
+test edge_cache::tests::test_deterministic_round_consistency ... ok
+test edge_cache::tests::test_deterministic_round_point ... ok
+test edge_cache::tests::test_line_edge_cached_once ... ok
+test edge_cache::tests::test_point_to_chord_distance ... ok
+test edge_cache::tests::test_shared_edge_same_points ... ok
+test edge_cache::tests::test_step_entity_id_key_deduplication ... ok
+test export_usd::tests::test_basic_mesh_export ... ok
+test export_usd::tests::test_camera_custom_params ... ok
+test export_usd::tests::test_camera_export ... ok
+test export_usd::tests::test_distant_light_export ... ok
+test export_usd::tests::test_dome_light_export ... ok
+test export_usd::tests::test_export_options_catmull_clark ... ok
+test export_usd::tests::test_export_options_loop_subdivision ... ok
+test export_usd::tests::test_export_options_meters_per_unit ... ok
+test export_usd::tests::test_export_options_z_up ... ok
+test export_usd::tests::test_format_f32 ... ok
+test export_usd::tests::test_format_f64 ... ok
+test export_usd::tests::test_format_matrix4d_identity ... ok
+test export_usd::tests::test_full_scene_export ... ok
+test export_usd::tests::test_instance_export ... ok
+test export_usd::tests::test_material_default_grey ... ok
+test export_usd::tests::test_material_export ... ok
+test export_usd::tests::test_material_glass ... ok
+test export_usd::tests::test_material_plastic ... ok
+test export_usd::tests::test_material_steel ... ok
+test export_usd::tests::test_material_without_write_flag ... ok
+test export_usd::tests::test_mesh_export_with_colors ... ok
+test export_usd::tests::test_mesh_export_with_normals ... ok
+test export_usd::tests::test_mesh_export_without_colors ... ok
+test export_usd::tests::test_mesh_export_without_normals ... ok
+test export_usd::tests::test_mesh_with_transform ... ok
+test export_usd::tests::test_rect_light_export ... ok
+test export_usd::tests::test_sphere_light_export ... ok
+test export_usd::tests::test_subdivision_scheme_tokens ... ok
+test export_usd::tests::test_trim_trailing_zeros ... ok
+test export_usd::tests::test_up_axis_tokens ... ok
+test export_usd::tests::test_usda_braces_balanced ... ok
+test export_usd::tests::test_usda_empty_exporter ... ok
+test export_usd::tests::test_usda_header_format ... ok
+test export_usd::tests::test_usda_mesh_has_required_properties ... ok
+test export_usd::tests::test_usda_multiple_meshes ... ok
+test decimate::tests::test_decimate_performance_5k_triangles ... ok
+test formats::tests::test_dxf_basic ... ok
+test formats::tests::test_obj_empty_errors ... ok
+test formats::tests::test_obj_quad_triangulation ... ok
+test formats::tests::test_obj_roundtrip ... ok
+test formats::tests::test_ply_ascii_roundtrip ... ok
+test export_usd::tests::test_write_usda_to_file ... ok
+test formats::tests::test_ply_with_normals ... ok
+test gdt_check::tests::test_angularity_45_deg_to_z_datum ... ok
+test gdt_check::tests::test_cylindricity_check ... ok
+test gdt_check::tests::test_flatness_flat_mesh ... ok
+test gdt_check::tests::test_flatness_warped_mesh ... ok
+test gdt_check::tests::test_parallelism_flat_xy_against_z_datum ... ok
+test gdt_check::tests::test_parallelism_no_datum_returns_nan ... ok
+test gdt_check::tests::test_position_at_nominal_returns_zero ... ok
+test gdt_check::tests::test_perpendicularity_flat_xy_against_z_datum ... ok
+test gdt_check::tests::test_position_no_nominal_returns_zero_with_warning ... ok
+test gdt_check::tests::test_position_offset_returns_distance ... ok
+test gdt_check::tests::test_profile_of_surface_against_cylinder ... ok
+test gdt_check::tests::test_profile_of_surface_against_offset_plane ... ok
+test gdt_check::tests::test_profile_of_surface_against_plane ... ok
+test gdt_check::tests::test_runout_around_z_axis_for_cylinder ... ok
+test manifold::tests::test_cube_euler_characteristic ... ok
+test manifold::tests::test_degenerate_triangles_counted ... ok
+test manifold::tests::test_cube_is_manifold ... ok
+test manifold::tests::test_expected_euler_for_genus ... ok
+test manifold::tests::test_open_mesh_has_boundary ... ok
+test manifold::tests::test_sphere_mesh_euler ... ok
+test manifold::tests::test_torus_euler ... ok
+test mesh_boolean::tests::test_box_intersect_box ... ok
+test mesh_boolean::tests::test_box_minus_box_subtract ... ok
+test mesh_boolean::tests::test_box_intersect_rotated_box ... ok
+test mesh_boolean::tests::test_box_minus_overlapping_box ... ok
+test mesh_boolean::tests::test_box_union_box ... ok
+test mesh_boolean::tests::test_box_minus_cylinder_mesh_boolean ... ok
+test mesh_boolean::tests::test_box_union_disjoint_boxes ... ok
+test mesh_boolean::tests::test_box_union_rotated_box ... ok
+test mesh_boolean::tests::test_decompose_insert_points ... ok
+test mesh_boolean::tests::test_decompose_no_constraints ... ok
+test mesh_boolean::tests::test_decompose_split_by_line ... ok
+test mesh_boolean::tests::test_point_in_box ... ok
+test mesh_boolean::tests::test_tri_tri_coplanar ... ok
+test mesh_boolean::tests::test_tri_tri_crossing_segment ... ok
+test mesh_boolean::tests::test_tri_tri_disjoint ... ok
+test mesh_boolean::tests::test_tri_tri_parallel_distinct_planes ... ok
+test parametric_division_2d::tests::cylinder_subdivides_in_u ... ok
+test parametric_division_2d::tests::handles_degenerate_input ... ok
+test parametric_division_2d::tests::interior_filter_removes_endpoints ... ok
+test parametric_division_2d::tests::max_dim_caps_subdivision ... ok
+test parametric_division_2d::tests::plane_returns_endpoints_only ... ok
+test parametric_division_2d::tests::sphere_subdivides_in_both ... ok
+test parametric_domain::tests::cyl_ruled_band_aligned_is_quad_grid ... ok
+test parametric_domain::tests::cyl_ruled_band_f125_like_unequal_densities ... ok
+test parametric_domain::tests::cyl_ruled_band_rejects_non_monotone ... ok
+test parametric_domain::tests::cyl_ruled_band_rejects_spiral ... ok
+test parametric_domain::tests::cyl_ruled_band_rejects_tiny_ring ... ok
+test parametric_domain::tests::cyl_ruled_band_seam_crossing_unwrap ... ok
+test mesh_boolean::tests::test_box_union_cylinder_through_faces ... ok
+test parametric_domain::tests::nurbs_fillet_band_lune_f240_like ... ok
+test parametric_domain::tests::nurbs_fillet_band_rejects_flat_ring ... ok
+test parametric_domain::tests::nurbs_fillet_band_rejects_notched_arc ... ok
+test parametric_domain::tests::nurbs_fillet_band_rejects_tiny_ring ... ok
+test parametric_domain::tests::nurbs_fillet_band_quad_f131_like ... ok
+test parametric_domain::tests::nurbs_fillet_band_wiggly_wall ... ok
+test parametric_domain::tests::nurbs_lune_band_apex_wedge_column_chain ... ok
+test parametric_domain::tests::nurbs_lune_band_rejects_all_duplicate_ring ... ok
+test parametric_domain::tests::nurbs_lune_band_curved_walls ... ok
+test parametric_domain::tests::nurbs_lune_band_sleeve_boot ... ok
+test parametric_domain::tests::nurbs_lune_band_step_foot_no_inversion ... ok
+test parametric_domain::tests::s142_cone_kill_switch_flat_wall_fans ... ok
+test parametric_domain::tests::s142_cone_ring_edge_partition_matches_legacy ... ok
+test parametric_domain::tests::s142_cone_shared_wall_fans_differ ... ok
+test parametric_domain::tests::sail_band_builds_four_sided_patch ... ok
+test parametric_domain::tests::sail_band_rejects_no_walls ... ok
+test parametric_domain::tests::sail_band_rejects_wavy_wall ... ok
+test parametric_domain::tests::sail_band_rejects_weld_collapse_rim ... ok
+test parametric_domain::tests::test_castellation_needle_census_and_optin_relax ... ok
+test parametric_domain::tests::test_castellation_rim_only_self_proving ... ok
+test parametric_domain::tests::test_cone_steiner_grid_basic ... ok
+test parametric_domain::tests::test_cone_steiner_grid_skips_apex ... ok
+test parametric_domain::tests::nurbs_lune_band_vertex_resolution_gate ... ok
+test parametric_domain::tests::test_containment_grid ... ok
+test parametric_domain::tests::test_cyl_ruled_band_rising_wall_no_force ... ok
+test parametric_domain::tests::test_cyl_ruled_band_step_corner_self_proving ... ok
+test parametric_domain::tests::test_cylinder_r10_h50_3holes_desktop_grid_resolution ... ok
+test parametric_domain::tests::test_cylinder_r10_h50_3holes_mobile_grid_resolution ... ok
+test parametric_domain::tests::test_cylinder_r10_h50_budget_scaling_effect ... ok
+test parametric_domain::tests::test_cylinder_seam_watertight_two_holes ... ok
+test parametric_domain::tests::test_cylinder_steiner_grid_basic ... ok
+test parametric_domain::tests::test_cylinder_steiner_grid_excludes_holes ... ok
+test parametric_domain::tests::test_cylinder_steiner_grid_preserves_grid_structure ... ok
+test parametric_domain::tests::test_cylinder_steiner_grid_respects_budget ... ok
+test parametric_domain::tests::test_cylinder_with_hole ... ok
+test parametric_domain::tests::test_domain_contains_square ... ok
+test parametric_domain::tests::test_domain_with_hole ... ok
+test parametric_domain::tests::test_earclip_with_holes_no_hang ... ok
+test parametric_domain::tests::test_extrusion_steiner_grid_circle_profile ... ok
+test parametric_domain::tests::test_extrusion_steiner_grid_excludes_holes ... ok
+test parametric_domain::tests::test_extrusion_steiner_grid_line_profile ... ok
+test parametric_domain::tests::test_extrusion_steiner_grid_respects_budget ... ok
+test parametric_domain::tests::test_fully_degenerate_boundary_falls_through_to_cdt ... ok
+test parametric_domain::tests::test_is_degenerate_uv_cone_apex ... ok
+test parametric_domain::tests::test_is_degenerate_uv_cylinder_no_degeneracy ... ok
+test parametric_domain::tests::test_is_degenerate_uv_revolution_axis ... ok
+test parametric_domain::tests::test_is_degenerate_uv_sphere_poles ... ok
+test parametric_domain::tests::test_is_degenerate_uv_tiny_cone_not_all_degenerate ... ok
+test parametric_domain::tests::test_consistent_triangulation_performance ... ok
+test parametric_domain::tests::test_monotone_stack_castellation_dovetail ... ok
+test parametric_domain::tests::test_nurbs_interior_points ... ok
+test parametric_domain::tests::test_nurbs_steiner_grid_bilinear_returns_empty ... ok
+test parametric_domain::tests::test_nurbs_steiner_grid_excludes_holes ... ok
+test parametric_domain::tests::test_nurbs_steiner_grid_respects_budget ... ok
+test parametric_domain::tests::test_nurbs_steiner_grid_high_degree_produces_points ... ok
+test parametric_domain::tests::test_nurbs_steiner_grid_ruled_densifies_nonlinear ... ok
+test parametric_domain::tests::test_planar_steiner_grid_basic ... ok
+test parametric_domain::tests::test_planar_steiner_grid_excludes_holes ... ok
+test parametric_domain::tests::test_planar_steiner_grid_preserves_grid_structure ... ok
+test parametric_domain::tests::test_planar_steiner_grid_respects_budget ... ok
+test parametric_domain::tests::test_proactive_seam_split_full_cylinder ... ok
+test parametric_domain::tests::test_proactive_seam_split_partial_cylinder_no_split ... ok
+test parametric_domain::tests::test_revolution_steiner_grid_axis_degenerate ... ok
+test parametric_domain::tests::test_revolution_steiner_grid_circle_profile ... ok
+test parametric_domain::tests::test_revolution_steiner_grid_excludes_holes ... ok
+test parametric_domain::tests::test_revolution_steiner_grid_line_profile ... ok
+test parametric_domain::tests::test_revolution_steiner_grid_respects_budget ... ok
+test parametric_domain::tests::test_sphere_band ... ok
+test parametric_domain::tests::test_sphere_cap_pole_single_vertex ... ok
+test parametric_domain::tests::test_sphere_steiner_grid_band_skips_poles ... ok
+test parametric_domain::tests::test_sphere_steiner_grid_basic ... ok
+test parametric_domain::tests::test_sphere_steiner_grid_excludes_holes ... ok
+test parametric_domain::tests::test_sphere_steiner_grid_respects_budget ... ok
+test parametric_domain::tests::test_torus_seam_watertight_full ... ok
+test parametric_domain::tests::test_torus_steiner_grid_basic ... ok
+test parametric_domain::tests::test_torus_steiner_grid_degenerate_returns_empty ... ok
+test parametric_domain::tests::test_torus_steiner_grid_excludes_holes ... ok
+test parametric_domain::tests::test_torus_steiner_grid_partial_band ... ok
+test parametric_domain::tests::test_torus_steiner_grid_respects_budget ... ok
+test parametric_domain::tests::torus_fillet_band_lune_f159_like ... ok
+test parametric_domain::tests::torus_fillet_band_quad_f127_like ... ok
+test parametric_domain::tests::torus_fillet_band_rejects_deep_wrap ... ok
+test parametric_domain::tests::torus_fillet_band_rejects_notched_arc ... ok
+test parametric_domain::tests::torus_fillet_band_seam_crossing_unwrap ... ok
+test parametric_domain::tests::torus_fillet_band_wiggly_wall_f158_like ... ok
+test pmi_display::tests::test_dot ... ok
+test pmi_display::tests::test_line_strip_degenerate ... ok
+test pmi_display::tests::test_pmi_builder_diameter ... ok
+test pmi_display::tests::test_pmi_builder_dimension ... ok
+test pmi_display::tests::test_pmi_builder_empty ... ok
+test pmi_display::tests::test_pmi_builder_leader ... ok
+test pmi_display::tests::test_pmi_builder_radius ... ok
+test pmi_display::tests::test_pmi_builder_tolerance ... ok
+test pmi_display::tests::test_pmi_combined_mesh ... ok
+test poly_boundary::tests::test_cylinder_seam_wrap_fixed ... ok
+test poly_boundary::tests::test_detect_u_pole_degeneracy ... ok
+test poly_boundary::tests::test_detect_v_pole_degeneracy_north_pole ... ok
+test poly_boundary::tests::test_detect_v_pole_degeneracy_south_pole ... ok
+test poly_boundary::tests::test_full_u_period_detection ... ok
+test poly_boundary::tests::test_inject_pole_ring_no_degeneracy ... ok
+test poly_boundary::tests::test_inject_pole_ring_v_axis_north ... ok
+test poly_boundary::tests::test_inject_pole_ring_v_axis_south ... ok
+test poly_boundary::tests::test_into_polygon_consumes_and_normalizes ... ok
+test poly_boundary::tests::test_no_degeneracy_for_normal_polygon ... ok
+test poly_boundary::tests::test_non_periodic_no_change ... ok
+test poly_boundary::tests::test_partial_u_period_not_full ... ok
+test poly_boundary::tests::test_torus_full_v_period ... ok
+test subdivision::tests::test_loop_beta_decreasing_with_valence ... ok
+test subdivision::tests::test_loop_beta_regular_valence ... ok
+test subdivision::tests::test_loop_subdivide_increases_vertex_count ... ok
+test subdivision::tests::test_loop_subdivide_multiple_iterations ... ok
+test subdivision::tests::test_loop_subdivide_preserves_volume_roughly ... ok
+test subdivision::tests::test_quadrangulate_keeps_non_coplanar_triangles ... ok
+test subdivision::tests::test_quadrangulate_merges_coplanar_triangles ... ok
+test surface_canonical::tests::canonical_cdt_connected_disk_accepted ... ok
+test surface_canonical::tests::canonical_cdt_degenerate_inputs_rejected ... ok
+test surface_canonical::tests::canonical_cdt_hostile_face_indices_screening ... ok
+test surface_canonical::tests::canonical_cdt_l_shaped_face_rim_fidelity ... ok
+test surface_canonical::tests::canonical_cdt_legalization_rescues_drill_top_cone_face ... ok
+test surface_canonical::tests::canonical_cdt_legalize_cocircular_tie_untouched ... ok
+test surface_canonical::tests::canonical_cdt_legalize_flips_non_delaunay_edge ... ok
+test surface_canonical::tests::canonical_cdt_legalize_hull_edge_never_flips ... ok
+test surface_canonical::tests::canonical_cdt_legalize_spanning_guard ... ok
+test surface_canonical::tests::canonical_cdt_legalized_build_deterministic ... ok
+test surface_canonical::tests::canonical_cdt_locate_degenerate_transparent ... ok
+test surface_canonical::tests::canonical_cdt_pinched_face_two_lobes_rejected ... ok
+test surface_canonical::tests::canonical_cdt_repair_spanning_edge ... ok
+test surface_canonical::tests::canonical_cdt_resilient_all_hostile_group_fails_gracefully ... ok
+test surface_canonical::tests::canonical_cdt_resilient_clean_group_untouched ... ok
+test surface_canonical::tests::canonical_cdt_resilient_drops_failing_face_and_rescues_group ... ok
+test surface_canonical::tests::canonical_cdt_resilient_sliver_group_never_regresses ... ok
+test surface_canonical::tests::canonical_cdt_split_edge_duplicate_guard ... ok
+test surface_canonical::tests::canonical_cdt_twin_rims_never_worse ... ok
+test surface_canonical::tests::canonical_cdt_two_faces_shared_surface_watertight ... ok
+test surface_canonical::tests::canonical_cdt_uv_sliver_ratio_metrics ... ok
+test triangulate::adaptive_lod_tests::test_adaptive_lod_budget_computation ... ok
+test triangulate::adaptive_lod_tests::test_adaptive_lod_capped_by_max_face_triangles ... ok
+test triangulate::adaptive_lod_tests::test_adaptive_lod_disabled_returns_none ... ok
+test triangulate::adaptive_lod_tests::test_adaptive_lod_low_detail ... ok
+test triangulate::adaptive_lod_tests::test_adaptive_lod_minimum_floor ... ok
+test triangulate::adaptive_lod_tests::test_adaptive_lod_preview_quality ... ok
+test triangulate::adaptive_lod_tests::test_adaptive_lod_zero_face_count ... ok
+test triangulate::adaptive_lod_tests::test_bbox_surface_area_propagation ... ok
+test triangulate::adaptive_lod_tests::test_default_params_no_adaptive_lod ... ok
+test triangulate::adaptive_lod_tests::test_face_area_budget_consistent_across_profiles ... ok
+test triangulate::adaptive_lod_tests::test_face_area_budget_large_face ... ok
+test triangulate::adaptive_lod_tests::test_face_area_budget_medium_face ... ok
+test triangulate::adaptive_lod_tests::test_face_area_budget_tiny_face ... ok
+test triangulate::adaptive_lod_tests::test_face_area_budget_zero_and_negative ... ok
+test triangulate::adaptive_lod_tests::test_with_adaptive_lod_sets_fields ... ok
+test triangulate::degen_strip_zipper_tests::degen_strip_zipper_cw_input_keeps_winding ... ok
+test triangulate::degen_strip_zipper_tests::degen_strip_zipper_fully_collinear_is_never_worse_than_fan ... ok
+test triangulate::degen_strip_zipper_tests::degen_strip_zipper_l_shape_x_monotone ... ok
+test triangulate::degen_strip_zipper_tests::degen_strip_zipper_rejects_backtracking_chain ... ok
+test triangulate::degen_strip_zipper_tests::degen_strip_zipper_sickle_strip_full_coverage ... ok
+test triangulate::degen_strip_zipper_tests::ear_clip_fully_collinear_still_returns_m2 ... ok
+test triangulate::degen_strip_zipper_tests::planar_fan_guard_degree_shaving ... ok
+test triangulate::degen_strip_zipper_tests::planar_fan_guard_leaves_clean_mesh_alone ... ok
+test triangulate::degen_strip_zipper_tests::planar_fan_guard_leaves_full_wheel_alone ... ok
+test triangulate::degen_strip_zipper_tests::planar_fan_guard_replaces_concave_corner_fan ... ok
+test triangulate::degen_strip_zipper_tests::planar_fan_guard_replaces_partial_fan ... ok
+test triangulate::intermediate_v_ring_tests::test_genuine_partial_tube_no_intermediate_ring ... ok
+test triangulate::intermediate_v_ring_tests::test_scattered_seam_points_no_ring ... ok
+test triangulate::intermediate_v_ring_tests::test_stepped_band_full_coverage_end_to_end ... ok
+test triangulate::intermediate_v_ring_tests::test_stepped_band_has_intermediate_ring ... ok
+test triangulate::normalize_contiguity_guard_tests::test_contiguous_over_pi_window_untouched ... ok
+test triangulate::normalize_contiguity_guard_tests::test_mixed_branch_tear_still_shifted ... ok
+test parametric_domain::tests::test_nurbs_triangulation_performance ... ok
+test triangulate::parallel_tests::test_benchmark_sequential_vs_parallel ... ok
+test triangulate::parallel_tests::test_merge_meshes_parallel ... ok
+test triangulate::parallel_tests::test_parallel_default_is_sequential ... ok
+test triangulate::parallel_tests::test_parallel_empty_solid ... ok
+test triangulate::parallel_tests::test_edge_sample_cache_build ... ok
+test triangulate::parallel_tests::test_parallel_with_progress_callback ... ok
+test triangulate::ring_surface_tests::test_cone_with_apex ... ok
+test triangulate::ring_surface_tests::test_find_inverted_outer_ring_detection ... ok
+test triangulate::ring_surface_tests::test_full_cylinder_triangulation ... ok
+test triangulate::ring_surface_tests::test_full_sphere_triangulation ... ok
+test triangulate::ring_surface_tests::test_full_torus_triangulation ... ok
+test triangulate::ring_surface_tests::test_planar_face_inner_wire_first_annulus ... ok
+test triangulate::ring_surface_tests::test_plane_triangulation_minimal ... ok
+test triangulate::ring_surface_tests::test_ring_surface_no_degenerate_rows ... ok
+test triangulate::ring_surface_tests::test_ring_surface_with_apex ... ok
+test triangulate::ring_surface_tests::test_ring_surface_with_pole ... ok
+test triangulate::torus_strip_tests::detect_rejects_non_strip_shapes ... ok
+test triangulate::torus_strip_tests::zipper_band_aligned_is_quad_grid ... ok
+test triangulate::torus_strip_tests::zipper_band_watertight_annulus_mismatched_partitions ... ok
+test triangulate::wavy_rim_cone_tests::test_cone_wavy_rim_to_apex_end_to_end ... ok
+test triangulate::wavy_rim_cone_tests::test_seamed_tube_not_wavy ... ok
+test triangulate::wavy_rim_cone_tests::test_wavy_full_wrap_rim_detected ... ok
+test wasm_api::tests::test_frustum_cull_result ... ok
+test wasm_api::tests::test_incremental_mesh_update ... ok
+test wasm_api::tests::test_incremental_mesh_update_from_progress ... ok
+test wasm_api::tests::test_mesh_data_empty_mesh ... ok
+test wasm_api::tests::test_mesh_data_from_simple_mesh ... ok
+test wasm_api::tests::test_mesh_data_size_bytes ... ok
+test wasm_api::tests::test_wasm_config_presets ... ok
+test wasm_api::tests::test_wasm_triangulation_config ... ok
+test watertight::tests::flap_cleanup_keeps_thin_large_sliver ... ok
+test watertight::tests::flap_cleanup_leaves_winding_flip_pairs ... ok
+test watertight::tests::flap_cleanup_removes_coincident_duplicate ... ok
+test watertight::tests::flap_cleanup_removes_subtol_ear ... ok
+test watertight::tests::test_cube_watertight ... ok
+test watertight::tests::test_degenerate_triangle_detected ... ok
+test watertight::tests::test_fill_empty_mesh ... ok
+test watertight::tests::test_fill_no_gaps ... ok
+test watertight::tests::test_fill_simple_triangular_gap ... ok
+test watertight::tests::test_fill_single_missing_triangle ... ok
+test watertight::tests::test_non_manifold_edge_detected ... ok
+test watertight::tests::test_open_mesh_has_boundary ... ok
+test watertight::tests::test_per_face_summary ... ok
+test watertight::tests::test_repair_empty_mesh ... ok
+test watertight::tests::test_repair_multiple_t_junctions_on_same_edge ... ok
+test watertight::tests::test_repair_no_t_junctions ... ok
+test watertight::tests::test_repair_simple_t_junction ... ok
+test watertight::tests::test_repair_t_junction_3d_vertical_triangle ... ok
+test watertight::tests::test_repair_t_junctions_on_three_edges ... ok
+test watertight::tests::test_repair_t_junctions_on_two_edges ... ok
+test watertight::tests::test_repair_zero_tolerance ... ok
+test watertight::tests::test_tetrahedron_watertight ... ok
+test watertight::tests::test_tj_degen_floor_bounds ... ok
+test watertight::tests::test_tj_degen_floor_scale_relative_micro_mesh ... ok
+test watertight::tests::winding_overlap_removal_blocked_when_shared_edge_interior ... ok
+test watertight::tests::winding_overlap_removal_never_opens_closed_mesh ... ok
+test triangulate::parallel_tests::test_parallel_produces_same_vertex_count ... ok
+
+test result: ok. 385 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/boolean_subtract_test.rs (target/release/build/draper-mesh/00cb499d234c6470/out/boolean_subtract_test-00cb499d234c6470)
+
+running 4 tests
+test test_box_minus_cylinder_default_tolerance ... ok
+test test_box_minus_box_subtract ... ok
+test test_box_minus_cylinder_subtract ... ok
+test test_union_and_intersect_are_not_stubs ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/edge_cache_test.rs (target/release/build/draper-mesh/b4fdb28578066a44/out/edge_cache_test-b4fdb28578066a44)
+
+running 1 test
+test test_edge_cache_consistency ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/edge_explicit_api_test.rs (target/release/build/draper-mesh/fe1acfe223fbab16/out/edge_explicit_api_test-fe1acfe223fbab16)
+
+running 11 tests
+test test_explicit_api_does_not_mutate_caller_face ... ok
+test test_explicit_api_empty_edges_degrades_gracefully ... ok
+test test_explicit_edges_bit_identical_curved ... ok
+test test_explicit_edges_canonical_store_resolution ... ok
+test test_explicit_edges_store_equivalent ... ok
+test test_face_api_surface ... ok
+test test_shared_cache_explicit_api_watertight_contribution ... ok
+test test_solid_pipeline_store_resolved_bit_identical ... ok
+test test_stage_view_replacement_contract_defines_id_space ... ok
+test test_clone_endstate_bit_identical ... ok
+test test_store_path_watertight ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fuzz_tests.rs (target/release/build/draper-mesh/c09455814e7a04c7/out/fuzz_tests-c09455814e7a04c7)
+
+running 12 tests
+test test_fuzz_empty_mesh ... ok
+test test_fuzz_inf_coordinates ... ok
+test test_fuzz_large_coordinates ... ok
+test test_fuzz_nan_coordinates ... ok
+test test_fuzz_fill_boundary_gaps_no_panic ... ok
+test test_fuzz_no_boundary_edge_regression ... ok
+test test_fuzz_single_triangle ... ok
+test test_fuzz_stress_large_mesh ... ok
+test test_fuzz_tiny_coordinates ... ok
+test test_fuzz_validate_watertight_no_panic ... ok
+test test_fuzz_weld_no_panic ... ok
+test test_fuzz_repair_t_junctions_no_panic ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/lod_chord_test.rs (target/release/build/draper-mesh/2a1415c856edbc67/out/lod_chord_test-2a1415c856edbc67)
+
+running 6 tests
+test test_cylinder_lod_changes_vertex_count ... ok
+test test_cylinder_watertight_at_all_lods ... ok
+test test_edge_cache_chord_tolerance_override ... ok
+test test_cone_watertight_at_all_lods ... ok
+test test_lod_actually_changes_cap_circle_resolution ... ok
+test test_lod_vertex_count_monotonic ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/nurbs_fallback_test.rs (target/release/build/draper-mesh/0ace42b09b76d3d9/out/nurbs_fallback_test-0ace42b09b76d3d9)
+
+running 5 tests
+test test_cylinder_baseline_watertight ... ok
+test test_deterministic_round_consistency ... ok
+test test_nurbs_fallback_watertight ... ok
+test test_vertex_dedup_bit_exact ... ok
+test test_cone_watertight ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/proptest_invariants.rs (target/release/build/draper-mesh/e42e25aac6a02d85/out/proptest_invariants-e42e25aac6a02d85)
+
+running 4 tests
+test prop_cube_euler_characteristic ... ok
+test prop_cube_watertight ... ok
+test prop_degenerate_triangle_detected ... ok
+test prop_cube_with_hole_not_watertight ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s100_bornfold_split_tests.rs (target/release/build/draper-mesh/a0d96898d070a017/out/s100_bornfold_split_tests-a0d96898d070a017)
+
+running 8 tests
+test s100_knife_fin_pinch_not_recorded ... ok
+test s100_killswitch_disables_both_phases ... ok
+test s100_same_face_curved_merge_deform_splits ... ok
+test s100_same_face_planar_not_recorded ... ok
+test s100_same_traversal_degenerate_ear_splits ... ok
+test s100_subtol_not_recorded ... ok
+test s100_tangent_strip_fold_splits ... ok
+test s100_thin_wall_rim_not_recorded ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s119_ribbon_zipper_test.rs (target/release/build/draper-mesh/8e170c446105b907/out/s119_ribbon_zipper_test-8e170c446105b907)
+
+running 1 test
+test test_ribbon_monotone_zipper_phases ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s122_ribbon_chain_dir_test.rs (target/release/build/draper-mesh/f9c4fb5d107ba3d8/out/s122_ribbon_chain_dir_test-f9c4fb5d107ba3d8)
+
+running 2 tests
+test s122_chain_reversal_detection ... ok
+test s122_drift_gate_thresholds ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s125_ribbon_flip_guard_test.rs (target/release/build/draper-mesh/be3de56a604d8211/out/s125_ribbon_flip_guard_test-be3de56a604d8211)
+
+running 1 test
+test s125_ribbon_self_flip_weld_scenarios ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s137_tube_ring_eq_test.rs (target/release/build/draper-mesh/4d7970c1934e2cee/out/s137_tube_ring_eq_test-4d7970c1934e2cee)
+
+running 3 tests
+test s137_mismatched_rings_keep_all_cached_seam_points ... ok
+test s137_equal_rings_tube_grid_unchanged ... ok
+test s137_mismatched_rings_legacy_drops_cached_seam ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s138_tube_ring_dedup_test.rs (target/release/build/draper-mesh/d09a0124b90f23d9/out/s138_tube_ring_dedup_test-d09a0124b90f23d9)
+
+running 3 tests
+test s138_fine_chain_legacy_drops_cached_rim_points ... ok
+test s138_fine_chain_keeps_all_cached_rim_points ... ok
+test s138_true_duplicate_still_deduped ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s139_gear_flank_seam_test.rs (target/release/build/draper-mesh/58f7fca3e8181e95/out/s139_gear_flank_seam_test-58f7fca3e8181e95)
+
+running 4 tests
+test s139_end_to_end_route_and_kill_switch ... ok
+test s139_prefix_scan_f19 ... ok
+test s139_spkike_chain_reproduces_production ... ok
+test s139_stage_replay_f19 ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/s141_step6_nonadj_test.rs (target/release/build/draper-mesh/40abf5cb6cef6512/out/s141_step6_nonadj_test-40abf5cb6cef6512)
+
+running 5 tests
+test test_nonadj_products_backward_is_cycle_reversal ... ok
+test test_legacy_fold_shape_documented ... ok
+test test_nonadj_products_distinct_corners ... ok
+test test_nonadj_products_cover_pentagon_area ... ok
+test test_nonadj_products_forward_topology ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s146_exact_priority_test.rs (target/release/build/draper-mesh/e7adad506a9e16db/out/s146_exact_priority_test-e7adad506a9e16db)
+
+running 1 test
+test s146_exact_priority_scenarios ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s147_ring_separation_test.rs (target/release/build/draper-mesh/3c075505782d1047/out/s147_ring_separation_test-3c075505782d1047)
+
+running 1 test
+test s147_default_ring_separation_scenarios ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s148_near_iso_retry_test.rs (target/release/build/draper-mesh/881e88a1bc9ed3fe/out/s148_near_iso_retry_test-881e88a1bc9ed3fe)
+
+running 3 tests
+test s148_near_iso_retry_accepts_wiggle_band ... ok
+test s148_near_iso_retry_never_fires_on_lunes ... ok
+test s148_weld_cluster_filter_drops_submedian_duplicates ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/s149_rim_phantom_winding_test.rs (target/release/build/draper-mesh/e2d98d00661f1a6c/out/s149_rim_phantom_winding_test-e2d98d00661f1a6c)
+
+running 4 tests
+test s149_bornfold_containment_keeps_genuine_overlap ... ok
+test s149_bornfold_containment_exempts_phantom_rim_pair ... ok
+test s149_flapclean_ignores_fat_phantom_pair ... ok
+test s149_flapclean_untouched_still_eats_subresolution_needles ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s150_sphere_lune_band_test.rs (target/release/build/draper-mesh/9dcd9d454460771b/out/s150_sphere_lune_band_test-9dcd9d454460771b)
+
+running 5 tests
+test s150_killswitch_restores_legacy_band_grid ... ok
+test s150_killswitch_restores_legacy_band_grid ... ok
+test s150_lune_wedge_rejects_band_emits_constrained_rims ... ok
+test s150_opposite_lunes_share_bitexact_rim_chords ... ok
+test s150_true_band_keeps_band_grid ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s151_sphere_sector_fan_test.rs (target/release/build/draper-mesh/4b1fe20c996c3808/out/s151_sphere_sector_fan_test-4b1fe20c996c3808)
+
+running 5 tests
+test s151_mirror_sectors_share_bitexact_chain_chords ... ok
+test s151_killswitch_sector_fan_off_falls_back_to_planar_arm ... ok
+test s151_sector_fan_emits_all_bitexact_rim_chords ... ok
+test s151_sector_fan_manifold_single_cover ... ok
+test s152_r3_slot_lune_takes_annulus_fan ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s152_sphere_annulus_fan_test.rs (target/release/build/draper-mesh/1fbb208e187ab295/out/s152_sphere_annulus_fan_test-1fbb208e187ab295)
+
+running 5 tests
+test s152_annulus_fan_manifold_single_cover ... ok
+test s152_annulus_fan_emits_all_bitexact_rim_chords ... ok
+test s152_killswitch_annulus_fan_off_falls_back_to_planar_arm ... ok
+test s152_mirror_annuli_share_bitexact_chain_chords ... ok
+test s152_sector_fan_off_disables_annulus_family ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/s153_gapfill_ring_pairs_test.rs (target/release/build/draper-mesh/88f1b7f8251aaa5c/out/s153_gapfill_ring_pairs_test-88f1b7f8251aaa5c)
+
+running 5 tests
+test s153_hole_rim_fully_used_no_corner_to_hole_chords ... ok
+test s153_hole_free_patch_bitexact_between_legs ... ok
+test s153_holed_patch_boundary_is_exactly_the_ring ... ok
+test s153_killswitch_reproduces_legacy_concatenated_scan ... ok
+test s153_two_hole_patch_ring_ranges_partition ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/s154_tangent_blend_winding_test.rs (target/release/build/draper-mesh/d07afc4873ce9c93/out/s154_tangent_blend_winding_test-d07afc4873ce9c93)
+
+running 6 tests
+test s154_bfs_guard_preserves_tangent_foot ... ok
+test s154_bfs_guard_keeps_genuine_weld_flip ... ok
+test s154_bfs_subtol_razor_keeps_legacy_flip ... ok
+test s154_flapclean_exempts_phantom_foot ... ok
+test s154_flapclean_keeps_genuine_ear ... ok
+test s154_regions_overlap_discriminates_foot_vs_duplicate ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s157_sphere_tear_cdt_test.rs (target/release/build/draper-mesh/d8f7e899b80ffaef/out/s157_sphere_tear_cdt_test-d8f7e899b80ffaef)
+
+running 1 test
+test s157_sphere_tear_comb_rescue_cleans_the_razor_patch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/s158_nurbs_needle_cdt_test.rs (target/release/build/draper-mesh/fb2c4cc97fc488e5/out/s158_nurbs_needle_cdt_test-fb2c4cc97fc488e5)
+
+running 1 test
+test s158_nurbs_needle_comb_cleans_the_ribbon_seam ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/s159_nurbs_pocket_comb_test.rs (target/release/build/draper-mesh/817e2314e4734169/out/s159_nurbs_pocket_comb_test-817e2314e4734169)
+
+running 1 test
+test s159_pocket_comb_opts_in_and_never_worsens ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/s160_edge_bait_decim_test.rs (target/release/build/draper-mesh/a2949f6735567506/out/s160_edge_bait_decim_test-a2949f6735567506)
+
+running 1 test
+test s160_bait_decim_opt_in_cleans_razor_signature_chain ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s161_edge_bait_retry_test.rs (target/release/build/draper-mesh/04d5537620a49e1e/out/s161_edge_bait_retry_test-04d5537620a49e1e)
+
+running 1 test
+test s161_bait_retry_arming_equivalence_precedence_and_hygiene ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s162_edge_bait_factor_test.rs (target/release/build/draper-mesh/ddabf3a46e1d7074/out/s162_edge_bait_factor_test-ddabf3a46e1d7074)
+
+running 1 test
+test s162_factor_band_equivalence_precedence_kill_and_determinism ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s169_needle_carve_cdt_test.rs (target/release/build/draper-mesh/a56fad27884f4015/out/s169_needle_carve_cdt_test-a56fad27884f4015)
+
+running 2 tests
+test s169_f44_carve_replay_n51 ... ok
+test s169_f44_carve_replay_n37 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/s172_v5_blocked_split_tests.rs (target/release/build/draper-mesh/86a85f145fc680cc/out/s172_v5_blocked_split_tests-86a85f145fc680cc)
+
+running 9 tests
+test s172_blocked_flap_prefers_intra_plane_weld_break ... ok
+test s172_blocked_bowtie_splits ... ok
+test s172_cross_face_blocked_pair_needs_record ... ok
+test s172_kill_switch_gates_the_carve_out ... ok
+test s172_legacy_leg_excludes_the_pair ... ok
+test s172_multi_pair_blocked_fan_fully_unwinds ... ok
+test s172_rejects_corner_sliver_side ... ok
+test s172_rejects_the_fold_over_razor_signature ... ok
+test s172_subtol_blocked_bowtie_is_not_split ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s174_edge_span_budget_tests.rs (target/release/build/draper-mesh/a891fbb67c0ae783/out/s174_edge_span_budget_tests-a891fbb67c0ae783)
+
+running 7 tests
+test s174_budget_on_deterministic ... ok
+test s174_axis_max_inheritance_and_cap ... ok
+test s174_builder_solids_grid_noop ... ok
+test s174_default_off_bit_exact ... ok
+test s174_full_circle_exempt ... ok
+test s174_micro_joint_cap_math ... ok
+test s174_wall_arc_cap_math ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/s175_span_budget_v2_tests.rs (target/release/build/draper-mesh/ee1dabd73b76f4fa/out/s175_span_budget_v2_tests-ee1dabd73b76f4fa)
+
+running 8 tests
+test s175_builder_solids_v2_noop ... ok
+test s175_brick_fillet_class_bit_exact_noop ... ok
+test s175_default_off_bit_exact ... ok
+test s175_full_circle_alone_exempt ... ok
+test s175_full_circle_component_exempt ... ok
+test s175_micro_joint_v2_cap_math ... ok
+test s175_tube_component_sync ... ok
+test s175_v2_deterministic ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/s176_starved_band_grid_tests.rs (target/release/build/draper-mesh/c1e05f87307c35da/out/s176_starved_band_grid_tests-c1e05f87307c35da)
+
+running 9 tests
+test s176_boot_band_starved_accepts ... ok
+test s176_boot_band_32_rims_not_starved ... ok
+test s176_flat_eps_noise_wire_class ... ok
+test s176_gap_bound_wall_step_wire_class ... ok
+test s176_kcap_lift_f11_class ... ok
+test s176_lune_degenerate_flats_never_starve ... ok
+test s176_starved_mode_deterministic ... ok
+test s176_two_point_line_walls_never_starve ... ok
+test s176_env_gate_engages_on_starved_band ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+
+     Running tests/s177_span_floor_tests.rs (target/release/build/draper-mesh/3a23a1ce5d7859f8/out/s177_span_floor_tests-3a23a1ce5d7859f8)
+
+running 7 tests
+test s177_v3_floor_never_raises_a_legit_need ... ok
+test s177_v3_deterministic ... ok
+test s177_v3_floors_the_brick_fillet_class ... ok
+test s177_v3_floors_the_micro_joint_witness ... ok
+test s177_v3_full_circle_exemption_builder_noop ... ok
+test s177_v3_span_floor_env_ladder ... ok
+test s177_v3_unset_and_zero_bit_exact_legacy ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/triangulation_test.rs (target/release/build/draper-mesh/dc177d75a8909b0a/out/triangulation_test-dc177d75a8909b0a)
+
+running 18 tests
+test test_cone_project_point_off_surface ... ok
+test test_cone_roundtrip ... ok
+test test_cone_apex_degeneracy ... ok
+test test_cone_triangulation ... ok
+test test_cone_triangulation_detail ... ok
+test test_cylinder_roundtrip ... ok
+test test_cone_triangulation_with_boundary ... ok
+test test_cylinder_triangulation ... ok
+test test_cylinder_triangulation_detail ... ok
+test test_cylinder_triangulation_with_boundary ... ok
+test test_sphere_project_point_poles ... ok
+test test_sphere_roundtrip ... ok
+test test_sphere_triangulation ... ok
+test test_sphere_triangulation_detail ... ok
+test test_sphere_triangulation_with_boundary ... ok
+test test_torus_roundtrip ... ok
+test test_torus_triangulation ... ok
+test test_torus_triangulation_detail ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vertex_match_test.rs (target/release/build/draper-mesh/be6ce2146296e924/out/vertex_match_test-be6ce2146296e924)
+
+running 1 test
+test test_cylinder_plane_vertex_match ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests draper_mesh
+warning: unnecessary parentheses around pattern
+    --> crates/draper-mesh/src/mesh.rs:1129:17
+     |
+1129 |             for ((&(a, b), &u)) in edge_use.iter() {
+     |                 ^             ^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+1129 -             for ((&(a, b), &u)) in edge_use.iter() {
+1129 +             for (&(a, b), &u) in edge_use.iter() {
+     |
+
+warning: unnecessary parentheses around type
+    --> crates/draper-mesh/src/surface_canonical.rs:1433:32
+     |
+1433 |     let mut face_loops_uv: Vec<(Vec<Vec<[f64; 2]>>)> = Vec::with_capacity(faces.len());
+     |                                ^                  ^
+     |
+help: remove these parentheses
+     |
+1433 -     let mut face_loops_uv: Vec<(Vec<Vec<[f64; 2]>>)> = Vec::with_capacity(faces.len());
+1433 +     let mut face_loops_uv: Vec<Vec<Vec<[f64; 2]>>> = Vec::with_capacity(faces.len());
+     |
+
+warning: 2 warnings emitted
+
+
+running 15 tests
+test crates/draper-mesh/src/edge_cache.rs - edge_cache::TriangulationCache (line 3676) ... ignored
+test crates/draper-mesh/src/export_usd.rs - export_usd (line 18) ... ignored
+test crates/draper-mesh/src/export_usd.rs - export_usd::UsdExporter (line 438) ... ignored
+test crates/draper-mesh/src/export_usd.rs - export_usd::export_step_to_usda (line 1079) ... ignored
+test crates/draper-mesh/src/gdt_check.rs - gdt_check (line 18) ... ignored
+test crates/draper-mesh/src/pmi_display.rs - pmi_display (line 21) ... ignored
+test crates/draper-mesh/src/triangulate.rs - triangulate::ChunkedBrepTriangulator (line 15810) ... ignored
+test crates/draper-mesh/src/triangulate.rs - triangulate::LodLevel (line 918) ... ignored
+test crates/draper-mesh/src/triangulate.rs - triangulate::TriangulationGuard (line 44) ... ignored
+test crates/draper-mesh/src/triangulate.rs - triangulate::TriangulationParams::compute_target_triangles_per_face (line 805) ... ignored
+test crates/draper-mesh/src/triangulate.rs - triangulate::TriangulationParams::for_lod (line 684) ... ignored
+test crates/draper-mesh/src/wasm_api.rs - wasm_api::MeshData (line 40) ... ignored
+test crates/draper-mesh/src/wasm_api.rs - wasm_api::frustum_cull_mesh (line 556) ... ignored
+test crates/draper-mesh/src/watertight.rs - watertight (line 11) ... ignored
+test crates/draper-mesh/src/watertight.rs - watertight::ManifoldChecker (line 5582) ... ignored
+
+test result: ok. 0 passed; 0 failed; 15 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

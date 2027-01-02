@@ -1,0 +1,1088 @@
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 face_data_list: 245 faces [Cylinder=156, Plane=89]
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 validation: 245 faces, 492 unique edges, 492 shared (100%), 0 boundary, 0 non-manifold
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 validation: Euler V-E+F-H = 328-492+245-79 = chi=2 (genus 0, 328 vertex entities, 0 edges lacking 2 vertices)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 validation: OK (no issues)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] STEP tolerance extracted: UNCERTAINTY_MEASURE_WITH_UNIT = 5.65e-6
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 sew-tol: model_scale=0.0594, vertices=984, no near-pairs (model is clean) — using default 5.65e-5
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 PRE-HEAL: 245 faces, sig: 245 surfaces, 984 edges, bbox [-0.0468,0.0000,-0.0312]..[0.0000,0.0050,0.0000]
+[2027-01-02T12:00:19Z WARN  draper_topology::healing] healing: 370 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532: healing report — 1014 total fixes applied:
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   • 492 gaps closed
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   • 106 face normals fixed
+[2027-01-02T12:00:19Z INFO  draper_step::converter] HEALFLIP: topological orientation solve flipped 68 faces (468 constraints, violated weight now 0.0000)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2315, 2316) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2319, 2320) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2323, 2324) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2327, 2328) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2331, 2332) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2335, 2336) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2339, 2340) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2343, 2344) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2347, 2348) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2351, 2352) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2355, 2356) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2359, 2360) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2363, 2364) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2367, 2368) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2371, 2372) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2375, 2376) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2379, 2380) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2383, 2384) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2387, 2388) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2391, 2392) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2395, 2396) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2399, 2400) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2403, 2404) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2407, 2408) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2411, 2412) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2415, 2416) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2419, 2420) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2423, 2424) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2427, 2428) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2431, 2432) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2435, 2436) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2439, 2440) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2443, 2444) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2447, 2448) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2451, 2452) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2455, 2456) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2459, 2460) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2463, 2464) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2467, 2468) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2471, 2472) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2475, 2476) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2479, 2480) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2483, 2484) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2487, 2488) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2491, 2492) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2495, 2496) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2499, 2500) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2503, 2504) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2507, 2508) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2511, 2512) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2515, 2516) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2519, 2520) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2523, 2524) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2527, 2528) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2531, 2532) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2535, 2536) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2539, 2540) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2543, 2544) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2547, 2548) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2551, 2552) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2555, 2556) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2559, 2560) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2563, 2564) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2567, 2568) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2571, 2572) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2575, 2576) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2579, 2580) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2583, 2584) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2587, 2588) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2591, 2592) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2595, 2596) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2599, 2600) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2603, 2604) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2607, 2608) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2611, 2612) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2615, 2616) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2619, 2620) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2623, 2624) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2627, 2628) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2631, 2632) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2635, 2636) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2639, 2640) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2643, 2644) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2647, 2648) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2651, 2652) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2655, 2656) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2659, 2660) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2663, 2664) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2667, 2668) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2671, 2672) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2675, 2676) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2679, 2680) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2683, 2684) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2687, 2688) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2691, 2692) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2695, 2696) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2699, 2700) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2703, 2704) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2707, 2708) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2711, 2712) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2715, 2716) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2719, 2720) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2723, 2724) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2727, 2728) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2731, 2732) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2735, 2736) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2739, 2740) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2743, 2744) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2747, 2748) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2751, 2752) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2755, 2756) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2759, 2760) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2763, 2764) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2767, 2768) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2771, 2772) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2775, 2776) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2779, 2780) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2783, 2784) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2787, 2788) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2791, 2792) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2795, 2796) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2799, 2800) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2803, 2804) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2807, 2808) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2811, 2812) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2815, 2816) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2819, 2820) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2823, 2824) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2827, 2828) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2831, 2832) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2835, 2836) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2839, 2840) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2843, 2844) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2847, 2848) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2851, 2852) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2855, 2856) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2859, 2860) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2863, 2864) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2867, 2868) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2871, 2872) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2875, 2876) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2879, 2880) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2883, 2884) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2887, 2888) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2891, 2892) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2895, 2896) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2899, 2900) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2903, 2904) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2907, 2908) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2911, 2912) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2915, 2916) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2919, 2920) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2923, 2924) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2927, 2928) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2931, 2932) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] BREP #6532: skipped 2 step_ids at vertex_pair (2935, 2936) — 2 shape groups (shape_tol=0.0001)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532: registered 0 step_id aliases from vertex-pair matching (skipped 312 edges with same endpoints but different curves)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532: Phase 2 alias: 336 coord groups, 336 with multiple step_ids, 0 aliases registered, 312 skipped different curves (tol=1.13e-4)
+[2027-01-02T12:00:19Z INFO  draper_mesh::edge_cache] BREP #6532 aliasing: 984 step_ids — Phase1: 0 aliases in 336 groups, 312 skipped (different curves); Phase2: 0 aliases in 336 groups, 312 skipped
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ENTER triangulate_brep_detailed: BREP #6532 — face_data_list has 245 faces
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[0]: STEP #2962, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[1]: STEP #2977, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[2]: STEP #2991, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[3]: STEP #3005, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[4]: STEP #3018, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[5]: STEP #3174, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[6]: STEP #3189, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[7]: STEP #3202, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[8]: STEP #3212, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[9]: STEP #3227, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[10]: STEP #3240, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[11]: STEP #3250, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[12]: STEP #3265, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[13]: STEP #3278, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[14]: STEP #3288, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[15]: STEP #3303, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[16]: STEP #3316, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[17]: STEP #3326, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[18]: STEP #3341, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[19]: STEP #3354, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[20]: STEP #3364, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[21]: STEP #3379, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[22]: STEP #3392, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[23]: STEP #3402, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[24]: STEP #3417, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[25]: STEP #3430, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[26]: STEP #3440, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[27]: STEP #3455, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[28]: STEP #3468, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[29]: STEP #3478, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[30]: STEP #3493, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[31]: STEP #3506, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[32]: STEP #3516, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[33]: STEP #3531, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[34]: STEP #3544, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[35]: STEP #3554, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[36]: STEP #3569, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[37]: STEP #3582, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[38]: STEP #3592, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[39]: STEP #3607, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[40]: STEP #3620, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[41]: STEP #3630, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[42]: STEP #3645, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[43]: STEP #3658, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[44]: STEP #3668, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[45]: STEP #3683, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[46]: STEP #3696, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[47]: STEP #3706, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[48]: STEP #3721, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[49]: STEP #3734, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[50]: STEP #3744, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[51]: STEP #3759, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[52]: STEP #3772, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[53]: STEP #3782, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[54]: STEP #3797, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[55]: STEP #3810, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[56]: STEP #3820, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[57]: STEP #3835, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[58]: STEP #3848, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[59]: STEP #3858, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[60]: STEP #3873, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[61]: STEP #3886, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[62]: STEP #3896, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[63]: STEP #3911, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[64]: STEP #3924, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[65]: STEP #3934, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[66]: STEP #3949, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[67]: STEP #3962, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[68]: STEP #3972, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[69]: STEP #3987, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[70]: STEP #4000, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[71]: STEP #4010, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[72]: STEP #4025, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[73]: STEP #4038, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[74]: STEP #4048, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[75]: STEP #4063, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[76]: STEP #4076, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[77]: STEP #4086, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[78]: STEP #4101, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[79]: STEP #4115, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[80]: STEP #4129, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[81]: STEP #4142, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[82]: STEP #4154, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[83]: STEP #4166, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[84]: STEP #4178, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[85]: STEP #4190, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[86]: STEP #4202, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[87]: STEP #4214, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[88]: STEP #4226, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[89]: STEP #4238, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[90]: STEP #4250, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[91]: STEP #4262, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[92]: STEP #4274, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[93]: STEP #4286, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[94]: STEP #4298, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[95]: STEP #4310, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[96]: STEP #4556, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[97]: STEP #4568, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[98]: STEP #4583, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[99]: STEP #4596, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[100]: STEP #4612, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[101]: STEP #4626, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[102]: STEP #4638, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[103]: STEP #4653, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[104]: STEP #4666, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[105]: STEP #4682, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[106]: STEP #4696, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[107]: STEP #4708, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[108]: STEP #4723, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[109]: STEP #4736, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[110]: STEP #4752, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[111]: STEP #4766, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[112]: STEP #4778, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[113]: STEP #4793, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[114]: STEP #4806, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[115]: STEP #4822, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[116]: STEP #4836, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[117]: STEP #4848, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[118]: STEP #4863, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[119]: STEP #4876, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[120]: STEP #4892, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[121]: STEP #4906, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[122]: STEP #4918, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[123]: STEP #4933, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[124]: STEP #4946, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[125]: STEP #4962, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[126]: STEP #4976, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[127]: STEP #4988, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[128]: STEP #5003, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[129]: STEP #5016, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[130]: STEP #5032, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[131]: STEP #5046, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[132]: STEP #5058, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[133]: STEP #5073, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[134]: STEP #5086, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[135]: STEP #5102, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[136]: STEP #5116, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[137]: STEP #5128, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[138]: STEP #5143, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[139]: STEP #5156, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[140]: STEP #5172, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[141]: STEP #5186, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[142]: STEP #5198, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[143]: STEP #5213, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[144]: STEP #5226, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[145]: STEP #5242, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[146]: STEP #5256, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[147]: STEP #5268, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[148]: STEP #5283, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[149]: STEP #5296, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[150]: STEP #5312, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[151]: STEP #5326, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[152]: STEP #5338, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[153]: STEP #5353, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[154]: STEP #5366, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[155]: STEP #5382, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[156]: STEP #5396, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[157]: STEP #5408, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[158]: STEP #5423, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[159]: STEP #5436, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[160]: STEP #5452, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[161]: STEP #5466, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[162]: STEP #5478, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[163]: STEP #5493, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[164]: STEP #5506, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[165]: STEP #5522, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[166]: STEP #5536, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[167]: STEP #5548, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[168]: STEP #5563, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[169]: STEP #5576, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[170]: STEP #5592, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[171]: STEP #5606, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[172]: STEP #5618, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[173]: STEP #5633, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[174]: STEP #5646, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[175]: STEP #5656, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[176]: STEP #5671, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[177]: STEP #5684, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[178]: STEP #5694, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[179]: STEP #5709, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[180]: STEP #5722, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[181]: STEP #5732, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[182]: STEP #5747, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[183]: STEP #5760, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[184]: STEP #5770, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[185]: STEP #5785, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[186]: STEP #5798, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[187]: STEP #5808, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[188]: STEP #5823, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[189]: STEP #5836, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[190]: STEP #5846, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[191]: STEP #5861, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[192]: STEP #5874, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[193]: STEP #5884, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[194]: STEP #5899, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[195]: STEP #5912, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[196]: STEP #5922, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[197]: STEP #5937, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[198]: STEP #5950, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[199]: STEP #5960, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[200]: STEP #5975, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[201]: STEP #5988, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[202]: STEP #5998, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[203]: STEP #6013, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[204]: STEP #6026, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[205]: STEP #6036, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[206]: STEP #6051, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[207]: STEP #6064, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[208]: STEP #6074, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[209]: STEP #6089, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[210]: STEP #6102, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[211]: STEP #6112, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[212]: STEP #6127, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[213]: STEP #6140, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[214]: STEP #6150, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[215]: STEP #6165, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[216]: STEP #6178, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[217]: STEP #6188, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[218]: STEP #6203, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[219]: STEP #6216, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[220]: STEP #6226, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[221]: STEP #6241, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[222]: STEP #6254, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[223]: STEP #6264, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[224]: STEP #6279, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[225]: STEP #6292, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[226]: STEP #6302, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[227]: STEP #6317, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[228]: STEP #6330, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[229]: STEP #6340, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[230]: STEP #6355, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[231]: STEP #6368, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[232]: STEP #6378, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[233]: STEP #6393, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[234]: STEP #6406, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[235]: STEP #6416, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[236]: STEP #6431, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[237]: STEP #6444, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[238]: STEP #6454, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[239]: STEP #6469, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[240]: STEP #6482, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[241]: STEP #6492, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[242]: STEP #6507, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[243]: STEP #6520, type=Cylinder
+[2027-01-02T12:00:19Z INFO  draper_step::converter]   face_data[244]: STEP #6530, type=Plane
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #2952=Line(2) #2954=Line(2) #2956=Line(2) #2958=Line(2)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 4 outer pts, 1 holes, 4 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 4 edges, 8 pts pre-dedup, 4 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 24 inner loops: loop0: #3030=Circle(32) #3032=Circle(32), loop1: #3036=Circle(32) #3038=Circle(32), loop2: #3042=Circle(32) #3044=Circle(32), loop3: #3048=Circle(32) #3050=Circle(32), loop4: #3054=Circle(32) #3056=Circle(32), loop5: #3060=Circle(32) #3062=Circle(32), loop6: #3066=Circle(32) #3068=Circle(32), loop7: #3072=Circle(32) #3074=Circle(32), loop8: #3078=Circle(32) #3080=Circle(32), loop9: #3084=Circle(32) #3086=Circle(32), loop10: #3090=Circle(32) #3092=Circle(32), loop11: #3096=Circle(32) #3098=Circle(32), loop12: #3102=Circle(32) #3104=Circle(32), loop13: #3108=Circle(32) #3110=Circle(32), loop14: #3114=Circle(32) #3116=Circle(32), loop15: #3120=Circle(32) #3122=Circle(32), loop16: #3126=Circle(32) #3128=Circle(32), loop17: #3132=Circle(32) #3134=Circle(32), loop18: #3138=Circle(32) #3140=Circle(32), loop19: #3144=Circle(32) #3146=Circle(32), loop20: #3150=Circle(32) #3152=Circle(32), loop21: #3156=Circle(32) #3158=Circle(32), loop22: #3162=Circle(32) #3164=Circle(32), loop23: #3168=Circle(32) #3170=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 4 outer pts, 24 holes, 4 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 1 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 2 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 3 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 4 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 5 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 6 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 7 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 8 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 9 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 10 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 11 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 12 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 13 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 14 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 15 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 16 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 17 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 18 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 19 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 20 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 21 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 22 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 23 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] CCW normalization (planar_converter): UV polygon has negative signed area (-0.001460) — reversing to CCW (forward=true)
+[2027-01-02T12:00:19Z WARN  draper_step::converter] EARCUTR_DIAG: outer=4pts, holes=24 (1488 total hole pts), total_tris=1538, degenerate=0, forward=true
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   outer uv bbox: [-0.0468,0.0000] x [0.0000,0.0312]
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 0 uv bbox: [-0.0064,-0.0014] x [0.0015,0.0063] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 1 uv bbox: [-0.0142,-0.0092] x [0.0015,0.0063] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 2 uv bbox: [-0.0064,-0.0014] x [0.0093,0.0141] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 3 uv bbox: [-0.0142,-0.0092] x [0.0093,0.0141] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 4 uv bbox: [-0.0220,-0.0170] x [0.0015,0.0063] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 5 uv bbox: [-0.0298,-0.0248] x [0.0015,0.0063] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 6 uv bbox: [-0.0376,-0.0326] x [0.0015,0.0063] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 7 uv bbox: [-0.0454,-0.0404] x [0.0015,0.0063] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 8 uv bbox: [-0.0220,-0.0170] x [0.0093,0.0141] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 9 uv bbox: [-0.0298,-0.0248] x [0.0093,0.0141] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 10 uv bbox: [-0.0376,-0.0326] x [0.0093,0.0141] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 11 uv bbox: [-0.0454,-0.0404] x [0.0093,0.0141] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 12 uv bbox: [-0.0064,-0.0014] x [0.0171,0.0219] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 13 uv bbox: [-0.0142,-0.0092] x [0.0171,0.0219] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 14 uv bbox: [-0.0220,-0.0170] x [0.0171,0.0219] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 15 uv bbox: [-0.0298,-0.0248] x [0.0171,0.0219] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 16 uv bbox: [-0.0376,-0.0326] x [0.0171,0.0219] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 17 uv bbox: [-0.0454,-0.0404] x [0.0171,0.0219] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 18 uv bbox: [-0.0064,-0.0014] x [0.0249,0.0297] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 19 uv bbox: [-0.0142,-0.0092] x [0.0249,0.0297] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 20 uv bbox: [-0.0220,-0.0170] x [0.0249,0.0297] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 21 uv bbox: [-0.0298,-0.0248] x [0.0249,0.0297] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 22 uv bbox: [-0.0376,-0.0326] x [0.0249,0.0297] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 23 uv bbox: [-0.0454,-0.0404] x [0.0249,0.0297] (62 pts)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3189 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3030→32pts, step_id=3181→2pts, step_id=3183→32pts, step_id=3185→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3202 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3032→32pts, step_id=3185→2pts, step_id=3197→32pts, step_id=3181→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3227 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3036→32pts, step_id=3219→2pts, step_id=3221→32pts, step_id=3223→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3240 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3038→32pts, step_id=3223→2pts, step_id=3235→32pts, step_id=3219→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3265 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3042→32pts, step_id=3257→2pts, step_id=3259→32pts, step_id=3261→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3278 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3044→32pts, step_id=3261→2pts, step_id=3273→32pts, step_id=3257→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3303 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3048→32pts, step_id=3295→2pts, step_id=3297→32pts, step_id=3299→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3316 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3050→32pts, step_id=3299→2pts, step_id=3311→32pts, step_id=3295→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3341 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3054→32pts, step_id=3333→2pts, step_id=3335→32pts, step_id=3337→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3354 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3056→32pts, step_id=3337→2pts, step_id=3349→32pts, step_id=3333→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3379 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3060→32pts, step_id=3371→2pts, step_id=3373→32pts, step_id=3375→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3392 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3062→32pts, step_id=3375→2pts, step_id=3387→32pts, step_id=3371→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3417 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3066→32pts, step_id=3409→2pts, step_id=3411→32pts, step_id=3413→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3430 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3068→32pts, step_id=3413→2pts, step_id=3425→32pts, step_id=3409→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3455 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3072→32pts, step_id=3447→2pts, step_id=3449→32pts, step_id=3451→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3468 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3074→32pts, step_id=3451→2pts, step_id=3463→32pts, step_id=3447→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3493 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3078→32pts, step_id=3485→2pts, step_id=3487→32pts, step_id=3489→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3506 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3080→32pts, step_id=3489→2pts, step_id=3501→32pts, step_id=3485→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3531 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3084→32pts, step_id=3523→2pts, step_id=3525→32pts, step_id=3527→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3544 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3086→32pts, step_id=3527→2pts, step_id=3539→32pts, step_id=3523→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3569 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3090→32pts, step_id=3561→2pts, step_id=3563→32pts, step_id=3565→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3582 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3092→32pts, step_id=3565→2pts, step_id=3577→32pts, step_id=3561→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3607 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3096→32pts, step_id=3599→2pts, step_id=3601→32pts, step_id=3603→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3620 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3098→32pts, step_id=3603→2pts, step_id=3615→32pts, step_id=3599→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3645 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3102→32pts, step_id=3637→2pts, step_id=3639→32pts, step_id=3641→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3658 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3104→32pts, step_id=3641→2pts, step_id=3653→32pts, step_id=3637→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3683 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3108→32pts, step_id=3675→2pts, step_id=3677→32pts, step_id=3679→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3696 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3110→32pts, step_id=3679→2pts, step_id=3691→32pts, step_id=3675→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3721 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3114→32pts, step_id=3713→2pts, step_id=3715→32pts, step_id=3717→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3734 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3116→32pts, step_id=3717→2pts, step_id=3729→32pts, step_id=3713→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3759 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3120→32pts, step_id=3751→2pts, step_id=3753→32pts, step_id=3755→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3772 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3122→32pts, step_id=3755→2pts, step_id=3767→32pts, step_id=3751→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3797 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3126→32pts, step_id=3789→2pts, step_id=3791→32pts, step_id=3793→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3810 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3128→32pts, step_id=3793→2pts, step_id=3805→32pts, step_id=3789→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3835 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3132→32pts, step_id=3827→2pts, step_id=3829→32pts, step_id=3831→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3848 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3134→32pts, step_id=3831→2pts, step_id=3843→32pts, step_id=3827→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3873 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3138→32pts, step_id=3865→2pts, step_id=3867→32pts, step_id=3869→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3886 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3140→32pts, step_id=3869→2pts, step_id=3881→32pts, step_id=3865→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3911 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3144→32pts, step_id=3903→2pts, step_id=3905→32pts, step_id=3907→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3924 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3146→32pts, step_id=3907→2pts, step_id=3919→32pts, step_id=3903→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3949 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3150→32pts, step_id=3941→2pts, step_id=3943→32pts, step_id=3945→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3962 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3152→32pts, step_id=3945→2pts, step_id=3957→32pts, step_id=3941→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #3987 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3156→32pts, step_id=3979→2pts, step_id=3981→32pts, step_id=3983→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4000 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3158→32pts, step_id=3983→2pts, step_id=3995→32pts, step_id=3979→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4025 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3162→32pts, step_id=4017→2pts, step_id=4019→32pts, step_id=4021→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4038 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3164→32pts, step_id=4021→2pts, step_id=4033→32pts, step_id=4017→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4063 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3168→32pts, step_id=4055→2pts, step_id=4057→32pts, step_id=4059→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4076 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=3170→32pts, step_id=4059→2pts, step_id=4071→32pts, step_id=4055→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 39 inner loops: loop0: #4322=Circle(32) #4324=Circle(32), loop1: #4328=Circle(32) #4330=Circle(32), loop2: #4334=Circle(32) #4336=Circle(32), loop3: #4340=Circle(32) #4342=Circle(32), loop4: #4346=Circle(32) #4348=Circle(32), loop5: #4352=Circle(32) #4354=Circle(32), loop6: #4358=Circle(32) #4360=Circle(32), loop7: #4364=Circle(32) #4366=Circle(32), loop8: #4370=Circle(32) #4372=Circle(32), loop9: #4376=Circle(32) #4378=Circle(32), loop10: #4382=Circle(32) #4384=Circle(32), loop11: #4388=Circle(32) #4390=Circle(32), loop12: #4394=Circle(32) #4396=Circle(32), loop13: #4400=Circle(32) #4402=Circle(32), loop14: #4406=Circle(32) #4408=Circle(32), loop15: #4412=Circle(32) #4414=Circle(32), loop16: #4418=Circle(32) #4420=Circle(32), loop17: #4424=Circle(32) #4426=Circle(32), loop18: #4430=Circle(32) #4432=Circle(32), loop19: #4436=Circle(32) #4438=Circle(32), loop20: #4442=Circle(32) #4444=Circle(32), loop21: #4448=Circle(32) #4450=Circle(32), loop22: #4454=Circle(32) #4456=Circle(32), loop23: #4460=Circle(32) #4462=Circle(32), loop24: #4466=Circle(32) #4468=Circle(32), loop25: #4472=Circle(32) #4474=Circle(32), loop26: #4478=Circle(32) #4480=Circle(32), loop27: #4484=Circle(32) #4486=Circle(32), loop28: #4490=Circle(32) #4492=Circle(32), loop29: #4496=Circle(32) #4498=Circle(32), loop30: #4502=Circle(32) #4504=Circle(32), loop31: #4508=Circle(32) #4510=Circle(32), loop32: #4514=Circle(32) #4516=Circle(32), loop33: #4520=Circle(32) #4522=Circle(32), loop34: #4526=Circle(32) #4528=Circle(32), loop35: #4532=Circle(32) #4534=Circle(32), loop36: #4538=Circle(32) #4540=Circle(32), loop37: #4544=Circle(32) #4546=Circle(32), loop38: #4550=Circle(32) #4552=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 4 outer pts, 39 holes, 4 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 1 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 2 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 3 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 4 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 5 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 6 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 7 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 8 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 9 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 10 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 11 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 12 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 13 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 14 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 15 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 16 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 17 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 18 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 19 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 20 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 21 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 22 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 23 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 24 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 25 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 26 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 27 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 28 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 29 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 30 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 31 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 32 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 33 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 34 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 35 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 36 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 37 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 38 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z WARN  draper_step::converter] EARCUTR_DIAG: outer=4pts, holes=39 (2418 total hole pts), total_tris=2498, degenerate=0, forward=false
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   outer uv bbox: [0.0013,0.0455] x [0.0013,0.0299]
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 0 uv bbox: [0.0048,0.0109] x [0.0204,0.0264] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 1 uv bbox: [0.0125,0.0187] x [0.0204,0.0264] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 2 uv bbox: [0.0204,0.0265] x [0.0204,0.0264] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 3 uv bbox: [0.0282,0.0343] x [0.0204,0.0264] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 4 uv bbox: [0.0360,0.0421] x [0.0204,0.0264] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 5 uv bbox: [0.0048,0.0109] x [0.0126,0.0186] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 6 uv bbox: [0.0125,0.0187] x [0.0126,0.0186] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 7 uv bbox: [0.0204,0.0265] x [0.0126,0.0186] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 8 uv bbox: [0.0048,0.0109] x [0.0048,0.0108] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 9 uv bbox: [0.0125,0.0187] x [0.0048,0.0108] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 10 uv bbox: [0.0204,0.0265] x [0.0048,0.0108] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 11 uv bbox: [0.0282,0.0343] x [0.0126,0.0186] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 12 uv bbox: [0.0360,0.0421] x [0.0126,0.0186] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 13 uv bbox: [0.0282,0.0343] x [0.0048,0.0108] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 14 uv bbox: [0.0360,0.0421] x [0.0048,0.0108] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 15 uv bbox: [0.0417,0.0441] x [0.0027,0.0051] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 16 uv bbox: [0.0339,0.0363] x [0.0027,0.0051] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 17 uv bbox: [0.0417,0.0441] x [0.0105,0.0129] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 18 uv bbox: [0.0339,0.0363] x [0.0105,0.0129] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 19 uv bbox: [0.0261,0.0285] x [0.0027,0.0051] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 20 uv bbox: [0.0183,0.0207] x [0.0027,0.0051] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 21 uv bbox: [0.0105,0.0129] x [0.0027,0.0051] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 22 uv bbox: [0.0027,0.0051] x [0.0027,0.0051] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 23 uv bbox: [0.0261,0.0285] x [0.0105,0.0129] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 24 uv bbox: [0.0183,0.0207] x [0.0105,0.0129] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 25 uv bbox: [0.0105,0.0129] x [0.0105,0.0129] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 26 uv bbox: [0.0027,0.0051] x [0.0105,0.0129] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 27 uv bbox: [0.0417,0.0441] x [0.0183,0.0207] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 28 uv bbox: [0.0339,0.0363] x [0.0183,0.0207] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 29 uv bbox: [0.0261,0.0285] x [0.0183,0.0207] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 30 uv bbox: [0.0183,0.0207] x [0.0183,0.0207] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 31 uv bbox: [0.0105,0.0129] x [0.0183,0.0207] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 32 uv bbox: [0.0027,0.0051] x [0.0183,0.0207] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 33 uv bbox: [0.0417,0.0441] x [0.0261,0.0285] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 34 uv bbox: [0.0339,0.0363] x [0.0261,0.0285] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 35 uv bbox: [0.0261,0.0285] x [0.0261,0.0285] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 36 uv bbox: [0.0183,0.0207] x [0.0261,0.0285] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 37 uv bbox: [0.0105,0.0129] x [0.0261,0.0285] (62 pts)
+[2027-01-02T12:00:19Z WARN  draper_step::converter]   hole 38 uv bbox: [0.0027,0.0051] x [0.0261,0.0285] (62 pts)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4583 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4148→32pts, step_id=4575→2pts, step_id=4577→32pts, step_id=4579→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4596 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4150→32pts, step_id=4579→2pts, step_id=4591→32pts, step_id=4575→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #4577=Circle(32) #4591=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4626 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4322→32pts, step_id=4619→2pts, step_id=4602→32pts, step_id=4622→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4638 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4324→32pts, step_id=4622→2pts, step_id=4604→32pts, step_id=4619→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4653 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4160→32pts, step_id=4645→2pts, step_id=4647→32pts, step_id=4649→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4666 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4162→32pts, step_id=4649→2pts, step_id=4661→32pts, step_id=4645→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #4647=Circle(32) #4661=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4696 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4328→32pts, step_id=4689→2pts, step_id=4672→32pts, step_id=4692→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4708 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4330→32pts, step_id=4692→2pts, step_id=4674→32pts, step_id=4689→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4723 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4172→32pts, step_id=4715→2pts, step_id=4717→32pts, step_id=4719→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4736 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4174→32pts, step_id=4719→2pts, step_id=4731→32pts, step_id=4715→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #4717=Circle(32) #4731=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4766 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4334→32pts, step_id=4759→2pts, step_id=4742→32pts, step_id=4762→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4778 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4336→32pts, step_id=4762→2pts, step_id=4744→32pts, step_id=4759→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4793 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4184→32pts, step_id=4785→2pts, step_id=4787→32pts, step_id=4789→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4806 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4186→32pts, step_id=4789→2pts, step_id=4801→32pts, step_id=4785→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #4787=Circle(32) #4801=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4836 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4340→32pts, step_id=4829→2pts, step_id=4812→32pts, step_id=4832→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4848 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4342→32pts, step_id=4832→2pts, step_id=4814→32pts, step_id=4829→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4863 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4196→32pts, step_id=4855→2pts, step_id=4857→32pts, step_id=4859→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4876 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4198→32pts, step_id=4859→2pts, step_id=4871→32pts, step_id=4855→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #4857=Circle(32) #4871=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4906 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4346→32pts, step_id=4899→2pts, step_id=4882→32pts, step_id=4902→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4918 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4348→32pts, step_id=4902→2pts, step_id=4884→32pts, step_id=4899→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4933 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4208→32pts, step_id=4925→2pts, step_id=4927→32pts, step_id=4929→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4946 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4210→32pts, step_id=4929→2pts, step_id=4941→32pts, step_id=4925→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #4927=Circle(32) #4941=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4976 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4352→32pts, step_id=4969→2pts, step_id=4952→32pts, step_id=4972→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #4988 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4354→32pts, step_id=4972→2pts, step_id=4954→32pts, step_id=4969→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5003 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4220→32pts, step_id=4995→2pts, step_id=4997→32pts, step_id=4999→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5016 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4222→32pts, step_id=4999→2pts, step_id=5011→32pts, step_id=4995→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #4997=Circle(32) #5011=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5046 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4358→32pts, step_id=5039→2pts, step_id=5022→32pts, step_id=5042→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5058 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4360→32pts, step_id=5042→2pts, step_id=5024→32pts, step_id=5039→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5073 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4232→32pts, step_id=5065→2pts, step_id=5067→32pts, step_id=5069→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5086 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4234→32pts, step_id=5069→2pts, step_id=5081→32pts, step_id=5065→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #5067=Circle(32) #5081=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5116 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4364→32pts, step_id=5109→2pts, step_id=5092→32pts, step_id=5112→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5128 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4366→32pts, step_id=5112→2pts, step_id=5094→32pts, step_id=5109→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5143 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4244→32pts, step_id=5135→2pts, step_id=5137→32pts, step_id=5139→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5156 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4246→32pts, step_id=5139→2pts, step_id=5151→32pts, step_id=5135→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #5137=Circle(32) #5151=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5186 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4370→32pts, step_id=5179→2pts, step_id=5162→32pts, step_id=5182→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5198 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4372→32pts, step_id=5182→2pts, step_id=5164→32pts, step_id=5179→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5213 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4256→32pts, step_id=5205→2pts, step_id=5207→32pts, step_id=5209→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5226 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4258→32pts, step_id=5209→2pts, step_id=5221→32pts, step_id=5205→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #5207=Circle(32) #5221=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5256 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4376→32pts, step_id=5249→2pts, step_id=5232→32pts, step_id=5252→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5268 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4378→32pts, step_id=5252→2pts, step_id=5234→32pts, step_id=5249→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5283 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4268→32pts, step_id=5275→2pts, step_id=5277→32pts, step_id=5279→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5296 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4270→32pts, step_id=5279→2pts, step_id=5291→32pts, step_id=5275→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #5277=Circle(32) #5291=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5326 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4382→32pts, step_id=5319→2pts, step_id=5302→32pts, step_id=5322→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5338 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4384→32pts, step_id=5322→2pts, step_id=5304→32pts, step_id=5319→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5353 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4280→32pts, step_id=5345→2pts, step_id=5347→32pts, step_id=5349→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5366 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4282→32pts, step_id=5349→2pts, step_id=5361→32pts, step_id=5345→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #5347=Circle(32) #5361=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5396 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4388→32pts, step_id=5389→2pts, step_id=5372→32pts, step_id=5392→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5408 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4390→32pts, step_id=5392→2pts, step_id=5374→32pts, step_id=5389→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5423 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4292→32pts, step_id=5415→2pts, step_id=5417→32pts, step_id=5419→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5436 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4294→32pts, step_id=5419→2pts, step_id=5431→32pts, step_id=5415→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #5417=Circle(32) #5431=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5466 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4394→32pts, step_id=5459→2pts, step_id=5442→32pts, step_id=5462→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5478 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4396→32pts, step_id=5462→2pts, step_id=5444→32pts, step_id=5459→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5493 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4304→32pts, step_id=5485→2pts, step_id=5487→32pts, step_id=5489→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5506 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4306→32pts, step_id=5489→2pts, step_id=5501→32pts, step_id=5485→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #5487=Circle(32) #5501=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5536 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4400→32pts, step_id=5529→2pts, step_id=5512→32pts, step_id=5532→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5548 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4402→32pts, step_id=5532→2pts, step_id=5514→32pts, step_id=5529→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5563 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4406→32pts, step_id=5555→2pts, step_id=5557→32pts, step_id=5559→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5576 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4408→32pts, step_id=5559→2pts, step_id=5571→32pts, step_id=5555→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLES_DIAG: 1 inner loops: loop0: #5586=Circle(32) #5588=Circle(32)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] planar_face_with_holes: 62 outer pts, 1 holes, 2 outer edges
+[2027-01-02T12:00:19Z INFO  draper_step::converter] PLANAR_HOLE_POINTS: loop 0 — 2 edges, 64 pts pre-dedup, 62 post-dedup
+[2027-01-02T12:00:19Z INFO  draper_step::converter] ANNULUS_ZIPPER: concentric rings stitched radially (outer 62 + hole 62 pts → 62 quads + 0 + 0 single tris = 124 tris, forward=true)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5606 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4562→32pts, step_id=5599→2pts, step_id=5586→32pts, step_id=5602→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5618 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4564→32pts, step_id=5602→2pts, step_id=5588→32pts, step_id=5599→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5633 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4412→32pts, step_id=5625→2pts, step_id=5627→32pts, step_id=5629→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5646 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4414→32pts, step_id=5629→2pts, step_id=5641→32pts, step_id=5625→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5671 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4418→32pts, step_id=5663→2pts, step_id=5665→32pts, step_id=5667→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5684 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4420→32pts, step_id=5667→2pts, step_id=5679→32pts, step_id=5663→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5709 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4424→32pts, step_id=5701→2pts, step_id=5703→32pts, step_id=5705→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5722 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4426→32pts, step_id=5705→2pts, step_id=5717→32pts, step_id=5701→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5747 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4430→32pts, step_id=5739→2pts, step_id=5741→32pts, step_id=5743→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5760 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4432→32pts, step_id=5743→2pts, step_id=5755→32pts, step_id=5739→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5785 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4436→32pts, step_id=5777→2pts, step_id=5779→32pts, step_id=5781→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5798 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4438→32pts, step_id=5781→2pts, step_id=5793→32pts, step_id=5777→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5823 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4442→32pts, step_id=5815→2pts, step_id=5817→32pts, step_id=5819→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5836 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4444→32pts, step_id=5819→2pts, step_id=5831→32pts, step_id=5815→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5861 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4448→32pts, step_id=5853→2pts, step_id=5855→32pts, step_id=5857→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5874 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4450→32pts, step_id=5857→2pts, step_id=5869→32pts, step_id=5853→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5899 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4454→32pts, step_id=5891→2pts, step_id=5893→32pts, step_id=5895→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5912 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4456→32pts, step_id=5895→2pts, step_id=5907→32pts, step_id=5891→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5937 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4460→32pts, step_id=5929→2pts, step_id=5931→32pts, step_id=5933→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5950 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4462→32pts, step_id=5933→2pts, step_id=5945→32pts, step_id=5929→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5975 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4466→32pts, step_id=5967→2pts, step_id=5969→32pts, step_id=5971→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #5988 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4468→32pts, step_id=5971→2pts, step_id=5983→32pts, step_id=5967→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6013 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4472→32pts, step_id=6005→2pts, step_id=6007→32pts, step_id=6009→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6026 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4474→32pts, step_id=6009→2pts, step_id=6021→32pts, step_id=6005→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6051 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4478→32pts, step_id=6043→2pts, step_id=6045→32pts, step_id=6047→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6064 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4480→32pts, step_id=6047→2pts, step_id=6059→32pts, step_id=6043→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6089 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4484→32pts, step_id=6081→2pts, step_id=6083→32pts, step_id=6085→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6102 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4486→32pts, step_id=6085→2pts, step_id=6097→32pts, step_id=6081→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6127 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4490→32pts, step_id=6119→2pts, step_id=6121→32pts, step_id=6123→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6140 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4492→32pts, step_id=6123→2pts, step_id=6135→32pts, step_id=6119→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6165 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4496→32pts, step_id=6157→2pts, step_id=6159→32pts, step_id=6161→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6178 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4498→32pts, step_id=6161→2pts, step_id=6173→32pts, step_id=6157→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6203 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4502→32pts, step_id=6195→2pts, step_id=6197→32pts, step_id=6199→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6216 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4504→32pts, step_id=6199→2pts, step_id=6211→32pts, step_id=6195→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6241 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4508→32pts, step_id=6233→2pts, step_id=6235→32pts, step_id=6237→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6254 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4510→32pts, step_id=6237→2pts, step_id=6249→32pts, step_id=6233→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6279 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4514→32pts, step_id=6271→2pts, step_id=6273→32pts, step_id=6275→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6292 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4516→32pts, step_id=6275→2pts, step_id=6287→32pts, step_id=6271→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6317 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4520→32pts, step_id=6309→2pts, step_id=6311→32pts, step_id=6313→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6330 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4522→32pts, step_id=6313→2pts, step_id=6325→32pts, step_id=6309→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6355 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4526→32pts, step_id=6347→2pts, step_id=6349→32pts, step_id=6351→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6368 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4528→32pts, step_id=6351→2pts, step_id=6363→32pts, step_id=6347→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6393 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4532→32pts, step_id=6385→2pts, step_id=6387→32pts, step_id=6389→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6406 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4534→32pts, step_id=6389→2pts, step_id=6401→32pts, step_id=6385→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6431 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4538→32pts, step_id=6423→2pts, step_id=6425→32pts, step_id=6427→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6444 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4540→32pts, step_id=6427→2pts, step_id=6439→32pts, step_id=6423→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6469 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4544→32pts, step_id=6461→2pts, step_id=6463→32pts, step_id=6465→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6482 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4546→32pts, step_id=6465→2pts, step_id=6477→32pts, step_id=6461→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6507 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4550→32pts, step_id=6499→2pts, step_id=6501→32pts, step_id=6503→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] LOOP_JUNCTION_DEDUP: face #6520 surface=Cylinder outer 68 → 64 pts (−4)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] FACE_DIAG: surface=Cylinder n_bnd=64 n_holes=0 → boundary_uv path, edges=[step_id=4552→32pts, step_id=6503→2pts, step_id=6515→32pts, step_id=6499→2pts]
+[2027-01-02T12:00:19Z INFO  draper_mesh::triangulate] Cylinder face: PARTIAL tube face detected (32 bottom + 32 top ring points, 64 bnd pts) — using tube grid triangulation
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 detailed already watertight (29058 interior edges) — skipping weld to preserve triangles
+[2027-01-02T12:00:19Z INFO  draper_mesh::watertight] fix_inconsistent_winding: flipped 6284 triangles to achieve consistent winding
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 detailed: surface-normal winding flip (v5 components) repaired 6284 triangles (52 components, 0 thin-skipped, 0 absorbed, 0 blocked)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 detailed: watertight ✓ (29058 interior edges, Euler χ=2)
+[2027-01-02T12:00:19Z INFO  draper_step::converter] BREP #6532 detailed: edge_cache=492 entries, mesh v=9688 t=19372 skipped=0

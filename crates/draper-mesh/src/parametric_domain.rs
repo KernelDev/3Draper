@@ -15461,12 +15461,29 @@ pub fn triangulate_surface_consistent(
                         // the s176 witness: the BOOT fillet bands
                         // (90 → 7 REAL) and the #31361 wire-torus
                         // (19 → 8), both under v1 + this switch.
+                        // s177 measurement: TSB stays ENABLED in the v3
+                        // (=3, floored) budget leg — the BOOT fillet
+                        // bands of transmission (the 15-session witness
+                        // class) DIE without it at every floored cap
+                        // (measured: floor 12 without TSB = 96 REAL vs
+                        // 0 with it). But the starved flag is anchored
+                        // to the corpus hint floor 32, so at HIGH floors
+                        // the hook sees "starved" where nothing is
+                        // broken and preempts clean CDT grids: measured
+                        // on Vulcan, floor 12 — TSB ON 19 REAL vs OFF 0.
+                        // The default v3 floor is therefore the measured
+                        // corpus optimum 6, where TSB is neutral-to-good
+                        // (Vulcan 0, trans 7, corpus 30); floor-12 runs
+                        // must unset DRAPPER_TORUS_STARVED_BAND by hand.
+                        // The repair stays coupled to the breakage source
+                        // (s176 lesson-1): it fires only under an ACTIVE
+                        // budget cap, never at default rims.
                         if !strip_accepted
                             && holes_2d.is_empty()
                             && std::env::var("DRAPPER_TORUS_STARVED_BAND").as_deref() == Ok("1")
                             && matches!(
                                 std::env::var("DRAPPER_EDGE_SPAN_BUDGET").as_deref(),
-                                Ok("1") | Ok("2")
+                                Ok("1") | Ok("2") | Ok("3")
                             )
                         {
                             let (cand, cand_new, cand_starved): (

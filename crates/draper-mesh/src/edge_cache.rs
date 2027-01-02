@@ -2197,10 +2197,18 @@ impl EdgeDiscretizationCache {
             let span_budget_mode = match std::env::var("DRAPPER_EDGE_SPAN_BUDGET").as_deref() {
                 Ok("1") => 1,
                 Ok("2") => 2,
+                // s177 v3 (flip-decision leg): the v1 span-need cap with a
+                // STRUCTURAL FLOOR — the measured minimum any edge CONSUMER
+                // can survive on (tube grids need a partial-wrap ring ≥3,
+                // planar hole loops degenerate below ~4 points on the hole
+                // cycle, the s162 razor anchor dies at 2–11). The floor is
+                // parameterized by DRAPPER_SPAN_FLOOR for the measurement
+                // ladder; the default is the measured never-worse minimum.
+                Ok("3") => 3,
                 _ => 0,
             };
             let mut n_span_reported = 0usize;
-            if span_budget_mode == 1 && n_src != 'G' {
+            if (span_budget_mode == 1 || span_budget_mode == 3) && n_src != 'G' {
                 let span = (t_max - t_min).abs();
                 let two_pi = 2.0 * std::f64::consts::PI;
                 if span < two_pi - 1e-9
@@ -2214,7 +2222,27 @@ impl EdgeDiscretizationCache {
                         } else {
                             2.0 * (1.0 - chord_tol / circle.radius).clamp(-1.0, 1.0).acos()
                         };
-                        let n_span = ((span / dtheta).ceil() as usize).saturating_add(1).max(2);
+                        let mut n_span = ((span / dtheta).ceil() as usize).saturating_add(1).max(2);
+                        if span_budget_mode == 3 {
+                            // v3 structural floor: never cap below the
+                            // consumer-survivable minimum. Ladder env
+                            // DRAPPER_SPAN_FLOOR; measured s177 legs
+                            // (forensics/s177): 2=v1 (bricks BAD, razor
+                            // destroyed), 3, 6 — the corpus REAL minimum
+                            // with TSB (30 vs legacy 42; Vulcan 0), 8, 12
+                            // (bricks 3/3 WATERTIGHT, SHIFTER2 0 — but
+                            // TSB preempts clean Vulcan grids there, 19
+                            // REAL, and without TSB the BOOT bands die,
+                            // trans 96). Default = the measured corpus
+                            // optimum 6; the flip is REFUSED by the
+                            // ladder (no never-worse configuration:
+                            // Zent/trans bnd-status + SHIFTER2 7 vs 0).
+                            let floor = std::env::var("DRAPPER_SPAN_FLOOR")
+                                .ok()
+                                .and_then(|v| v.parse::<usize>().ok())
+                                .unwrap_or(6);
+                            n_span = n_span.max(floor.max(2));
+                        }
                         n_span_reported = n_span;
                         if n > n_span {
                             n = n_span;

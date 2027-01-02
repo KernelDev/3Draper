@@ -1,0 +1,2220 @@
+warning: unused workspace dependency `anyhow`
+  --> Cargo.toml:84:1
+   |
+84 | anyhow = "1"
+   | ^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `anyhow`
+warning: unused workspace dependency `cbindgen`
+  --> Cargo.toml:95:1
+   |
+95 | cbindgen = "0.27"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `cbindgen`
+warning: unused workspace dependency `draper-compute`
+  --> Cargo.toml:61:1
+   |
+61 | draper-compute = { path = "crates/draper-compute" }
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `draper-compute`
+warning: unused workspace dependency `draper-testing`
+  --> Cargo.toml:68:1
+   |
+68 | draper-testing = { path = "crates/draper-testing" }
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `draper-testing`
+warning: unused workspace dependency `eframe`
+  --> Cargo.toml:89:1
+   |
+89 | eframe = { version = "0.31", features = ["wgpu", "default_fonts"] }
+   | ^^^^^^
+   |
+help: consider removing the workspace dependency `eframe`
+warning: workspace (manifest) generated 5 warnings
+warning: variable does not need to be mutable
+    --> crates/draper-geometry/src/surface.rs:1765:17
+     |
+1765 |         let mut cps: Vec<Vec<Point3d>> = (0..n_u_final)
+     |             ----^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-geometry` (lib) generated 1 warning (run `cargo fix --lib -p draper-geometry` to apply 1 suggestion)
+warning: unused import: `NurbsCurve`
+  --> crates/draper-topology/src/healing.rs:50:61
+   |
+50 |     SphereSurface, ConeSurface, TorusSurface, NurbsSurface, NurbsCurve, Curve3d,
+   |                                                             ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: ambiguous glob re-exports
+  --> crates/draper-topology/src/lib.rs:40:9
+   |
+40 | pub use boolean::*;
+   |         ^^^^^^^^^^ the name `split_face` in the value namespace is first re-exported here
+...
+46 | pub use operations::*;
+   |         ------------- but the name `split_face` in the value namespace is also re-exported here
+   |
+   = note: `#[warn(ambiguous_glob_reexports)]` on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-topology/src/boolean.rs:2751:21
+     |
+2751 |             let mut f = face.clone();
+     |                 ----^
+     |                 |
+     |                 help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-topology/src/boolean.rs:2786:17
+     |
+2786 |         let mut f = face.clone();
+     |             ----^
+     |             |
+     |             help: remove this `mut`
+
+warning: `draper-topology` (lib) generated 4 warnings (run `cargo fix --lib -p draper-topology` to apply 3 suggestions)
+warning: unnecessary parentheses around pattern
+    --> crates/draper-mesh/src/mesh.rs:1129:17
+     |
+1129 |             for ((&(a, b), &u)) in edge_use.iter() {
+     |                 ^             ^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+1129 -             for ((&(a, b), &u)) in edge_use.iter() {
+1129 +             for (&(a, b), &u) in edge_use.iter() {
+     |
+
+warning: unused doc comment
+    --> crates/draper-mesh/src/parametric_domain.rs:5769:1
+     |
+5769 | / /// Triangulate a curved surface with **consistent** boundary vertices.
+5770 | | ///
+5771 | | /// This function produces watertight meshes where shared edges between
+5772 | | /// adjacent faces have **bit-identical** 3D vertex positions.
+...    |
+5787 | | /// * `forward` — Whether face normal matches surface normal.
+5788 | | /// * `params` — Triangulation parameters (for grid resolution).
+     | |_---------------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+    --> crates/draper-mesh/src/parametric_domain.rs:8047:1
+     |
+8047 | / /// s148: the near-iso pass flag — set by the rescue dispatcher around
+8048 | | /// the 4th-candidate call (NFB → sail → lune → NEAR-ISO), so the
+8049 | | /// wiggle retry and its weld-cluster filter only ever run for faces
+8050 | | /// that every earlier band rejected (bit-stability for all
+8051 | | /// currently-rescued faces). Tests force the same modes via
+8052 | | /// DRAPPER_NFB_NEAR_ISO=1 / DRAPPER_NFB_CLUSTER_FILTER=1.
+     | |_---------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unnecessary parentheses around type
+    --> crates/draper-mesh/src/surface_canonical.rs:1433:32
+     |
+1433 |     let mut face_loops_uv: Vec<(Vec<Vec<[f64; 2]>>)> = Vec::with_capacity(faces.len());
+     |                                ^                  ^
+     |
+help: remove these parentheses
+     |
+1433 -     let mut face_loops_uv: Vec<(Vec<Vec<[f64; 2]>>)> = Vec::with_capacity(faces.len());
+1433 +     let mut face_loops_uv: Vec<Vec<Vec<[f64; 2]>>> = Vec::with_capacity(faces.len());
+     |
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:5813:13
+     |
+5813 |     let mut emit = |mesh: &mut TriangleMesh, x: u32, y: u32, z: u32| {
+     |         ----^^^^
+     |         |
+     |         help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:7349:18
+     |
+7349 |         let (mut x, mut y, mut z) = (ta, tb, tc);
+     |              ----^
+     |              |
+     |              help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:9581:13
+     |
+9581 |     let mut arch_interior: Vec<usize> = (0..arch_len).map(|k| (arch_start + k) % n).collect();
+     |         ----^^^^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: unused variable: `ux`
+    --> crates/draper-mesh/src/triangulate.rs:9516:13
+     |
+9516 |         let ux = b.x - a.x;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_ux`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `uy`
+    --> crates/draper-mesh/src/triangulate.rs:9517:13
+     |
+9517 |         let uy = b.y - a.y;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_uy`
+
+warning: unused variable: `uz`
+    --> crates/draper-mesh/src/triangulate.rs:9518:13
+     |
+9518 |         let uz = b.z - a.z;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_uz`
+
+warning: unused variable: `sendx`
+    --> crates/draper-mesh/src/parametric_domain.rs:3200:15
+     |
+3200 |     let (s0x, sendx) = if runs_along_v {
+     |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_sendx`
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/parametric_domain.rs:9451:31
+     |
+9451 |     let (_al, _ar, _conn, mut new_pts, mut tris) = match accepted {
+     |                           ----^^^^^^^
+     |                           |
+     |                           help: remove this `mut`
+
+warning: unused variable: `k_bands`
+    --> crates/draper-mesh/src/parametric_domain.rs:8806:13
+     |
+8806 |         let k_bands = anchors_l.len() - 1;
+     |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_k_bands`
+
+warning: value assigned to `a_pre` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8458:29
+     |
+8458 | ...                   a_pre = a[0..=e1a].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `a_suf` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8460:29
+     |
+8460 | ...                   a_suf = a[e2a..].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `b_pre` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8461:29
+     |
+8461 | ...                   b_pre = b[0..=e1b].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `b_suf` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8463:29
+     |
+8463 | ...                   b_suf = b[e2b..].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:10478:17
+      |
+10478 |         let mut new_pt = |u: f64, v: f64, new_pts: &mut Vec<[f64; 2]>| -> usize {
+      |             ----^^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:10749:17
+      |
+10749 |         let mut push3 = |x: usize, y: usize, z: usize, band: usize, tris: &mut Vec<usize>, tb: &mut Vec<usize>| {
+      |             ----^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: value assigned to `anchors_l` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:10337:37
+      |
+10337 |     let mut anchors_l: Vec<usize> = Vec::new();
+      |                                     ^^^^^^^^^^ this value is reassigned later and never used
+...
+10408 |         anchors_l = pick(&w_l, &targets);
+      |         --------- `anchors_l` is overwritten here before the previous value is read
+
+warning: value assigned to `anchors_r` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:10338:37
+      |
+10338 |     let mut anchors_r: Vec<usize> = Vec::new();
+      |                                     ^^^^^^^^^^ this value is reassigned later and never used
+...
+10409 |         anchors_r = pick(&w_r, &targets);
+      |         --------- `anchors_r` is overwritten here before the previous value is read
+
+warning: value assigned to `chain_len_3d` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:17517:40
+      |
+17517 |                 let mut chain_len_3d = 0.0f64;
+      |                                        ^^^^^^ this value is reassigned later and never used
+...
+17540 |                     chain_len_3d = steps.iter().sum();
+      |                     --------------------------------- `chain_len_3d` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:14154:25
+      |
+14154 |                 let mut b_chain: Vec<usize> = b_walk.into_iter().rev().collect();
+      |                     ----^^^^^^^
+      |                     |
+      |                     help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:19060:13
+      |
+19060 |     let mut h_strip = |l: &[usize], u: &[usize], tris: &mut Vec<(usize, usize, usize)>| {
+      |         ----^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:19081:13
+      |
+19081 |     let mut v_strip = |a: &[usize], b: &[usize], tris: &mut Vec<(usize, usize, usize)>| {
+      |         ----^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: unused variable: `rect_area`
+     --> crates/draper-mesh/src/parametric_domain.rs:20133:9
+      |
+20133 |     let rect_area = (us[n_u - 1] - us[0]) * (vs[n_v - 1] - vs[0]);
+      |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rect_area`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:20855:17
+      |
+20855 | ...   let mut new_edges: HashMap<(u32, u32), u32> = HashMap::new();        let mut new_edges: HashMap<(u32, u32), u32> = HashMap:...
+      |           ----^^^^^^^^^
+      |           |
+      |           help: remove this `mut`
+
+warning: unused variable: `new_edges`
+     --> crates/draper-mesh/src/parametric_domain.rs:20855:13
+      |
+20855 | ...   let mut new_edges: HashMap<(u32, u32), u32> = HashMap::new();        let mut new_edges: HashMap<(u32, u32), u32> = HashMap:...
+      |           ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_edges`
+
+warning: value assigned to `contour` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:22224:35
+      |
+22224 |     let mut contour: Vec<usize> = Vec::new();
+      |                                   ^^^^^^^^^^ this value is reassigned later and never used
+...
+22238 |         contour = items.into_iter().map(|x| x.1).collect();
+      |         ------- `contour` is overwritten here before the previous value is read
+
+warning: unused variable: `t`
+   --> crates/draper-mesh/src/watertight.rs:867:22
+    |
+867 |             for (ti, t) in mesh.triangles.iter().enumerate() {
+    |                      ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `tri`
+    --> crates/draper-mesh/src/watertight.rs:2460:27
+     |
+2460 |             let q_repr = |tri: &[u32; 3], apex: u32| -> [f64; 3] {
+     |                           ^^^ help: if this is intentional, prefix it with an underscore: `_tri`
+
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/src/custom_cdt.rs:729:13
+    |
+729 |     let mut is_rim = |a: usize, b: usize| -> bool {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: function `insert_point_in_triangle` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3035:4
+     |
+3035 | fn insert_point_in_triangle(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `insert_point_on_edge` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3115:4
+     |
+3115 | fn insert_point_on_edge(
+     |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `find_triangle_with_edge` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3272:4
+     |
+3272 | fn find_triangle_with_edge(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `weld_vertices` is never used
+   --> crates/draper-mesh/src/decimate.rs:470:4
+    |
+470 | fn weld_vertices(mesh: &mut TriangleMesh) {
+    |    ^^^^^^^^^^^^^
+
+warning: function `weld_vertices_face_aware` is never used
+   --> crates/draper-mesh/src/decimate.rs:521:4
+    |
+521 | fn weld_vertices_face_aware(mesh: &mut TriangleMesh) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `point_in_mesh` is never used
+   --> crates/draper-mesh/src/mesh_boolean.rs:763:4
+    |
+763 | fn point_in_mesh(point: &Point3d, mesh: &TriangleMesh) -> bool {
+    |    ^^^^^^^^^^^^^
+
+warning: variable `BX` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:22
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                      ^^ help: convert the identifier to snake case: `bx`
+      |
+      = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `BY` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:30
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                              ^^ help: convert the identifier to snake case: `by`
+
+warning: variable `BZ` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:38
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                                      ^^ help: convert the identifier to snake case: `bz`
+
+warning: `draper-mesh` (lib) generated 41 warnings (run `cargo fix --lib -p draper-mesh` to apply 22 suggestions)
+   Compiling draper-step v0.1.0 (/home/z/my-project/3Draper/crates/draper-step)
+warning: unused variable: `ei`
+     --> crates/draper-step/src/converter.rs:12073:18
+      |
+12073 |             for (ei, &step_id) in fd.edge_step_ids.iter().enumerate() {
+      |                  ^^ help: if this is intentional, prefix it with an underscore: `_ei`
+      |
+      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> crates/draper-step/src/converter.rs:20116:17
+      |
+20116 |         let mut set = |uv: &mut Point2d, val: f64| {
+      |             ----^^^
+      |             |
+      |             help: remove this `mut`
+      |
+      = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-step` (lib) generated 2 warnings (run `cargo fix --lib -p draper-step` to apply 2 suggestions)
+   Compiling draper-diag v0.1.0 (/home/z/my-project/3Draper/tools)
+warning: unused imports: `StepConversionContext`, `parse_step`, and `step_structure_lazy`
+ --> tools/src/bin/check_tol.rs:3:19
+  |
+3 | use draper_step::{parse_step, step_structure_lazy, StepConversionContext};
+  |                   ^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "check_tol" test) generated 1 warning (run `cargo fix --bin "check_tol" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused variable: `fids`
+  --> tools/src/bin/dump_step84.rs:62:17
+   |
+62 |             let fids = inst.mesh.triangle_face_ids.as_ref();
+   |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_fids`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "dump_step84" test) generated 1 warning (run `cargo fix --bin "dump_step84" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused import: `std::collections::HashMap`
+ --> tools/src/bin/twisted_classify.rs:6:5
+  |
+6 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "twisted_classify" test) generated 1 warning (run `cargo fix --bin "twisted_classify" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused variable: `nx`
+   --> tools/src/bin/dump_step84_span.rs:122:21
+    |
+122 |                 let nx = e1[1] * e2[2] - e1[2] * e2[1];
+    |                     ^^ help: if this is intentional, prefix it with an underscore: `_nx`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `cx`
+   --> tools/src/bin/dump_step84_span.rs:128:21
+    |
+128 |                 let cx = (v0.x + v1.x + v2.x) / 3.0;
+    |                     ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+
+warning: `draper-diag` (bin "dump_step84_span" test) generated 2 warnings (run `cargo fix --bin "dump_step84_span" -p draper-diag --tests` to apply 2 suggestions)
+warning: variable does not need to be mutable
+  --> tools/src/bin/s137_env_race_probe.rs:93:13
+   |
+93 |     let mut mix = |h: &mut u64, bytes: &[u8]| {
+   |         ----^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "s137_env_race_probe" test) generated 1 warning (run `cargo fix --bin "s137_env_race_probe" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused import: `std::collections::HashMap`
+ --> tools/src/bin/brep_dump.rs:8:5
+  |
+8 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> tools/src/bin/dup_check.rs:41:21
+   |
+41 |             let mut opposite_winding_count = 0;
+   |                 ----^^^^^^^^^^^^^^^^^^^^^^
+   |                 |
+   |                 help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> tools/src/bin/dup_check.rs:42:21
+   |
+42 |             let mut same_winding_count = 0;
+   |                 ----^^^^^^^^^^^^^^^^^^
+   |                 |
+   |                 help: remove this `mut`
+
+warning: unused variable: `opposite_winding_count`
+  --> tools/src/bin/dup_check.rs:41:17
+   |
+41 |             let mut opposite_winding_count = 0;
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_opposite_winding_count`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `same_winding_count`
+  --> tools/src/bin/dup_check.rs:42:17
+   |
+42 |             let mut same_winding_count = 0;
+   |                 ^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_same_winding_count`
+
+warning: `draper-diag` (bin "brep_dump" test) generated 1 warning (run `cargo fix --bin "brep_dump" -p draper-diag --tests` to apply 1 suggestion)
+warning: `draper-diag` (bin "dup_check" test) generated 4 warnings (run `cargo fix --bin "dup_check" -p draper-diag --tests` to apply 4 suggestions)
+warning: unused import: `Surface`
+ --> tools/src/bin/diag_merge.rs:4:32
+  |
+4 | use draper_geometry::{Point3d, Surface};
+  |                                ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> tools/src/bin/diag_merge.rs:73:21
+   |
+73 |             let mut near_match_positions = 0;
+   |                 ----^^^^^^^^^^^^^^^^^^^^
+   |                 |
+   |                 help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `near_match_positions`
+  --> tools/src/bin/diag_merge.rs:73:17
+   |
+73 |             let mut near_match_positions = 0;
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_near_match_positions`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `vi`
+  --> tools/src/bin/diag_merge.rs:99:26
+   |
+99 |                     let (vi, pi, fi) = &verts[i];
+   |                          ^^ help: if this is intentional, prefix it with an underscore: `_vi`
+
+warning: unused variable: `vj`
+   --> tools/src/bin/diag_merge.rs:100:26
+    |
+100 |                     let (vj, pj, fj) = &verts[j];
+    |                          ^^ help: if this is intentional, prefix it with an underscore: `_vj`
+
+warning: `draper-diag` (bin "diag_merge" test) generated 5 warnings (run `cargo fix --bin "diag_merge" -p draper-diag --tests` to apply 5 suggestions)
+warning: unused variable: `face_id`
+   --> tools/src/bin/euler_probe.rs:575:19
+    |
+575 |             for (&face_id, loops) in &face_loops {
+    |                   ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_face_id`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `face_edge_ids` is never used
+  --> tools/src/bin/euler_probe.rs:93:4
+   |
+93 | fn face_edge_ids(step: &StepFile, face_id: i64) -> (Vec<i64>, usize) {
+   |    ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "euler_probe" test) generated 2 warnings (run `cargo fix --bin "euler_probe" -p draper-diag --tests` to apply 1 suggestion)
+warning: variable `n_pos` is assigned to, but never used
+  --> tools/src/bin/s143_far_nappe_scan.rs:29:29
+   |
+29 |             let (mut n_neg, mut n_pos, mut n_tot) = (0usize, 0usize, 0usize);
+   |                             ^^^^^^^^^
+   |
+   = note: consider using `_n_pos` instead
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n_pos` is never read
+  --> tools/src/bin/s143_far_nappe_scan.rs:38:55
+   |
+38 |                     if r < 0.0 { n_neg += 1; } else { n_pos += 1; }
+   |                                                       ^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "s143_far_nappe_scan" test) generated 2 warnings
+warning: unused imports: `TriangulationParams`, `stl`, and `triangulate_solid`
+  --> tools/src/bin/vp_export.rs:26:19
+   |
+26 | use draper_mesh::{stl, triangulate_solid, TriangulationParams};
+   |                   ^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `export_step` and `write_step_file`
+  --> tools/src/bin/vp_export.rs:27:29
+   |
+27 | use draper_step::exporter::{export_step, write_step_file};
+   |                             ^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: `draper-diag` (bin "vp_export" test) generated 2 warnings (run `cargo fix --bin "vp_export" -p draper-diag --tests` to apply 2 suggestions)
+warning: unused variable: `nx`
+  --> tools/src/bin/dump_cones_normals.rs:46:25
+   |
+46 |                     let nx = e1[1] * e2[2] - e1[2] * e2[1];
+   |                         ^^ help: if this is intentional, prefix it with an underscore: `_nx`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `cx`
+  --> tools/src/bin/dump_cones_normals.rs:51:25
+   |
+51 |                     let cx = (v0.x + v1.x + v2.x) / 3.0;
+   |                         ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+
+warning: `draper-diag` (bin "dump_cones_normals" test) generated 2 warnings (run `cargo fix --bin "dump_cones_normals" -p draper-diag --tests` to apply 2 suggestions)
+warning: unused variable: `i`
+  --> tools/src/bin/quick_check_as1.rs:18:10
+   |
+18 |     for (i, p) in pending.iter().enumerate() {
+   |          ^ help: if this is intentional, prefix it with an underscore: `_i`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "quick_check_as1" test) generated 1 warning (run `cargo fix --bin "quick_check_as1" -p draper-diag --tests` to apply 1 suggestion)
+warning: function `poly_dist` is never used
+  --> tools/src/bin/s157_emission_probe.rs:44:4
+   |
+44 | fn poly_dist(p: &Point3d, poly: &[Point3d]) -> f64 {
+   |    ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "s157_emission_probe" test) generated 1 warning
+warning: variable does not need to be mutable
+  --> tools/src/bin/s106_legs_probe.rs:66:17
+   |
+66 |         let mut wctx = draper_step::StepConversionContext::new(&wstep);
+   |             ----^^^^
+   |             |
+   |             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> tools/src/bin/s106_legs_probe.rs:75:13
+   |
+75 |     let mut ctx = draper_step::StepConversionContext::new(&step_file);
+   |         ----^^^
+   |         |
+   |         help: remove this `mut`
+
+warning: `draper-diag` (bin "s106_legs_probe" test) generated 2 warnings (run `cargo fix --bin "s106_legs_probe" -p draper-diag --tests` to apply 2 suggestions)
+warning: unused variable: `p`
+   --> tools/src/bin/fold_face_probe.rs:171:13
+    |
+171 |     for (i, p) in pending.iter().enumerate() {
+    |             ^ help: if this is intentional, prefix it with an underscore: `_p`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `t`
+   --> tools/src/bin/fold_face_probe.rs:223:22
+    |
+223 |             for (ti, t) in mesh.triangles.iter().enumerate() {
+    |                      ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `tri`
+    --> tools/src/bin/fold_face_probe.rs:1065:30
+     |
+1065 |                     for (ti, tri) in mesh.triangles.iter().enumerate() {
+     |                              ^^^ help: if this is intentional, prefix it with an underscore: `_tri`
+
+warning: value assigned to `coil_triad_rim_dists` is never read
+   --> tools/src/bin/fold_face_probe.rs:643:84
+    |
+643 |                     let mut coil_triad_rim_dists: Option<Vec<(u32, f64, usize)>> = None;
+    |                                                                                    ^^^^ this value is reassigned later and never used
+...
+820 |                         coil_triad_rim_dists = Some(dists);
+    |                         -------------------- `coil_triad_rim_dists` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: multiple fields are never read
+   --> tools/src/bin/../surf_exempt.rs:223:9
+    |
+221 | pub struct PairVerdict {
+    |            ----------- fields in this struct
+222 |     /// shared edge traversed in opposite directions by the two triangles
+223 |     pub topo_consistent: bool,
+    |         ^^^^^^^^^^^^^^^
+224 |     /// both centroids within 1e-6 of the other face's surface
+225 |     pub coincide: bool,
+    |         ^^^^^^^^
+226 |     /// apex heights over the shared edge (sliver metric)
+227 |     pub h0: f64,
+    |         ^^
+228 |     pub h1: f64,
+    |         ^^
+229 |     /// centroid → other-surface distances
+230 |     pub d01: Option<f64>,
+    |         ^^^
+231 |     pub d10: Option<f64>,
+    |         ^^^
+232 |     /// glue tolerance actually used
+233 |     pub glue_tol: f64,
+    |         ^^^^^^^^
+...
+243 |     pub reason: String,
+    |         ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "fold_face_probe" test) generated 5 warnings (run `cargo fix --bin "fold_face_probe" -p draper-diag --tests` to apply 3 suggestions)
+warning: variable does not need to be mutable
+  --> tools/src/bin/housing_face_gaps.rs:23:13
+   |
+23 |     let mut ctx = StepConversionContext::new(&step);
+   |         ----^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "housing_face_gaps" test) generated 1 warning (run `cargo fix --bin "housing_face_gaps" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused import: `TriangulationParams`
+  --> tools/src/bin/benchmark.rs:11:40
+   |
+11 | use draper_mesh::{validate_watertight, TriangulationParams};
+   |                                        ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "benchmark" test) generated 1 warning (run `cargo fix --bin "benchmark" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused import: `draper_topology::Edge as TopoEdge`
+ --> tools/src/bin/diag_edge85.rs:3:5
+  |
+3 | use draper_topology::Edge as TopoEdge;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `draper_geometry::Curve3d`
+ --> tools/src/bin/diag_edge85.rs:4:5
+  |
+4 | use draper_geometry::Curve3d;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `fids`
+  --> tools/src/bin/diag_edge85.rs:50:9
+   |
+50 |     let fids = inst.mesh.triangle_face_ids.as_ref().unwrap();
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_fids`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "diag_edge85" test) generated 3 warnings (run `cargo fix --bin "diag_edge85" -p draper-diag --tests` to apply 3 suggestions)
+warning: unnecessary parentheses around block return value
+   --> tools/src/bin/s99_band_fold_dump.rs:240:33
+    |
+240 | ...                   ((uv0[i].u - uv1[j].u).hypot(uv0[i].v - uv1[j].v))
+    |                       ^                                                ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+240 -                                 ((uv0[i].u - uv1[j].u).hypot(uv0[i].v - uv1[j].v))
+240 +                                 (uv0[i].u - uv1[j].u).hypot(uv0[i].v - uv1[j].v)
+    |
+
+warning: `draper-diag` (bin "s99_band_fold_dump" test) generated 1 warning (run `cargo fix --bin "s99_band_fold_dump" -p draper-diag --tests` to apply 1 suggestion)
+warning: variable does not need to be mutable
+   --> tools/src/bin/s144_sewpair_scan.rs:145:17
+    |
+145 |         let mut face_edge_ids: Vec<Vec<i64>> = Vec::new();
+    |             ----^^^^^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `face_edge_ids`
+   --> tools/src/bin/s144_sewpair_scan.rs:145:13
+    |
+145 |         let mut face_edge_ids: Vec<Vec<i64>> = Vec::new();
+    |             ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_face_edge_ids`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "s144_sewpair_scan" test) generated 2 warnings (run `cargo fix --bin "s144_sewpair_scan" -p draper-diag --tests` to apply 2 suggestions)
+warning: variable `total_watertight` is assigned to, but never used
+   --> tools/src/bin/angle_check.rs:150:9
+    |
+150 |     let mut total_watertight = 0;
+    |         ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider using `_total_watertight` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `total_not_watertight` is assigned to, but never used
+   --> tools/src/bin/angle_check.rs:151:9
+    |
+151 |     let mut total_not_watertight = 0;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider using `_total_not_watertight` instead
+
+warning: unused variable: `tri`
+   --> tools/src/bin/angle_check.rs:581:50
+    |
+581 | ...                   for (ti, tri) in mesh.triangles.iter().enumerate() {
+    |                                ^^^ help: if this is intentional, prefix it with an underscore: `_tri`
+
+warning: value assigned to `total_watertight` is never read
+   --> tools/src/bin/angle_check.rs:724:24
+    |
+724 |             if is_wt { total_watertight += 1; } else { total_not_watertight += 1; }
+    |                        ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `total_not_watertight` is never read
+   --> tools/src/bin/angle_check.rs:724:56
+    |
+724 |             if is_wt { total_watertight += 1; } else { total_not_watertight += 1; }
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: multiple fields are never read
+   --> tools/src/bin/../surf_exempt.rs:223:9
+    |
+221 | pub struct PairVerdict {
+    |            ----------- fields in this struct
+222 |     /// shared edge traversed in opposite directions by the two triangles
+223 |     pub topo_consistent: bool,
+    |         ^^^^^^^^^^^^^^^
+224 |     /// both centroids within 1e-6 of the other face's surface
+225 |     pub coincide: bool,
+    |         ^^^^^^^^
+226 |     /// apex heights over the shared edge (sliver metric)
+227 |     pub h0: f64,
+    |         ^^
+228 |     pub h1: f64,
+    |         ^^
+229 |     /// centroid → other-surface distances
+230 |     pub d01: Option<f64>,
+    |         ^^^
+231 |     pub d10: Option<f64>,
+    |         ^^^
+232 |     /// glue tolerance actually used
+233 |     pub glue_tol: f64,
+    |         ^^^^^^^^
+...
+236 |     pub sn_mid: Option<f64>,
+    |         ^^^^^^
+...
+239 |     pub sn_rim: Option<f64>,
+    |         ^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `phantom_fold` is never used
+    --> tools/src/bin/../surf_exempt.rs:1682:8
+     |
+1682 | pub fn phantom_fold(
+     |        ^^^^^^^^^^^^
+
+warning: `draper-diag` (bin "angle_check" test) generated 7 warnings (run `cargo fix --bin "angle_check" -p draper-diag --tests` to apply 1 suggestion)
+warning: variable does not need to be mutable
+  --> tools/src/bin/boundary_twin_probe.rs:69:13
+   |
+69 |     let mut ctx = StepConversionContext::new(&step);
+   |         ----^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `i`
+   --> tools/src/bin/boundary_twin_probe.rs:145:10
+    |
+145 |     for (i, e) in boundary.iter().enumerate() {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_i`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `key` is never read
+   --> tools/src/bin/boundary_twin_probe.rs:106:45
+    |
+106 |     struct BEdge { a: V3, b: V3, face: u64, key: (u32, u32) }
+    |            ----- field in this struct       ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "boundary_twin_probe" test) generated 3 warnings (run `cargo fix --bin "boundary_twin_probe" -p draper-diag --tests` to apply 2 suggestions)
+warning: unused imports: `Point2d` and `Surface`
+  --> tools/src/bin/s160_seam_chain_probe.rs:23:23
+   |
+23 | use draper_geometry::{Point2d, Point3d, Surface};
+   |                       ^^^^^^^           ^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::collections::HashMap`
+ --> tools/src/bin/diag_bitmatch.rs:3:5
+  |
+3 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "s160_seam_chain_probe" test) generated 1 warning (run `cargo fix --bin "s160_seam_chain_probe" -p draper-diag --tests` to apply 1 suggestion)
+warning: `draper-diag` (bin "diag_bitmatch" test) generated 1 warning (run `cargo fix --bin "diag_bitmatch" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused variable: `f`
+   --> tools/src/bin/s107_uv_sliver_audit.rs:180:21
+    |
+180 |         if let Some(f) = fids {
+    |                     ^ help: if this is intentional, prefix it with an underscore: `_f`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary parentheses around method argument
+   --> tools/src/bin/twin_check.rs:105:29
+    |
+105 |         (pa.x - pb.x).hypot((pa.y - pb.y)).hypot(pa.z - pb.z)
+    |                             ^           ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+105 -         (pa.x - pb.x).hypot((pa.y - pb.y)).hypot(pa.z - pb.z)
+105 +         (pa.x - pb.x).hypot(pa.y - pb.y).hypot(pa.z - pb.z)
+    |
+
+warning: `draper-diag` (bin "s107_uv_sliver_audit" test) generated 1 warning (run `cargo fix --bin "s107_uv_sliver_audit" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused variable: `fids`
+  --> tools/src/bin/diag_bolt_detail.rs:70:21
+   |
+70 |                 let fids = inst.mesh.triangle_face_ids.as_ref();
+   |                     ^^^^ help: if this is intentional, prefix it with an underscore: `_fids`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "twin_check" test) generated 1 warning (run `cargo fix --bin "twin_check" -p draper-diag --tests` to apply 1 suggestion)
+warning: `draper-diag` (bin "diag_bolt_detail" test) generated 1 warning (run `cargo fix --bin "diag_bolt_detail" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused variable: `r`
+  --> tools/src/bin/dump_step84_half.rs:75:25
+   |
+75 |                     let r = (p.y * p.y + p.z * p.z).sqrt();
+   |                         ^ help: if this is intentional, prefix it with an underscore: `_r`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "dump_step84_half" test) generated 1 warning (run `cargo fix --bin "dump_step84_half" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused variable: `fids`
+  --> tools/src/bin/diag_compare_verts.rs:35:25
+   |
+35 |             if let Some(fids) = fids {
+   |                         ^^^^ help: if this is intentional, prefix it with an underscore: `_fids`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "diag_compare_verts" test) generated 1 warning (run `cargo fix --bin "diag_compare_verts" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused variable: `lo`
+  --> tools/src/bin/s97_gear_uv_dump.rs:98:22
+   |
+98 |                 let (lo, hi) = if label == "A" {
+   |                      ^^ help: if this is intentional, prefix it with an underscore: `_lo`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `hi`
+  --> tools/src/bin/s97_gear_uv_dump.rs:98:26
+   |
+98 |                 let (lo, hi) = if label == "A" {
+   |                          ^^ help: if this is intentional, prefix it with an underscore: `_hi`
+
+warning: `draper-diag` (bin "s97_gear_uv_dump" test) generated 2 warnings (run `cargo fix --bin "s97_gear_uv_dump" -p draper-diag --tests` to apply 2 suggestions)
+warning: variable `best_bv` is assigned to, but never used
+   --> tools/src/bin/s142_face_domain.rs:137:21
+    |
+137 |                 let mut best_bv = u32::MAX;
+    |                     ^^^^^^^^^^^
+    |
+    = note: consider using `_best_bv` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `best_bv` is never read
+   --> tools/src/bin/s142_face_domain.rs:146:25
+    |
+146 |                         best_bv = bv;
+    |                         ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `TriangulationParams`, `stl`, and `triangulate_solid`
+  --> tools/src/bin/vp_engine.rs:22:19
+   |
+22 | use draper_mesh::{stl, triangulate_solid, TriangulationParams};
+   |                   ^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `export_step` and `write_step_file`
+  --> tools/src/bin/vp_engine.rs:23:29
+   |
+23 | use draper_step::exporter::{export_step, write_step_file};
+   |                             ^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused import: `std::fs`
+  --> tools/src/bin/vp_engine.rs:24:5
+   |
+24 | use std::fs;
+   |     ^^^^^^^
+
+warning: `draper-diag` (bin "s142_face_domain" test) generated 2 warnings
+warning: `draper-diag` (bin "vp_engine" test) generated 3 warnings (run `cargo fix --bin "vp_engine" -p draper-diag --tests` to apply 3 suggestions)
+warning: use of deprecated constant `std::f64::MAX`: replaced by the `MAX` associated constant on `f64`
+  --> tools/src/bin/quick_check.rs:24:43
+   |
+24 |             let mut min_angle = std::f64::MAX;
+   |                                           ^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `draper-diag` (bin "quick_check" test) generated 1 warning
+warning: unused variable: `ti`
+   --> tools/src/bin/s156_razor_probe.rs:121:21
+    |
+121 |         for &(key, (ti, opp)) in &bnd {
+    |                     ^^ help: if this is intentional, prefix it with an underscore: `_ti`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "s156_razor_probe" test) generated 1 warning (run `cargo fix --bin "s156_razor_probe" -p draper-diag --tests` to apply 1 suggestion)
+warning: unused import: `std::time::Instant`
+ --> tools/src/bin/annulus_diag.rs:9:5
+  |
+9 | use std::time::Instant;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> tools/src/bin/s105_legs_probe.rs:46:13
+   |
+46 |     let mut ctx = draper_step::StepConversionContext::new(&step_file);
+   |         ----^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-diag` (bin "annulus_diag" test) generated 1 warning (run `cargo fix --bin "annulus_diag" -p draper-diag --tests` to apply 1 suggestion)
+warning: `draper-diag` (bin "s105_legs_probe" test) generated 1 warning (run `cargo fix --bin "s105_legs_probe" -p draper-diag --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1m 50s
+     Running unittests src/bin/all_files_test.rs (target/release/build/draper-diag/ba3aa355d816c4ba/out/all_files_test-ba3aa355d816c4ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/angle_check.rs (target/release/build/draper-diag/fbc3cdc573f565ae/out/angle_check-fbc3cdc573f565ae)
+
+running 47 tests
+test surf_exempt::coil_turn_weld_tests::accepts_rim_gap_witness ... ok
+test surf_exempt::coil_turn_weld_tests::accepts_rim_collapse_thick_apex ... ok
+test surf_exempt::coil_turn_weld_tests::accepts_star_witness ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_fat ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_no_witness ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_not_ruled ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_rim_apart ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_thick_apex_rim_apart ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_thick_apex_no_orphan ... ok
+test surf_exempt::coil_turn_weld_tests::thin_pair_keeps_rim_gap_reason ... ok
+test surf_exempt::degenerate_pair_tests::accepts_the_31357_witness ... ok
+test surf_exempt::degenerate_pair_tests::degenerate_edge_rejects ... ok
+test surf_exempt::degenerate_pair_tests::line_boundary ... ok
+test surf_exempt::degenerate_pair_tests::rejects_hinge_slivers ... ok
+test surf_exempt::degenerate_pair_tests::rejects_the_10211_razor ... ok
+test surf_exempt::degenerate_pair_tests::rejects_macro_needles ... ok
+test surf_exempt::degenerate_pair_tests::requires_both_sides_sliver ... ok
+test surf_exempt::junction_sliver_tests::accepts_10203_pair ... ok
+test surf_exempt::junction_sliver_tests::accepts_31359_pair ... ok
+test surf_exempt::junction_sliver_tests::rejects_no_hub ... ok
+test surf_exempt::junction_sliver_tests::rejects_no_plane ... ok
+test surf_exempt::junction_sliver_tests::rejects_no_witness ... ok
+test surf_exempt::junction_sliver_tests::rejects_not_coplanar ... ok
+test surf_exempt::junction_sliver_tests::rejects_thick_fold ... ok
+test surf_exempt::knife_fin_tests::accepts_offset_copy_pair ... ok
+test surf_exempt::knife_fin_tests::rejects_coincident_copies ... ok
+test surf_exempt::knife_fin_tests::rejects_degenerate_edge ... ok
+test surf_exempt::knife_fin_tests::rejects_hovering_flap ... ok
+test surf_exempt::knife_fin_tests::rejects_lateral_shift ... ok
+test surf_exempt::knife_fin_tests::rejects_opposite_side_apexes ... ok
+test surf_exempt::knife_fin_tests::rejects_same_direction_winding ... ok
+test surf_exempt::knife_fin_tests::rejects_subresolution_gap ... ok
+test surf_exempt::seam_rim_tests::accepts_27977_needle ... ok
+test surf_exempt::seam_rim_tests::accepts_27977_winding ... ok
+test surf_exempt::seam_rim_tests::rejects_31356_interior_triad ... ok
+test surf_exempt::seam_rim_tests::rejects_long_shared_edge ... ok
+test surf_exempt::seam_rim_tests::rejects_macro_height ... ok
+test surf_exempt::seam_rim_tests::rejects_same_face_only ... ok
+test surf_exempt::thin_face_tests::accepts_10203_crescent_fold ... ok
+test surf_exempt::thin_face_tests::accepts_10203_f1118_cap ... ok
+test surf_exempt::thin_face_tests::accepts_10203_crescent_winding ... ok
+test surf_exempt::thin_face_tests::accepts_spit_thin_strips ... ok
+test surf_exempt::thin_face_tests::band_boundaries ... ok
+test surf_exempt::thin_face_tests::rejects_31356_fat_cylinder ... ok
+test surf_exempt::thin_face_tests::rejects_fat_pair_on_thin_face ... ok
+test surf_exempt::thin_face_tests::rejects_no_witness ... ok
+test surf_exempt::thin_face_tests::rejects_thin_pair_on_thick_face ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/annulus_diag.rs (target/release/build/draper-diag/f7aad84fddeae6fb/out/annulus_diag-f7aad84fddeae6fb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/as1_bnd_dump.rs (target/release/build/draper-diag/adc49720e57ffb19/out/as1_bnd_dump-adc49720e57ffb19)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/as1_export_obj.rs (target/release/build/draper-diag/4899c0139826f994/out/as1_export_obj-4899c0139826f994)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/as1_face_loops.rs (target/release/build/draper-diag/dc5977bf4f5f377d/out/as1_face_loops-dc5977bf4f5f377d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/as1_lod_repro.rs (target/release/build/draper-diag/71ef640e2199c577/out/as1_lod_repro-71ef640e2199c577)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/as1_uv_dump.rs (target/release/build/draper-diag/ef1074120cad8b2e/out/as1_uv_dump-ef1074120cad8b2e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/bbox_diag.rs (target/release/build/draper-diag/5cf47f9212a555f6/out/bbox_diag-5cf47f9212a555f6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/benchmark.rs (target/release/build/draper-diag/98f0ad5cf4c1d183/out/benchmark-98f0ad5cf4c1d183)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/bolt_lod_diag.rs (target/release/build/draper-diag/c5f2d8a81e97fbd5/out/bolt_lod_diag-c5f2d8a81e97fbd5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/bolt_watertight_check.rs (target/release/build/draper-diag/06119950328672d5/out/bolt_watertight_check-06119950328672d5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/boundary_deep_diag.rs (target/release/build/draper-diag/3e780adcbfaf6ff3/out/boundary_deep_diag-3e780adcbfaf6ff3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/boundary_diag.rs (target/release/build/draper-diag/9b8ccb444ef35166/out/boundary_diag-9b8ccb444ef35166)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/boundary_dump.rs (target/release/build/draper-diag/f09f4ec5b06af943/out/boundary_dump-f09f4ec5b06af943)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/boundary_twin_probe.rs (target/release/build/draper-diag/7be9aa9c648e414b/out/boundary_twin_probe-7be9aa9c648e414b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/brep_dump.rs (target/release/build/draper-diag/7afa6dd998515537/out/brep_dump-7afa6dd998515537)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cache_diag.rs (target/release/build/draper-diag/61887247c6f8a07b/out/cache_diag-61887247c6f8a07b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cache_unify_diag.rs (target/release/build/draper-diag/6b4c473b85ed97fa/out/cache_unify_diag-6b4c473b85ed97fa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/canonical_cdt_measure.rs (target/release/build/draper-diag/0ba77c4592049cca/out/canonical_cdt_measure-0ba77c4592049cca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cdt_replay.rs (target/release/build/draper-diag/5097c05ded740501/out/cdt_replay-5097c05ded740501)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/check_305_all_lod.rs (target/release/build/draper-diag/d138fef32434ba18/out/check_305_all_lod-d138fef32434ba18)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/check_alias_types.rs (target/release/build/draper-diag/e75b821af4df381e/out/check_alias_types-e75b821af4df381e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/check_bolt_all_lod.rs (target/release/build/draper-diag/cc50d14c3fb60830/out/check_bolt_all_lod-cc50d14c3fb60830)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/check_tol.rs (target/release/build/draper-diag/b9174ea91dfc5cd1/out/check_tol-b9174ea91dfc5cd1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/check_uncertainty.rs (target/release/build/draper-diag/fab662966c226562/out/check_uncertainty-fab662966c226562)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/chunked_cached_diff.rs (target/release/build/draper-diag/8ae00c5ade322b49/out/chunked_cached_diff-8ae00c5ade322b49)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/circle_n_diag.rs (target/release/build/draper-diag/c79ac436bf8c084f/out/circle_n_diag-c79ac436bf8c084f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cone_diag.rs (target/release/build/draper-diag/8fd4d3bea41d6878/out/cone_diag-8fd4d3bea41d6878)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cone_lod_diag.rs (target/release/build/draper-diag/2a92640284b1ff3a/out/cone_lod_diag-2a92640284b1ff3a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cube_dump.rs (target/release/build/draper-diag/5cf14a10f9d043ed/out/cube_dump-5cf14a10f9d043ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cyl_diag.rs (target/release/build/draper-diag/a0820faebc188a33/out/cyl_diag-a0820faebc188a33)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cyl_face_diag.rs (target/release/build/draper-diag/074632760e1d665e/out/cyl_face_diag-074632760e1d665e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/cylinder_cone_diag.rs (target/release/build/draper-diag/61cc0025e60fae23/out/cylinder_cone_diag-61cc0025e60fae23)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/debug_param_div.rs (target/release/build/draper-diag/fa7d676066f80d88/out/debug_param_div-fa7d676066f80d88)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dedup_diag.rs (target/release/build/draper-diag/b9d2d5badc7bd3c1/out/dedup_diag-b9d2d5badc7bd3c1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_as1.rs (target/release/build/draper-diag/14ce4f0371e2b7a0/out/diag_as1-14ce4f0371e2b7a0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_as1_bolt.rs (target/release/build/draper-diag/c772ca531d7db7d8/out/diag_as1_bolt-c772ca531d7db7d8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_bitmatch.rs (target/release/build/draper-diag/be47d8c86aab1852/out/diag_bitmatch-be47d8c86aab1852)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_bits.rs (target/release/build/draper-diag/fa3f810e8b532be8/out/diag_bits-fa3f810e8b532be8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_bolt_detail.rs (target/release/build/draper-diag/bc551a22865c0673/out/diag_bolt_detail-bc551a22865c0673)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_boundary_detail.rs (target/release/build/draper-diag/16bcd05a3902146c/out/diag_boundary_detail-16bcd05a3902146c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_brick.rs (target/release/build/draper-diag/68260a3e97029426/out/diag_brick-68260a3e97029426)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_compare_verts.rs (target/release/build/draper-diag/caa074d92c6c6253/out/diag_compare_verts-caa074d92c6c6253)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_diff_verts.rs (target/release/build/draper-diag/4bd4e4ad7428f040/out/diag_diff_verts-4bd4e4ad7428f040)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_edge85.rs (target/release/build/draper-diag/bdb4b4e6be8810ed/out/diag_edge85-bdb4b4e6be8810ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_face_verts.rs (target/release/build/draper-diag/5fabca00eab9526c/out/diag_face_verts-5fabca00eab9526c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_merge.rs (target/release/build/draper-diag/1e3b83289a232e06/out/diag_merge-1e3b83289a232e06)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diag_sew_tol.rs (target/release/build/draper-diag/89b5908a546d53e2/out/diag_sew_tol-89b5908a546d53e2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/draper-diag/cbbb952af008eb2c/out/draper_diag-cbbb952af008eb2c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/drill_perf.rs (target/release/build/draper-diag/47522bd399703359/out/drill_perf-47522bd399703359)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_alias_diag.rs (target/release/build/draper-diag/da9d3e2dd6e6bc15/out/dump_alias_diag-da9d3e2dd6e6bc15)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_boundary_edges.rs (target/release/build/draper-diag/cbc4f9e500b56739/out/dump_boundary_edges-cbc4f9e500b56739)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_brep_details.rs (target/release/build/draper-diag/df2257d904bf1bfb/out/dump_brep_details-df2257d904bf1bfb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_cones_alignment.rs (target/release/build/draper-diag/2471a1c6ea8c0ed8/out/dump_cones_alignment-2471a1c6ea8c0ed8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_cones_compare.rs (target/release/build/draper-diag/e0ee4531444c3595/out/dump_cones_compare-e0ee4531444c3595)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_cones_normals.rs (target/release/build/draper-diag/4f41abaecd3a1742/out/dump_cones_normals-4f41abaecd3a1742)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_cones_seam.rs (target/release/build/draper-diag/d3ec5cf1335ac82e/out/dump_cones_seam-d3ec5cf1335ac82e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_face_meshes.rs (target/release/build/draper-diag/c08e64a724c5dc69/out/dump_face_meshes-c08e64a724c5dc69)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_step78_full.rs (target/release/build/draper-diag/523ebf09ad1f3657/out/dump_step78_full-523ebf09ad1f3657)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_step78_rows.rs (target/release/build/draper-diag/d4eb92e300ca232b/out/dump_step78_rows-d4eb92e300ca232b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_step84.rs (target/release/build/draper-diag/9460e8a1187229d7/out/dump_step84-9460e8a1187229d7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_step84_grid.rs (target/release/build/draper-diag/b8f5d62f470b2165/out/dump_step84_grid-b8f5d62f470b2165)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_step84_half.rs (target/release/build/draper-diag/7981af05e302c626/out/dump_step84_half-7981af05e302c626)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_step84_span.rs (target/release/build/draper-diag/953d2bafed9509dc/out/dump_step84_span-953d2bafed9509dc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_step84_twisted.rs (target/release/build/draper-diag/8ab0e2cbd1615ad1/out/dump_step84_twisted-8ab0e2cbd1615ad1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dump_step87.rs (target/release/build/draper-diag/58f47c85c0bf5c45/out/dump_step87-58f47c85c0bf5c45)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/dup_check.rs (target/release/build/draper-diag/86e0c5cc3efc53a9/out/dup_check-86e0c5cc3efc53a9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/earcut_replay.rs (target/release/build/draper-diag/67bf094dd2c6ede7/out/earcut_replay-67bf094dd2c6ede7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/edge_id_diag.rs (target/release/build/draper-diag/5c6ff98bad740708/out/edge_id_diag-5c6ff98bad740708)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/euler_probe.rs (target/release/build/draper-diag/862e188e97f08345/out/euler_probe-862e188e97f08345)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/export_stl.rs (target/release/build/draper-diag/9f76dca7bb2999e3/out/export_stl-9f76dca7bb2999e3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_3d_by_step_id.rs (target/release/build/draper-diag/b5d02201c679ce4f/out/face_3d_by_step_id-b5d02201c679ce4f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_3d_dump.rs (target/release/build/draper-diag/faf4bf0994f51a26/out/face_3d_dump-faf4bf0994f51a26)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_analysis.rs (target/release/build/draper-diag/326e17540fc94d7d/out/face_analysis-326e17540fc94d7d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_diag.rs (target/release/build/draper-diag/c84f6bfc97d660fb/out/face_diag-c84f6bfc97d660fb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_full_dump.rs (target/release/build/draper-diag/ce06b839436ef9c4/out/face_full_dump-ce06b839436ef9c4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_id_check.rs (target/release/build/draper-diag/11fcd1efe7a1c46d/out/face_id_check-11fcd1efe7a1c46d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_nurbs_dump.rs (target/release/build/draper-diag/0537ef4a2deac59d/out/face_nurbs_dump-0537ef4a2deac59d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_pre_merge_dump.rs (target/release/build/draper-diag/0bd0c146aefe63b1/out/face_pre_merge_dump-0bd0c146aefe63b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_size_diag.rs (target/release/build/draper-diag/7e658cfc4e194c01/out/face_size_diag-7e658cfc4e194c01)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/face_triangulation_dump.rs (target/release/build/draper-diag/6c9986423a44b97c/out/face_triangulation_dump-6c9986423a44b97c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/fold_face_probe.rs (target/release/build/draper-diag/689b7e95e79a1731/out/fold_face_probe-689b7e95e79a1731)
+
+running 47 tests
+test surf_exempt::coil_turn_weld_tests::accepts_rim_gap_witness ... ok
+test surf_exempt::coil_turn_weld_tests::accepts_rim_collapse_thick_apex ... ok
+test surf_exempt::coil_turn_weld_tests::accepts_star_witness ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_fat ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_no_witness ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_not_ruled ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_rim_apart ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_thick_apex_no_orphan ... ok
+test surf_exempt::coil_turn_weld_tests::thin_pair_keeps_rim_gap_reason ... ok
+test surf_exempt::coil_turn_weld_tests::rejects_thick_apex_rim_apart ... ok
+test surf_exempt::degenerate_pair_tests::accepts_the_31357_witness ... ok
+test surf_exempt::degenerate_pair_tests::degenerate_edge_rejects ... ok
+test surf_exempt::degenerate_pair_tests::line_boundary ... ok
+test surf_exempt::degenerate_pair_tests::rejects_hinge_slivers ... ok
+test surf_exempt::degenerate_pair_tests::rejects_macro_needles ... ok
+test surf_exempt::degenerate_pair_tests::rejects_the_10211_razor ... ok
+test surf_exempt::degenerate_pair_tests::requires_both_sides_sliver ... ok
+test surf_exempt::junction_sliver_tests::accepts_10203_pair ... ok
+test surf_exempt::junction_sliver_tests::accepts_31359_pair ... ok
+test surf_exempt::junction_sliver_tests::rejects_no_hub ... ok
+test surf_exempt::junction_sliver_tests::rejects_no_plane ... ok
+test surf_exempt::junction_sliver_tests::rejects_no_witness ... ok
+test surf_exempt::junction_sliver_tests::rejects_not_coplanar ... ok
+test surf_exempt::junction_sliver_tests::rejects_thick_fold ... ok
+test surf_exempt::knife_fin_tests::accepts_offset_copy_pair ... ok
+test surf_exempt::knife_fin_tests::rejects_coincident_copies ... ok
+test surf_exempt::knife_fin_tests::rejects_degenerate_edge ... ok
+test surf_exempt::knife_fin_tests::rejects_hovering_flap ... ok
+test surf_exempt::knife_fin_tests::rejects_lateral_shift ... ok
+test surf_exempt::knife_fin_tests::rejects_opposite_side_apexes ... ok
+test surf_exempt::knife_fin_tests::rejects_same_direction_winding ... ok
+test surf_exempt::knife_fin_tests::rejects_subresolution_gap ... ok
+test surf_exempt::seam_rim_tests::accepts_27977_needle ... ok
+test surf_exempt::seam_rim_tests::accepts_27977_winding ... ok
+test surf_exempt::seam_rim_tests::rejects_31356_interior_triad ... ok
+test surf_exempt::seam_rim_tests::rejects_long_shared_edge ... ok
+test surf_exempt::seam_rim_tests::rejects_macro_height ... ok
+test surf_exempt::seam_rim_tests::rejects_same_face_only ... ok
+test surf_exempt::thin_face_tests::accepts_10203_crescent_fold ... ok
+test surf_exempt::thin_face_tests::accepts_10203_crescent_winding ... ok
+test surf_exempt::thin_face_tests::accepts_10203_f1118_cap ... ok
+test surf_exempt::thin_face_tests::accepts_spit_thin_strips ... ok
+test surf_exempt::thin_face_tests::band_boundaries ... ok
+test surf_exempt::thin_face_tests::rejects_31356_fat_cylinder ... ok
+test surf_exempt::thin_face_tests::rejects_fat_pair_on_thin_face ... ok
+test surf_exempt::thin_face_tests::rejects_no_witness ... ok
+test surf_exempt::thin_face_tests::rejects_thin_pair_on_thick_face ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/hang_diag.rs (target/release/build/draper-diag/175ccdb82b05b943/out/hang_diag-175ccdb82b05b943)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/hole_locate.rs (target/release/build/draper-diag/d9be40cfa152f485/out/hole_locate-d9be40cfa152f485)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/housing_face_gaps.rs (target/release/build/draper-diag/4cef75588d2cd0bb/out/housing_face_gaps-4cef75588d2cd0bb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/lod_diag_v2.rs (target/release/build/draper-diag/1e5ca1d665d532e0/out/lod_diag_v2-1e5ca1d665d532e0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/lod_stress_test.rs (target/release/build/draper-diag/f82de0bf175c0eb0/out/lod_stress_test-f82de0bf175c0eb0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/lod_verify.rs (target/release/build/draper-diag/4974919262b858d6/out/lod_verify-4974919262b858d6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/nurbs_bnd_dump.rs (target/release/build/draper-diag/74455880a324eee9/out/nurbs_bnd_dump-74455880a324eee9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/nurbs_diag.rs (target/release/build/draper-diag/44b5df765cfc4b1b/out/nurbs_diag-44b5df765cfc4b1b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/nurbs_extract_diag.rs (target/release/build/draper-diag/9b0b5a8514bd9a98/out/nurbs_extract_diag-9b0b5a8514bd9a98)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/nurbs_mesh_diag.rs (target/release/build/draper-diag/57406e0dc5285c45/out/nurbs_mesh_diag-57406e0dc5285c45)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/nurbs_proj_diag.rs (target/release/build/draper-diag/0ff792251fec22a8/out/nurbs_proj_diag-0ff792251fec22a8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/nurbs_render_diag.rs (target/release/build/draper-diag/b0d7606bab5998da/out/nurbs_render_diag-b0d7606bab5998da)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/nurbs_verify.rs (target/release/build/draper-diag/0ea6eea993faf386/out/nurbs_verify-0ea6eea993faf386)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/parser_diag.rs (target/release/build/draper-diag/560eda3cb318128e/out/parser_diag-560eda3cb318128e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/plate_diag.rs (target/release/build/draper-diag/39b4ca140bc6ac6e/out/plate_diag-39b4ca140bc6ac6e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/quick_check.rs (target/release/build/draper-diag/10419796b6a5d731/out/quick_check-10419796b6a5d731)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/quick_check_as1.rs (target/release/build/draper-diag/8073ba7ba97701c4/out/quick_check_as1-8073ba7ba97701c4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/quick_open_test.rs (target/release/build/draper-diag/925e92ea863d259d/out/quick_open_test-925e92ea863d259d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/ribbon_degen_probe.rs (target/release/build/draper-diag/c973f8642084968b/out/ribbon_degen_probe-c973f8642084968b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/rod_vertex_check.rs (target/release/build/draper-diag/1baa25573f022dfe/out/rod_vertex_check-1baa25573f022dfe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/roundtrip_test.rs (target/release/build/draper-diag/8688661be68c3f8b/out/roundtrip_test-8688661be68c3f8b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s100_edge_census.rs (target/release/build/draper-diag/e941616bd7fc5003/out/s100_edge_census-e941616bd7fc5003)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s105_legs_probe.rs (target/release/build/draper-diag/921beea6924dee57/out/s105_legs_probe-921beea6924dee57)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s106_legs_probe.rs (target/release/build/draper-diag/a28cef2c6ad2fe66/out/s106_legs_probe-a28cef2c6ad2fe66)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s107_uv_sliver_audit.rs (target/release/build/draper-diag/1299a6928a3abe11/out/s107_uv_sliver_audit-1299a6928a3abe11)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s109_eff_tol_probe.rs (target/release/build/draper-diag/c8a5aeeb87845021/out/s109_eff_tol_probe-c8a5aeeb87845021)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s113_merged_dump.rs (target/release/build/draper-diag/ff05d4b17d477005/out/s113_merged_dump-ff05d4b17d477005)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s132_struct_replay.rs (target/release/build/draper-diag/ad324aad29e5c9d3/out/s132_struct_replay-ad324aad29e5c9d3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s137_env_race_probe.rs (target/release/build/draper-diag/679f789a3e5db9d0/out/s137_env_race_probe-679f789a3e5db9d0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s140_brep_faces.rs (target/release/build/draper-diag/c122f1d2cdb586f9/out/s140_brep_faces-c122f1d2cdb586f9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s140_face_census.rs (target/release/build/draper-diag/845e9165a35ef3af/out/s140_face_census-845e9165a35ef3af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s140_rim_pair.rs (target/release/build/draper-diag/a45787c36a9551da/out/s140_rim_pair-a45787c36a9551da)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s140_torus_probe.rs (target/release/build/draper-diag/9e1b89eac73f5a2b/out/s140_torus_probe-9e1b89eac73f5a2b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s142_face_domain.rs (target/release/build/draper-diag/699f8fbcf4e47fb5/out/s142_face_domain-699f8fbcf4e47fb5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s143_far_nappe_scan.rs (target/release/build/draper-diag/cb2f94bf73641844/out/s143_far_nappe_scan-cb2f94bf73641844)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s143_nut_probe.rs (target/release/build/draper-diag/b65c6ba95fa016fa/out/s143_nut_probe-b65c6ba95fa016fa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s144_face_bnd.rs (target/release/build/draper-diag/cddb05b866cdcbc5/out/s144_face_bnd-cddb05b866cdcbc5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s144_mhcs_probe.rs (target/release/build/draper-diag/31548ae2bb98cba8/out/s144_mhcs_probe-31548ae2bb98cba8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s144_sewpair_scan.rs (target/release/build/draper-diag/a924a6601b97e20d/out/s144_sewpair_scan-a924a6601b97e20d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s146_chain_probe.rs (target/release/build/draper-diag/6b7a9cb154265976/out/s146_chain_probe-6b7a9cb154265976)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s149_tj_probe.rs (target/release/build/draper-diag/f662343e27269209/out/s149_tj_probe-f662343e27269209)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s155_brep_census.rs (target/release/build/draper-diag/6fded62bc272b469/out/s155_brep_census-6fded62bc272b469)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s156_razor_probe.rs (target/release/build/draper-diag/8dc7e65a1650b544/out/s156_razor_probe-8dc7e65a1650b544)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s157_emission_probe.rs (target/release/build/draper-diag/8de95c4a41559b28/out/s157_emission_probe-8de95c4a41559b28)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s160_seam_chain_probe.rs (target/release/build/draper-diag/0544f189ba11919e/out/s160_seam_chain_probe-0544f189ba11919e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s164_bait_session_probe.rs (target/release/build/draper-diag/055827b78c07be03/out/s164_bait_session_probe-055827b78c07be03)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s166_budget_probe.rs (target/release/build/draper-diag/667620f1a3c92626/out/s166_budget_probe-667620f1a3c92626)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s167_par_decimation_probe.rs (target/release/build/draper-diag/e17518553fb12083/out/s167_par_decimation_probe-e17518553fb12083)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s75_rim_match.rs (target/release/build/draper-diag/03aef10390f9f0e0/out/s75_rim_match-03aef10390f9f0e0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s75_uv_dump.rs (target/release/build/draper-diag/5a923e33895c1692/out/s75_uv_dump-5a923e33895c1692)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s97_gear_uv_dump.rs (target/release/build/draper-diag/ececc524598846dd/out/s97_gear_uv_dump-ececc524598846dd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s98_groove_uv_dump.rs (target/release/build/draper-diag/cd49ccf2ee6042c8/out/s98_groove_uv_dump-cd49ccf2ee6042c8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/s99_band_fold_dump.rs (target/release/build/draper-diag/95b811a5b906d0e4/out/s99_band_fold_dump-95b811a5b906d0e4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/seam_gap_probe.rs (target/release/build/draper-diag/4b81ff59a5545232/out/seam_gap_probe-4b81ff59a5545232)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/shared_edge_test.rs (target/release/build/draper-diag/70191d7b95d65901/out/shared_edge_test-70191d7b95d65901)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/single_file_test.rs (target/release/build/draper-diag/b6e669dff2d221a4/out/single_file_test-b6e669dff2d221a4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/slow_open_test.rs (target/release/build/draper-diag/ce168c03a9c51ef4/out/slow_open_test-ce168c03a9c51ef4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/sphere_diag.rs (target/release/build/draper-diag/cb8ebe68d416513a/out/sphere_diag-cb8ebe68d416513a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/sphere_uv_dump.rs (target/release/build/draper-diag/0b8fe1af2dbbfb6a/out/sphere_uv_dump-0b8fe1af2dbbfb6a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/step3084_diag.rs (target/release/build/draper-diag/56c1725964e4aa38/out/step3084_diag-56c1725964e4aa38)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/step_diag.rs (target/release/build/draper-diag/3a8ebbb06c9bd176/out/step_diag-3a8ebbb06c9bd176)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/step_face_dump.rs (target/release/build/draper-diag/ece7259f9d05a42f/out/step_face_dump-ece7259f9d05a42f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/stl_compare.rs (target/release/build/draper-diag/e7f7d569f615b6d0/out/stl_compare-e7f7d569f615b6d0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/test_all_files.rs (target/release/build/draper-diag/94565b39c645133c/out/test_all_files-94565b39c645133c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/test_lod.rs (target/release/build/draper-diag/d98702bb1778ffec/out/test_lod-d98702bb1778ffec)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/test_transmission.rs (target/release/build/draper-diag/2f652f785d9370ae/out/test_transmission-2f652f785d9370ae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/test_watertight_check.rs (target/release/build/draper-diag/445a11ddd13415de/out/test_watertight_check-445a11ddd13415de)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/tj_repro.rs (target/release/build/draper-diag/8e111e6dd3b856fc/out/tj_repro-8e111e6dd3b856fc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/tol_extract_check.rs (target/release/build/draper-diag/e9b2fb247743c24a/out/tol_extract_check-e9b2fb247743c24a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/topo_face_diag.rs (target/release/build/draper-diag/a9b6fc8731543f5a/out/topo_face_diag-a9b6fc8731543f5a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/torus_earcutr_dump.rs (target/release/build/draper-diag/e7f69377c76d0eae/out/torus_earcutr_dump-e7f69377c76d0eae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/torus_test.rs (target/release/build/draper-diag/a6914139b2a965e8/out/torus_test-a6914139b2a965e8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/torus_uv_check.rs (target/release/build/draper-diag/8008ce69c4b9de98/out/torus_uv_check-8008ce69c4b9de98)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/transform_debug.rs (target/release/build/draper-diag/296292b1d5503304/out/transform_debug-296292b1d5503304)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/tri_log_diag.rs (target/release/build/draper-diag/c85178af1166deec/out/tri_log_diag-c85178af1166deec)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/triangulation_pipeline_diag.rs (target/release/build/draper-diag/082189f6f7ef3e1c/out/triangulation_pipeline_diag-082189f6f7ef3e1c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/twin_check.rs (target/release/build/draper-diag/d173743990824dcd/out/twin_check-d173743990824dcd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/twisted_classify.rs (target/release/build/draper-diag/71864d8e4fdac684/out/twisted_classify-71864d8e4fdac684)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/twisted_quad_check.rs (target/release/build/draper-diag/c5a7d4f308293b4f/out/twisted_quad_check-c5a7d4f308293b4f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/uv_polygon_audit.rs (target/release/build/draper-diag/9e737451cc485987/out/uv_polygon_audit-9e737451cc485987)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/vertex_check.rs (target/release/build/draper-diag/bcd171c81898aacf/out/vertex_check-bcd171c81898aacf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/vertex_lookup.rs (target/release/build/draper-diag/8c7b9295dcb29035/out/vertex_lookup-8c7b9295dcb29035)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/vertex_merge_diag.rs (target/release/build/draper-diag/41068a50ede4afca/out/vertex_merge_diag-41068a50ede4afca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/vertex_users.rs (target/release/build/draper-diag/a294345f9ea3f7d3/out/vertex_users-a294345f9ea3f7d3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/volume_check.rs (target/release/build/draper-diag/c7eb3a6897e0f0d2/out/volume_check-c7eb3a6897e0f0d2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/vp_engine.rs (target/release/build/draper-diag/bd780b01fc10f695/out/vp_engine-bd780b01fc10f695)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/vp_export.rs (target/release/build/draper-diag/44d319ae2d498f51/out/vp_export-44d319ae2d498f51)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/watertight_check.rs (target/release/build/draper-diag/79e1e2cf8bb4b6e9/out/watertight_check-79e1e2cf8bb4b6e9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/watertight_diag.rs (target/release/build/draper-diag/8ab45c226c4418d6/out/watertight_diag-8ab45c226c4418d6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/winding_pair_probe.rs (target/release/build/draper-diag/7a92eb9716e368fa/out/winding_pair_probe-7a92eb9716e368fa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/zentral_diag.rs (target/release/build/draper-diag/56e98c78f88adf0e/out/zentral_diag-56e98c78f88adf0e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,1238 @@
+warning: unused workspace dependency `anyhow`
+  --> Cargo.toml:84:1
+   |
+84 | anyhow = "1"
+   | ^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `anyhow`
+warning: unused workspace dependency `cbindgen`
+  --> Cargo.toml:95:1
+   |
+95 | cbindgen = "0.27"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `cbindgen`
+warning: unused workspace dependency `draper-compute`
+  --> Cargo.toml:61:1
+   |
+61 | draper-compute = { path = "crates/draper-compute" }
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `draper-compute`
+warning: unused workspace dependency `draper-testing`
+  --> Cargo.toml:68:1
+   |
+68 | draper-testing = { path = "crates/draper-testing" }
+   | ^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `draper-testing`
+warning: unused workspace dependency `eframe`
+  --> Cargo.toml:89:1
+   |
+89 | eframe = { version = "0.31", features = ["wgpu", "default_fonts"] }
+   | ^^^^^^
+   |
+help: consider removing the workspace dependency `eframe`
+warning: workspace (manifest) generated 5 warnings
+   Compiling libc v0.2.186
+   Compiling regex-automata v0.4.14
+   Compiling getrandom v0.4.2
+warning: variable does not need to be mutable
+    --> crates/draper-geometry/src/surface.rs:1765:17
+     |
+1765 |         let mut cps: Vec<Vec<Point3d>> = (0..n_u_final)
+     |             ----^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-geometry` (lib) generated 1 warning (run `cargo fix --lib -p draper-geometry` to apply 1 suggestion)
+   Compiling regex v1.12.3
+   Compiling rand_core v0.10.1
+   Compiling env_filter v1.0.1
+warning: unused import: `NurbsCurve`
+  --> crates/draper-topology/src/healing.rs:50:61
+   |
+50 |     SphereSurface, ConeSurface, TorusSurface, NurbsSurface, NurbsCurve, Curve3d,
+   |                                                             ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: ambiguous glob re-exports
+  --> crates/draper-topology/src/lib.rs:40:9
+   |
+40 | pub use boolean::*;
+   |         ^^^^^^^^^^ the name `split_face` in the value namespace is first re-exported here
+...
+46 | pub use operations::*;
+   |         ------------- but the name `split_face` in the value namespace is also re-exported here
+   |
+   = note: `#[warn(ambiguous_glob_reexports)]` on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-topology/src/boolean.rs:2751:21
+     |
+2751 |             let mut f = face.clone();
+     |                 ----^
+     |                 |
+     |                 help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-topology/src/boolean.rs:2786:17
+     |
+2786 |         let mut f = face.clone();
+     |             ----^
+     |             |
+     |             help: remove this `mut`
+
+warning: `draper-topology` (lib) generated 4 warnings (run `cargo fix --lib -p draper-topology` to apply 3 suggestions)
+   Compiling env_logger v0.11.10
+   Compiling draper-mesh v0.1.0 (/home/z/my-project/3Draper/crates/draper-mesh)
+warning: unnecessary parentheses around pattern
+    --> crates/draper-mesh/src/mesh.rs:1129:17
+     |
+1129 |             for ((&(a, b), &u)) in edge_use.iter() {
+     |                 ^             ^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+1129 -             for ((&(a, b), &u)) in edge_use.iter() {
+1129 +             for (&(a, b), &u) in edge_use.iter() {
+     |
+
+warning: unused doc comment
+    --> crates/draper-mesh/src/parametric_domain.rs:5769:1
+     |
+5769 | / /// Triangulate a curved surface with **consistent** boundary vertices.
+5770 | | ///
+5771 | | /// This function produces watertight meshes where shared edges between
+5772 | | /// adjacent faces have **bit-identical** 3D vertex positions.
+...    |
+5787 | | /// * `forward` — Whether face normal matches surface normal.
+5788 | | /// * `params` — Triangulation parameters (for grid resolution).
+     | |_---------------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+    --> crates/draper-mesh/src/parametric_domain.rs:8047:1
+     |
+8047 | / /// s148: the near-iso pass flag — set by the rescue dispatcher around
+8048 | | /// the 4th-candidate call (NFB → sail → lune → NEAR-ISO), so the
+8049 | | /// wiggle retry and its weld-cluster filter only ever run for faces
+8050 | | /// that every earlier band rejected (bit-stability for all
+8051 | | /// currently-rescued faces). Tests force the same modes via
+8052 | | /// DRAPPER_NFB_NEAR_ISO=1 / DRAPPER_NFB_CLUSTER_FILTER=1.
+     | |_---------------------------------------------------------^
+     |   |
+     |   rustdoc does not generate documentation for macro invocations
+     |
+     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+
+warning: unnecessary parentheses around type
+    --> crates/draper-mesh/src/surface_canonical.rs:1433:32
+     |
+1433 |     let mut face_loops_uv: Vec<(Vec<Vec<[f64; 2]>>)> = Vec::with_capacity(faces.len());
+     |                                ^                  ^
+     |
+help: remove these parentheses
+     |
+1433 -     let mut face_loops_uv: Vec<(Vec<Vec<[f64; 2]>>)> = Vec::with_capacity(faces.len());
+1433 +     let mut face_loops_uv: Vec<Vec<Vec<[f64; 2]>>> = Vec::with_capacity(faces.len());
+     |
+
+   Compiling rand v0.10.2
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:5813:13
+     |
+5813 |     let mut emit = |mesh: &mut TriangleMesh, x: u32, y: u32, z: u32| {
+     |         ----^^^^
+     |         |
+     |         help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:7349:18
+     |
+7349 |         let (mut x, mut y, mut z) = (ta, tb, tc);
+     |              ----^
+     |              |
+     |              help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/triangulate.rs:9581:13
+     |
+9581 |     let mut arch_interior: Vec<usize> = (0..arch_len).map(|k| (arch_start + k) % n).collect();
+     |         ----^^^^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: unused variable: `ux`
+    --> crates/draper-mesh/src/triangulate.rs:9516:13
+     |
+9516 |         let ux = b.x - a.x;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_ux`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `uy`
+    --> crates/draper-mesh/src/triangulate.rs:9517:13
+     |
+9517 |         let uy = b.y - a.y;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_uy`
+
+warning: unused variable: `uz`
+    --> crates/draper-mesh/src/triangulate.rs:9518:13
+     |
+9518 |         let uz = b.z - a.z;
+     |             ^^ help: if this is intentional, prefix it with an underscore: `_uz`
+
+warning: unused variable: `sendx`
+    --> crates/draper-mesh/src/parametric_domain.rs:3200:15
+     |
+3200 |     let (s0x, sendx) = if runs_along_v {
+     |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_sendx`
+
+warning: variable does not need to be mutable
+    --> crates/draper-mesh/src/parametric_domain.rs:9451:31
+     |
+9451 |     let (_al, _ar, _conn, mut new_pts, mut tris) = match accepted {
+     |                           ----^^^^^^^
+     |                           |
+     |                           help: remove this `mut`
+
+warning: unused variable: `k_bands`
+    --> crates/draper-mesh/src/parametric_domain.rs:8806:13
+     |
+8806 |         let k_bands = anchors_l.len() - 1;
+     |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_k_bands`
+
+warning: value assigned to `a_pre` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8458:29
+     |
+8458 | ...                   a_pre = a[0..=e1a].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `a_suf` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8460:29
+     |
+8460 | ...                   a_suf = a[e2a..].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `b_pre` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8461:29
+     |
+8461 | ...                   b_pre = b[0..=e1b].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `b_suf` is never read
+    --> crates/draper-mesh/src/parametric_domain.rs:8463:29
+     |
+8463 | ...                   b_suf = b[e2b..].to_vec();
+     |                       ^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:10478:17
+      |
+10478 |         let mut new_pt = |u: f64, v: f64, new_pts: &mut Vec<[f64; 2]>| -> usize {
+      |             ----^^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:10749:17
+      |
+10749 |         let mut push3 = |x: usize, y: usize, z: usize, band: usize, tris: &mut Vec<usize>, tb: &mut Vec<usize>| {
+      |             ----^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: value assigned to `anchors_l` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:10337:37
+      |
+10337 |     let mut anchors_l: Vec<usize> = Vec::new();
+      |                                     ^^^^^^^^^^ this value is reassigned later and never used
+...
+10408 |         anchors_l = pick(&w_l, &targets);
+      |         --------- `anchors_l` is overwritten here before the previous value is read
+
+warning: value assigned to `anchors_r` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:10338:37
+      |
+10338 |     let mut anchors_r: Vec<usize> = Vec::new();
+      |                                     ^^^^^^^^^^ this value is reassigned later and never used
+...
+10409 |         anchors_r = pick(&w_r, &targets);
+      |         --------- `anchors_r` is overwritten here before the previous value is read
+
+warning: value assigned to `chain_len_3d` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:17517:40
+      |
+17517 |                 let mut chain_len_3d = 0.0f64;
+      |                                        ^^^^^^ this value is reassigned later and never used
+...
+17540 |                     chain_len_3d = steps.iter().sum();
+      |                     --------------------------------- `chain_len_3d` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:14154:25
+      |
+14154 |                 let mut b_chain: Vec<usize> = b_walk.into_iter().rev().collect();
+      |                     ----^^^^^^^
+      |                     |
+      |                     help: remove this `mut`
+
+   Compiling quickcheck v1.1.0
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:19060:13
+      |
+19060 |     let mut h_strip = |l: &[usize], u: &[usize], tris: &mut Vec<(usize, usize, usize)>| {
+      |         ----^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:19081:13
+      |
+19081 |     let mut v_strip = |a: &[usize], b: &[usize], tris: &mut Vec<(usize, usize, usize)>| {
+      |         ----^^^^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: unused variable: `rect_area`
+     --> crates/draper-mesh/src/parametric_domain.rs:20133:9
+      |
+20133 |     let rect_area = (us[n_u - 1] - us[0]) * (vs[n_v - 1] - vs[0]);
+      |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rect_area`
+
+warning: variable does not need to be mutable
+     --> crates/draper-mesh/src/parametric_domain.rs:20855:17
+      |
+20855 | ...   let mut new_edges: HashMap<(u32, u32), u32> = HashMap::new();        let mut new_edges: HashMap<(u32, u32), u32> = HashMap:...
+      |           ----^^^^^^^^^
+      |           |
+      |           help: remove this `mut`
+
+warning: unused variable: `new_edges`
+     --> crates/draper-mesh/src/parametric_domain.rs:20855:13
+      |
+20855 | ...   let mut new_edges: HashMap<(u32, u32), u32> = HashMap::new();        let mut new_edges: HashMap<(u32, u32), u32> = HashMap:...
+      |           ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_edges`
+
+warning: value assigned to `contour` is never read
+     --> crates/draper-mesh/src/parametric_domain.rs:22224:35
+      |
+22224 |     let mut contour: Vec<usize> = Vec::new();
+      |                                   ^^^^^^^^^^ this value is reassigned later and never used
+...
+22238 |         contour = items.into_iter().map(|x| x.1).collect();
+      |         ------- `contour` is overwritten here before the previous value is read
+
+warning: unused variable: `t`
+   --> crates/draper-mesh/src/watertight.rs:867:22
+    |
+867 |             for (ti, t) in mesh.triangles.iter().enumerate() {
+    |                      ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `tri`
+    --> crates/draper-mesh/src/watertight.rs:2460:27
+     |
+2460 |             let q_repr = |tri: &[u32; 3], apex: u32| -> [f64; 3] {
+     |                           ^^^ help: if this is intentional, prefix it with an underscore: `_tri`
+
+warning: variable does not need to be mutable
+   --> crates/draper-mesh/src/custom_cdt.rs:729:13
+    |
+729 |     let mut is_rim = |a: usize, b: usize| -> bool {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: function `insert_point_in_triangle` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3035:4
+     |
+3035 | fn insert_point_in_triangle(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `insert_point_on_edge` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3115:4
+     |
+3115 | fn insert_point_on_edge(
+     |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `find_triangle_with_edge` is never used
+    --> crates/draper-mesh/src/custom_cdt.rs:3272:4
+     |
+3272 | fn find_triangle_with_edge(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `weld_vertices` is never used
+   --> crates/draper-mesh/src/decimate.rs:470:4
+    |
+470 | fn weld_vertices(mesh: &mut TriangleMesh) {
+    |    ^^^^^^^^^^^^^
+
+warning: function `weld_vertices_face_aware` is never used
+   --> crates/draper-mesh/src/decimate.rs:521:4
+    |
+521 | fn weld_vertices_face_aware(mesh: &mut TriangleMesh) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `point_in_mesh` is never used
+   --> crates/draper-mesh/src/mesh_boolean.rs:763:4
+    |
+763 | fn point_in_mesh(point: &Point3d, mesh: &TriangleMesh) -> bool {
+    |    ^^^^^^^^^^^^^
+
+warning: variable `BX` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:22
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                      ^^ help: convert the identifier to snake case: `bx`
+      |
+      = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `BY` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:30
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                              ^^ help: convert the identifier to snake case: `by`
+
+warning: variable `BZ` should have a snake case name
+     --> crates/draper-mesh/src/parametric_domain.rs:12930:38
+      |
+12930 |             let (mut BX, mut BY, mut BZ) = (f64::MIN, f64::MIN, f64::MIN);
+      |                                      ^^ help: convert the identifier to snake case: `bz`
+
+   Compiling quickcheck_macros v1.2.0
+   Compiling draper-step v0.1.0 (/home/z/my-project/3Draper/crates/draper-step)
+warning: unused variable: `ei`
+     --> crates/draper-step/src/converter.rs:12073:18
+      |
+12073 |             for (ei, &step_id) in fd.edge_step_ids.iter().enumerate() {
+      |                  ^^ help: if this is intentional, prefix it with an underscore: `_ei`
+      |
+      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> crates/draper-step/src/converter.rs:20116:17
+      |
+20116 |         let mut set = |uv: &mut Point2d, val: f64| {
+      |             ----^^^
+      |             |
+      |             help: remove this `mut`
+      |
+      = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-step` (lib) generated 2 warnings (run `cargo fix --lib -p draper-step` to apply 2 suggestions)
+warning: `draper-mesh` (lib) generated 41 warnings (run `cargo fix --lib -p draper-mesh` to apply 22 suggestions)
+warning: unused variable: `ny`
+   --> crates/draper-step/tests/diag_78_87_detailed.rs:138:29
+    |
+138 |                         let ny = e1.2 * e2.0 - e1.0 * e2.2;
+    |                             ^^ help: if this is intentional, prefix it with an underscore: `_ny`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `nz`
+   --> crates/draper-step/tests/diag_78_87_detailed.rs:139:29
+    |
+139 |                         let nz = e1.0 * e2.1 - e1.1 * e2.0;
+    |                             ^^ help: if this is intentional, prefix it with an underscore: `_nz`
+
+warning: `draper-step` (test "diag_78_87_detailed") generated 2 warnings (run `cargo fix --test "diag_78_87_detailed" -p draper-step` to apply 2 suggestions)
+warning: unused variable: `end`
+  --> crates/draper-step/tests/diag_plane_normals.rs:40:29
+   |
+40 |                 let (start, end) = fi.triangle_range;
+   |                             ^^^ help: if this is intentional, prefix it with an underscore: `_end`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-step` (test "diag_plane_normals") generated 1 warning (run `cargo fix --test "diag_plane_normals" -p draper-step` to apply 1 suggestion)
+warning: unused import: `HashSet`
+  --> crates/draper-step/tests/s107_hm_chronic_pairs_tests.rs:42:33
+   |
+42 | use std::collections::{HashMap, HashSet};
+   |                                 ^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-step` (test "s107_hm_chronic_pairs_tests") generated 1 warning (run `cargo fix --test "s107_hm_chronic_pairs_tests" -p draper-step` to apply 1 suggestion)
+warning: unused variable: `pi`
+  --> crates/draper-step/tests/diag_normal_consistency.rs:29:10
+   |
+29 |     for (pi, p) in pending.iter().enumerate() {
+   |          ^^ help: if this is intentional, prefix it with an underscore: `_pi`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `vertex_normals`
+   --> crates/draper-step/tests/diag_step87_trace.rs:115:17
+    |
+115 |             let vertex_normals = inst.mesh.normals.as_ref();
+    |                 ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_vertex_normals`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-step` (test "diag_normal_consistency") generated 1 warning (run `cargo fix --test "diag_normal_consistency" -p draper-step` to apply 1 suggestion)
+warning: `draper-step` (test "diag_step87_trace") generated 1 warning (run `cargo fix --test "diag_step87_trace" -p draper-step` to apply 1 suggestion)
+warning: variable `parse_fail` is assigned to, but never used
+   --> crates/draper-step/tests/nist_test_suite.rs:417:9
+    |
+417 |     let mut parse_fail = 0;
+    |         ^^^^^^^^^^^^^^
+    |
+    = note: consider using `_parse_fail` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `mesh_fail` is assigned to, but never used
+   --> crates/draper-step/tests/nist_test_suite.rs:419:9
+    |
+419 |     let mut mesh_fail = 0;
+    |         ^^^^^^^^^^^^^
+    |
+    = note: consider using `_mesh_fail` instead
+
+warning: value assigned to `parse_fail` is never read
+   --> crates/draper-step/tests/nist_test_suite.rs:441:17
+    |
+431 |                 parse_fail += 1;
+    |                 --------------- `parse_fail` is overwritten here before the previous value is read
+...
+441 |                 parse_fail += 1;
+    |                 ^^^^^^^^^^^^^^^ this value is reassigned later and never used
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `parse_fail` is never read
+   --> crates/draper-step/tests/nist_test_suite.rs:431:17
+    |
+431 |                 parse_fail += 1;
+    |                 ^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `mesh_fail` is never read
+   --> crates/draper-step/tests/nist_test_suite.rs:471:21
+    |
+471 |                     mesh_fail += 1;
+    |                     ^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+477 |                 mesh_fail += 1;
+    |                 -------------- `mesh_fail` is overwritten here before the previous value is read
+
+warning: value assigned to `mesh_fail` is never read
+   --> crates/draper-step/tests/nist_test_suite.rs:477:17
+    |
+477 |                 mesh_fail += 1;
+    |                 ^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: `draper-step` (test "nist_test_suite") generated 6 warnings
+warning: unused imports: `filter_degenerate_triangles`, `validate_watertight`, and `weld_boundary_edge_vertices`
+ --> crates/draper-step/tests/diag_postprocessing.rs:2:33
+  |
+2 | use draper_mesh::{TriangleMesh, filter_degenerate_triangles, weld_boundary_edge_vertices, validate_watertight};
+  |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `count_face_triangles` is never used
+  --> crates/draper-step/tests/diag_postprocessing.rs:16:4
+   |
+16 | fn count_face_triangles(mesh: &TriangleMesh) -> std::collections::HashMap<u64, usize> {
+   |    ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-step` (test "diag_postprocessing") generated 2 warnings (run `cargo fix --test "diag_postprocessing" -p draper-step` to apply 1 suggestion)
+warning: variable `total_boundary_pct` is assigned to, but never used
+  --> crates/draper-step/examples/transmission_bench.rs:90:9
+   |
+90 |     let mut total_boundary_pct = 0.0f64;
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: consider using `_total_boundary_pct` instead
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `total_boundary_pct` is never read
+   --> crates/draper-step/examples/transmission_bench.rs:106:9
+    |
+106 |         total_boundary_pct += r.boundary_pct;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-step` (example "transmission_bench") generated 2 warnings
+warning: value assigned to `expected` is never read
+    --> crates/draper-step/src/exporter.rs:1893:28
+     |
+1893 |         let mut expected = 0usize;
+     |                            ^^^^^^ this value is reassigned later and never used
+...
+1897 |             expected = wire.coedges.len();
+     |             ----------------------------- `expected` is overwritten here before the previous value is read
+     |
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `draper-step` (lib test) generated 3 warnings (2 duplicates)
+    Finished `release` profile [optimized] target(s) in 2m 00s
+     Running unittests src/lib.rs (target/release/build/draper-step/869a6570e171cb5d/out/draper_step-869a6570e171cb5d)
+
+running 169 tests
+test converter::brep_with_voids_tests::test_face_data_is_void_field ... ok
+test converter::brep_with_voids_tests::test_face_data_list_to_solid_separates_voids ... ok
+test converter::brep_with_voids_tests::test_find_all_shell_refs_manifold_solid_brep ... ok
+test converter::brep_with_voids_tests::test_find_all_shell_refs_brep_with_voids ... ok
+test converter::brep_with_voids_tests::test_oriented_closed_shell_with_false_orientation ... ok
+test converter::diag_tests::test_3_05_078 ... ok
+test converter::diag_tests::test_brick_thin ... ok
+test converter::diag_tests::test_brick_thin_hole ... ok
+test converter::diag_tests::test_brick_thin_round ... ok
+test converter::diag_tests::test_compressor ... ok
+test converter::diag_tests::test_drill ... ok
+test converter::diag_tests::test_all_files_instance_conversion has been running for over 60 seconds
+test converter::diag_tests::test_surface_diagnostic ... ok
+test converter::diag_tests::test_transmission ... ok
+test converter::diag_tests::test_zentralstaender ... ok
+test converter::diag_tests::test_zentralstaender_cone_detail ... ok
+test converter::diag_tests::test_zentralstaender_face_detail ... ok
+test converter::eff_tol_plumbing_tests::brep_eff_tol_recorded_per_brep_and_stable_across_cache_hits ... ok
+test converter::manifold_gate_tests::test_manifold_gate_keeps_watertight_nut ... ok
+test converter::manifold_gate_tests::test_manifold_gate_never_worsens_plate ... ok
+test converter::manifold_gate_tests::test_validate_brep_euler_counts_inner_loops ... ok
+test converter::parallel_brep_tests::test_parallel_cancel_flag_respected ... ok
+test converter::parallel_brep_tests::test_parallel_empty_input ... ok
+test converter::parallel_brep_tests::test_parallel_progress_callback_no_panic ... ok
+test converter::parallel_brep_tests::test_parallel_results_order_preserved ... ok
+test converter::s90_surface_normal_tests::cone_normal_sign_convention ... ok
+test converter::s90_surface_normal_tests::cylinder_normal_is_radial ... ok
+test converter::s90_surface_normal_tests::plane_normal_is_constant ... ok
+test converter::s90_surface_normal_tests::singular_points_return_none ... ok
+test converter::s90_surface_normal_tests::sphere_normal_is_radial ... ok
+test converter::s90_surface_normal_tests::torus_normal_points_away_from_ring ... ok
+test converter::session43_annulus_zipper_tests::angular_offset_rings_still_close ... ok
+test converter::session43_annulus_zipper_tests::concentric_rings_stitch_watertight ... ok
+test converter::session43_annulus_zipper_tests::different_point_counts_stitch_watertight ... ok
+test converter::session43_annulus_zipper_tests::elliptical_rings_rejected ... ok
+test converter::session43_annulus_zipper_tests::non_concentric_rings_rejected ... ok
+test converter::session43_annulus_zipper_tests::reversed_ring_orientation_is_normalized ... ok
+test converter::session43_annulus_zipper_tests::small_rings_rejected ... ok
+test converter::session43_junction_dedup_tests::drops_closing_duplicate_on_closed_loop ... ok
+test converter::session43_junction_dedup_tests::keeps_fp_drift_points_untouched ... ok
+test converter::session43_junction_dedup_tests::keeps_same_3d_different_uv_seam_points ... ok
+test converter::session43_junction_dedup_tests::length_mismatch_is_passthrough ... ok
+test converter::session43_junction_dedup_tests::pinch_creating_dedup_is_reverted ... ok
+test converter::session43_junction_dedup_tests::removes_bit_identical_junction_duplicates ... ok
+test converter::session46_ellipse_edge_tests::degenerate_semi_axis_returns_nan ... ok
+test converter::session46_ellipse_edge_tests::full_ellipse_self_loop ... ok
+test converter::session46_ellipse_edge_tests::long_way_around_when_ccw_requires_it ... ok
+test converter::session46_ellipse_edge_tests::trolley_arc_endpoints_round_trip ... ok
+test converter::session46_ellipse_edge_tests::trolley_arc_short_not_full_ellipse ... ok
+test converter::session46_ellipse_edge_tests::trolley_mirror_arc ... ok
+test converter::step_parser_extension_tests::test_bspline_curve_degree1_linear ... ok
+test converter::step_parser_extension_tests::test_bspline_curve_degree2_quadratic ... ok
+test converter::step_parser_extension_tests::test_bspline_curve_degree3_cubic ... ok
+test converter::step_parser_extension_tests::test_composite_curve_not_degenerate ... ok
+test converter::step_parser_extension_tests::test_composite_curve_on_surface ... ok
+test converter::step_parser_extension_tests::test_composite_curve_param_range ... ok
+test converter::step_parser_extension_tests::test_composite_curve_segment_same_sense ... ok
+test converter::step_parser_extension_tests::test_composite_curve_with_segments ... ok
+test converter::step_parser_extension_tests::test_extrusion_with_vector ... ok
+test converter::step_parser_extension_tests::test_generate_clamped_knots ... ok
+test converter::step_parser_extension_tests::test_lod_actually_changes_triangle_count ... ok
+test converter::step_parser_extension_tests::test_nurbs_curve_interpolation ... ok
+test converter::step_parser_extension_tests::test_offset_circle_curve ... ok
+test converter::step_parser_extension_tests::test_offset_curve_2d_circle_basis ... ok
+test converter::step_parser_extension_tests::test_offset_curve_2d_line_basis ... ok
+test converter::step_parser_extension_tests::test_offset_curve_2d_negative_distance ... ok
+test converter::step_parser_extension_tests::test_offset_curve_2d_zero_distance ... ok
+test converter::step_parser_extension_tests::test_offset_curve_3d_parsing ... ok
+test converter::step_parser_extension_tests::test_offset_curve_zero_distance ... ok
+test converter::step_parser_extension_tests::test_offset_surface_fold_fallback_to_nurbs ... ok
+test converter::step_parser_extension_tests::test_offset_surface_native_extraction_and_round_trip ... ok
+test converter::step_parser_extension_tests::test_offset_surface_parsing ... ok
+test converter::step_parser_extension_tests::test_offset_surface_plane ... ok
+test converter::step_parser_extension_tests::test_rational_bspline_curve ... ok
+test converter::step_parser_extension_tests::test_rectangular_trimmed_surface_parsing ... ok
+test converter::step_parser_extension_tests::test_revolution_surface_arbitrary_axis ... ok
+test converter::step_parser_extension_tests::test_set_params_clears_cache ... ok
+test converter::step_parser_extension_tests::test_zentralstaender_instance_names_nonempty ... ok
+test converter::step_parser_extension_tests::test_zentralstaender_known_instance_names_present ... ok
+test converter::step_parser_extension_tests::test_zentralstaender_root_name ... ok
+test converter::time_guard_tests::finite_budget_semantics ... ok
+test converter::time_guard_tests::mixed_limits_no_overflow ... ok
+test converter::time_guard_tests::native_defaults_are_unlimited ... ok
+test converter::time_guard_tests::unlimited_budget_never_exhausts ... ok
+test export_validation::tests::test_validate_dangling_ref ... ok
+test export_validation::tests::test_validate_empty_step ... ok
+test export_validation::tests::test_validate_minimal_export ... ok
+test export_validation::tests::test_validate_missing_header ... ok
+test exporter::tests::test_dedup_shared_points ... ok
+test exporter::tests::test_export_minimal_cube ... ok
+test exporter::tests::test_export_nurbs_surface ... ok
+test exporter::tests::test_export_reads_store_single_source ... ok
+test exporter::tests::test_export_with_voids ... ok
+test exporter::tests::test_no_pcurve_output_unchanged ... ok
+test exporter::tests::test_pcurve_circle_arc_round_trip ... ok
+test exporter::tests::test_pcurve_export_deterministic ... ok
+test exporter::tests::test_pcurve_export_round_trip ... ok
+test exporter::tests::test_pcurve_line_length_survives_round_trip ... ok
+test parser::tests::fuzz_parse_long_string ... ok
+test parser::tests::fuzz_parse_nested_parens ... ok
+test parser::tests::fuzz_parse_random_bytes ... ok
+test parser::tests::fuzz_parse_random_step_entities ... ok
+test parser::tests::fuzz_parse_random_string ... ok
+test parser::tests::test_block_comment ... ok
+test parser::tests::test_parens_in_strings ... ok
+test parser::tests::test_parse_complex_entity ... ok
+test parser::tests::test_parse_multiline_entity ... ok
+test parser::tests::test_parse_simple_step ... ok
+test parser::tests::test_parse_step_reader ... ok
+test parser::tests::test_scientific_notation ... ok
+test parser::tests::test_streaming_callback ... ok
+test parser::tests::test_streaming_early_termination ... ok
+test parser::tests::test_string_escape ... ok
+test pmi::tests::test_derived_shape_aspect_parsing ... ok
+test pmi::tests::test_extract_ap242_combined ... ok
+test pmi::tests::test_extract_colour_rgb ... ok
+test pmi::tests::test_extract_gdt_tolerance ... ok
+test pmi::tests::test_extract_layer ... ok
+test pmi::tests::test_extract_pmi_formation ... ok
+test pmi::tests::test_extract_units_default ... ok
+test pmi::tests::test_extract_units_degree ... ok
+test pmi::tests::test_extract_units_si_millimetre ... ok
+test pmi::tests::test_gdt_applied_to_resolution_via_shape_aspect ... ok
+test pmi::tests::test_gdt_tolerance_type_from_step_type ... ok
+test pmi::tests::test_property_definition_parsing ... ok
+test pmi::tests::test_shape_aspect_parsing ... ok
+test pmi::tests::test_shape_aspect_relationship_parsing ... ok
+test pmi::tests::test_tessellated_geometry_empty ... ok
+test pmi::tests::test_unit_info_conversions ... ok
+test pmi_render::tests::test_format_flatness ... ok
+test pmi_render::tests::test_format_position_tolerance ... ok
+test pmi_render::tests::test_generate_annotations_empty ... ok
+test pmi_render::tests::test_generate_annotations_with_datum ... ok
+test validation::tests::test_advanced_face_no_bounds_detected ... ok
+test validation::tests::test_brep_no_shell_detected ... ok
+test validation::tests::test_brep_open_shell_warning ... ok
+test validation::tests::test_cdsr_insufficient_refs ... ok
+test validation::tests::test_circular_assembly_detected ... ok
+test validation::tests::test_collect_refs ... ok
+test validation::tests::test_dangling_reference_detected ... ok
+test validation::tests::test_edge_loop_no_edges_detected ... ok
+test validation::tests::test_empty_report ... ok
+test validation::tests::test_extract_tolerances_empty ... ok
+test validation::tests::test_extract_tolerances_geometric ... ok
+test validation::tests::test_extract_tolerances_uncertainty ... ok
+test validation::tests::test_extract_tolerances_uncertainty_length_measure ... ok
+test validation::tests::test_extract_tolerances_uncertainty_multiple_takes_min ... ok
+test validation::tests::test_face_bound_no_loop_ref ... ok
+test validation::tests::test_inf_cartesian_point_detected ... ok
+test validation::tests::test_issue_display ... ok
+test validation::tests::test_item_defined_transformation_insufficient_refs ... ok
+test validation::tests::test_large_coordinate_warning ... ok
+test validation::tests::test_nan_cartesian_point_detected ... ok
+test validation::tests::test_nauo_self_reference_detected ... ok
+test validation::tests::test_negative_circle_radius_detected ... ok
+test validation::tests::test_negative_cylinder_radius_detected ... ok
+test validation::tests::test_normalized_direction_passes ... ok
+test validation::tests::test_report_counts ... ok
+test validation::tests::test_report_display ... ok
+test validation::tests::test_report_merge ... ok
+test validation::tests::test_self_intersecting_torus_detected ... ok
+test validation::tests::test_severity_ordering ... ok
+test validation::tests::test_tolerances_compute_tightest ... ok
+test validation::tests::test_unnormalized_direction_detected ... ok
+test validation::tests::test_valid_file_no_errors ... ok
+test validation::tests::test_validate_step_for_conversion ... ok
+test validation::tests::test_validate_step_for_conversion_err ... ok
+test validation::tests::test_validate_step_for_conversion_ok ... ok
+test validation::tests::test_zero_direction_detected ... ok
+[2027-01-02T13:49:04Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 1.0560070784528754, y: 0.0, z: -1.0840232662162705 }, error=1.53e-3, brute_force_error=1.53e-3
+[2027-01-02T13:49:04Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.8787398349424898, y: 0.0, z: -2.42011622392139 }, error=1.66e-3, brute_force_error=1.66e-3
+[2027-01-02T13:49:04Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.5920973987277574, y: 0.0, z: -3.5335226437540896 }, error=1.58e-4, brute_force_error=1.58e-4
+[2027-01-02T13:49:07Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.6838617539024536, y: 0.0, z: -3.019708473829837 }, error=1.86e-4, brute_force_error=1.86e-4
+[2027-01-02T13:49:07Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.767600360476278, y: 0.0, z: -2.6869154952519665 }, error=9.80e-4, brute_force_error=9.80e-4
+[2027-01-02T13:49:07Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.8413182328001856, y: 0.0, z: -2.3544156604974376 }, error=1.63e-3, brute_force_error=1.63e-3
+[2027-01-02T13:49:07Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.9294795960929818, y: 0.0, z: -1.8560935204064606 }, error=5.55e-4, brute_force_error=5.55e-4
+[2027-01-02T13:49:07Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.987718775135539, y: 0.0, z: -1.3581486146335386 }, error=2.42e-3, brute_force_error=2.42e-3
+[2027-01-02T13:49:07Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 1.011998004584786, y: 0.0, z: -0.9158111720831528 }, error=5.25e-4, brute_force_error=5.25e-4
+[2027-01-02T13:49:08Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.1855846927481486, y: -0.813260721768545, z: -0.18122192745172017 }, error=1.28e-4, brute_force_error=1.28e-4
+[2027-01-02T13:49:08Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.17183669183905526, y: -0.8140664777572155, z: -0.18072763514169443 }, error=1.25e-4, brute_force_error=1.25e-4
+[2027-01-02T13:49:08Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.7593180544389941, y: -0.5934471501489558, z: -0.2829311326940651 }, error=1.48e-4, brute_force_error=1.48e-4
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.5022268861015426, y: -1.1771985199748478, z: 0.043868191718589356 }, error=3.08e-4, brute_force_error=3.08e-4
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.4533632097465237, y: -1.1818879656429644, z: 0.04317271183646809 }, error=2.31e-4, brute_force_error=2.31e-4
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9796940723316503, y: -0.9656495125981355, z: 0.5999999999999357 }, error=1.07e-4, brute_force_error=1.07e-4
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9818183862605103, y: -0.9581660521399158, z: 0.599999999999886 }, error=1.16e-4, brute_force_error=1.16e-4
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.8354998345614426, y: -0.9306139732576764, z: 0.0458751109078126 }, error=4.42e-4, brute_force_error=4.42e-4
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.014821280792411, y: -0.8328250760393701, z: 0.6000000000010495 }, error=2.24e-4, brute_force_error=2.24e-4
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0463505393174444, y: -0.6907667322314666, z: 0.600000000001037 }, error=2.24e-3, brute_force_error=2.24e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0525559624141323, y: -0.6590287646459725, z: 0.6000000000010068 }, error=2.83e-3, brute_force_error=2.83e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0555491773091816, y: -0.6431387079779771, z: 0.6000000000009891 }, error=3.12e-3, brute_force_error=3.12e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0640903181103525, y: -0.5953883134695879, z: 0.6000000000009251 }, error=3.95e-3, brute_force_error=3.95e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0791954527035443, y: -0.49955701665737084, z: 0.6000000000007599 }, error=5.08e-3, brute_force_error=5.08e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.089763772097754, y: -0.4194044686060501, z: 0.6000000000006 }, error=5.06e-3, brute_force_error=5.06e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0916566322221186, y: -0.40334604773333727, z: 0.6000000000005663 }, error=4.94e-3, brute_force_error=4.94e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.1028405878681085, y: -0.2907177183625169, z: 0.6000000000003372 }, error=3.08e-3, brute_force_error=3.08e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.1095412565847838, y: -0.19393526356865642, z: 0.6000000000001666 }, error=1.21e-3, brute_force_error=1.21e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9717640416256152, y: -0.12359563151603403, z: 0.04556491891939829 }, error=2.77e-4, brute_force_error=2.77e-4
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9649780026000805, y: -0.2470271329465472, z: 0.04559744097393115 }, error=1.95e-3, brute_force_error=1.95e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.961271058764268, y: -0.2932378600825256, z: 0.04561309566231342 }, error=2.76e-3, brute_force_error=2.76e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9569315080373428, y: -0.3393935127394272, z: 0.045629968335610394 }, error=3.49e-3, brute_force_error=3.49e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9356211180751757, y: -0.5080187038414952, z: 0.04569530831696511 }, error=3.94e-3, brute_force_error=3.94e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9148114324342487, y: -0.6298708425613775, z: 0.04573738319452103 }, error=2.35e-3, brute_force_error=2.35e-3
+[2027-01-02T13:49:09Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.899542236983848, y: -0.7056089866670643, z: 0.045757211935949726 }, error=1.20e-3, brute_force_error=1.20e-3
+[2027-01-02T13:49:10Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.144276585691653, y: -0.961629220943971, z: -0.023976549499155897 }, error=1.10e-4, brute_force_error=1.10e-4
+[2027-01-02T13:49:10Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.1317300897128995, y: -0.9511532432209915, z: -0.027142681428491022 }, error=1.13e-4, brute_force_error=1.13e-4
+[2027-01-02T13:49:10Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.9935045524701103, y: -0.8361736389755308, z: -0.06199071409571455 }, error=1.01e-4, brute_force_error=1.01e-4
+[2027-01-02T13:49:11Z ERROR draper_step::converter] BUG: BREP #62542 detailed not watertight: 435 boundary edges (0.58%), 1021 non-manifold (tol=1.53e-5)
+[2027-01-02T13:49:11Z ERROR draper_step::converter]   Dedup stats: 48559 face vertices → 24650 unique (23909 shared), dedup_rate=49.2%, exact_hits=29060, tolerance_hits=12303, misses=24646
+[2027-01-02T13:49:11Z ERROR draper_step::converter] Edge consistency: 75027/75027 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T13:49:17Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.60847685426236, y: 0.0, z: -6.689655898570166 }, error=1.04e-4, brute_force_error=1.04e-4
+[2027-01-02T13:49:21Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 1.0560070784528754, y: 0.0, z: -1.0840232662162705 }, error=1.53e-3, brute_force_error=1.53e-3
+[2027-01-02T13:49:21Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.8787398349424898, y: 0.0, z: -2.42011622392139 }, error=1.66e-3, brute_force_error=1.66e-3
+[2027-01-02T13:49:21Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.5920973987277574, y: 0.0, z: -3.5335226437540896 }, error=1.58e-4, brute_force_error=1.58e-4
+[2027-01-02T13:49:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.6838617539024536, y: 0.0, z: -3.019708473829837 }, error=1.86e-4, brute_force_error=1.86e-4
+[2027-01-02T13:49:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.767600360476278, y: 0.0, z: -2.6869154952519665 }, error=9.80e-4, brute_force_error=9.80e-4
+[2027-01-02T13:49:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.8413182328001856, y: 0.0, z: -2.3544156604974376 }, error=1.63e-3, brute_force_error=1.63e-3
+[2027-01-02T13:49:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.9294795960929818, y: 0.0, z: -1.8560935204064606 }, error=5.55e-4, brute_force_error=5.55e-4
+[2027-01-02T13:49:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.987718775135539, y: 0.0, z: -1.3581486146335386 }, error=2.42e-3, brute_force_error=2.42e-3
+[2027-01-02T13:49:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 1.011998004584786, y: 0.0, z: -0.9158111720831528 }, error=5.25e-4, brute_force_error=5.25e-4
+[2027-01-02T13:49:25Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.1855846927481486, y: -0.813260721768545, z: -0.18122192745172017 }, error=1.28e-4, brute_force_error=1.28e-4
+[2027-01-02T13:49:25Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.17183669183905526, y: -0.8140664777572155, z: -0.18072763514169443 }, error=1.25e-4, brute_force_error=1.25e-4
+[2027-01-02T13:49:25Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.7593180544389941, y: -0.5934471501489558, z: -0.2829311326940651 }, error=1.48e-4, brute_force_error=1.48e-4
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.5022268861015426, y: -1.1771985199748478, z: 0.043868191718589356 }, error=3.08e-4, brute_force_error=3.08e-4
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.4533632097465237, y: -1.1818879656429644, z: 0.04317271183646809 }, error=2.31e-4, brute_force_error=2.31e-4
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9796940723316503, y: -0.9656495125981355, z: 0.5999999999999357 }, error=1.07e-4, brute_force_error=1.07e-4
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9818183862605103, y: -0.9581660521399158, z: 0.599999999999886 }, error=1.16e-4, brute_force_error=1.16e-4
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.8354998345614426, y: -0.9306139732576764, z: 0.0458751109078126 }, error=4.42e-4, brute_force_error=4.42e-4
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.014821280792411, y: -0.8328250760393701, z: 0.6000000000010495 }, error=2.24e-4, brute_force_error=2.24e-4
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0463505393174444, y: -0.6907667322314666, z: 0.600000000001037 }, error=2.24e-3, brute_force_error=2.24e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0525559624141323, y: -0.6590287646459725, z: 0.6000000000010068 }, error=2.83e-3, brute_force_error=2.83e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0555491773091816, y: -0.6431387079779771, z: 0.6000000000009891 }, error=3.12e-3, brute_force_error=3.12e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0640903181103525, y: -0.5953883134695879, z: 0.6000000000009251 }, error=3.95e-3, brute_force_error=3.95e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0791954527035443, y: -0.49955701665737084, z: 0.6000000000007599 }, error=5.08e-3, brute_force_error=5.08e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.089763772097754, y: -0.4194044686060501, z: 0.6000000000006 }, error=5.06e-3, brute_force_error=5.06e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.0916566322221186, y: -0.40334604773333727, z: 0.6000000000005663 }, error=4.94e-3, brute_force_error=4.94e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.1028405878681085, y: -0.2907177183625169, z: 0.6000000000003372 }, error=3.08e-3, brute_force_error=3.08e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.1095412565847838, y: -0.19393526356865642, z: 0.6000000000001666 }, error=1.21e-3, brute_force_error=1.21e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9717640416256152, y: -0.12359563151603403, z: 0.04556491891939829 }, error=2.77e-4, brute_force_error=2.77e-4
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9649780026000805, y: -0.2470271329465472, z: 0.04559744097393115 }, error=1.95e-3, brute_force_error=1.95e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.961271058764268, y: -0.2932378600825256, z: 0.04561309566231342 }, error=2.76e-3, brute_force_error=2.76e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9569315080373428, y: -0.3393935127394272, z: 0.045629968335610394 }, error=3.49e-3, brute_force_error=3.49e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9356211180751757, y: -0.5080187038414952, z: 0.04569530831696511 }, error=3.94e-3, brute_force_error=3.94e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.9148114324342487, y: -0.6298708425613775, z: 0.04573738319452103 }, error=2.35e-3, brute_force_error=2.35e-3
+[2027-01-02T13:49:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.899542236983848, y: -0.7056089866670643, z: 0.045757211935949726 }, error=1.20e-3, brute_force_error=1.20e-3
+[2027-01-02T13:49:27Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.144276585691653, y: -0.961629220943971, z: -0.023976549499155897 }, error=1.10e-4, brute_force_error=1.10e-4
+[2027-01-02T13:49:27Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.1317300897128995, y: -0.9511532432209915, z: -0.027142681428491022 }, error=1.13e-4, brute_force_error=1.13e-4
+[2027-01-02T13:49:27Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.9935045524701103, y: -0.8361736389755308, z: -0.06199071409571455 }, error=1.01e-4, brute_force_error=1.01e-4
+[2027-01-02T13:49:29Z ERROR draper_step::converter] BUG: BREP #62542 detailed not watertight: 463 boundary edges (0.54%), 1020 non-manifold (tol=1.53e-5)
+[2027-01-02T13:49:29Z ERROR draper_step::converter]   Dedup stats: 54548 face vertices → 27898 unique (26650 shared), dedup_rate=48.9%, exact_hits=29526, tolerance_hits=15255, misses=27893
+[2027-01-02T13:49:29Z ERROR draper_step::converter] Edge consistency: 84723/84723 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 1.2628728611609787, y: 2.502278592268418, z: -4.837925168478023 }, error=1.95e-4, brute_force_error=1.95e-4
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.9011456834128992, y: 2.526280295919996, z: -4.918123265765999 }, error=5.78e-4, brute_force_error=5.78e-4
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.4240923864389661, y: 2.5551709139744148, z: -4.981998456160284 }, error=1.09e-3, brute_force_error=1.09e-3
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.10399085587613022, y: 2.575372136484603, z: -4.998876698372229 }, error=1.25e-3, brute_force_error=1.25e-3
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.05613778445284345, y: 2.5856849227297474, z: -4.999617464149139 }, error=1.13e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.21597509864609687, y: 2.595954397182382, z: -4.995280901877933 }, error=1.04e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.3752596150613776, y: 2.60603569165486, z: -4.985910185453292 }, error=1.15e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.5338618691792387, y: 2.6158620994684227, z: -4.971514510282674 }, error=1.48e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.6919987852493232, y: 2.625572010974466, z: -4.952013911688084 }, error=1.91e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.8499434165341206, y: 2.635337050551783, z: -4.927313977445721 }, error=2.29e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.007967219397635, y: 2.6453283987435583, z: -4.897320676017586 }, error=2.48e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.166057461417406, y: 2.6556382497915223, z: -4.862007723831027 }, error=2.45e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.3235921638256407, y: 2.6661894664304384, z: -4.821494075979572 }, error=2.25e-3, brute_force_error=1.99e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.4798706266735309, y: 2.676883031942978, z: -4.775917453954676 }, error=1.95e-3, brute_force_error=1.99e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.365434209925425, y: 2.738821811321742, z: -4.405132891841291 }, error=1.32e-3, brute_force_error=1.32e-3
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.6380995184715914, y: 2.75780460603044, z: -4.247427947667617 }, error=2.30e-3, brute_force_error=2.30e-3
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.9011137094134583, y: 2.7772393702984743, z: -4.072274132199624 }, error=2.93e-3, brute_force_error=2.93e-3
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -3.6263897870745723, y: 2.840636849539109, z: -3.4422656067006656 }, error=9.49e-4, brute_force_error=9.49e-4
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.134820079622585, y: 2.893397633087446, z: -2.8112549631230976 }, error=1.13e-4, brute_force_error=1.13e-4
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.663006633746946, y: 2.965695923079494, z: -1.804518012555544 }, error=1.04e-4, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.718841553488801, y: 2.97596456251965, z: -1.6531372223704999 }, error=1.32e-4, brute_force_error=1.88e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.815187259610028, y: 2.9966684591499444, z: -1.3470893348227868 }, error=1.00e-4, brute_force_error=1.87e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.855676281366598, y: 3.007307217861708, z: -1.192705192185585 }, error=5.68e-4, brute_force_error=1.87e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.891032578157848, y: 3.018229704823895, z: -1.0376903245597404 }, error=1.36e-3, brute_force_error=1.99e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.921275918187263, y: 3.0292273792114486, z: -0.8828143063578171 }, error=2.29e-3, brute_force_error=1.99e0
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -5.0, y: 3.083075633946997, z: 0.0 }, error=2.41e-4, brute_force_error=2.41e-4
+[2027-01-02T13:49:42Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.880433358875067, y: 3.153172465502898, z: 1.0859644783386209 }, error=1.38e-4, brute_force_error=1.38e-4
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 1.2628728611609787, y: 2.502278592268418, z: -4.837925168478023 }, error=1.95e-4, brute_force_error=1.95e-4
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.9011456834128992, y: 2.526280295919996, z: -4.918123265765999 }, error=5.78e-4, brute_force_error=5.78e-4
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.4240923864389661, y: 2.5551709139744148, z: -4.981998456160284 }, error=1.09e-3, brute_force_error=1.09e-3
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: 0.10399085587613022, y: 2.575372136484603, z: -4.998876698372229 }, error=1.25e-3, brute_force_error=1.25e-3
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.05613778445284345, y: 2.5856849227297474, z: -4.999617464149139 }, error=1.13e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.21597509864609687, y: 2.595954397182382, z: -4.995280901877933 }, error=1.04e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.3752596150613776, y: 2.60603569165486, z: -4.985910185453292 }, error=1.15e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.5338618691792387, y: 2.6158620994684227, z: -4.971514510282674 }, error=1.48e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.6919987852493232, y: 2.625572010974466, z: -4.952013911688084 }, error=1.91e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.8499434165341206, y: 2.635337050551783, z: -4.927313977445721 }, error=2.29e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.007967219397635, y: 2.6453283987435583, z: -4.897320676017586 }, error=2.48e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.166057461417406, y: 2.6556382497915223, z: -4.862007723831027 }, error=2.45e-3, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.3235921638256407, y: 2.6661894664304384, z: -4.821494075979572 }, error=2.25e-3, brute_force_error=1.99e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -1.4798706266735309, y: 2.676883031942978, z: -4.775917453954676 }, error=1.95e-3, brute_force_error=1.99e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.365434209925425, y: 2.738821811321742, z: -4.405132891841291 }, error=1.32e-3, brute_force_error=1.32e-3
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.6380995184715914, y: 2.75780460603044, z: -4.247427947667617 }, error=2.30e-3, brute_force_error=2.30e-3
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.9011137094134583, y: 2.7772393702984743, z: -4.072274132199624 }, error=2.93e-3, brute_force_error=2.93e-3
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -3.6263897870745723, y: 2.840636849539109, z: -3.4422656067006656 }, error=9.49e-4, brute_force_error=9.49e-4
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.134820079622585, y: 2.893397633087446, z: -2.8112549631230976 }, error=1.13e-4, brute_force_error=1.13e-4
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.663006633746946, y: 2.965695923079494, z: -1.804518012555544 }, error=1.04e-4, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.718841553488801, y: 2.97596456251965, z: -1.6531372223704999 }, error=1.32e-4, brute_force_error=1.88e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.815187259610028, y: 2.9966684591499444, z: -1.3470893348227868 }, error=1.00e-4, brute_force_error=1.87e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.855676281366598, y: 3.007307217861708, z: -1.192705192185585 }, error=5.68e-4, brute_force_error=1.87e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.891032578157848, y: 3.018229704823895, z: -1.0376903245597404 }, error=1.36e-3, brute_force_error=1.99e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.921275918187263, y: 3.0292273792114486, z: -0.8828143063578171 }, error=2.29e-3, brute_force_error=1.99e0
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -5.0, y: 3.083075633946997, z: 0.0 }, error=2.41e-4, brute_force_error=2.41e-4
+[2027-01-02T13:49:56Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -4.880433358875067, y: 3.153172465502898, z: 1.0859644783386209 }, error=1.38e-4, brute_force_error=1.38e-4
+test converter::diag_tests::test_all_files_instance_conversion ... ok
+
+test result: ok. 169 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 178.53s
+
+     Running tests/compacted_solids_test.rs (target/release/build/draper-step/e86db5774dc6be87/out/compacted_solids_test-e86db5774dc6be87)
+
+running 3 tests
+test test_step_solids_arrive_store_first ... ok
+test test_compacted_step_solid_triangulates_watertight ... ok
+test test_store_chain_value_neutral_bit_identity ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/determinism_probe.rs (target/release/build/draper-step/bab845efac65912e/out/determinism_probe-bab845efac65912e)
+
+running 1 test
+test determinism_probe ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.44s
+
+     Running tests/diag_078_087.rs (target/release/build/draper-step/c429c24ceb86278b/out/diag_078_087-c429c24ceb86278b)
+
+running 1 test
+test diag_step_078_087 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/diag_3d_view.rs (target/release/build/draper-step/30a1da17f97481e9/out/diag_3d_view-30a1da17f97481e9)
+
+running 1 test
+test diag_3d_view_detail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/diag_78_87_detailed.rs (target/release/build/draper-step/33804f45f23de9d9/out/diag_78_87_detailed-33804f45f23de9d9)
+
+running 1 test
+test diag_step_78_87_detailed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/diag_cylinder_normals.rs (target/release/build/draper-step/1dc0de755f34f9db/out/diag_cylinder_normals-1dc0de755f34f9db)
+
+running 1 test
+test diag_brick_thin_cylinders ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/diag_normal_consistency.rs (target/release/build/draper-step/0c8edfe054e1dccd/out/diag_normal_consistency-0c8edfe054e1dccd)
+
+running 2 tests
+test diag_planar_face_earcutr_detail ... ok
+test diag_all_faces_normal_consistency ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running tests/diag_plane_normals.rs (target/release/build/draper-step/cad9d7fd5643d0f0/out/diag_plane_normals-cad9d7fd5643d0f0)
+
+running 1 test
+test diag_step87_plane_normal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/diag_postprocessing.rs (target/release/build/draper-step/8cf9f1a03619d3a9/out/diag_postprocessing-8cf9f1a03619d3a9)
+
+running 1 test
+test diag_postprocessing_steps ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/diag_step87_trace.rs (target/release/build/draper-step/72a420a498c7e9d4/out/diag_step87_trace-72a420a498c7e9d4)
+
+running 2 tests
+test diag_cube_normal_consistency ... ok
+test diag_step87_plane_tracing ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/industrial_files_test.rs (target/release/build/draper-step/466f60a123e7e331/out/industrial_files_test-466f60a123e7e331)
+
+running 2 tests
+test test_all_step_files_parse ... ok
+test test_industrial_files_report ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.88s
+
+     Running tests/integration_test.rs (target/release/build/draper-step/6c1758a2d7891e89/out/integration_test-6c1758a2d7891e89)
+
+running 7 tests
+test test_3_05_078_no_twisted_triangles ... ok
+test test_3_05_078_loads_and_watertight ... ok
+test test_as1_oc_214_loads ... ok
+test test_sample_cube_manifold ... ok
+test test_zentralstaender_loads ... ok
+test test_zentralstaender_manifold_report ... ok
+test test_drill_top_manifold_report has been running for over 60 seconds
+test test_drill_top_manifold_report ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 86.54s
+
+     Running tests/nist_test_suite.rs (target/release/build/draper-step/cd24e879dd5a00f4/out/nist_test_suite-cd24e879dd5a00f4)
+
+running 19 tests
+test test_nist_assembly_parse ... ok
+test test_nist_block_with_hole_parse ... ok
+test test_nist_assembly_triangulation ... ok
+test test_nist_block_with_hole_triangulation ... ok
+test test_nist_chamfer_block_parse ... ok
+test test_nist_complex_surface_parse ... ok
+test test_nist_chamfer_block_triangulation ... ok
+test test_nist_cone_parse ... ok
+test test_nist_cone_triangulation ... ok
+test test_nist_cube_manifold ... ok
+test test_nist_cube_parse ... ok
+test test_nist_cube_triangulation ... ok
+test test_nist_cylinder_manifold ... ok
+test test_nist_cylinder_parse ... ok
+test test_nist_cylinder_triangulation ... ok
+test test_nist_sphere_parse ... ok
+test test_nist_sphere_triangulation ... ok
+test test_nist_complex_surface_triangulation ... ok
+test test_nist_suite_summary ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/nurbs_diagnostic_test.rs (target/release/build/draper-step/f74b487165279f7b/out/nurbs_diagnostic_test-f74b487165279f7b)
+
+running 2 tests
+test test_nurbs_projection_accuracy ... ok
+test test_nurbs_surface_evaluation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/s105_sphere_band_grid_tests.rs (target/release/build/draper-step/bca2d9f69c5299e8/out/s105_sphere_band_grid_tests-bca2d9f69c5299e8)
+
+running 2 tests
+test s105_band_grid_killswitch_reproduces_rim_zipper ... ok
+test s105_band_grid_kills_collector_rim_zipper ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.80s
+
+     Running tests/s106_cyl_band_grid_tests.rs (target/release/build/draper-step/c2f6809c47e08ff4/out/s106_cyl_band_grid_tests-c2f6809c47e08ff4)
+
+running 2 tests
+test s106_cyl_band_grid_kills_needle_folds ... ok
+test s106_cyl_band_killswitch_reproduces_needles has been running for over 60 seconds
+test s106_cyl_band_killswitch_reproduces_needles ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 77.43s
+
+     Running tests/s107_hm_chronic_pairs_tests.rs (target/release/build/draper-step/b2549ced9fb4ddf6/out/s107_hm_chronic_pairs_tests-b2549ced9fb4ddf6)
+
+running 3 tests
+test s107_default_both_chronic_hm_pairs_dead has been running for over 60 seconds
+test s107_killswitch_eff_tol_restore_reintroduces_33 has been running for over 60 seconds
+test s107_default_both_chronic_hm_pairs_dead ... ok
+test s107_killswitch_eff_tol_restore_reintroduces_33 ... ok
+test s107_killswitch_winding_record_reintroduces_3030 has been running for over 60 seconds
+test s107_killswitch_winding_record_reintroduces_3030 ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 136.23s
+
+     Running tests/s108_degen_wall_fan_tests.rs (target/release/build/draper-step/841ad980ced8b96c/out/s108_degen_wall_fan_tests-841ad980ced8b96c)
+
+running 2 tests
+test s108_degen_wall_fan_kills_anti_wound_pair ... ok
+test s108_degen_fan_killswitch_reproduces_pair has been running for over 60 seconds
+test s108_degen_fan_killswitch_reproduces_pair ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.59s
+
+     Running tests/s143_far_nappe_cone_tests.rs (target/release/build/draper-step/4d66809ca4081997/out/s143_far_nappe_cone_tests-4d66809ca4081997)
+
+running 4 tests
+test s143_kill_switch_returns_degenerate_flanks ... ok
+test s143_far_nappe_flanks_emit_and_nut_closes ... ok
+test s143_mirror_swaps_only_far_nappe_surface ... ok
+test s143_shift_rod_flank_mirrored ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests/s144_sewing_edge_exclusion_tests.rs (target/release/build/draper-step/d183313b4bed22e7/out/s144_sewing_edge_exclusion_tests-d183313b4bed22e7)
+
+running 4 tests
+test s144_default_closes_the_screw ... ok
+test s144_default_bands_and_flanks_emit ... ok
+test s144_killswitch_keeps_legacy_hole_state ... ok
+test s144_negative_control_gear_lever ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+     Running tests/s163_bait_file_class_gate_test.rs (target/release/build/draper-step/6144672ca3caec30/out/s163_bait_file_class_gate_test-6144672ca3caec30)
+
+running 9 tests
+test s163_determinism_identical_scenarios_arbitrate_identically ... ok
+test s163_class_rule_mirrors_the_corpus_status_rule_bit_exactly ... ok
+test s163_drill_lod50_trace_flips_class_and_reverts_all_five_accepts ... ok
+test s163_drill_full_lod_v3_anchor_keeps_both_accepts ... ok
+test s163_hygiene_no_session_zero_accepts_and_empty_records ... ok
+test s163_improvement_flip_leaky_to_ok_always_keeps ... ok
+test s163_razor_multiplicity_weights_the_file_totals ... ok
+test s163_pending_multiplicities_count_instances_per_brep ... ok
+test s163_spit_v3_semantics_same_class_share_regression_ships ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s164_bait_session_integration_test.rs (target/release/build/draper-step/98fc65be0bba300a/out/s164_bait_session_integration_test-98fc65be0bba300a)
+
+running 7 tests
+test s164_drain_finalizes_and_a_second_drain_is_empty ... ok
+test s164_instance_multiplicities_count_the_result_rows ... ok
+test s164_merge_accept_incoming_overwrites_the_alternative ... ok
+test s164_merge_into_a_finalized_session_lands_the_late_records ... ok
+test s164_merge_without_a_session_drops_every_record_and_reports ... ok
+test s164_merge_none_incoming_preserves_an_existing_accept ... ok
+test s164_worker_handoff_reproduces_the_native_verdict_bit_exactly ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s166_hm_budget_reset_test.rs (target/release/build/draper-step/f52984f11a72448d/out/s166_hm_budget_reset_test-f52984f11a72448d)
+
+running 1 test
+test s166_whole_file_budget_reset_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.76s
+
+     Running tests/s173_v5_blocked_default_tests.rs (target/release/build/draper-step/a274e3092249e2b2/out/s173_v5_blocked_default_tests-a274e3092249e2b2)
+
+running 3 tests
+test s173_blocked_set_without_acceptance_stays_welded ... ok
+test s173_default_unwinds_the_blocked_bowties has been running for over 60 seconds
+test s173_default_unwinds_the_blocked_bowties ... ok
+test s173_optout_keeps_legacy_bit_exact has been running for over 60 seconds
+test s173_optout_keeps_legacy_bit_exact ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 123.43s
+
+     Running tests/s90_winding_tests.rs (target/release/build/draper-step/2ee2e4bdb7a7a17e/out/s90_winding_tests-2ee2e4bdb7a7a17e)
+
+running 2 tests
+test s90_cw_ring_top_face_emits_outward ... ok
+test s90_cw_ring_killswitch_reproduces_legacy_inversion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s91_winding_tests.rs (target/release/build/draper-step/95343de3a036627c/out/s91_winding_tests-95343de3a036627c)
+
+running 3 tests
+test s91_allthin_cluster_is_skipped ... ok
+test s91_audit_idempotent_and_topology_preserving ... ok
+test s91_component_flip_repairs_whole_cluster ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s92_winding_tests.rs (target/release/build/draper-step/3662eade8c460092/out/s92_winding_tests-3662eade8c460092)
+
+running 7 tests
+test s92_cylinder_allthin_cluster_still_skipped ... ok
+test s92_hgate_blocks_thin_strip_with_long_base ... ok
+test s92_nurbs_vote_flips_inverted_nurbs_triangle ... ok
+test s92_nurbs_vote_forward_false_expects_opposite ... ok
+test s92_nurbs_vote_killswitch_disables_layer ... ok
+test s92_planar_allthin_cluster_flips ... ok
+test s92_planar_allthin_killswitch_restores_v5_skip ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/s97_seam_alias_tests.rs (target/release/build/draper-step/9ea04a03366474a3/out/s97_seam_alias_tests-9ea04a03366474a3)
+
+running 2 tests
+test s97_concentric_guard_killswitch_reproduces_poisoned_extension ... ok
+test s97_concentric_guard_keeps_band_emission_in_step_domain ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+
+     Running tests/s98_cast_extension_tests.rs (target/release/build/draper-step/ec6d53e0ee3d017f/out/s98_cast_extension_tests-ec6d53e0ee3d017f)
+
+running 2 tests
+test s98_cast_extension_kills_sleeve_groove_folds ... ok
+test s98_cast_extension_killswitch_reproduces_groove_folds ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.91s
+
+     Running tests/seam_junction_regression.rs (target/release/build/draper-step/68ac077fb5a79fd9/out/seam_junction_regression-68ac077fb5a79fd9)
+
+running 5 tests
+test nist_cylinder_center_vertex_line_is_kept ... ok
+test synth_cone_seam_snapped_to_vertex_chord ... ok
+test synth_cone_boundary_at_geometric_floor ... ok
+test synth_thin_annulus_top_face_hole_preserved ... ok
+test synth_thin_annulus_watertight ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tolerance_extraction_test.rs (target/release/build/draper-step/e3e0e958ed029a97/out/tolerance_extraction_test-e3e0e958ed029a97)
+
+running 9 tests
+test test_datum_coordinates_never_leak ... ok
+test test_angle_measures_rejected ... ok
+test test_gdt_subtype_inline_value ... ok
+test test_gdt_ap242_reference_chain ... ok
+test test_no_tolerance_metadata ... ok
+test test_tightest_value_wins ... ok
+test test_standalone_length_measure_with_unit_is_not_a_tolerance ... ok
+test test_uncertainty_inline_regression ... ok
+test test_uncertainty_via_reference ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tolerance_hierarchy_test.rs (target/release/build/draper-step/34ab8f5b4f7e1ff3/out/tolerance_hierarchy_test-34ab8f5b4f7e1ff3)
+
+running 3 tests
+test test_default_tolerance_unchanged ... ok
+test test_coarse_uncertainty_import ... ok
+test test_tolerance_step_round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests draper_step
+
+running 5 tests
+test crates/draper-step/src/converter.rs - converter::OwnedStepConversionContext (line 1408) ... ignored
+test crates/draper-step/src/converter.rs - converter::StepConversionContext (line 1225) ... ignored
+test crates/draper-step/src/export_validation.rs - export_validation::validate_exported_step (line 133) ... ignored
+test crates/draper-step/src/parser.rs - parser (line 17) ... ignored
+test crates/draper-step/src/parser.rs - parser::parse_step_streaming (line 89) ... ignored
+
+test result: ok. 0 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

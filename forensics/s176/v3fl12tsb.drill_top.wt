@@ -1,0 +1,48 @@
+Loading STEP file: test/drill_top.stp
+STEP file parsed: 62645 entities
+Structure parsed: 5 BRep instances (lazy: 12.2ms)
+
+--------------------------------------------------------------------------------
+   #                           Name    Verts     Tris   Boundary    NonManf Degenerate   Watertight
+--------------------------------------------------------------------------------
+   1        DRILL_SHAFT (BREP#1576)      918     1870         16         45          0           NO  (96.0ms)
+      Face #52: 82 tris, 7 boundary edges
+      Face #32: 5 tris, 5 boundary edges
+      Face #51: 47 tris, 4 boundary edges
+   2              GEAR (BREP#16033)     1139     1928        493        154          0           NO  (531.9ms)
+      Face #18: 81 tris, 32 boundary edges
+      Face #20: 78 tris, 26 boundary edges
+      Face #12: 92 tris, 19 boundary edges
+      Face #369: 7 tris, 19 boundary edges
+      Face #359: 10 tris, 18 boundary edges
+      ... and 160 more faces with boundary edges
+   3      SHAFT_SLEEVE (BREP#32629)     1838     4302        260        736          0           NO  (14.6s)
+      Face #85: 22 tris, 18 boundary edges
+      Face #39: 137 tris, 16 boundary edges
+      Face #41: 116 tris, 10 boundary edges
+      Face #155: 136 tris, 4 boundary edges
+      Face #49: 9 tris, 3 boundary edges
+      ... and 133 more faces with boundary edges
+   4           HOUSING (BREP#47598)    21257    43596        518        841          0           NO  (33.0s)
+      Face #164: 248 tris, 23 boundary edges
+      Face #158: 248 tris, 23 boundary edges
+      Face #162: 248 tris, 23 boundary edges
+      Face #160: 248 tris, 23 boundary edges
+      Face #166: 248 tris, 23 boundary edges
+      ... and 59 more faces with boundary edges
+   5    HOUSING_MIRROR (BREP#62542)    20960    42841        538        844          0           NO  (32.0s)
+      Face #123: 181 tris, 37 boundary edges
+      Face #55: 588 tris, 24 boundary edges
+      Face #31: 214 tris, 24 boundary edges
+      Face #163: 248 tris, 23 boundary edges
+      Face #169: 248 tris, 23 boundary edges
+      ... and 54 more faces with boundary edges
+--------------------------------------------------------------------------------
+
+Summary:
+  Total BReps:    5
+  Watertight:     0 (0%)
+  Not watertight: 5
+  Failed:         0
+  Total vertices: 46112
+  Total triangles: 94537

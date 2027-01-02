@@ -1,0 +1,116 @@
+LEG=v3_default env-assignments=[DRAPPER_EDGE_SPAN_BUDGET=3 DRAPPER_TORUS_STARVED_BAND=1]
+=== allfiles (default LOD) leg=v3_default ===
+File                                           BREPs     Tris       BndEdges     Status
+-----------------------------------------------------------------------------------------------
+test/3.05.078.stp                                  1     1376     0/2064      0.0%  WATERTIGHT
+test/8394-121_Spit-Fire.STEP                      13    76723  5895/117995    5.0%  ok
+test/8500-02_Vulcan.STEP                          23   175790  5273/265800    2.0%  ok
+test/SampleCube.step                               1       12     0/18        0.0%  WATERTIGHT
+test/Zentralstaender.stp                          34    41940   330/63073     0.5%  ok
+test/as1-oc-214.stp                               18    23168     0/34752     0.0%  WATERTIGHT
+test/as1-oc-214_bolt.stp                           1     1196     0/1794      0.0%  WATERTIGHT
+test/as1-oc-214_nut.stp                            1      560     0/840       0.0%  WATERTIGHT
+test/as1-oc-214_plate.stp                          1     3972     0/5958      0.0%  WATERTIGHT
+test/as1-oc-214_rod.stp                            1      652     0/978       0.0%  WATERTIGHT
+test/brick_thin.stp                                1     3148     0/4722      0.0%  WATERTIGHT
+test/brick_thin_hole.stp                           1      920     0/1380      0.0%  WATERTIGHT
+test/brick_thin_round.stp                          1      630    17/951       1.8%  ok
+test/compressor-13920_top.stp                      2     6503   172/9729      1.8%  ok
+test/cube_with_void.stp                            2        4     0/6         0.0%  WATERTIGHT
+test/drill_top.stp                                 5    72499  1341/108531    1.2%  ok
+test/gdt_test.stp                                  1        0     0/0         0.0%  WATERTIGHT
+test/nested_assembly.stp                           1       12     0/18        0.0%  WATERTIGHT
+test/nist_assembly.stp                             2       24     0/36        0.0%  WATERTIGHT
+test/nist_block_with_hole.stp                      1      172     0/258       0.0%  WATERTIGHT
+test/nist_chamfer_block.stp                        1       16     0/24        0.0%  WATERTIGHT
+test/nist_complex_surface.stp                      1       12     0/18        0.0%  WATERTIGHT
+test/nist_cone.stp                                 1      200     0/300       0.0%  WATERTIGHT
+test/nist_cube.stp                                 1       12     0/18        0.0%  WATERTIGHT
+test/nist_cylinder.stp                             1      200     0/300       0.0%  WATERTIGHT
+test/nist_sphere.stp                               1      960     0/1440      0.0%  WATERTIGHT
+test/transmission_top.stp                        152   244250   670/366710    0.2%  ok
+-----------------------------------------------------------------------------------------------
+Summary: 27 ok, 0 leaky, 0 BAD, 0 errors (27 total) [per-file isolated]
+=== allfiles LOD 0.50 ===
+File                                           BREPs     Tris       BndEdges     Status
+-----------------------------------------------------------------------------------------------
+test/3.05.078.stp                                  1     1028     0/1542      0.0%  WATERTIGHT
+test/8394-121_Spit-Fire.STEP                      13    39928  4751/62238     7.6%  leaky
+test/8500-02_Vulcan.STEP                          23   116473  3519/175968    2.0%  ok
+test/SampleCube.step                               1       12     0/18        0.0%  WATERTIGHT
+test/Zentralstaender.stp                          34    27000   330/40663     0.8%  ok
+test/as1-oc-214.stp                               18    15608     0/23412     0.0%  WATERTIGHT
+test/as1-oc-214_bolt.stp                           1      800     0/1200      0.0%  WATERTIGHT
+test/as1-oc-214_nut.stp                            1      380     0/570       0.0%  WATERTIGHT
+test/as1-oc-214_plate.stp                          1     2676     0/4014      0.0%  WATERTIGHT
+test/as1-oc-214_rod.stp                            1      436     0/654       0.0%  WATERTIGHT
+test/brick_thin.stp                                1     3148     0/4722      0.0%  WATERTIGHT
+test/brick_thin_hole.stp                           1      920     0/1380      0.0%  WATERTIGHT
+test/brick_thin_round.stp                          1      630    17/951       1.8%  ok
+test/compressor-13920_top.stp                      2     3105   118/4639      2.5%  ok
+test/cube_with_void.stp                            2        4     0/6         0.0%  WATERTIGHT
+test/drill_top.stp                                 5    52765  1418/79590     1.8%  ok
+test/gdt_test.stp                                  1        0     0/0         0.0%  WATERTIGHT
+test/nested_assembly.stp                           1       12     0/18        0.0%  WATERTIGHT
+test/nist_assembly.stp                             2       24     0/36        0.0%  WATERTIGHT
+test/nist_block_with_hole.stp                      1      104     0/156       0.0%  WATERTIGHT
+test/nist_chamfer_block.stp                        1       16     0/24        0.0%  WATERTIGHT
+test/nist_complex_surface.stp                      1       12     0/18        0.0%  WATERTIGHT
+test/nist_cone.stp                                 1      104     0/156       0.0%  WATERTIGHT
+test/nist_cube.stp                                 1       12     0/18        0.0%  WATERTIGHT
+test/nist_cylinder.stp                             1      104     0/156       0.0%  WATERTIGHT
+test/nist_sphere.stp                               1      304     0/456       0.0%  WATERTIGHT
+test/transmission_top.stp                        152   189383   671/284410    0.2%  ok
+-----------------------------------------------------------------------------------------------
+Summary: 26 ok, 1 leaky, 0 BAD, 0 errors (27 total) [per-file isolated] [LOD 0.50]
+=== allfiles LOD 0.25 ===
+File                                           BREPs     Tris       BndEdges     Status
+-----------------------------------------------------------------------------------------------
+test/3.05.078.stp                                  1      612     0/918       0.0%  WATERTIGHT
+test/8394-121_Spit-Fire.STEP                      13    29804  3237/46272     7.0%  leaky
+test/8500-02_Vulcan.STEP                          23    91100  3158/137807    2.3%  ok
+test/SampleCube.step                               1       12     0/18        0.0%  WATERTIGHT
+test/Zentralstaender.stp                          34    21722   336/32749     1.0%  ok
+test/as1-oc-214.stp                               18    11828     0/17742     0.0%  WATERTIGHT
+test/as1-oc-214_bolt.stp                           1      660     0/990       0.0%  WATERTIGHT
+test/as1-oc-214_nut.stp                            1      348     0/522       0.0%  WATERTIGHT
+test/as1-oc-214_plate.stp                          1     2028     0/3042      0.0%  WATERTIGHT
+test/as1-oc-214_rod.stp                            1      328     0/492       0.0%  WATERTIGHT
+test/brick_thin.stp                                1     3148     0/4722      0.0%  WATERTIGHT
+test/brick_thin_hole.stp                           1      920     0/1380      0.0%  WATERTIGHT
+test/brick_thin_round.stp                          1      630    17/951       1.8%  ok
+test/compressor-13920_top.stp                      2     2405    25/3511      0.7%  ok
+test/cube_with_void.stp                            2        4     0/6         0.0%  WATERTIGHT
+test/drill_top.stp                                 5    42271  1322/63842     2.1%  ok
+test/gdt_test.stp                                  1        0     0/0         0.0%  WATERTIGHT
+test/nested_assembly.stp                           1       12     0/18        0.0%  WATERTIGHT
+test/nist_assembly.stp                             2       24     0/36        0.0%  WATERTIGHT
+test/nist_block_with_hole.stp                      1       88     0/132       0.0%  WATERTIGHT
+test/nist_chamfer_block.stp                        1       16     0/24        0.0%  WATERTIGHT
+test/nist_complex_surface.stp                      1       12     0/18        0.0%  WATERTIGHT
+test/nist_cone.stp                                 1       68     0/102       0.0%  WATERTIGHT
+test/nist_cube.stp                                 1       12     0/18        0.0%  WATERTIGHT
+test/nist_cylinder.stp                             1       68     0/102       0.0%  WATERTIGHT
+test/nist_sphere.stp                               1       64     4/96        4.2%  ok
+test/transmission_top.stp                        152   127017    83/190565    0.0%  ok
+-----------------------------------------------------------------------------------------------
+Summary: 26 ok, 1 leaky, 0 BAD, 0 errors (27 total) [per-file isolated] [LOD 0.25]
+=== census (fold_face_probe): REAL totals + sorted-pairs md5 ===
+census Zentralstaender real=0 pairs_md5=d41d8cd98f00b204e9800998ecf8427e
+census drill_top real=0 pairs_md5=abd56ba47d3bec5f7d3a5b5cb85a504e
+census compressor-13920_top real=1 pairs_md5=fccd678a21b1343e490988764bb22d45
+census as1-oc-214 real=0 pairs_md5=d41d8cd98f00b204e9800998ecf8427e
+census transmission_top real=7 pairs_md5=c60c0cbd9e108dd3b5bc1454b4d7bb60
+census brick_thin_round real=0 pairs_md5=d41d8cd98f00b204e9800998ecf8427e
+census brick_thin real=0 pairs_md5=d41d8cd98f00b204e9800998ecf8427e
+census brick_thin_hole real=0 pairs_md5=d41d8cd98f00b204e9800998ecf8427e
+census 8394-121_Spit-Fire real=22 pairs_md5=c93a6ce1c90e01020843adc2e838ec0f
+census 8500-02_Vulcan real=0 pairs_md5=7f369347c34e09ead9c8cc5191e917f1
+=== WT-BREP counts (watertight_check) ===
+wt transmission_top watertight_lines=0 not_wt_lines=1
+wt 8394-121_Spit-Fire watertight_lines=0 not_wt_lines=1
+wt 8500-02_Vulcan watertight_lines=0 not_wt_lines=1
+wt drill_top watertight_lines=0 not_wt_lines=1
+wt compressor-13920_top watertight_lines=0 not_wt_lines=1
+wt Zentralstaender watertight_lines=0 not_wt_lines=1
+DONE leg=v3_default

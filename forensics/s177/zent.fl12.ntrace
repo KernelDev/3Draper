@@ -1,0 +1,215 @@
+[EDGE_N trace] step_id=Some(5127) r=10.000000 span=3.141593e0rad chord=2.000000e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5132) r=10.000000 span=3.141593e0rad chord=2.000000e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5525) r=11.000000 span=6.283185e0rad chord=2.694223e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5526) r=11.000000 span=6.283185e0rad chord=2.694223e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5528) r=11.000000 span=6.283185e0rad chord=2.694223e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5530) r=11.000000 span=6.283185e0rad chord=2.694223e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5532) r=11.000000 span=6.283185e0rad chord=2.694223e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5533) r=11.000000 span=6.283185e0rad chord=2.694223e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5349) r=13.500000 span=6.283185e0rad chord=3.306546e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5356) r=13.500000 span=6.283185e0rad chord=3.306546e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5351) r=14.000000 span=6.283185e0rad chord=3.429011e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5757) r=14.000000 span=6.283185e0rad chord=3.429011e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5348) r=15.000000 span=6.283185e0rad chord=3.673940e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5350) r=15.000000 span=6.283185e0rad chord=3.673940e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5739) r=19.000000 span=1.321691e0rad chord=2.332381e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5691) r=19.000000 span=4.961495e0rad chord=2.332381e1 hint=32 hint_floor=32 src=A n=15 span_budget=3 n_span=15
+[EDGE_N trace] step_id=Some(5755) r=19.000000 span=6.283185e0rad chord=4.653658e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5574) r=2.000000 span=6.283185e0rad chord=4.898587e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5639) r=2.000000 span=6.283185e0rad chord=4.898587e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5610) r=2.500000 span=6.283185e0rad chord=6.123234e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5382) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5385) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5388) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5391) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5394) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5397) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5453) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5456) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5459) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5462) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5465) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5468) r=2.525000 span=2.816717e-1rad chord=7.088723e-1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5400) r=2.525000 span=6.283185e0rad chord=6.184466e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5471) r=2.525000 span=6.283185e0rad chord=6.184466e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5403) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5406) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5409) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5412) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5415) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5418) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5474) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5477) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5480) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5483) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5486) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5489) r=2.525000 span=7.655258e-1rad chord=1.886099e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5564) r=2.886751 span=1.047198e0rad chord=2.886751e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5565) r=2.886751 span=1.047198e0rad chord=2.886751e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5566) r=2.886751 span=1.047198e0rad chord=2.886751e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5567) r=2.886751 span=1.047198e0rad chord=2.886751e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5568) r=2.886751 span=1.047198e0rad chord=2.886751e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5569) r=2.886751 span=1.047198e0rad chord=2.886751e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5737) r=3.000000 span=1.230959e0rad chord=3.464102e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5741) r=3.000000 span=1.230959e0rad chord=3.464102e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5684) r=3.000000 span=1.570796e0rad chord=4.242641e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5686) r=3.000000 span=1.570796e0rad chord=4.242641e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5688) r=3.000000 span=1.570796e0rad chord=4.242641e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5690) r=3.000000 span=1.570796e0rad chord=4.242641e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5743) r=3.000000 span=1.570796e0rad chord=4.242641e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5744) r=3.000000 span=1.570796e0rad chord=4.242641e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5446) r=3.312500 span=6.283185e0rad chord=8.113285e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5447) r=3.312500 span=6.283185e0rad chord=8.113285e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5517) r=3.312500 span=6.283185e0rad chord=8.113285e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5518) r=3.312500 span=6.283185e0rad chord=8.113285e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5343) r=3.350000 span=6.283185e0rad chord=8.205134e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5344) r=3.350000 span=6.283185e0rad chord=8.205134e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5540) r=3.350000 span=6.283185e0rad chord=8.205134e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5541) r=3.350000 span=6.283185e0rad chord=8.205134e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5450) r=3.500000 span=6.283185e0rad chord=8.572528e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5521) r=3.500000 span=6.283185e0rad chord=8.572528e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5445) r=3.612500 span=6.283185e0rad chord=8.848073e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5449) r=3.612500 span=6.283185e0rad chord=8.848073e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5516) r=3.612500 span=6.283185e0rad chord=8.848073e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5520) r=3.612500 span=6.283185e0rad chord=8.848073e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5117) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5120) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5123) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5126) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5448) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5451) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5519) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5522) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5575) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5576) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5637) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5640) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5692) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5704) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5711) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5722) r=4.000000 span=6.283185e0rad chord=9.797174e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5600) r=4.041452 span=1.047198e0rad chord=4.041452e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5601) r=4.041452 span=1.047198e0rad chord=4.041452e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5602) r=4.041452 span=1.047198e0rad chord=4.041452e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5603) r=4.041452 span=1.047198e0rad chord=4.041452e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5604) r=4.041452 span=1.047198e0rad chord=4.041452e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5605) r=4.041452 span=1.047198e0rad chord=4.041452e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5178) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5179) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5198) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5199) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5204) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5205) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5228) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5229) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5248) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5249) r=4.050000 span=6.283185e0rad chord=9.919639e-16 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5537) r=4.100000 span=6.283185e0rad chord=1.004210e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5538) r=4.100000 span=6.283185e0rad chord=1.004210e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5264) r=4.200000 span=6.283185e0rad chord=1.028703e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5265) r=4.200000 span=6.283185e0rad chord=1.028703e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5266) r=4.200000 span=6.283185e0rad chord=1.028703e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5267) r=4.200000 span=6.283185e0rad chord=1.028703e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5268) r=4.200000 span=6.283185e0rad chord=1.028703e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5269) r=4.200000 span=6.283185e0rad chord=1.028703e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5272) r=4.200000 span=6.283185e0rad chord=1.028703e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5273) r=4.200000 span=6.283185e0rad chord=1.028703e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5278) r=4.250000 span=3.141593e0rad chord=8.500000e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5279) r=4.250000 span=3.141593e0rad chord=8.500000e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5314) r=4.250000 span=3.141593e0rad chord=8.500000e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5315) r=4.250000 span=3.141593e0rad chord=8.500000e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5306) r=4.250000 span=6.283185e0rad chord=1.040950e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5307) r=4.250000 span=6.283185e0rad chord=1.040950e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5571) r=4.400000 span=6.283185e0rad chord=1.077689e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5347) r=4.500000 span=6.283185e0rad chord=1.102182e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5352) r=4.500000 span=6.283185e0rad chord=1.102182e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5353) r=4.500000 span=6.283185e0rad chord=1.102182e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5441) r=4.900000 span=6.283185e0rad chord=1.200154e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5442) r=4.900000 span=6.283185e0rad chord=1.200154e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5512) r=4.900000 span=6.283185e0rad chord=1.200154e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5513) r=4.900000 span=6.283185e0rad chord=1.200154e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5420) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5443) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5444) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5491) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5514) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5515) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5611) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5612) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5736) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5756) r=5.000000 span=6.283185e0rad chord=1.224647e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5550) r=5.375000 span=6.283185e0rad chord=1.316495e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5563) r=5.375000 span=6.283185e0rad chord=1.316495e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5607) r=5.400000 span=6.283185e0rad chord=1.322619e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5288) r=5.500000 span=3.141593e0rad chord=1.100000e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5289) r=5.500000 span=3.141593e0rad chord=1.100000e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5308) r=5.500000 span=3.141593e0rad chord=1.100000e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5309) r=5.500000 span=3.141593e0rad chord=1.100000e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5570) r=5.700000 span=6.283185e0rad chord=1.396097e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5096) r=6.000000 span=3.141593e0rad chord=1.200000e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5102) r=6.000000 span=3.141593e0rad chord=1.200000e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5345) r=6.000000 span=6.283185e0rad chord=1.469576e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5346) r=6.000000 span=6.283185e0rad chord=1.469576e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5342) r=6.500000 span=6.283185e0rad chord=1.592041e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5572) r=6.500000 span=6.283185e0rad chord=1.592041e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5573) r=6.500000 span=6.283185e0rad chord=1.592041e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5636) r=6.500000 span=6.283185e0rad chord=1.592041e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5638) r=6.500000 span=6.283185e0rad chord=1.592041e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5539) r=7.000000 span=6.283185e0rad chord=1.714506e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5606) r=7.000000 span=6.283185e0rad chord=1.714506e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5535) r=7.500000 span=6.283185e0rad chord=1.836970e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5536) r=7.500000 span=6.283185e0rad chord=1.836970e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5381) r=7.700000 span=6.283185e0rad chord=1.885956e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5419) r=7.700000 span=6.283185e0rad chord=1.885956e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5452) r=7.700000 span=6.283185e0rad chord=1.885956e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5490) r=7.700000 span=6.283185e0rad chord=1.885956e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5698) r=8.000000 span=1.570796e0rad chord=1.131371e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5706) r=8.000000 span=1.570796e0rad chord=1.131371e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5713) r=8.000000 span=1.570796e0rad chord=1.131371e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5728) r=8.000000 span=1.570796e0rad chord=1.131371e1 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5421) r=8.000000 span=6.283185e0rad chord=1.959435e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5422) r=8.000000 span=6.283185e0rad chord=1.959435e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5492) r=8.000000 span=6.283185e0rad chord=1.959435e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5493) r=8.000000 span=6.283185e0rad chord=1.959435e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5608) r=8.000000 span=6.283185e0rad chord=1.959435e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5609) r=8.000000 span=6.283185e0rad chord=1.959435e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5696) r=8.000000 span=7.853982e-1rad chord=6.122935e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5707) r=8.000000 span=7.853982e-1rad chord=6.122935e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5718) r=8.000000 span=7.853982e-1rad chord=6.122935e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5729) r=8.000000 span=7.853982e-1rad chord=6.122935e0 hint=32 hint_floor=32 src=A n=12 span_budget=3 n_span=12
+[EDGE_N trace] step_id=Some(5523) r=8.500000 span=6.283185e0rad chord=2.081900e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5524) r=8.500000 span=6.283185e0rad chord=2.081900e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5527) r=8.500000 span=6.283185e0rad chord=2.081900e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5529) r=8.500000 span=6.283185e0rad chord=2.081900e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5531) r=8.500000 span=6.283185e0rad chord=2.081900e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5534) r=8.500000 span=6.283185e0rad chord=2.081900e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5542) r=9.000000 span=6.283185e0rad chord=2.204364e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5549) r=9.000000 span=6.283185e0rad chord=2.204364e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5354) r=9.500000 span=6.283185e0rad chord=2.326829e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5355) r=9.500000 span=6.283185e0rad chord=2.326829e-15 hint=32 hint_floor=32 src=A n=32 span_budget=3 n_span=0
+[EDGE_N trace] step_id=Some(5751) type=E span=3.398369e-1 hint=32 n_initial=32 refined_passes=1 final_n=32 max_samples=256
+[EDGE_N trace] step_id=Some(5753) type=E span=3.398369e-1 hint=32 n_initial=32 refined_passes=1 final_n=32 max_samples=256
+[EDGE_N trace] step_id=Some(5577) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5578) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5579) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5580) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5581) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5582) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5583) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5584) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5585) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5586) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5587) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5588) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5613) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5614) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5615) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5616) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5617) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5618) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5619) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5620) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5621) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5622) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5623) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256
+[EDGE_N trace] step_id=Some(5624) type=N span=1.000000e0 hint=56 n_initial=56 refined_passes=1 final_n=56 max_samples=256

@@ -1,0 +1,972 @@
+[2027-01-02T12:19:00Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:00Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:00Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:00Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:00Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:00Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_topology::healing] healing: 7 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:01Z WARN  draper_step::converter] BREP #31356: skipped 2 step_ids at vertex_pair (27614, 27615) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:01Z WARN  draper_step::converter] BREP #31356: skipped 2 step_ids at vertex_pair (27616, 27617) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:01Z WARN  draper_step::converter] BREP #31356: skipped 2 step_ids at vertex_pair (27619, 27620) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:01Z WARN  draper_step::converter] BREP #31356: skipped 2 step_ids at vertex_pair (27622, 27623) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:01Z WARN  draper_step::converter] NURBS UV (converter): 9/56 projections failed (u_range=1.0, v_range=31.1)
+[2027-01-02T12:19:01Z WARN  draper_step::converter] NURBS UV (converter): 9/56 projections failed (u_range=1.0, v_range=31.1)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=9.286312, unsigned_area=9.286312, edge_crossings=true, 330 points, surface=Discriminant(7)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:01Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=28.3)
+[2027-01-02T12:19:01Z WARN  draper_step::converter] NURBS UV (converter): 9/56 projections failed (u_range=1.0, v_range=28.3)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=7.887082, unsigned_area=7.887082, edge_crossings=true, 330 points, surface=Discriminant(7)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:01Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=56.1)
+[2027-01-02T12:19:01Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=56.1)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=21.765241, unsigned_area=21.765241, edge_crossings=true, 330 points, surface=Discriminant(7)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:01Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=51.0)
+[2027-01-02T12:19:01Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=51.0)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=19.241000, unsigned_area=19.241000, edge_crossings=true, 330 points, surface=Discriminant(7)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f5_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 117 non-rim bnd edges — re-routing through per-face CDT (ring edges 233 → 234, extra bnd 117 → 0, 348 → 284 tris, emission folds 0 → 0)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f8_Cylinder] region-drop rescue: two-chain monotone strip accepted (23 non-rim bnd edges → 0, rim edges 120 → 121, 141 → 119 tris, interior Steiners dropped)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f9_Cylinder] region-drop rescue: two-chain monotone strip accepted (23 non-rim bnd edges → 0, rim edges 120 → 121, 141 → 119 tris, interior Steiners dropped)
+[2027-01-02T12:19:01Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=27, u=[0.0000,6.2832] (range=6.2832), v=[0.3142,6.2832] (range=5.9690), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:01Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.3142,6.2832], 27 bnd pts, 0 holes
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f10_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 2 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 26 → 27, 554 → 85 tris, 30 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:01Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=27, u=[0.0000,3.1416] (range=3.1416), v=[0.0000,5.9690] (range=5.9690), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f11_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 26 → 27, 554 → 85 tris, 30 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:01Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=27, u=[0.0000,5.9341] (range=5.9341), v=[0.0000,5.9690] (range=5.9690), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f14_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 1 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 26 → 27, 554 → 85 tris, 30 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:01Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=27, u=[0.0000,6.2832] (range=6.2832), v=[0.3142,6.2832] (range=5.9690), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:01Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.3142,6.2832], 27 bnd pts, 0 holes
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f15_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 0 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 26 → 27, 554 → 85 tris, 30 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:01Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 61 verts (42 new, 19 reused), 93 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T12:19:01Z WARN  draper_step::converter] BREP #31356 face #15 (STEP #14701, Torus): 2 of 93 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f16_Cylinder] unused-ring-vertex/region-drop rescue: 83 ring verts unused, 42 non-rim bnd edges — re-routing through per-face CDT (ring edges 35 → 121, extra bnd 42 → 0, 63 → 213 tris, emission folds 0 → 0)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f17_Cylinder] unused-ring-vertex/region-drop rescue: 84 ring verts unused, 41 non-rim bnd edges — re-routing through per-face CDT (ring edges 33 → 121, extra bnd 41 → 0, 64 → 207 tris, emission folds 0 → 0)
+[2027-01-02T12:19:01Z WARN  draper_mesh::parametric_domain] [fbrep31356_f18_Nurbs(deg=2/3, cps=3x60)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 454 → 0, rim edges 328 → 330, 554 → 2082 tris, 877 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:01Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 1207 verts (865 new, 342 reused), 2082 tris — 350 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:01Z WARN  draper_step::converter] BREP #31356 face #18 (STEP #14704, Nurbs(deg=2/3, cps=3x60)): 350 of 2082 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:02Z WARN  draper_mesh::parametric_domain] [fbrep31356_f19_Nurbs(deg=2/3, cps=3x60)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 447 → 0, rim edges 328 → 330, 559 → 2082 tris, 877 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:02Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 1207 verts (865 new, 342 reused), 2082 tris — 350 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:02Z WARN  draper_step::converter] BREP #31356 face #19 (STEP #14705, Nurbs(deg=2/3, cps=3x60)): 350 of 2082 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:02Z WARN  draper_mesh::parametric_domain] [fbrep31356_f22_Nurbs(deg=2/3, cps=3x48)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 39 → 0, rim edges 329 → 330, 366 → 1084 tris, 378 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:02Z WARN  draper_mesh::parametric_domain] [fbrep31356_f23_Nurbs(deg=2/3, cps=3x44)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 38 → 0, rim edges 329 → 330, 365 → 1084 tris, 378 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:02Z WARN  draper_mesh::parametric_domain] [fbrep31356_f26_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 140 non-rim bnd edges — re-routing through per-face CDT (ring edges 233 → 234, extra bnd 140 → 0, 365 → 314 tris, emission folds 0 → 0)
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 2646 boundary vertices (tol=0.0002mm) — welding
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD: PASS 3 (seam-specific) welded 2 boundary vertices (tol=0.000200)
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD: 2 vertices welded
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD: removed 0 degenerate + 0 same-face duplicate triangles after welding (kept 0 cross-face duplicates)
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD: 2640 short boundary edges, 2644 boundary vertices (tol=0.0191mm) — welding
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD PASS 1: 2640 short edges processed, 600 welded, 15607 skipped (same-face), 1997 skipped (no candidate)
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD: PASS 3 (seam-specific) welded 8 boundary vertices (tol=0.019125)
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD: 608 vertices welded
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] WELD: removed 586 degenerate + 0 same-face duplicate triangles after welding (kept 0 cross-face duplicates)
+[2027-01-02T12:19:02Z WARN  draper_mesh::watertight] weld_aggressive welded 10.08% of vertices (6070→5458) — this indicates excessive boundary edges from boolean/triangulation. Consider applying B/C-stage fixes more thoroughly.
+[2027-01-02T12:19:02Z ERROR draper_step::converter] BUG: BREP #31356 detailed not watertight: 2034 boundary edges (14.14%), 2 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:02Z ERROR draper_step::converter]   Dedup stats: 7450 face vertices → 5458 unique (1992 shared), dedup_rate=26.7%, exact_hits=2036, tolerance_hits=546, misses=6072
+[2027-01-02T12:19:02Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-02T12:19:02Z ERROR draper_step::converter] Edge consistency: 12350/12350 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T12:19:02Z WARN  draper_step::converter] BREP #31356 detailed: NOT watertight — 2034 boundary edges, 2 non-manifold edges, χ=-14
+[2027-01-02T12:19:02Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:02Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:02Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:02Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:02Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:02Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_topology::healing] healing: 7 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:04Z WARN  draper_step::converter] BREP #31356: skipped 2 step_ids at vertex_pair (27614, 27615) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:04Z WARN  draper_step::converter] BREP #31356: skipped 2 step_ids at vertex_pair (27616, 27617) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:04Z WARN  draper_step::converter] BREP #31356: skipped 2 step_ids at vertex_pair (27619, 27620) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:04Z WARN  draper_step::converter] BREP #31356: skipped 2 step_ids at vertex_pair (27622, 27623) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #24012: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.14e-6, tol=1.01e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23820: LINE direction inconsistent with vertices (d1=2.80e-6, d2=2.80e-6, tol=1.00e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter]     EDGE_CURVE #23903: LINE direction inconsistent with vertices (d1=2.81e-6, d2=3.20e-6, tol=1.04e-6) — overriding with line through p1->p2
+[2027-01-02T12:19:04Z WARN  draper_step::converter] NURBS UV (converter): 9/56 projections failed (u_range=1.0, v_range=31.1)
+[2027-01-02T12:19:04Z WARN  draper_step::converter] NURBS UV (converter): 9/56 projections failed (u_range=1.0, v_range=31.1)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=9.286312, unsigned_area=9.286312, edge_crossings=true, 330 points, surface=Discriminant(7)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:04Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=28.3)
+[2027-01-02T12:19:04Z WARN  draper_step::converter] NURBS UV (converter): 9/56 projections failed (u_range=1.0, v_range=28.3)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=7.887082, unsigned_area=7.887082, edge_crossings=true, 330 points, surface=Discriminant(7)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:04Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=56.1)
+[2027-01-02T12:19:04Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=56.1)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=21.765241, unsigned_area=21.765241, edge_crossings=true, 330 points, surface=Discriminant(7)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:04Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=51.0)
+[2027-01-02T12:19:04Z WARN  draper_step::converter] NURBS UV (converter): 10/56 projections failed (u_range=1.0, v_range=51.0)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=19.241000, unsigned_area=19.241000, edge_crossings=true, 330 points, surface=Discriminant(7)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f5_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 117 non-rim bnd edges — re-routing through per-face CDT (ring edges 233 → 234, extra bnd 117 → 0, 348 → 284 tris, emission folds 0 → 0)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f8_Cylinder] region-drop rescue: two-chain monotone strip accepted (23 non-rim bnd edges → 0, rim edges 123 → 124, 144 → 122 tris, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f9_Cylinder] region-drop rescue: two-chain monotone strip accepted (23 non-rim bnd edges → 0, rim edges 123 → 124, 144 → 122 tris, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=33, u=[0.0000,6.2832] (range=6.2832), v=[0.3142,6.2832] (range=5.9690), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:04Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.3142,6.2832], 33 bnd pts, 0 holes
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f10_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 2 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 32 → 33, 560 → 199 tris, 84 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=33, u=[0.0000,3.1416] (range=3.1416), v=[0.0000,5.9690] (range=5.9690), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f11_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 32 → 33, 560 → 199 tris, 84 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=33, u=[0.0000,6.0214] (range=6.0214), v=[0.0000,5.9690] (range=5.9690), wrap_u=true, wrap_v=false
+[2027-01-02T12:19:04Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=false, u=[0.0000,6.0214], v=[0.0000,5.9690], 33 bnd pts, 0 holes
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f14_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 32 → 33, 560 → 199 tris, 84 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=33, u=[0.0000,6.2832] (range=6.2832), v=[0.3142,6.2832] (range=5.9690), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:04Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.3142,6.2832], 33 bnd pts, 0 holes
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f15_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 1 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 32 → 33, 560 → 199 tris, 84 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f16_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 41 → 0, rim edges 36 → 124, 65 → 122 tris, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f17_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 41 → 0, rim edges 34 → 124, 65 → 122 tris, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f18_Nurbs(deg=2/3, cps=3x60)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 283 → 0, rim edges 328 → 330, 483 → 2362 tris, 1017 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 1347 verts (973 new, 374 reused), 2362 tris — 414 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:04Z WARN  draper_step::converter] BREP #31356 face #18 (STEP #14704, Nurbs(deg=2/3, cps=3x60)): 414 of 2362 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:04Z WARN  draper_mesh::parametric_domain] [fbrep31356_f19_Nurbs(deg=2/3, cps=3x60)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 228 → 0, rim edges 328 → 330, 470 → 2362 tris, 1017 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:04Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 1347 verts (973 new, 374 reused), 2362 tris — 414 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:04Z WARN  draper_step::converter] BREP #31356 face #19 (STEP #14705, Nurbs(deg=2/3, cps=3x60)): 414 of 2362 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:05Z WARN  draper_mesh::parametric_domain] [fbrep31356_f22_Nurbs(deg=2/3, cps=3x48)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 38 → 0, rim edges 329 → 330, 365 → 1948 tris, 810 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:05Z WARN  draper_mesh::parametric_domain] [fbrep31356_f23_Nurbs(deg=2/3, cps=3x44)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 47 → 0, rim edges 329 → 330, 358 → 1948 tris, 810 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:05Z WARN  draper_mesh::parametric_domain] [fbrep31356_f26_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 140 non-rim bnd edges — re-routing through per-face CDT (ring edges 233 → 234, extra bnd 140 → 0, 365 → 314 tris, emission folds 0 → 0)
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 2640 boundary vertices (tol=0.0002mm) — welding
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD: PASS 3 (seam-specific) welded 2 boundary vertices (tol=0.000200)
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD: 2 vertices welded
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD: removed 0 degenerate + 0 same-face duplicate triangles after welding (kept 0 cross-face duplicates)
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD: 2640 short boundary edges, 2638 boundary vertices (tol=0.0191mm) — welding
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD PASS 1: 2640 short edges processed, 601 welded, 15607 skipped (same-face), 1996 skipped (no candidate)
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD: PASS 3 (seam-specific) welded 7 boundary vertices (tol=0.019125)
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD: 608 vertices welded
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] WELD: removed 586 degenerate + 0 same-face duplicate triangles after welding (kept 0 cross-face duplicates)
+[2027-01-02T12:19:05Z WARN  draper_mesh::watertight] weld_aggressive welded 8.38% of vertices (7299→6687) — this indicates excessive boundary edges from boolean/triangulation. Consider applying B/C-stage fixes more thoroughly.
+[2027-01-02T12:19:05Z ERROR draper_step::converter] BUG: BREP #31356 detailed not watertight: 2030 boundary edges (11.23%), 0 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:05Z ERROR draper_step::converter]   Dedup stats: 8767 face vertices → 6687 unique (2080 shared), dedup_rate=23.7%, exact_hits=2082, tolerance_hits=644, misses=7301
+[2027-01-02T12:19:05Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-02T12:19:05Z ERROR draper_step::converter] Edge consistency: 16043/16043 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T12:19:05Z WARN  draper_step::converter] BREP #31356 detailed: NOT watertight — 2030 boundary edges, 0 non-manifold edges, χ=-14
+[2027-01-02T12:19:05Z WARN  draper_topology::healing] healing: 14 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:06Z WARN  draper_topology::healing] healing: 4 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] ⚠️ BREP #31359 HEALING: surface types changed! pre=42 post=40
+[2027-01-02T12:19:06Z WARN  draper_step::converter] ⚠️ BREP #31359 HEALING: edge count changed! pre=210 post=206
+[2027-01-02T12:19:06Z WARN  draper_step::converter] BREP #31359 healing changed face count: 42 → 40
+[2027-01-02T12:19:06Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27042, 27047) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27053, 27152) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27067, 27133) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27069, 27121) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27092, 27136) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27115, 27145) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27129, 27141) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:06Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 45→1 dist=0.014038
+[2027-01-02T12:19:06Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/64 boundary edges for surface Discriminant(2) (n_bnd=64, n_holes=0, verts=71, tris=72, filled=1)
+[2027-01-02T12:19:06Z WARN  draper_mesh::parametric_domain] [fbrep31359_f6_Cylinder] region-drop rescue: two-chain monotone strip accepted (30 non-rim bnd edges → 0, rim edges 109 → 112, 119 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:06Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 87→93 dist=0.044374
+[2027-01-02T12:19:06Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/234 boundary edges for surface Discriminant(2) (n_bnd=234, n_holes=0, verts=250, tris=257, filled=1)
+[2027-01-02T12:19:06Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 50→0 dist=0.020023
+[2027-01-02T12:19:06Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/64 boundary edges for surface Discriminant(2) (n_bnd=64, n_holes=0, verts=89, tris=86, filled=0)
+[2027-01-02T12:19:06Z WARN  draper_mesh::parametric_domain] [fbrep31359_f10_Cylinder] region-drop rescue: two-chain monotone strip accepted (19 non-rim bnd edges → 0, rim edges 114 → 116, 124 → 114 tris, interior Steiners dropped)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=1026.4, v_range=1.0)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:06Z WARN  draper_step::converter] RIBBON_CHAIN drift gate: face 14544 p90=3.39e-6 > 3×median=4.16e-7 (616 pts) — recomputing 11 edges with independent projection
+[2027-01-02T12:19:06Z WARN  draper_step::converter] NURBS UV (converter): 50/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 40/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 43/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 46/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 46/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 56/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 36/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 43/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 56/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 45/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] NURBS UV (converter): 34/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] [fbrep31359_f13_Nurbs(deg=3/1, cps=105x2)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 47 non-rim bnd edges, CDT re-route did not improve (ring edges 604 → 603, extra bnd 47 → 10, overlap 0.131110 → 0.000001) — keeping legacy spike-chain result
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 425→2 dist=0.010058
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/605 boundary edges for surface Discriminant(7) (n_bnd=605, n_holes=0, verts=645, tris=645, filled=0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 645 verts (313 new, 332 reused), 645 tris — 0 degenerate, 0 same-face dup skipped, 8 cross-face dup skipped
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP #31359 face #13 (STEP #14544, Nurbs(deg=3/1, cps=105x2)): 8 of 645 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 106→1 dist=0.010519
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/234 boundary edges for surface Discriminant(2) (n_bnd=234, n_holes=0, verts=251, tris=251, filled=0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 275 verts (51 new, 224 reused), 299 tris — 0 degenerate, 0 same-face dup skipped, 1 cross-face dup skipped
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP #31359 face #15 (STEP #14547, Cone): 1 of 299 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] [fbrep31359_f27_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 15 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 15 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] [fbrep31359_f28_Cone] unused-ring-vertex/region-drop rescue: 20 ring verts unused, 6 non-rim bnd edges — re-routing through per-face CDT (ring edges 99 → 120, extra bnd 6 → 0, 103 → 124 tris, emission folds 0 → 0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] [fbrep31359_f29_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 15 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 15 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] [fbrep31359_f30_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 17 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 17 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] [fbrep31359_f33_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 15 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 15 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] [fbrep31359_f38_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 15 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 15 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5307
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5310
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5313
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5337
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5340
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5331
+[2027-01-02T12:19:07Z WARN  draper_step::converter] surface_to_mesh_cached: 6 edges without step_id (bypassing edge cache)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] [fbrep31359_f39_Cylinder] unused-ring-vertex/region-drop rescue: 1 ring verts unused, 13 non-rim bnd edges — re-routing through per-face CDT (ring edges 253 → 256, extra bnd 13 → 2, 256 → 256 tris, emission folds 0 → 0)
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 212→254 dist=0.000000
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 254→255 dist=0.007809
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 255→256 dist=0.000000
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 224→257 dist=0.000000
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 118→119 dist=0.000000
+[2027-01-02T12:19:07Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 7/257 boundary edges for surface Discriminant(1) (n_bnd=257, n_holes=0, verts=258, tris=252, filled=0)
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5319
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5358
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5361
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5364
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5325
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#5328
+[2027-01-02T12:19:07Z WARN  draper_step::converter] surface_to_mesh_cached: 6 edges without step_id (bypassing edge cache)
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 435 boundary vertices (tol=0.0002mm) — welding
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] WELD: 52 short boundary edges, 435 boundary vertices (tol=0.0190mm) — welding
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] WELD PASS 1: 52 short edges processed, 11 welded, 75 skipped (same-face), 35 skipped (no candidate)
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] WELD: PASS 3 (seam-specific) welded 110 boundary vertices (tol=0.018950)
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] WELD: 121 vertices welded
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] WELD: removed 12 degenerate + 0 same-face duplicate triangles after welding (kept 0 cross-face duplicates)
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] weld_aggressive welded 4.96% of vertices (2439→2318) — this indicates excessive boundary edges from boolean/triangulation. Consider applying B/C-stage fixes more thoroughly.
+[2027-01-02T12:19:07Z ERROR draper_step::converter] BUG: BREP #31359 detailed not watertight: 335 boundary edges (4.86%), 18 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Dedup stats: 4472 face vertices → 2324 unique (2148 shared), dedup_rate=48.0%, exact_hits=3932, tolerance_hits=134, misses=2439
+[2027-01-02T12:19:07Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-02T12:19:07Z WARN  draper_mesh::watertight] Vertex near-miss diagnostic: 18 boundary vertex pairs from different faces are close but not bit-identical (max_dist=3.84e-3, tol=3.92e-5)
+[2027-01-02T12:19:07Z ERROR draper_step::converter] Edge consistency: 6555/6597 consistent, 42 inconsistent (0.64%), max_dist=3.84e-3
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (450, 450), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (450, 451), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (448, 448), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (448, 449), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (446, 446), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (446, 447), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (444, 444), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (444, 445), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (441, 441), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:07Z ERROR draper_step::converter]   Inconsistent edge: vertices (441, 443), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:07Z WARN  draper_step::converter] BREP #31359 detailed: NOT watertight — 335 boundary edges, 18 non-manifold edges, χ=-77
+[2027-01-02T12:19:08Z WARN  draper_topology::healing] healing: 4 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] ⚠️ BREP #31359 HEALING: surface types changed! pre=42 post=40
+[2027-01-02T12:19:08Z WARN  draper_step::converter] ⚠️ BREP #31359 HEALING: edge count changed! pre=210 post=206
+[2027-01-02T12:19:08Z WARN  draper_step::converter] BREP #31359 healing changed face count: 42 → 40
+[2027-01-02T12:19:08Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27042, 27047) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27053, 27152) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27067, 27133) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27069, 27121) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27092, 27136) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27115, 27145) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] BREP #31359: skipped 2 step_ids at vertex_pair (27129, 27141) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:08Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 45→1 dist=0.014038
+[2027-01-02T12:19:08Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/66 boundary edges for surface Discriminant(2) (n_bnd=66, n_holes=0, verts=73, tris=74, filled=1)
+[2027-01-02T12:19:08Z WARN  draper_mesh::parametric_domain] [fbrep31359_f6_Cylinder] region-drop rescue: two-chain monotone strip accepted (30 non-rim bnd edges → 0, rim edges 109 → 112, 119 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:08Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 90→1 dist=0.044374
+[2027-01-02T12:19:08Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/236 boundary edges for surface Discriminant(2) (n_bnd=236, n_holes=0, verts=252, tris=259, filled=1)
+[2027-01-02T12:19:08Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 50→0 dist=0.020023
+[2027-01-02T12:19:08Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/66 boundary edges for surface Discriminant(2) (n_bnd=66, n_holes=0, verts=91, tris=88, filled=0)
+[2027-01-02T12:19:08Z WARN  draper_mesh::parametric_domain] [fbrep31359_f10_Cylinder] region-drop rescue: two-chain monotone strip accepted (19 non-rim bnd edges → 0, rim edges 114 → 116, 124 → 114 tris, interior Steiners dropped)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] NURBS UV (converter): 1/111 projections failed (u_range=1026.4, v_range=1.0)
+[2027-01-02T12:19:08Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=224.9, v_range=1.0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31359_f13_Nurbs(deg=3/1, cps=105x2)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 47 non-rim bnd edges, CDT re-route did not improve (ring edges 659 → 658, extra bnd 47 → 10, overlap 0.131110 → 0.000001) — keeping legacy spike-chain result
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 425→2 dist=0.010058
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/660 boundary edges for surface Discriminant(7) (n_bnd=660, n_holes=0, verts=700, tris=700, filled=0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 700 verts (313 new, 387 reused), 700 tris — 0 degenerate, 0 same-face dup skipped, 8 cross-face dup skipped
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31359 face #13 (STEP #14544, Nurbs(deg=3/1, cps=105x2)): 8 of 700 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 128→1 dist=0.010519
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 1/236 boundary edges for surface Discriminant(2) (n_bnd=236, n_holes=0, verts=253, tris=251, filled=0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 285 verts (61 new, 224 reused), 314 tris — 0 degenerate, 0 same-face dup skipped, 1 cross-face dup skipped
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31359 face #15 (STEP #14547, Cone): 1 of 314 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31359_f27_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 15 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 15 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31359_f28_Cone] unused-ring-vertex/region-drop rescue: 20 ring verts unused, 6 non-rim bnd edges — re-routing through per-face CDT (ring edges 99 → 120, extra bnd 6 → 0, 103 → 124 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31359_f29_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 15 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 15 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31359_f30_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 17 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 17 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31359_f33_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 15 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 15 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31359_f38_Cone] unused-ring-vertex/region-drop rescue: 32 ring verts unused, 15 non-rim bnd edges — re-routing through per-face CDT (ring edges 86 → 120, extra bnd 15 → 0, 95 → 136 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8604
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8607
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8610
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8634
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8637
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8628
+[2027-01-02T12:19:09Z WARN  draper_step::converter] surface_to_mesh_cached: 6 edges without step_id (bypassing edge cache)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31359_f39_Cylinder] unused-ring-vertex/region-drop rescue: 1 ring verts unused, 13 non-rim bnd edges — re-routing through per-face CDT (ring edges 253 → 256, extra bnd 13 → 2, 256 → 256 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 213→254 dist=0.000000
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 254→255 dist=0.007809
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 255→256 dist=0.000000
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 225→257 dist=0.000000
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 119→120 dist=0.000000
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 7/257 boundary edges for surface Discriminant(1) (n_bnd=257, n_holes=0, verts=258, tris=252, filled=0)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8616
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8655
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8658
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8661
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8622
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP face: edge has step_id=0 (no cache), surface=Discriminant(1), edge_id=#8625
+[2027-01-02T12:19:09Z WARN  draper_step::converter] surface_to_mesh_cached: 6 edges without step_id (bypassing edge cache)
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 433 boundary vertices (tol=0.0002mm) — welding
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] WELD: 49 short boundary edges, 433 boundary vertices (tol=0.0190mm) — welding
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] WELD PASS 1: 49 short edges processed, 11 welded, 71 skipped (same-face), 32 skipped (no candidate)
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] WELD: PASS 3 (seam-specific) welded 110 boundary vertices (tol=0.018950)
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] WELD: 121 vertices welded
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] WELD: removed 12 degenerate + 0 same-face duplicate triangles after welding (kept 0 cross-face duplicates)
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] weld_aggressive welded 4.66% of vertices (2594→2473) — this indicates excessive boundary edges from boolean/triangulation. Consider applying B/C-stage fixes more thoroughly.
+[2027-01-02T12:19:09Z ERROR draper_step::converter] BUG: BREP #31359 detailed not watertight: 310 boundary edges (4.22%), 18 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Dedup stats: 4765 face vertices → 2477 unique (2288 shared), dedup_rate=48.0%, exact_hits=4200, tolerance_hits=142, misses=2594
+[2027-01-02T12:19:09Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-02T12:19:09Z WARN  draper_mesh::watertight] Vertex near-miss diagnostic: 26 boundary vertex pairs from different faces are close but not bit-identical (max_dist=3.83e-3, tol=3.92e-5)
+[2027-01-02T12:19:09Z ERROR draper_step::converter] Edge consistency: 7034/7078 consistent, 44 inconsistent (0.62%), max_dist=3.84e-3
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (464, 464), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (464, 465), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (462, 462), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (462, 463), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (460, 460), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (460, 461), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (458, 458), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (458, 459), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (456, 456), dist=2.43e-3, faces=[7, 13]
+[2027-01-02T12:19:09Z ERROR draper_step::converter]   Inconsistent edge: vertices (456, 457), dist=2.43e-3, faces=[13, 7]
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31359 detailed: NOT watertight — 310 boundary edges, 18 non-manifold edges, χ=-67
+[2027-01-02T12:19:09Z WARN  draper_topology::healing] healing: 6 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31355: skipped 2 step_ids at vertex_pair (27658, 27659) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31355: skipped 2 step_ids at vertex_pair (27660, 27661) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31355: skipped 2 step_ids at vertex_pair (27662, 27663) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31355: skipped 2 step_ids at vertex_pair (27664, 27665) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31355: skipped 2 step_ids at vertex_pair (27666, 27667) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31355: skipped 2 step_ids at vertex_pair (27668, 27669) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31355: skipped 2 step_ids at vertex_pair (27670, 27671) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31355_f1_Cone] unused-ring-vertex/region-drop rescue: 5 ring verts unused, 22 non-rim bnd edges — re-routing through per-face CDT (ring edges 6 → 13, extra bnd 22 → 0, 24 → 71 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31355_f11_Cone] unused-ring-vertex/region-drop rescue: 8 ring verts unused, 24 non-rim bnd edges — re-routing through per-face CDT (ring edges 2 → 13, extra bnd 24 → 0, 20 → 71 tris, emission folds 0 → 0)
+[2027-01-02T12:19:09Z WARN  draper_topology::healing] healing: 79 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27781, 27782) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27783, 27784) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27785, 27786) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27787, 27788) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27789, 27790) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27791, 27792) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27793, 27794) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27795, 27796) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27797, 27798) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27799, 27800) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27801, 27802) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27803, 27804) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27805, 27806) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27807, 27808) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27809, 27810) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27811, 27812) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27813, 27814) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27815, 27816) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27817, 27818) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27819, 27820) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27822, 27823) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27824, 27825) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27826, 27827) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27828, 27829) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27833, 27834) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27840, 27841) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27842, 27843) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27844, 27845) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27846, 27847) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27848, 27849) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27850, 27851) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27852, 27853) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27854, 27855) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] BREP #31361: skipped 2 step_ids at vertex_pair (27856, 27857) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:09Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=85, u=[0.0000,6.2832] (range=6.2832), v=[1.6921,3.1416] (range=1.4495), wrap_u=true, wrap_v=false
+[2027-01-02T12:19:09Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=false, u=[0.0000,6.2832], v=[1.6921,3.1416], 85 bnd pts, 0 holes
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31361_f2_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 1 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 84 → 85, 612 → 221 tris, 69 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:09Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=50, u=[0.0000,6.1261] (range=6.1261), v=[3.1416,4.7124] (range=1.5708), wrap_u=true, wrap_v=false
+[2027-01-02T12:19:09Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=false, u=[0.0000,6.1261], v=[3.1416,4.7124], 50 bnd pts, 0 holes
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31361_f3_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 49 → 50, 577 → 86 tris, 19 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:09Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=46, u=[0.0000,6.1087] (range=6.1087), v=[0.2927,5.9904] (range=5.6977), wrap_u=true, wrap_v=false
+[2027-01-02T12:19:09Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=false, u=[0.0000,6.1087], v=[0.2927,5.9904], 46 bnd pts, 0 holes
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31361_f4_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 533 → 0, rim edges 45 → 46, 572 → 324 tris, 140 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:09Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=46, u=[0.0000,6.1087] (range=6.1087), v=[0.2927,5.9904] (range=5.6977), wrap_u=true, wrap_v=false
+[2027-01-02T12:19:09Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=false, u=[0.0000,6.1087], v=[0.2927,5.9904], 46 bnd pts, 0 holes
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31361_f7_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 45 → 46, 573 → 324 tris, 140 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31361_f9_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 66 → 0, rim edges 131 → 136, 188 → 134 tris, interior Steiners dropped)
+[2027-01-02T12:19:09Z WARN  draper_step::converter] EARCUTR_DIAG: outer=48pts, holes=9 (144 total hole pts), total_tris=208, degenerate=0, forward=true
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   outer uv bbox: [0.4500,9.4500] x [0.4500,9.4500]
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 0 uv bbox: [1.1105,1.8605] x [3.1493,3.8805] (14 pts)
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 1 uv bbox: [2.9500,6.9500] x [2.9500,6.9500] (32 pts)
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 2 uv bbox: [3.1399,3.8899] x [1.1199,1.8510] (14 pts)
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 3 uv bbox: [6.0195,6.7507] x [1.1105,1.8605] (14 pts)
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 4 uv bbox: [8.0490,8.7801] x [3.1399,3.8899] (14 pts)
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 5 uv bbox: [8.0395,8.7895] x [6.0195,6.7507] (14 pts)
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 6 uv bbox: [6.0101,6.7601] x [8.0490,8.7801] (14 pts)
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 7 uv bbox: [3.1399,3.8899] x [8.0490,8.7801] (14 pts)
+[2027-01-02T12:19:09Z WARN  draper_step::converter]   hole 8 uv bbox: [1.1199,1.8510] x [6.0101,6.7601] (14 pts)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31361_f24_Nurbs(deg=2/2, cps=7x5)] SAIL_BAND rescue: 4-sided patch lattice accepted (non-rim bnd edges 472 → 0, rim edges 71 → 73, 281 → 119 tris, 24 analytic pts, interior Steiners dropped)
+[2027-01-02T12:19:09Z WARN  draper_mesh::parametric_domain] [fbrep31361_f35_Nurbs(deg=2/2, cps=5x5)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 452 → 0, rim edges 119 → 120, 319 → 234 tris, 58 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f37_Nurbs(deg=2/2, cps=5x5)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 448 → 0, rim edges 119 → 120, 344 → 234 tris, 58 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_step::converter] EARCUTR_DIAG: outer=48pts, holes=9 (152 total hole pts), total_tris=216, degenerate=0, forward=false
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   outer uv bbox: [0.4500,9.4500] x [0.4500,9.4500]
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 0 uv bbox: [1.8875,8.0125] x [1.8875,8.0125] (40 pts)
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 1 uv bbox: [1.1105,1.8605] x [6.0195,6.7507] (14 pts)
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 2 uv bbox: [1.1199,1.8510] x [3.1399,3.8899] (14 pts)
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 3 uv bbox: [3.1399,3.8899] x [1.1199,1.8510] (14 pts)
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 4 uv bbox: [6.0101,6.7601] x [1.1199,1.8510] (14 pts)
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 5 uv bbox: [8.0395,8.7895] x [3.1493,3.8805] (14 pts)
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 6 uv bbox: [8.0490,8.7801] x [6.0101,6.7601] (14 pts)
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 7 uv bbox: [6.0195,6.7507] x [8.0395,8.7895] (14 pts)
+[2027-01-02T12:19:10Z WARN  draper_step::converter]   hole 8 uv bbox: [3.1399,3.8899] x [8.0490,8.7801] (14 pts)
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f42_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 337 non-rim bnd edges — re-routing through per-face CDT (ring edges 66 → 67, extra bnd 337 → 0, 349 → 181 tris, emission folds 0 → 0)
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f43_Nurbs(deg=3/3, cps=16x12)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 411 → 0, rim edges 169 → 170, 372 → 1320 tris, 576 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 746 verts (573 new, 173 reused), 1320 tris — 14 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:10Z WARN  draper_step::converter] BREP #31361 face #43 (STEP #14596, Nurbs(deg=3/3, cps=16x12)): 14 of 1320 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:10Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=25, u=[2.9261,3.3571] (range=0.4310), v=[3.1416,4.7124] (range=1.5708), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f44_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 24 → 25, 552 → 41 tris, 9 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f45_Nurbs(deg=3/3, cps=16x16)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 413 → 0, rim edges 169 → 170, 366 → 1316 tris, 574 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 744 verts (528 new, 216 reused), 1316 tris — 310 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:10Z WARN  draper_step::converter] BREP #31361 face #45 (STEP #14598, Nurbs(deg=3/3, cps=16x16)): 310 of 1316 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f46_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 294 non-rim bnd edges — re-routing through per-face CDT (ring edges 66 → 67, extra bnd 294 → 0, 310 → 177 tris, emission folds 0 → 0)
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f50_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 68 → 0, rim edges 65 → 136, 119 → 134 tris, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=46, u=[0.0000,3.1416] (range=3.1416), v=[0.2927,5.9904] (range=5.6977), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f52_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 528 → 0, rim edges 45 → 46, 579 → 324 tris, 140 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f54_Nurbs(deg=2/3, cps=3x34)] SAIL_BAND rescue: 4-sided patch lattice accepted (non-rim bnd edges 452 → 0, rim edges 118 → 120, 344 → 238 tris, 60 analytic pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f55_Nurbs(deg=2/3, cps=3x21)] SAIL_BAND rescue: 4-sided patch lattice accepted (non-rim bnd edges 445 → 0, rim edges 119 → 120, 336 → 238 tris, 60 analytic pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=46, u=[0.0000,3.1416] (range=3.1416), v=[0.2927,5.9904] (range=5.6977), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f58_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 531 → 0, rim edges 45 → 46, 572 → 324 tris, 140 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=50, u=[0.0000,3.1416] (range=3.1416), v=[3.1416,4.7124] (range=1.5708), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f59_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 49 → 50, 577 → 86 tris, 19 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:10Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=85, u=[0.0000,6.2832] (range=6.2832), v=[1.6920,3.1416] (range=1.4496), wrap_u=true, wrap_v=false
+[2027-01-02T12:19:10Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=false, u=[0.0000,6.2832], v=[1.6920,3.1416], 85 bnd pts, 0 holes
+[2027-01-02T12:19:10Z WARN  draper_mesh::parametric_domain] [fbrep31361_f60_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 3 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 84 → 85, 612 → 229 tris, 73 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_topology::healing] healing: 39 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977: skipped 2 step_ids at vertex_pair (26926, 26927) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977: skipped 2 step_ids at vertex_pair (26934, 26935) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977: skipped 2 step_ids at vertex_pair (26940, 26941) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977: skipped 2 step_ids at vertex_pair (26942, 26943) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=140, u=[0.0000,6.2546] (range=6.2546), v=[3.1416,4.3785] (range=1.2369), wrap_u=true, wrap_v=false
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=false, u=[0.0000,6.2546], v=[3.1416,4.3785], 140 bnd pts, 0 holes
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f2_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 3 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 139 → 140, 667 → 390 tris, 126 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 266 verts (260 new, 6 reused), 390 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #2 (STEP #14468, Torus): 8 of 390 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=157, u=[0.0000,6.2832] (range=6.2832), v=[0.3050,6.2832] (range=5.9781), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.3050,6.2832], 157 bnd pts, 0 holes
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f3_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 156 → 157, 684 → 1315 tris, 580 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f4_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 26 non-rim bnd edges — re-routing through per-face CDT (ring edges 60 → 61, extra bnd 26 → 0, 82 → 97 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f5_Cylinder] region-drop rescue: two-chain monotone strip accepted (20 non-rim bnd edges → 0, rim edges 131 → 132, 149 → 130 tris, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=376, u=[0.0000,6.2832] (range=6.2832), v=[0.0000,6.2795] (range=6.2795), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.0000,6.2795], 376 bnd pts, 0 holes
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f6_Torus] unused-ring-vertex/region-drop rescue: 2 ring verts unused, 434 non-rim bnd edges — re-routing through per-face CDT (ring edges 371 → 376, extra bnd 434 → 0, 793 → 950 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=185, u=[0.0000,6.2832] (range=6.2832), v=[0.0000,6.2803] (range=6.2803), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.0000,6.2803], 185 bnd pts, 0 holes
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f7_Torus] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 486 non-rim bnd edges — re-routing through per-face CDT (ring edges 184 → 185, extra bnd 486 → 0, 668 → 683 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f8_Cylinder] unused-ring-vertex/region-drop rescue: 98 ring verts unused, 90 non-rim bnd edges — re-routing through per-face CDT (ring edges 157 → 261, extra bnd 90 → 0, 231 → 341 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f11_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 456 → 0, rim edges 119 → 120, 341 → 126 tris, 4 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f12_Nurbs(deg=2/3, cps=3x7)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 447 → 0, rim edges 69 → 120, 276 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 128 verts (63 new, 65 reused), 134 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #12 (STEP #14478, Nurbs(deg=2/3, cps=3x7)): 8 of 134 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=239, u=[3.1416,4.5110] (range=1.3694), v=[0.0000,6.2803] (range=6.2803), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:12Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[3.1416,4.5110], v=[0.0000,6.2803], 239 bnd pts, 0 holes
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f14_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 476 → 0, rim edges 238 → 239, 712 → 1061 tris, 412 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f15_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 805 non-rim bnd edges — re-routing through per-face CDT (ring edges 66 → 67, extra bnd 805 → 0, 737 → 413 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f16_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 770 non-rim bnd edges — re-routing through per-face CDT (ring edges 66 → 67, extra bnd 770 → 0, 712 → 289 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f18_Nurbs(deg=2/3, cps=3x7)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 444 → 0, rim edges 119 → 120, 345 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 128 verts (63 new, 65 reused), 134 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #18 (STEP #14484, Nurbs(deg=2/3, cps=3x7)): 8 of 134 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f19_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 443 → 0, rim edges 119 → 120, 339 → 126 tris, 4 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f21_Cylinder] region-drop rescue: two-chain monotone strip accepted (127 non-rim bnd edges → 0, rim edges 111 → 112, 213 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f23_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 451 → 0, rim edges 119 → 120, 330 → 136 tris, 9 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f23_Nurbs(deg=2/3, cps=3x4)] NURBS NEEDLE-COMB retry: band-strip result kept 8 sub-tol rim needles — swapping to per-face CDT (needles 8 → 0, ring 120 → 120, extra bnd 0 → 0, folds 0 → 0, overlap 0.000001 → 0.000000, 136 → 856 tris)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f24_Nurbs(deg=2/3, cps=3x7)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 448 → 0, rim edges 118 → 120, 338 → 142 tris, 12 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f24_Nurbs(deg=2/3, cps=3x7)] NURBS NEEDLE-COMB retry: band-strip result kept 1 sub-tol rim needles — swapping to per-face CDT (needles 1 → 0, ring 120 → 120, extra bnd 0 → 0, folds 0 → 0, overlap 0.000003 → 0.000000, 142 → 856 tris)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f25_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 447 → 0, rim edges 119 → 120, 328 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 128 verts (63 new, 65 reused), 134 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #25 (STEP #14491, Nurbs(deg=2/3, cps=3x4)): 8 of 134 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f27_Nurbs(deg=3/2, cps=6x3)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 53 non-rim bnd edges — re-routing through per-face CDT (ring edges 171 → 172, extra bnd 53 → 0, 222 → 216 tris [NURBS NEEDLE-COMB], emission folds 0 → 11)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 195 verts (84 new, 111 reused), 216 tris — 0 degenerate, 0 same-face dup skipped, 1 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #27 (STEP #14493, Nurbs(deg=3/2, cps=6x3)): 1 of 216 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] proactive_split_at_midpoint_u: 5 crossings (expected 2), using first pair
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f28_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 22 non-rim bnd edges — re-routing through per-face CDT (ring edges 2 → 3, extra bnd 22 → 0, 18 → 33 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] proactive_split_at_midpoint_u: 6 crossings (expected 2), using first pair
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f28_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 19 non-rim bnd edges — re-routing through per-face CDT (ring edges 2 → 3, extra bnd 19 → 0, 17 → 1 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 0→1 dist=0.067211
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 1→0 dist=0.067211
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 2/3 boundary edges for surface Discriminant(1) (n_bnd=3, n_holes=0, verts=2, tris=0, filled=0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] proactive_split_at_midpoint_u: 7 crossings (expected 2), using first pair
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: seam-split recursion depth 3 exceeded — falling back to non-split path
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f28_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 16 non-rim bnd edges — re-routing through per-face CDT (ring edges 2 → 3, extra bnd 16 → 0, 14 → 9 tris, emission folds 0 → 0)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: seam-split recursion depth 3 exceeded — falling back to non-split path
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f28_Cylinder] CYL_RULED_BAND rescue: ruled band between cached rim chains accepted (non-rim bnd edges 197 → 0, rim edges 334 → 336, 513 → 334 tris, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f29_Nurbs(deg=2/3, cps=3x6)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 248 → 0, rim edges 169 → 170, 310 → 386 tris, 109 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 279 verts (113 new, 166 reused), 386 tris — 100 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #29 (STEP #14495, Nurbs(deg=2/3, cps=3x6)): 100 of 386 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:12Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8605404316897562, y: -1.8334088748856807, z: 0.5134439897394518 }, error=1.01e-4, brute_force_error=1.01e-4
+[2027-01-02T12:19:12Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8757910948028353, y: -1.7939417575568797, z: 0.506051465382928 }, error=1.08e-4, brute_force_error=1.08e-4
+[2027-01-02T12:19:12Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8765823611906214, y: -1.791877532205568, z: 0.5057569582140999 }, error=1.04e-4, brute_force_error=1.04e-4
+[2027-01-02T12:19:12Z WARN  draper_step::converter] NURBS UV (converter): 15/56 projections failed (u_range=1.0, v_range=24.9)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f30_Nurbs(deg=2/3, cps=4x7)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 424 non-rim bnd edges — re-routing through per-face CDT (ring edges 276 → 277, extra bnd 424 → 2, 487 → 348 tris [NURBS NEEDLE-COMB], emission folds 0 → 0)
+[2027-01-02T12:19:12Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.877060687201265, y: -1.7907038172575405, z: -0.5055828704744858 }, error=1.18e-4, brute_force_error=1.18e-4
+[2027-01-02T12:19:12Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8679854246225958, y: -1.8142543925613595, z: -0.509406836401121 }, error=1.45e-4, brute_force_error=1.45e-4
+[2027-01-02T12:19:12Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.86423604346934, y: -1.8239204905249125, z: -0.5113284565836089 }, error=1.34e-4, brute_force_error=1.34e-4
+[2027-01-02T12:19:12Z WARN  draper_step::converter] NURBS UV (converter): 18/56 projections failed (u_range=1.0, v_range=25.1)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f34_Nurbs(deg=2/3, cps=4x10)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 419 → 0, rim edges 248 → 249, 469 → 1257 tris, 505 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 754 verts (672 new, 82 reused), 1257 tris — 40 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #34 (STEP #14500, Nurbs(deg=2/3, cps=4x10)): 40 of 1257 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f35_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 459 → 0, rim edges 70 → 120, 287 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 128 verts (63 new, 65 reused), 134 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #35 (STEP #14501, Nurbs(deg=2/3, cps=3x4)): 8 of 134 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f36_Nurbs(deg=2/3, cps=3x12)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 444 → 0, rim edges 68 → 120, 286 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::parametric_domain] [fbrep27977_f37_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 451 → 0, rim edges 119 → 120, 330 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:12Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 128 verts (58 new, 70 reused), 134 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:12Z WARN  draper_step::converter] BREP #27977 face #37 (STEP #14503, Nurbs(deg=2/3, cps=3x4)): 8 of 134 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f38_Nurbs(deg=2/3, cps=3x6)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 250 → 0, rim edges 169 → 170, 305 → 394 tris, 113 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f38_Nurbs(deg=2/3, cps=3x6)] NURBS NEEDLE-COMB retry: band-strip result kept 13 sub-tol rim needles — swapping to per-face CDT (needles 13 → 0, ring 170 → 170, extra bnd 0 → 0, folds 0 → 0, overlap 0.000000 → 0.000000, 394 → 428 tris)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f40_Cylinder] region-drop rescue: two-chain monotone strip accepted (130 non-rim bnd edges → 0, rim edges 111 → 112, 215 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f42_Cylinder] region-drop rescue: two-chain monotone strip accepted (186 non-rim bnd edges → 0, rim edges 111 → 112, 263 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=534, u=[0.2261,0.8358] (range=0.6097), v=[0.0000,6.2584] (range=6.2584), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:13Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[0.2261,0.8358], v=[0.0000,6.2584], 534 bnd pts, 0 holes
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f44_Torus] unused-ring-vertex/region-drop rescue: 68 ring verts unused, 454 non-rim bnd edges — re-routing through per-face CDT (ring edges 464 → 534, extra bnd 454 → 0, 884 → 984 tris, emission folds 0 → 0)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f45_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 456 → 0, rim edges 119 → 120, 337 → 204 tris, 43 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f45_Nurbs(deg=2/3, cps=3x4)] NURBS NEEDLE-COMB retry: band-strip result kept 3 sub-tol rim needles — swapping to per-face CDT (needles 3 → 0, ring 120 → 120, extra bnd 0 → 0, folds 0 → 0, overlap 0.000095 → 0.000000, 204 → 856 tris)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f46_Nurbs(deg=3/3, cps=11x12)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 448 → 0, rim edges 169 → 170, 367 → 1684 tris, 758 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 928 verts (684 new, 244 reused), 1684 tris — 256 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:13Z WARN  draper_step::converter] BREP #27977 face #46 (STEP #14512, Nurbs(deg=3/3, cps=11x12)): 256 of 1684 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f50_Cylinder] region-drop rescue: two-chain monotone strip accepted (64 non-rim bnd edges → 0, rim edges 131 → 132, 193 → 130 tris, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: 100% boundary points degenerate (87/87) but only 0 non-degenerate ring points — fan impossible, falling through to CDT
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f51_Nurbs(deg=2/2, cps=3x5)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 0 non-rim bnd edges — re-routing through per-face CDT (ring edges 87 → 87, extra bnd 0 → 0, 85 → 85 tris [NURBS NEEDLE-COMB], emission folds 0 → 0)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f52_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 455 → 0, rim edges 119 → 120, 328 → 182 tris, 32 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f52_Nurbs(deg=2/3, cps=3x4)] NURBS NEEDLE-COMB retry: band-strip result kept 13 sub-tol rim needles — swapping to per-face CDT (needles 13 → 0, ring 120 → 120, extra bnd 0 → 0, folds 0 → 0, overlap 0.000088 → 0.000000, 182 → 856 tris)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f53_Nurbs(deg=3/3, cps=11x12)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 445 → 0, rim edges 223 → 225, 426 → 2803 tris, 1290 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 1515 verts (1072 new, 443 reused), 2803 tris — 544 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:13Z WARN  draper_step::converter] BREP #27977 face #53 (STEP #14519, Nurbs(deg=3/3, cps=11x12)): 544 of 2803 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:13Z WARN  draper_mesh::parametric_domain] [fbrep27977_f54_Nurbs(deg=2/3, cps=3x22)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 55 → 0, rim edges 119 → 120, 162 → 376 tris, 129 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:13Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 249 verts (120 new, 129 reused), 376 tris — 146 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:13Z WARN  draper_step::converter] BREP #27977 face #54 (STEP #14520, Nurbs(deg=2/3, cps=3x22)): 146 of 376 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f55_Cylinder] region-drop rescue: two-chain monotone strip accepted (184 non-rim bnd edges → 0, rim edges 111 → 112, 263 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f56_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 46 → 0, rim edges 138 → 175, 176 → 189 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 183 verts (67 new, 116 reused), 189 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:14Z WARN  draper_step::converter] BREP #27977 face #56 (STEP #14522, Nurbs(deg=2/3, cps=3x4)): 8 of 189 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f57_Nurbs(deg=2/3, cps=3x19)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 46 non-rim bnd edges — re-routing through per-face CDT (ring edges 119 → 120, extra bnd 46 → 6, 159 → 286 tris, emission folds 0 → 0)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f58_Nurbs(deg=2/3, cps=3x12)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 48 → 0, rim edges 137 → 175, 171 → 301 tris, 64 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 239 verts (86 new, 153 reused), 301 tris — 64 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:14Z WARN  draper_step::converter] BREP #27977 face #58 (STEP #14524, Nurbs(deg=2/3, cps=3x12)): 64 of 301 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f59_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 449 → 0, rim edges 169 → 170, 376 → 284 tris, 58 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f60_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 18 non-rim bnd edges — re-routing through per-face CDT (ring edges 60 → 61, extra bnd 18 → 0, 72 → 95 tris, emission folds 0 → 0)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f61_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 461 → 0, rim edges 169 → 170, 374 → 284 tris, 58 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f62_Nurbs(deg=2/3, cps=3x5)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 457 → 0, rim edges 124 → 175, 339 → 275 tris, 51 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 226 verts (4 new, 222 reused), 275 tris — 94 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:14Z WARN  draper_step::converter] BREP #27977 face #62 (STEP #14528, Nurbs(deg=2/3, cps=3x5)): 94 of 275 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f63_Nurbs(deg=2/3, cps=3x20)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 453 → 0, rim edges 132 → 230, 343 → 476 tris, 124 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f64_Nurbs(deg=2/3, cps=3x34)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 464 → 0, rim edges 229 → 230, 441 → 476 tris, 124 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=250, u=[0.0000,6.2832] (range=6.2832), v=[0.3050,6.2832] (range=5.9781), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:14Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.3050,6.2832], 250 bnd pts, 0 holes
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f65_Torus] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 288 non-rim bnd edges — re-routing through per-face CDT (ring edges 249 → 250, extra bnd 288 → 0, 531 → 622 tris, emission folds 0 → 0)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f66_Nurbs(deg=2/3, cps=3x10)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 49 → 0, rim edges 93 → 120, 140 → 198 tris, 40 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 160 verts (20 new, 140 reused), 198 tris — 40 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:14Z WARN  draper_step::converter] BREP #27977 face #66 (STEP #14532, Nurbs(deg=2/3, cps=3x10)): 40 of 198 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:14Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=140, u=[0.0000,3.1416] (range=3.1416), v=[3.1416,4.3783] (range=1.2367), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f68_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 1 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 139 → 140, 667 → 392 tris, 127 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 267 verts (122 new, 145 reused), 392 tris — 10 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:14Z WARN  draper_step::converter] BREP #27977 face #68 (STEP #14534, Torus): 10 of 392 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f70_Nurbs(deg=3/2, cps=6x3)] LUNE_FILLET_BAND rescue: off-wall ladder grid accepted (non-rim bnd edges 41 → 0, rim edges 114 → 115, 143 → 807 tris, 347 column/level pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::parametric_domain] [fbrep27977_f71_Nurbs(deg=3/2, cps=6x7)] SAIL_BAND rescue: 4-sided patch lattice accepted (non-rim bnd edges 49 → 0, rim edges 242 → 243, 289 → 697 tris, 228 analytic pts, interior Steiners dropped)
+[2027-01-02T12:19:14Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 12 boundary vertices (tol=0.0002mm) — welding
+[2027-01-02T12:19:14Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:14Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:16Z ERROR draper_step::converter] BUG: BREP #27977 detailed not watertight: 123 boundary edges (0.32%), 6 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Dedup stats: 18585 face vertices → 12888 unique (5697 shared), dedup_rate=30.7%, exact_hits=10066, tolerance_hits=1101, misses=12870
+[2027-01-02T12:19:16Z WARN  draper_mesh::watertight] Vertex near-miss diagnostic: 30 boundary vertex pairs from different faces are close but not bit-identical (max_dist=3.86e-3, tol=3.92e-5)
+[2027-01-02T12:19:16Z ERROR draper_step::converter] Edge consistency: 38512/38557 consistent, 45 inconsistent (0.12%), max_dist=3.86e-3
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 2064), dist=3.16e-3, faces=[29, 28]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 5525), dist=3.06e-3, faces=[29, 28]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 5524), dist=2.97e-3, faces=[29, 28]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 5523), dist=2.89e-3, faces=[29, 28]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 5522), dist=2.82e-3, faces=[29, 28]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 2064), dist=2.81e-3, faces=[7, 28]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 5521), dist=2.76e-3, faces=[29, 28]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 2064), dist=2.50e-3, faces=[7, 29]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 2062), dist=1.44e-3, faces=[29, 7]
+[2027-01-02T12:19:16Z ERROR draper_step::converter]   Inconsistent edge: vertices (2062, 2063), dist=1.44e-3, faces=[7, 29]
+[2027-01-02T12:19:16Z WARN  draper_step::converter] BREP #27977 detailed: NOT watertight — 123 boundary edges, 6 non-manifold edges, χ=-28
+[2027-01-02T12:19:17Z WARN  draper_topology::healing] healing: 39 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:17Z WARN  draper_step::converter] BREP #27977: skipped 2 step_ids at vertex_pair (26926, 26927) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:17Z WARN  draper_step::converter] BREP #27977: skipped 2 step_ids at vertex_pair (26934, 26935) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:17Z WARN  draper_step::converter] BREP #27977: skipped 2 step_ids at vertex_pair (26940, 26941) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:17Z WARN  draper_step::converter] BREP #27977: skipped 2 step_ids at vertex_pair (26942, 26943) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=147, u=[0.0000,6.2546] (range=6.2546), v=[3.1416,4.3785] (range=1.2369), wrap_u=true, wrap_v=false
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=false, u=[0.0000,6.2546], v=[3.1416,4.3785], 147 bnd pts, 0 holes
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f2_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 1 same-face fold pairs; non-rim bnd edges 622 → 0, rim edges 146 → 147, 766 → 415 tris, 135 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=170, u=[0.0000,6.2832] (range=6.2832), v=[0.3050,6.2832] (range=5.9781), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.3050,6.2832], 170 bnd pts, 0 holes
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f3_Torus] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 599 non-rim bnd edges — re-routing through per-face CDT (ring edges 169 → 170, extra bnd 599 → 0, 766 → 658 tris, emission folds 0 → 0)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f4_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 26 non-rim bnd edges — re-routing through per-face CDT (ring edges 60 → 61, extra bnd 26 → 0, 82 → 97 tris, emission folds 0 → 0)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f5_Cylinder] region-drop rescue: two-chain monotone strip accepted (28 non-rim bnd edges → 0, rim edges 139 → 140, 165 → 138 tris, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=393, u=[0.0000,6.2832] (range=6.2832), v=[0.0000,6.2795] (range=6.2795), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.0000,6.2795], 393 bnd pts, 0 holes
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f6_Torus] unused-ring-vertex/region-drop rescue: 2 ring verts unused, 486 non-rim bnd edges — re-routing through per-face CDT (ring edges 388 → 393, extra bnd 486 → 0, 862 → 1047 tris, emission folds 0 → 0)
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=191, u=[0.0000,6.2832] (range=6.2832), v=[0.0000,6.2803] (range=6.2803), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.0000,6.2803], 191 bnd pts, 0 holes
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f7_Torus] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 486 non-rim bnd edges — re-routing through per-face CDT (ring edges 190 → 191, extra bnd 486 → 0, 674 → 893 tris, emission folds 0 → 0)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f8_Cylinder] unused-ring-vertex/region-drop rescue: 93 ring verts unused, 149 non-rim bnd edges — re-routing through per-face CDT (ring edges 180 → 277, extra bnd 149 → 0, 307 → 489 tris, emission folds 0 → 0)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f11_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 456 → 0, rim edges 119 → 120, 341 → 126 tris, 4 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f12_Nurbs(deg=2/3, cps=3x7)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 447 → 0, rim edges 69 → 120, 276 → 150 tris, 16 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 136 verts (67 new, 69 reused), 150 tris — 16 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:17Z WARN  draper_step::converter] BREP #27977 face #12 (STEP #14478, Nurbs(deg=2/3, cps=3x7)): 16 of 150 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=245, u=[3.1416,4.5110] (range=1.3694), v=[0.0000,6.2803] (range=6.2803), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:17Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[3.1416,4.5110], v=[0.0000,6.2803], 245 bnd pts, 0 holes
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f14_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 476 → 0, rim edges 244 → 245, 718 → 1509 tris, 633 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f15_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 805 non-rim bnd edges — re-routing through per-face CDT (ring edges 66 → 67, extra bnd 805 → 0, 737 → 413 tris, emission folds 0 → 0)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f16_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 770 non-rim bnd edges — re-routing through per-face CDT (ring edges 66 → 67, extra bnd 770 → 0, 712 → 289 tris, emission folds 0 → 0)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f18_Nurbs(deg=2/3, cps=3x7)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 444 → 0, rim edges 119 → 120, 345 → 150 tris, 16 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 136 verts (67 new, 69 reused), 150 tris — 16 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:17Z WARN  draper_step::converter] BREP #27977 face #18 (STEP #14484, Nurbs(deg=2/3, cps=3x7)): 16 of 150 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f19_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 443 → 0, rim edges 119 → 120, 339 → 126 tris, 4 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f21_Cylinder] region-drop rescue: two-chain monotone strip accepted (127 non-rim bnd edges → 0, rim edges 111 → 112, 213 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f23_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 451 → 0, rim edges 119 → 120, 330 → 136 tris, 9 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:17Z WARN  draper_mesh::parametric_domain] [fbrep27977_f23_Nurbs(deg=2/3, cps=3x4)] NURBS NEEDLE-COMB retry: band-strip result kept 8 sub-tol rim needles — swapping to per-face CDT (needles 8 → 0, ring 120 → 120, extra bnd 0 → 0, folds 0 → 0, overlap 0.000001 → 0.000000, 136 → 856 tris)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f24_Nurbs(deg=2/3, cps=3x7)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 448 → 0, rim edges 118 → 120, 338 → 166 tris, 24 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f24_Nurbs(deg=2/3, cps=3x7)] NURBS NEEDLE-COMB retry: band-strip result kept 3 sub-tol rim needles — swapping to per-face CDT (needles 3 → 0, ring 120 → 120, extra bnd 0 → 0, folds 0 → 0, overlap 0.000001 → 0.000000, 166 → 856 tris)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f25_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 447 → 0, rim edges 119 → 120, 328 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 128 verts (63 new, 65 reused), 134 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:18Z WARN  draper_step::converter] BREP #27977 face #25 (STEP #14491, Nurbs(deg=2/3, cps=3x4)): 8 of 134 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f27_Nurbs(deg=3/2, cps=6x3)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 51 non-rim bnd edges — re-routing through per-face CDT (ring edges 174 → 175, extra bnd 51 → 0, 223 → 219 tris [NURBS NEEDLE-COMB], emission folds 0 → 14)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] proactive_split_at_midpoint_u: 6 crossings (expected 2), using first pair
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f28_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 22 non-rim bnd edges — re-routing through per-face CDT (ring edges 2 → 3, extra bnd 22 → 0, 18 → 33 tris, emission folds 0 → 0)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] proactive_split_at_midpoint_u: 7 crossings (expected 2), using first pair
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f28_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 19 non-rim bnd edges — re-routing through per-face CDT (ring edges 2 → 3, extra bnd 19 → 0, 17 → 1 tris, emission folds 0 → 0)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 0→1 dist=0.067211
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain]   MISSING boundary edge: mesh_idx 1→0 dist=0.067211
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] DIAG: earcutr missing 2/3 boundary edges for surface Discriminant(1) (n_bnd=3, n_holes=0, verts=2, tris=0, filled=0)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] proactive_split_at_midpoint_u: 8 crossings (expected 2), using first pair
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: seam-split recursion depth 3 exceeded — falling back to non-split path
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f28_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 16 non-rim bnd edges — re-routing through per-face CDT (ring edges 2 → 3, extra bnd 16 → 0, 14 → 9 tris, emission folds 0 → 0)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: seam-split recursion depth 3 exceeded — falling back to non-split path
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f28_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 378 non-rim bnd edges — re-routing through per-face CDT (ring edges 355 → 356, extra bnd 378 → 0, 709 → 618 tris, emission folds 0 → 0)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f29_Nurbs(deg=2/3, cps=3x6)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 248 → 0, rim edges 169 → 170, 310 → 386 tris, 109 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 279 verts (113 new, 166 reused), 386 tris — 100 degenerate, 0 same-face dup skipped, 1 cross-face dup skipped
+[2027-01-02T12:19:18Z WARN  draper_step::converter] BREP #27977 face #29 (STEP #14495, Nurbs(deg=2/3, cps=3x6)): 101 of 386 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:18Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8605404316897562, y: -1.8334088748856807, z: 0.5134439897394518 }, error=1.01e-4, brute_force_error=1.01e-4
+[2027-01-02T12:19:18Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8757910948028353, y: -1.7939417575568797, z: 0.506051465382928 }, error=1.08e-4, brute_force_error=1.08e-4
+[2027-01-02T12:19:18Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8765823611906214, y: -1.791877532205568, z: 0.5057569582140999 }, error=1.04e-4, brute_force_error=1.04e-4
+[2027-01-02T12:19:18Z WARN  draper_step::converter] NURBS UV (converter): 15/56 projections failed (u_range=1.0, v_range=24.9)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f30_Nurbs(deg=2/3, cps=4x7)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 424 non-rim bnd edges — re-routing through per-face CDT (ring edges 276 → 277, extra bnd 424 → 2, 487 → 348 tris [NURBS NEEDLE-COMB], emission folds 0 → 0)
+[2027-01-02T12:19:18Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.877060687201265, y: -1.7907038172575405, z: -0.5055828704744858 }, error=1.18e-4, brute_force_error=1.18e-4
+[2027-01-02T12:19:18Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.8679854246225958, y: -1.8142543925613595, z: -0.509406836401121 }, error=1.45e-4, brute_force_error=1.45e-4
+[2027-01-02T12:19:18Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -2.86423604346934, y: -1.8239204905249125, z: -0.5113284565836089 }, error=1.34e-4, brute_force_error=1.34e-4
+[2027-01-02T12:19:18Z WARN  draper_step::converter] NURBS UV (converter): 18/56 projections failed (u_range=1.0, v_range=25.1)
+[2027-01-02T12:19:18Z WARN  draper_geometry::surface] NURBS surface eval: non-finite result (NaN, NaN, NaN) at u=0.908869488358905, v=NaN — returning ORIGIN
+[2027-01-02T12:19:18Z WARN  draper_geometry::surface] NURBS surface eval: non-finite result (NaN, NaN, NaN) at u=0.908869488358905, v=NaN — returning ORIGIN
+[2027-01-02T12:19:18Z WARN  draper_geometry::surface] NURBS surface eval: non-finite result (NaN, NaN, NaN) at u=0.908869488358905, v=NaN — returning ORIGIN
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f34_Nurbs(deg=2/3, cps=4x10)] NEAR_ISO_BAND rescue: wiggle-tolerant band grid accepted (non-rim bnd edges 419 → 0, rim edges 248 → 249, 469 → 4307 tris, 2030 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 827 verts (758 new, 69 reused), 1403 tris — 20 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:18Z WARN  draper_step::converter] BREP #27977 face #34 (STEP #14500, Nurbs(deg=2/3, cps=4x10)): 20 of 1403 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f35_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 459 → 0, rim edges 70 → 120, 287 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 128 verts (63 new, 65 reused), 134 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:18Z WARN  draper_step::converter] BREP #27977 face #35 (STEP #14501, Nurbs(deg=2/3, cps=3x4)): 8 of 134 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f36_Nurbs(deg=2/3, cps=3x12)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 444 → 0, rim edges 68 → 120, 286 → 150 tris, 16 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f37_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 451 → 0, rim edges 119 → 120, 330 → 134 tris, 8 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 128 verts (58 new, 70 reused), 134 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:18Z WARN  draper_step::converter] BREP #27977 face #37 (STEP #14503, Nurbs(deg=2/3, cps=3x4)): 8 of 134 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f38_Nurbs(deg=2/3, cps=3x6)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 250 → 0, rim edges 169 → 170, 305 → 394 tris, 113 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f38_Nurbs(deg=2/3, cps=3x6)] NURBS NEEDLE-COMB retry: band-strip result kept 13 sub-tol rim needles — swapping to per-face CDT (needles 13 → 0, ring 170 → 170, extra bnd 0 → 0, folds 0 → 0, overlap 0.000000 → 0.000000, 394 → 428 tris)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f40_Cylinder] region-drop rescue: two-chain monotone strip accepted (130 non-rim bnd edges → 0, rim edges 111 → 112, 215 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::parametric_domain] [fbrep27977_f42_Cylinder] region-drop rescue: two-chain monotone strip accepted (186 non-rim bnd edges → 0, rim edges 111 → 112, 263 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:18Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=542, u=[0.2261,0.8358] (range=0.6097), v=[0.0000,6.2584] (range=6.2584), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:18Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[0.2261,0.8358], v=[0.0000,6.2584], 542 bnd pts, 0 holes
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f44_Torus] unused-ring-vertex/region-drop rescue: 68 ring verts unused, 631 non-rim bnd edges — re-routing through per-face CDT (ring edges 472 → 542, extra bnd 631 → 0, 1091 → 654 tris, emission folds 0 → 0)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f45_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 456 → 0, rim edges 119 → 120, 337 → 204 tris, 43 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f45_Nurbs(deg=2/3, cps=3x4)] NURBS NEEDLE-COMB retry: band-strip result kept 3 sub-tol rim needles — swapping to per-face CDT (needles 3 → 0, ring 120 → 120, extra bnd 0 → 0, folds 0 → 0, overlap 0.000095 → 0.000000, 204 → 856 tris)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f46_Nurbs(deg=3/3, cps=11x12)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 334 → 0, rim edges 169 → 170, 335 → 1962 tris, 897 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 1067 verts (789 new, 278 reused), 1962 tris — 324 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:19Z WARN  draper_step::converter] BREP #27977 face #46 (STEP #14512, Nurbs(deg=3/3, cps=11x12)): 324 of 1962 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f50_Cylinder] region-drop rescue: two-chain monotone strip accepted (88 non-rim bnd edges → 0, rim edges 139 → 140, 225 → 138 tris, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] triangulate_surface_consistent: 100% boundary points degenerate (87/87) but only 0 non-degenerate ring points — fan impossible, falling through to CDT
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f51_Nurbs(deg=2/2, cps=3x5)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 0 non-rim bnd edges — re-routing through per-face CDT (ring edges 87 → 87, extra bnd 0 → 0, 85 → 85 tris [NURBS NEEDLE-COMB], emission folds 0 → 0)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f52_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 455 → 0, rim edges 119 → 120, 328 → 182 tris, 32 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f52_Nurbs(deg=2/3, cps=3x4)] NURBS NEEDLE-COMB retry: band-strip result kept 13 sub-tol rim needles — swapping to per-face CDT (needles 13 → 0, ring 120 → 120, extra bnd 0 → 0, folds 0 → 0, overlap 0.000088 → 0.000000, 182 → 856 tris)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f53_Nurbs(deg=3/3, cps=11x12)] LUNE_FILLET_BAND rescue: off-wall ladder grid accepted (non-rim bnd edges 307 → 0, rim edges 223 → 225, 406 → 791 tris, 284 column/level pts, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 509 verts (334 new, 175 reused), 791 tris — 8 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:19Z WARN  draper_step::converter] BREP #27977 face #53 (STEP #14519, Nurbs(deg=3/3, cps=11x12)): 8 of 791 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f54_Nurbs(deg=2/3, cps=3x22)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 55 → 0, rim edges 119 → 120, 162 → 396 tris, 139 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 259 verts (124 new, 135 reused), 396 tris — 158 degenerate, 0 same-face dup skipped, 1 cross-face dup skipped
+[2027-01-02T12:19:19Z WARN  draper_step::converter] BREP #27977 face #54 (STEP #14520, Nurbs(deg=2/3, cps=3x22)): 159 of 396 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f55_Cylinder] region-drop rescue: two-chain monotone strip accepted (184 non-rim bnd edges → 0, rim edges 111 → 112, 263 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f56_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 46 → 0, rim edges 138 → 175, 176 → 285 tris, 56 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 231 verts (91 new, 140 reused), 285 tris — 56 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:19Z WARN  draper_step::converter] BREP #27977 face #56 (STEP #14522, Nurbs(deg=2/3, cps=3x4)): 56 of 285 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f57_Nurbs(deg=2/3, cps=3x19)] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 46 non-rim bnd edges — re-routing through per-face CDT (ring edges 119 → 120, extra bnd 46 → 6, 159 → 286 tris, emission folds 0 → 0)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f58_Nurbs(deg=2/3, cps=3x12)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 48 → 0, rim edges 137 → 175, 171 → 413 tris, 120 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:19Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 295 verts (114 new, 181 reused), 413 tris — 120 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:19Z WARN  draper_step::converter] BREP #27977 face #58 (STEP #14524, Nurbs(deg=2/3, cps=3x12)): 120 of 413 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:19Z WARN  draper_mesh::parametric_domain] [fbrep27977_f59_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 449 → 0, rim edges 169 → 170, 376 → 284 tris, 58 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f60_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 18 non-rim bnd edges — re-routing through per-face CDT (ring edges 60 → 61, extra bnd 18 → 0, 72 → 95 tris, emission folds 0 → 0)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f61_Nurbs(deg=2/3, cps=3x4)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 461 → 0, rim edges 169 → 170, 374 → 284 tris, 58 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f62_Nurbs(deg=2/3, cps=3x5)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 457 → 0, rim edges 124 → 175, 339 → 251 tris, 39 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f62_Nurbs(deg=2/3, cps=3x5)] NURBS NEEDLE-COMB retry: band-strip result kept 3 sub-tol rim needles — swapping to per-face CDT (needles 3 → 0, ring 175 → 175, extra bnd 0 → 0, folds 0 → 0, overlap 0.000000 → 0.000000, 251 → 911 tris)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f63_Nurbs(deg=2/3, cps=3x20)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 453 → 0, rim edges 132 → 230, 343 → 476 tris, 124 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f64_Nurbs(deg=2/3, cps=3x34)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 464 → 0, rim edges 229 → 230, 441 → 476 tris, 124 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=257, u=[0.0000,6.2832] (range=6.2832), v=[0.3050,6.2832] (range=5.9781), wrap_u=true, wrap_v=true
+[2027-01-02T12:19:20Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=true, wrap_v=true, u=[0.0000,6.2832], v=[0.3050,6.2832], 257 bnd pts, 0 holes
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f65_Torus] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 329 non-rim bnd edges — re-routing through per-face CDT (ring edges 256 → 257, extra bnd 329 → 0, 579 → 667 tris, emission folds 0 → 0)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f66_Nurbs(deg=2/3, cps=3x10)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 49 → 0, rim edges 93 → 120, 140 → 454 tris, 168 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 288 verts (84 new, 204 reused), 454 tris — 168 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:20Z WARN  draper_step::converter] BREP #27977 face #66 (STEP #14532, Nurbs(deg=2/3, cps=3x10)): 168 of 454 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:20Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=147, u=[0.0000,3.1416] (range=3.1416), v=[3.1416,4.3783] (range=1.2367), wrap_u=false, wrap_v=false
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f68_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 1 same-face fold pairs; non-rim bnd edges 622 → 0, rim edges 146 → 147, 766 → 415 tris, 135 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 282 verts (135 new, 147 reused), 415 tris — 0 degenerate, 0 same-face dup skipped, 2 cross-face dup skipped
+[2027-01-02T12:19:20Z WARN  draper_step::converter] BREP #27977 face #68 (STEP #14534, Torus): 2 of 415 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f70_Nurbs(deg=3/2, cps=6x3)] LUNE_FILLET_BAND rescue: off-wall ladder grid accepted (non-rim bnd edges 31 → 0, rim edges 114 → 115, 137 → 807 tris, 347 column/level pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::parametric_domain] [fbrep27977_f71_Nurbs(deg=3/2, cps=6x7)] SAIL_BAND rescue: 4-sided patch lattice accepted (non-rim bnd edges 49 → 0, rim edges 251 → 252, 298 → 1168 tris, 459 analytic pts, interior Steiners dropped)
+[2027-01-02T12:19:20Z WARN  draper_mesh::watertight] WELD: 2 short boundary edges, 20 boundary vertices (tol=0.0002mm) — welding
+[2027-01-02T12:19:20Z WARN  draper_mesh::watertight] WELD PASS 1: 2 short edges processed, 0 welded, 1 skipped (same-face), 2 skipped (no candidate)
+[2027-01-02T12:19:20Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:22Z ERROR draper_step::converter] BUG: BREP #27977 detailed not watertight: 219 boundary edges (0.51%), 10 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Dedup stats: 19996 face vertices → 14357 unique (5639 shared), dedup_rate=28.2%, exact_hits=10296, tolerance_hits=752, misses=14343
+[2027-01-02T12:19:22Z WARN  draper_mesh::watertight] Vertex near-miss diagnostic: 699 boundary vertex pairs from different faces are close but not bit-identical (max_dist=3.88e-3, tol=3.92e-5)
+[2027-01-02T12:19:22Z ERROR draper_step::converter] Edge consistency: 42765/43756 consistent, 991 inconsistent (2.26%), max_dist=3.91e-3
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 6694), dist=3.76e-3, faces=[29, 28]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 6690), dist=3.28e-3, faces=[29, 28]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 2299), dist=2.98e-3, faces=[29, 28]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 6686), dist=2.90e-3, faces=[29, 28]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 6674), dist=2.69e-3, faces=[29, 28]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 6682), dist=2.65e-3, faces=[29, 28]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 2299), dist=2.61e-3, faces=[7, 28]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 6678), dist=2.57e-3, faces=[29, 28]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 2297), dist=1.44e-3, faces=[29, 7]
+[2027-01-02T12:19:22Z ERROR draper_step::converter]   Inconsistent edge: vertices (2297, 2298), dist=1.44e-3, faces=[7, 29]
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #27977 detailed: NOT watertight — 219 boundary edges, 10 non-manifold edges, χ=-39
+[2027-01-02T12:19:22Z WARN  draper_topology::healing] healing: 6 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27741, 27742) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27743, 27744) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27745, 27746) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27747, 27748) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27749, 27750) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27751, 27752) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27753, 27754) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27755, 27756) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:22Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=92, u=[0.7633,3.1416] (range=2.3783), v=[0.0000,6.2660] (range=6.2660), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:22Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[0.7633,3.1416], v=[0.0000,6.2660], 92 bnd pts, 0 holes
+[2027-01-02T12:19:22Z WARN  draper_mesh::parametric_domain] [fbrep31357_f3_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 3 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 91 → 92, 619 → 314 tris, 112 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:22Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 216 verts (213 new, 3 reused), 338 tris — 4 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357 face #3 (STEP #14617, Torus): 4 of 338 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=4.5, v_range=1.0)
+[2027-01-02T12:19:22Z WARN  draper_mesh::parametric_domain] [fbrep31357_f8_Nurbs(deg=2/1, cps=7x2)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 25 → 0, rim edges 115 → 116, 134 → 184 tris, 35 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] NURBS UV (converter): 2/56 projections failed (u_range=4.5, v_range=1.0)
+[2027-01-02T12:19:22Z WARN  draper_step::converter] NURBS UV (converter): 1/7 projections failed (u_range=4.5, v_range=1.0)
+[2027-01-02T12:19:22Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=3.968953, unsigned_area=3.968953, edge_crossings=true, 116 points, surface=Discriminant(7)
+[2027-01-02T12:19:22Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:22Z WARN  draper_mesh::parametric_domain] [fbrep31357_f9_Nurbs(deg=2/1, cps=7x2)] unused-ring-vertex/region-drop rescue: 1 ring verts unused, 5 non-rim bnd edges — re-routing through per-face CDT (ring edges 113 → 116, extra bnd 5 → 0, 116 → 114 tris [NURBS NEEDLE-COMB], emission folds 32 → 35)
+[2027-01-02T12:19:22Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 116 verts (0 new, 116 reused), 114 tris — 0 degenerate, 0 same-face dup skipped, 1 cross-face dup skipped
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357 face #9 (STEP #14623, Nurbs(deg=2/1, cps=7x2)): 1 of 114 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:22Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=120, u=[0.0179,0.3816] (range=0.3637), v=[0.0000,6.2676] (range=6.2676), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:22Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[0.0179,0.3816], v=[0.0000,6.2676], 120 bnd pts, 0 holes
+[2027-01-02T12:19:22Z WARN  draper_mesh::parametric_domain] [fbrep31357_f15_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 119 → 120, 647 → 244 tris, 63 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:22Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 183 verts (167 new, 16 reused), 244 tris — 32 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357 face #15 (STEP #14629, Torus): 32 of 244 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:22Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 82 verts (40 new, 42 reused), 80 tris — 0 degenerate, 0 same-face dup skipped, 1 cross-face dup skipped
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357 face #17 (STEP #14631, Plane): 1 of 80 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:22Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=102, u=[3.1416,6.2652] (range=3.1237), v=[0.0000,6.2676] (range=6.2676), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:22Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[3.1416,6.2652], v=[0.0000,6.2676], 102 bnd pts, 0 holes
+[2027-01-02T12:19:22Z WARN  draper_mesh::parametric_domain] [fbrep31357_f18_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 101 → 102, 629 → 368 tris, 134 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:22Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 256 verts (178 new, 78 reused), 408 tris — 60 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:22Z WARN  draper_step::converter] BREP #31357 face #18 (STEP #14632, Torus): 60 of 408 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:22Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 6 boundary vertices (tol=0.0002mm) — welding
+[2027-01-02T12:19:22Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:22Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:22Z WARN  draper_mesh::watertight] WELD: 3 short boundary edges, 6 boundary vertices (tol=0.0192mm) — welding
+[2027-01-02T12:19:22Z WARN  draper_mesh::watertight] WELD PASS 1: 3 short edges processed, 0 welded, 3 skipped (same-face), 3 skipped (no candidate)
+[2027-01-02T12:19:22Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:23Z ERROR draper_step::converter] BUG: BREP #31357 detailed not watertight: 8 boundary edges (0.28%), 1 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:23Z ERROR draper_step::converter]   Dedup stats: 1692 face vertices → 965 unique (727 shared), dedup_rate=43.0%, exact_hits=1270, tolerance_hits=136, misses=965
+[2027-01-02T12:19:23Z ERROR draper_step::converter] Edge consistency: 2886/2886 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357 detailed: NOT watertight — 8 boundary edges, 1 non-manifold edges, χ=-2
+[2027-01-02T12:19:23Z WARN  draper_topology::healing] healing: 6 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27741, 27742) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27743, 27744) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27745, 27746) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27747, 27748) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27749, 27750) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27751, 27752) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27753, 27754) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357: skipped 2 step_ids at vertex_pair (27755, 27756) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:23Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=104, u=[0.7633,3.1416] (range=2.3783), v=[0.0000,6.2660] (range=6.2660), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:23Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[0.7633,3.1416], v=[0.0000,6.2660], 104 bnd pts, 0 holes
+[2027-01-02T12:19:23Z WARN  draper_mesh::parametric_domain] [fbrep31357_f3_Torus] TORUS_STARVED_BAND: structural band grid accepted (starved rims < 32; legacy 1 same-face fold pairs; non-rim bnd edges 530 → 0, rim edges 103 → 104, 631 → 512 tris, 205 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:23Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 330 verts (326 new, 4 reused), 554 tris — 6 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357 face #3 (STEP #14617, Torus): 6 of 554 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=4.5, v_range=1.0)
+[2027-01-02T12:19:23Z WARN  draper_mesh::parametric_domain] [fbrep31357_f8_Nurbs(deg=2/1, cps=7x2)] NURBS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 25 → 0, rim edges 117 → 118, 136 → 284 tris, 84 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] NURBS UV (converter): 2/56 projections failed (u_range=4.5, v_range=1.0)
+[2027-01-02T12:19:23Z WARN  draper_step::converter] NURBS UV (converter): 1/9 projections failed (u_range=4.5, v_range=1.0)
+[2027-01-02T12:19:23Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=3.968953, unsigned_area=3.968953, edge_crossings=true, 118 points, surface=Discriminant(7)
+[2027-01-02T12:19:23Z WARN  draper_mesh::parametric_domain] try_split_at_seam: not enough crossings after spike filter (u=0, v=0) — cannot split
+[2027-01-02T12:19:23Z WARN  draper_mesh::parametric_domain] [fbrep31357_f9_Nurbs(deg=2/1, cps=7x2)] unused-ring-vertex/region-drop rescue: 1 ring verts unused, 5 non-rim bnd edges — re-routing through per-face CDT (ring edges 115 → 118, extra bnd 5 → 0, 118 → 120 tris [NURBS NEEDLE-COMB], emission folds 33 → 37)
+[2027-01-02T12:19:23Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=120, u=[0.0179,0.3816] (range=0.3637), v=[0.0000,6.2676] (range=6.2676), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:23Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[0.0179,0.3816], v=[0.0000,6.2676], 120 bnd pts, 0 holes
+[2027-01-02T12:19:23Z WARN  draper_mesh::parametric_domain] [fbrep31357_f15_Torus] TORUS_FILLET_BAND rescue: few-level band grid accepted (non-rim bnd edges 530 → 0, rim edges 119 → 120, 647 → 370 tris, 126 analytic level pts, interior Steiners dropped)
+[2027-01-02T12:19:23Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 251 verts (217 new, 34 reused), 380 tris — 68 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357 face #15 (STEP #14629, Torus): 68 of 380 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:23Z WARN  draper_mesh::triangulate] TORUS_UNWRAP_CHECK: n_bnd=119, u=[3.1416,6.2652] (range=3.1237), v=[0.0000,6.2676] (range=6.2676), wrap_u=false, wrap_v=true
+[2027-01-02T12:19:23Z WARN  draper_mesh::triangulate] TORUS_UNWRAP: wrap_u=false, wrap_v=true, u=[3.1416,6.2652], v=[0.0000,6.2676], 119 bnd pts, 0 holes
+[2027-01-02T12:19:23Z WARN  draper_mesh::parametric_domain] [fbrep31357_f18_Torus] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 679 non-rim bnd edges — re-routing through per-face CDT (ring edges 118 → 119, extra bnd 679 → 0, 773 → 1329 tris, emission folds 0 → 0)
+[2027-01-02T12:19:23Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 59 verts (1 new, 58 reused), 57 tris — 0 degenerate, 0 same-face dup skipped, 14 cross-face dup skipped
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357 face #24 (STEP #14638, Plane): 14 of 57 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:23Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 19 boundary vertices (tol=0.0002mm) — welding
+[2027-01-02T12:19:23Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:23Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:23Z ERROR draper_step::converter] BUG: BREP #31357 detailed not watertight: 28 boundary edges (0.49%), 1 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:23Z ERROR draper_step::converter]   Dedup stats: 2721 face vertices → 1898 unique (823 shared), dedup_rate=30.2%, exact_hits=1486, tolerance_hits=125, misses=1897
+[2027-01-02T12:19:23Z ERROR draper_step::converter] Edge consistency: 5657/5657 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T12:19:23Z WARN  draper_step::converter] BREP #31357 detailed: NOT watertight — 28 boundary edges, 1 non-manifold edges, χ=-6
+[2027-01-02T12:19:24Z WARN  draper_topology::healing] healing: 28 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27718, 27719) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27720, 27721) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27722, 27723) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27724, 27725) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27726, 27727) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f1_Cone] unused-ring-vertex/region-drop rescue: 8 ring verts unused, 23 non-rim bnd edges — re-routing through per-face CDT (ring edges 9 → 19, extra bnd 23 → 0, 26 → 95 tris, emission folds 0 → 0)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f4_Cylinder] region-drop rescue: two-chain monotone strip accepted (14 non-rim bnd edges → 0, rim edges 109 → 112, 105 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f5_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 18 non-rim bnd edges — re-routing through per-face CDT (ring edges 23 → 24, extra bnd 18 → 0, 39 → 46 tris, emission folds 0 → 0)
+[2027-01-02T12:19:24Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 36 verts (19 new, 17 reused), 46 tris — 21 degenerate, 8 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360 face #5 (STEP #14645, Cylinder): 29 of 46 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f6_Cylinder] region-drop rescue: two-chain monotone strip accepted (17 non-rim bnd edges → 0, rim edges 110 → 112, 113 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f7_Cylinder] region-drop rescue: two-chain monotone strip accepted (12 non-rim bnd edges → 0, rim edges 109 → 112, 109 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f8_Cylinder] region-drop rescue: two-chain monotone strip accepted (20 non-rim bnd edges → 0, rim edges 109 → 112, 113 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f9_Cylinder] region-drop rescue: two-chain monotone strip accepted (25 non-rim bnd edges → 0, rim edges 109 → 112, 113 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f10_Cylinder] region-drop rescue: two-chain monotone strip accepted (3 non-rim bnd edges → 0, rim edges 111 → 112, 112 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f11_Cylinder] region-drop rescue: two-chain monotone strip accepted (5 non-rim bnd edges → 0, rim edges 111 → 112, 112 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f12_Cylinder] region-drop rescue: two-chain monotone strip accepted (17 non-rim bnd edges → 0, rim edges 111 → 112, 116 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f13_Cylinder] region-drop rescue: two-chain monotone strip accepted (7 non-rim bnd edges → 0, rim edges 110 → 112, 111 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f14_Cylinder] region-drop rescue: two-chain monotone strip accepted (16 non-rim bnd edges → 0, rim edges 116 → 117, 122 → 115 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 117 verts (113 new, 4 reused), 115 tris — 1 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360 face #14 (STEP #14654, Cylinder): 1 of 115 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f15_Cylinder] region-drop rescue: two-chain monotone strip accepted (29 non-rim bnd edges → 0, rim edges 106 → 112, 109 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f16_Cylinder] region-drop rescue: two-chain monotone strip accepted (16 non-rim bnd edges → 0, rim edges 110 → 112, 114 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f17_Cylinder] region-drop rescue: two-chain monotone strip accepted (19 non-rim bnd edges → 0, rim edges 109 → 112, 114 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f18_Cylinder] region-drop rescue: two-chain monotone strip accepted (16 non-rim bnd edges → 0, rim edges 111 → 112, 115 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f19_Cylinder] region-drop rescue: two-chain monotone strip accepted (13 non-rim bnd edges → 0, rim edges 110 → 112, 115 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f20_Cylinder] region-drop rescue: two-chain monotone strip accepted (13 non-rim bnd edges → 0, rim edges 111 → 112, 116 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f21_Cylinder] region-drop rescue: two-chain monotone strip accepted (23 non-rim bnd edges → 0, rim edges 110 → 112, 119 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f22_Cylinder] region-drop rescue: two-chain monotone strip accepted (18 non-rim bnd edges → 0, rim edges 111 → 112, 115 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 1393 verts (327 new, 1066 reused), 1391 tris — 2 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360 face #24 (STEP #14664, Nurbs(deg=3/1, cps=225x2)): 2 of 1391 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.18027431363492585, y: 0.43540029588338314, z: -2.351683600014694e-16 }, error=6.25e-2, brute_force_error=6.25e-2
+[2027-01-02T12:19:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.287155286908896, y: 0.37364980398760306, z: 0.002986363636362302 }, error=6.25e-2, brute_force_error=1.43e-1
+[2027-01-02T12:19:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.37433738204930744, y: 0.2862646407389766, z: 0.005972727272726561 }, error=6.25e-2, brute_force_error=7.14e-2
+[2027-01-02T12:19:24Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.43583831353221214, y: 0.17923649318353307, z: 0.008959090909089945 }, error=6.25e-2, brute_force_error=7.14e-2
+[2027-01-02T12:19:24Z WARN  draper_step::converter] NURBS UV (converter): 5/221 projections failed (u_range=3672.0, v_range=1.0)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=3039.847836, unsigned_area=3039.847836, edge_crossings=true, 551 points, surface=Discriminant(7)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:24Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=563.0, v_range=1.0)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f27_Cylinder] region-drop rescue: two-chain monotone strip accepted (10 non-rim bnd edges → 0, rim edges 115 → 116, 122 → 114 tris, interior Steiners dropped)
+[2027-01-02T12:19:24Z WARN  draper_step::converter] EARCUTR_DIAG: outer=175pts, holes=1 (16 total hole pts), total_tris=191, degenerate=0, forward=false
+[2027-01-02T12:19:24Z WARN  draper_step::converter]   outer uv bbox: [0.0982,1.0871] x [0.0682,1.0578]
+[2027-01-02T12:19:24Z WARN  draper_step::converter]   hole 0 uv bbox: [0.1164,1.0224] x [0.1164,1.0224] (16 pts)
+[2027-01-02T12:19:24Z WARN  draper_mesh::parametric_domain] [fbrep31360_f32_Cone] unused-ring-vertex/region-drop rescue: 11 ring verts unused, 23 non-rim bnd edges — re-routing through per-face CDT (ring edges 5 → 19, extra bnd 23 → 0, 24 → 95 tris, emission folds 0 → 0)
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 1060 boundary vertices (tol=0.0015mm) — welding
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] WELD: 251 short boundary edges, 1060 boundary vertices (tol=0.0196mm) — welding
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] WELD PASS 1: 251 short edges processed, 35 welded, 996 skipped (same-face), 216 skipped (no candidate)
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] WELD: PASS 3 (seam-specific) welded 233 boundary vertices (tol=0.019585)
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] WELD: 268 vertices welded
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] WELD: removed 33 degenerate + 0 same-face duplicate triangles after welding (kept 0 cross-face duplicates)
+[2027-01-02T12:19:24Z WARN  draper_mesh::watertight] weld_aggressive welded 8.76% of vertices (3595→3280) — this indicates excessive boundary edges from boolean/triangulation. Consider applying B/C-stage fixes more thoroughly.
+[2027-01-02T12:19:24Z ERROR draper_step::converter] BUG: BREP #31360 detailed not watertight: 571 boundary edges (6.20%), 9 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:24Z ERROR draper_step::converter]   Dedup stats: 6094 face vertices → 3254 unique (2840 shared), dedup_rate=46.6%, exact_hits=4924, tolerance_hits=57, misses=3595
+[2027-01-02T12:19:24Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-02T12:19:24Z ERROR draper_step::converter] Edge consistency: 8635/8635 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T12:19:24Z WARN  draper_step::converter] BREP #31360 detailed: NOT watertight — 571 boundary edges, 9 non-manifold edges, χ=-2
+[2027-01-02T12:19:25Z WARN  draper_topology::healing] healing: 28 self-intersection hits detected — report-only (remove_self_intersecting_faces=false)
+[2027-01-02T12:19:25Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27718, 27719) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:25Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27720, 27721) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:25Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27722, 27723) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:25Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27724, 27725) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:25Z WARN  draper_step::converter] BREP #31360: skipped 2 step_ids at vertex_pair (27726, 27727) — 2 shape groups (shape_tol=0.0002)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f4_Cylinder] region-drop rescue: two-chain monotone strip accepted (14 non-rim bnd edges → 0, rim edges 109 → 112, 105 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f5_Cylinder] unused-ring-vertex/region-drop rescue: 0 ring verts unused, 18 non-rim bnd edges — re-routing through per-face CDT (ring edges 23 → 24, extra bnd 18 → 0, 39 → 46 tris, emission folds 0 → 0)
+[2027-01-02T12:19:25Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 36 verts (19 new, 17 reused), 46 tris — 21 degenerate, 8 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:25Z WARN  draper_step::converter] BREP #31360 face #5 (STEP #14645, Cylinder): 29 of 46 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f6_Cylinder] region-drop rescue: two-chain monotone strip accepted (17 non-rim bnd edges → 0, rim edges 110 → 112, 113 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f7_Cylinder] region-drop rescue: two-chain monotone strip accepted (12 non-rim bnd edges → 0, rim edges 109 → 112, 109 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f8_Cylinder] region-drop rescue: two-chain monotone strip accepted (20 non-rim bnd edges → 0, rim edges 109 → 112, 113 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f9_Cylinder] region-drop rescue: two-chain monotone strip accepted (25 non-rim bnd edges → 0, rim edges 109 → 112, 113 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f10_Cylinder] region-drop rescue: two-chain monotone strip accepted (3 non-rim bnd edges → 0, rim edges 111 → 112, 112 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f11_Cylinder] region-drop rescue: two-chain monotone strip accepted (5 non-rim bnd edges → 0, rim edges 111 → 112, 112 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f12_Cylinder] region-drop rescue: two-chain monotone strip accepted (17 non-rim bnd edges → 0, rim edges 111 → 112, 116 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f13_Cylinder] region-drop rescue: two-chain monotone strip accepted (7 non-rim bnd edges → 0, rim edges 110 → 112, 111 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f14_Cylinder] region-drop rescue: two-chain monotone strip accepted (16 non-rim bnd edges → 0, rim edges 116 → 117, 122 → 115 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 117 verts (113 new, 4 reused), 115 tris — 1 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:25Z WARN  draper_step::converter] BREP #31360 face #14 (STEP #14654, Cylinder): 1 of 115 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f15_Cylinder] region-drop rescue: two-chain monotone strip accepted (29 non-rim bnd edges → 0, rim edges 106 → 112, 109 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f16_Cylinder] region-drop rescue: two-chain monotone strip accepted (16 non-rim bnd edges → 0, rim edges 110 → 112, 114 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f17_Cylinder] region-drop rescue: two-chain monotone strip accepted (19 non-rim bnd edges → 0, rim edges 109 → 112, 114 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f18_Cylinder] region-drop rescue: two-chain monotone strip accepted (16 non-rim bnd edges → 0, rim edges 111 → 112, 115 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f19_Cylinder] region-drop rescue: two-chain monotone strip accepted (13 non-rim bnd edges → 0, rim edges 110 → 112, 115 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f20_Cylinder] region-drop rescue: two-chain monotone strip accepted (13 non-rim bnd edges → 0, rim edges 111 → 112, 116 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f21_Cylinder] region-drop rescue: two-chain monotone strip accepted (23 non-rim bnd edges → 0, rim edges 110 → 112, 119 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::parametric_domain] [fbrep31360_f22_Cylinder] region-drop rescue: two-chain monotone strip accepted (18 non-rim bnd edges → 0, rim edges 111 → 112, 115 → 110 tris, interior Steiners dropped)
+[2027-01-02T12:19:25Z WARN  draper_mesh::mesh] MERGE_DEGEN: other has 1393 verts (327 new, 1066 reused), 1391 tris — 2 degenerate, 0 same-face dup skipped, 0 cross-face dup skipped
+[2027-01-02T12:19:25Z WARN  draper_step::converter] BREP #31360 face #24 (STEP #14664, Nurbs(deg=3/1, cps=225x2)): 2 of 1391 triangles lost during merge (degenerate/duplicate)
+[2027-01-02T12:19:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.18027431363492585, y: 0.43540029588338314, z: -2.351683600014694e-16 }, error=6.25e-2, brute_force_error=6.25e-2
+[2027-01-02T12:19:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.287155286908896, y: 0.37364980398760306, z: 0.002986363636362302 }, error=6.25e-2, brute_force_error=1.43e-1
+[2027-01-02T12:19:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.37433738204930744, y: 0.2862646407389766, z: 0.005972727272726561 }, error=6.25e-2, brute_force_error=7.14e-2
+[2027-01-02T12:19:26Z ERROR draper_step::converter] NURBS projection failed in converter: point=Point3d { x: -0.43583831353221214, y: 0.17923649318353307, z: 0.008959090909089945 }, error=6.25e-2, brute_force_error=7.14e-2
+[2027-01-02T12:19:26Z WARN  draper_step::converter] NURBS UV (converter): 5/221 projections failed (u_range=3672.0, v_range=1.0)
+[2027-01-02T12:19:26Z WARN  draper_mesh::parametric_domain] UV polygon is self-intersecting/degenerate: signed_area=3039.847836, unsigned_area=3039.847836, edge_crossings=true, 551 points, surface=Discriminant(7)
+[2027-01-02T12:19:26Z WARN  draper_mesh::parametric_domain] UV polygon STILL self-intersecting after re-projection — using 3D ear-clip fallback
+[2027-01-02T12:19:26Z WARN  draper_step::converter] NURBS UV (converter): 1/56 projections failed (u_range=563.0, v_range=1.0)
+[2027-01-02T12:19:26Z WARN  draper_mesh::parametric_domain] [fbrep31360_f27_Cylinder] region-drop rescue: two-chain monotone strip accepted (10 non-rim bnd edges → 0, rim edges 115 → 116, 122 → 114 tris, interior Steiners dropped)
+[2027-01-02T12:19:26Z WARN  draper_step::converter] EARCUTR_DIAG: outer=175pts, holes=1 (22 total hole pts), total_tris=197, degenerate=0, forward=false
+[2027-01-02T12:19:26Z WARN  draper_step::converter]   outer uv bbox: [0.0982,1.0871] x [0.0682,1.0578]
+[2027-01-02T12:19:26Z WARN  draper_step::converter]   hole 0 uv bbox: [0.1164,1.0224] x [0.1210,1.0178] (22 pts)
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] WELD: 0 short boundary edges, 1060 boundary vertices (tol=0.0015mm) — welding
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] WELD PASS 1: 0 short edges processed, 0 welded, 0 skipped (same-face), 0 skipped (no candidate)
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] WELD: no vertices welded
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] WELD: 251 short boundary edges, 1060 boundary vertices (tol=0.0196mm) — welding
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] WELD PASS 1: 251 short edges processed, 35 welded, 996 skipped (same-face), 216 skipped (no candidate)
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] WELD: PASS 3 (seam-specific) welded 233 boundary vertices (tol=0.019585)
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] WELD: 268 vertices welded
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] WELD: removed 33 degenerate + 0 same-face duplicate triangles after welding (kept 0 cross-face duplicates)
+[2027-01-02T12:19:26Z WARN  draper_mesh::watertight] weld_aggressive welded 8.88% of vertices (3549→3234) — this indicates excessive boundary edges from boolean/triangulation. Consider applying B/C-stage fixes more thoroughly.
+[2027-01-02T12:19:26Z ERROR draper_step::converter] BUG: BREP #31360 detailed not watertight: 571 boundary edges (6.30%), 9 non-manifold (tol=3.92e-5)
+[2027-01-02T12:19:26Z ERROR draper_step::converter]   Dedup stats: 6080 face vertices → 3208 unique (2872 shared), dedup_rate=47.2%, exact_hits=4988, tolerance_hits=57, misses=3549
+[2027-01-02T12:19:26Z ERROR draper_step::converter] More than 1% boundary edges — edge cache is NOT working correctly!
+[2027-01-02T12:19:26Z ERROR draper_step::converter] Edge consistency: 8497/8497 consistent, 0 inconsistent (0.00%), max_dist=0.00e0
+[2027-01-02T12:19:26Z WARN  draper_step::converter] BREP #31360 detailed: NOT watertight — 571 boundary edges, 9 non-manifold edges, χ=-2
